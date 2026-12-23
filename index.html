@@ -59,6 +59,11 @@ section{margin-top:36px}.sh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items
 .bar{position:relative;height:14px}.bar i{position:absolute;top:0;bottom:0;background:var(--accent);border-radius:0 4px 4px 0;min-width:2px}.bar i.n{border-radius:4px 0 0 4px}
 .cg,.gb h3.ch{display:grid;grid-template-columns:minmax(0,1fr) 42px 56px;gap:8px;align-items:center}.cg{min-height:32px;padding:3px 0;font-size:13px;line-height:1.3}.cg b,.ch b{font:700 13px var(--mono);text-align:right}.cg b+b,.ch b+b{font-weight:400}.note{font-size:13px;margin-top:14px}
 #tip{position:fixed;z-index:60;pointer-events:none;background:var(--tip);border:1px solid var(--tipl);border-radius:8px;padding:5px 9px;font:12px/1.55 var(--mono);white-space:pre}
+#find .card{margin:0;justify-items:stretch}.cb{position:relative;max-width:560px}.cb label{display:block;margin-bottom:6px}.cbx{position:relative}.cbx>svg{position:absolute;left:14px;top:14px;color:var(--ink-dim);pointer-events:none}
+#fq{width:100%;height:46px;padding:0 50px 0 42px;font:16px var(--sans);color:var(--ink);background:var(--panel-hi);border:1px solid var(--line);border-radius:10px;text-overflow:ellipsis}#fq::placeholder{color:var(--ink-dim);opacity:1}#fq:hover{border-color:var(--accent)}#fb{position:absolute;right:3px;top:3px;width:40px;padding:0;justify-content:center;border:0;background:transparent;color:var(--ink-dim)}
+#fl{position:absolute;z-index:40;left:0;right:0;top:calc(100% + 6px);max-height:320px;overflow:auto;overscroll-behavior:contain;list-style:none;margin:0;padding:5px;background:var(--tip);border:1px solid var(--tipl);border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.3)}#fl.up{top:auto;bottom:52px}
+#fl li{padding:8px 10px;border-radius:7px;cursor:pointer;font-size:14px;line-height:1.35;overflow-wrap:anywhere}#fl li small{display:block;font-size:12px;color:var(--lab)}#fl li.on{background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}#fl li[aria-selected=true]{font-weight:700}#fl li.no{cursor:default;color:var(--lab)}
+#fr .tile{padding:22px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none!important}#fr .value{font-size:clamp(44px,5vw,60px)}#fr .prev b{font-size:22px}#fr .eyebrow{flex-wrap:wrap}#fr .eyebrow p{flex-basis:100%;font-size:13px;color:var(--ink-dim)}
 .eyebrow{display:flex;align-items:center;gap:8px}.eyebrow h2{font-size:15px;font-weight:600;color:var(--lab);margin:0}.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
 .mid{display:grid;gap:12px;align-items:end}
 .value{font-size:clamp(42px,4.3vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -98,6 +103,7 @@ dl{margin:0;width:100%}dl div{display:grid;grid-template-columns:minmax(0,1fr) a
 <section><div class="sh"><h2>Contributions by group</h2><p>Percentage points, then share of headline inflation.</p></div><div class="card"><div id="cgrp" class="cols"></div></div></section>
 <p class="soft note">Figures are rounded, so the last digit of a sum can differ slightly.</p>
 </div></div>
+<section id="find" hidden><div class="sh"><h2 id="fh">Find an item</h2><p id="fsub"></p></div><div class="card"><div class="cb"><label for="fq">Item name</label><div class="cbx"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><input id="fq" type="text" role="combobox" aria-expanded="false" aria-controls="fl" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type a name, such as rice or petrol"><button id="fb" type="button" tabindex="-1" aria-label="Show all items"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div><ul id="fl" role="listbox" aria-label="Items" hidden></ul></div><p id="fn" class="soft" role="status"></p><div id="fr" hidden></div></div></section>
 <div id="tip" hidden></div>
 <input type="file" id="file" accept=".xlsx,.xls" hidden>
 <dialog id="dlg" aria-labelledby="dlgh"><div class="dh"><h2 id="dlgh">Update data</h2><button id="dlgx">Close</button></div>
@@ -210,15 +216,15 @@ function contributions(ym,pv,last){
  const gk=keys(2);$('cgrp').replaceChildren(...divs.map(d=>{const g=el('div','gb'),h=el('h3','ch');h.append(el('span','',d.n),el('b','',n2(d.v)),el('b','',n1(d.s)));g.append(h,...gk.filter(x=>x.startsWith(d.k+'.')).map(k=>{const q=at(under(k)),w=el('div','cg');w.append(el('span','',cur.names[k]||k),el('b','',n2(q.v)),el('b','',n1(q.s)));return w}));return g}));
  $('con').hidden=false}
 let gn=0,mode='yoy';const NS='http://www.w3.org/2000/svg',sv=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
-function spark(ms,vs,title){
+function spark(ms,vs,title,fmt=pct){
  const box=el('div','spark'),s=sv('svg',{viewBox:'0 0 100 64',preserveAspectRatio:'none',role:'img','aria-label':title+', '+name(ms[0])+' to '+name(ms[ms.length-1])+'. Download data has every figure.'}),lo=Math.min(0,...vs),hi=Math.max(0,...vs,lo+.1);
  const x=i=>i/(vs.length-1)*100,y=v=>60-(v-lo)/(hi-lo)*54,pts=vs.map((v,i)=>x(i)+','+y(v)).join(' '),ne={'vector-effect':'non-scaling-stroke','stroke-linecap':'round','stroke-linejoin':'round',fill:'none'};
  const dot=i=>{const d='M'+x(i)+' '+y(vs[i])+'h0';mk.setAttribute('d',d);ring.setAttribute('d',d)};
  const ring=sv('path',{...ne,style:'stroke:var(--panel)','stroke-width':12}),mk=sv('path',{...ne,style:'stroke:var(--accent)','stroke-width':8}),gid='g'+(++gn),df=sv('defs',{}),lg=sv('linearGradient',{id:gid,x1:0,y1:0,x2:0,y2:1});
  lg.append(sv('stop',{offset:0,'stop-color':'#5b8def','stop-opacity':.32}),sv('stop',{offset:1,'stop-color':'#5b8def','stop-opacity':0}));df.append(lg);
  s.append(df,sv('polygon',{points:'0,'+y(0)+' '+pts+' 100,'+y(0),fill:'url(#'+gid+')'}),sv('line',{...ne,x1:0,x2:100,y1:y(0),y2:y(0),style:'stroke:var(--line)','stroke-width':1}),sv('polyline',{...ne,points:pts,style:'stroke:var(--accent)','stroke-width':2.2}),ring,mk);
- const c=el('div','cap'),c1=el('span'),c2=el('span'),rest=()=>{dot(vs.length-1);c1.textContent=name(ms[0])+': '+pct(vs[0]);c2.textContent=name(ms[ms.length-1])};
- s.onpointermove=e=>{const r=s.getBoundingClientRect(),i=Math.max(0,Math.min(vs.length-1,Math.round((e.clientX-r.left)/r.width*(vs.length-1))));dot(i);c1.textContent=name(ms[i])+': '+pct(vs[i]);c2.textContent=''};
+ const c=el('div','cap'),c1=el('span'),c2=el('span'),rest=()=>{dot(vs.length-1);c1.textContent=name(ms[0])+': '+fmt(vs[0]);c2.textContent=name(ms[ms.length-1])};
+ s.onpointermove=e=>{const r=s.getBoundingClientRect(),i=Math.max(0,Math.min(vs.length-1,Math.round((e.clientX-r.left)/r.width*(vs.length-1))));dot(i);c1.textContent=name(ms[i])+': '+fmt(vs[i]);c2.textContent=''};
  s.onpointerleave=rest;c.append(c1,c2);rest();box.append(s,c);return box}
 function mini(ms,vs,title){
  const W=78,H=26,s=sv('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':title+' trend'}),lo=Math.min(...vs),hi=Math.max(...vs),x=i=>vs.length>1?3+i/(vs.length-1)*(W-6):W-3,y=v=>hi>lo?H-4-(v-lo)/(hi-lo)*(H-8):H/2,c=sv('circle',{r:2.6,style:'fill:var(--accent)'}),at=i=>{c.setAttribute('cx',x(i));c.setAttribute('cy',y(vs[i]))},tip=$('tip');
@@ -226,6 +232,42 @@ function mini(ms,vs,title){
  s.append(sv('polyline',{points:vs.map((v,i)=>x(i)+','+y(v)).join(' '),fill:'none',style:'stroke:var(--accent)','stroke-width':1.6,'stroke-linejoin':'round','stroke-linecap':'round'}),c);at(vs.length-1);
  s.onpointermove=e=>{const r=s.getBoundingClientRect(),i=Math.max(0,Math.min(vs.length-1,Math.round((e.clientX-r.left-3)/(r.width-6)*(vs.length-1))));at(i);tip.textContent=name(ms[i])+': '+pct(vs[i]);tip.hidden=false;tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,e.clientX-tip.offsetWidth/2))+'px';tip.style.top=Math.max(8,r.top-tip.offsetHeight-6)+'px'};
  s.onpointerleave=()=>{at(vs.length-1);tip.hidden=true};return s}
+// ---- find one item: a search box with a dropdown, the last section on every tab with figures ----
+let picked=null,drawItem=()=>{},hits=[],on=-1;
+const place=i=>{const q=i.c.split('.');return[cur.names[q[0]+'.'+q[1]],cur.names[q[0]]].filter((x,k,a)=>x&&a.indexOf(x)===k)};
+const p3=v=>{const t=Math.abs(v).toFixed(3);return(v<0&&+t?'−':'')+t};
+function itemTile(it,ym,pv,last,row,tile){
+ const only=c=>c===it.c,sub=el('p','',place(it).join(', ')+'. Weight: '+(it.w<.005?'less than 0.01':it.w.toFixed(2))+'% of CPI.');let t;
+ if(mode==='con'){
+  const all=()=>true,a=contrib(cur,ym,only),b=contrib(cur,pv,only),h=el('div','eyebrow'),mid=el('div','mid'),v=el('div'),val=el('div','value',p3(a)),p=el('div','prev'),l=el('div'),r=el('div');
+  t=el('article','tile');h.append(el('i'),el('h2','',it.n));val.append(el('span','unit','pts'));v.append(val,el('div','period','Contribution, '+name(ym)));mid.append(v);
+  if(last.length>1)mid.append(spark(last,last.map(m=>contrib(cur,m,only)),it.n,x=>p3(x)+' pts'));
+  l.append(el('span','','Share of headline'),el('b','',n1(share(a,contrib(cur,ym,all)))));r.append(el('span','','Previous, '+name(pv)),el('b','',b==null?'Not available':p3(b)+' pts'));p.append(l,r);t.append(h,mid,p)
+ }else t=tile({...row('',only),n:it.n});
+ t.classList.add('hl');t.querySelector('.eyebrow').append(sub);return t}
+function matches(q){
+ const w=q.toLowerCase().split(/\s+/).filter(Boolean);if(!w.length)return cur.items;
+ return cur.items.map((i,k)=>{const n=i.n.toLowerCase(),g=place(i).join(' ').toLowerCase();
+  return{i,k,r:n.startsWith(w[0])&&w.every(x=>n.includes(x))?0:w.every(x=>(' '+n.replace(/[^a-z0-9]+/g,' ')).includes(' '+x))?1:w.every(x=>n.includes(x))?2:w.every(x=>(n+' '+g).includes(x))?3:9}})
+  .filter(x=>x.r<9).sort((a,b)=>a.r-b.r||a.k-b.k).map(x=>x.i)}
+function mark(k){on=k;[...$('fl').children].forEach((li,j)=>li.classList.toggle('on',j===k));const li=$('fl').children[k];if(k>=0&&li){$('fq').setAttribute('aria-activedescendant',li.id);const L=$('fl');if(li.offsetTop<L.scrollTop)L.scrollTop=li.offsetTop-5;else if(li.offsetTop+li.offsetHeight>L.scrollTop+L.clientHeight)L.scrollTop=li.offsetTop+li.offsetHeight-L.clientHeight+5}else $('fq').removeAttribute('aria-activedescendant')}
+function openList(q){
+ hits=matches(q);const L=$('fl');
+ L.replaceChildren(...(hits.length?hits.map((i,k)=>{const li=el('li','',i.n);li.id='fo'+k;li.setAttribute('role','option');li.setAttribute('aria-selected',i.c===picked);li.append(el('small','',place(i)[0]||''));li.onpointerdown=e=>e.preventDefault();li.onclick=()=>choose(i);return li}):[el('li','no','No item matches “'+q.trim()+'”.')]));
+ const b=$('fq').getBoundingClientRect();L.hidden=false;L.classList.toggle('up',innerHeight-b.bottom<Math.min(330,L.offsetHeight+10)&&b.top-70>innerHeight-b.bottom);$('fq').setAttribute('aria-expanded','true');
+ const at=q?0:hits.findIndex(i=>i.c===picked);L.scrollTop=0;mark(hits.length?at:-1)}
+function closeList(){$('fl').hidden=true;$('fq').setAttribute('aria-expanded','false');mark(-1)}
+function choose(i){picked=i.c;$('fq').value=i.n;closeList();drawItem()}
+$('fq').oninput=e=>openList(e.target.value);
+$('fq').onfocus=e=>e.target.select();
+$('fq').onclick=()=>{if($('fl').hidden)openList('')};
+$('fq').onblur=()=>{closeList();const i=cur?.items.find(i=>i.c===picked);$('fq').value=i?i.n:''};
+$('fb').onpointerdown=e=>e.preventDefault();
+$('fb').onclick=()=>{if($('fl').hidden){$('fq').focus();openList('')}else closeList()};
+$('fq').onkeydown=e=>{const shut=$('fl').hidden,n=hits.length;
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(shut)openList('');else if(n)mark(e.key==='ArrowDown'?(on+1)%n:(on<=0?n:on)-1)}
+ else if(e.key==='Enter'&&!shut){e.preventDefault();if(hits[on])choose(hits[on])}
+ else if(e.key==='Escape'&&!shut){e.preventDefault();closeList()}};
 function tiles(){
  const mom=mode==='mom',K=mom?1:12,ms=usable(cur,K),sel=$('month');if(!ms.includes(wanted))wanted=null;
  const ym=wanted||ms[ms.length-1],pv=back(ym,1);
@@ -256,6 +298,11 @@ function tiles(){
  $('gsub').textContent=(last.length>1?name(last[0])+' to '+name(ym)+'. ':'')+'Each line has its own scale'+(mom?', and a dotted line marks zero':'')+'. The number is '+name(ym)+(last.length>1?', and the arrow is the change from '+name(pv):'')+'.';
  $('groups').replaceChildren(...divs.map(d=>{const g=el('div','gb');g.append(el('h3','',d.n),...groups.filter(x=>x.k.startsWith(d.k+'.')).map(x=>{const r=el('div','gr'),q=x.b==null?0:r2(x.a-x.b),e=el('em',q>0?'up':q<0?'down':'',q>0?'▲':q<0?'▼':'');e.setAttribute('aria-label',q>0?'up':q<0?'down':'');r.append(el('span','',x.n),mini(last,x.v,x.n),el('b','',pct(x.a)),e);return r}));return g}));
  if(mode==='con'){$('h1').textContent='Contributions to inflation';$('lead').textContent='How much each part of the basket adds to headline y-o-y inflation. All India, rural plus urban.';contributions(ym,pv,last)}
+ drawItem=()=>{
+  const it=cur.items.find(i=>i.c===picked);if(!it)picked=null;if(document.activeElement!==$('fq')||it)$('fq').value=it?it.n:'';
+  $('fn').hidden=!!it;$('fn').textContent='Choose one of the '+cur.items.length+' items to see its figures.';$('fr').hidden=!it;$('fr').replaceChildren(...(it?[itemTile(it,ym,pv,last,row,tile)]:[]))};
+ $('fsub').textContent=mode==='con'?'See how much one item adds to headline inflation.':'See the '+(mom?'month-on-month momentum':'year-on-year inflation')+' of one item.';
+ (mode==='con'?$('con'):$('dash')).append($('find'));$('find').hidden=false;closeList();drawItem();
  $('dash').hidden=false;
  $('defs').replaceChildren(...BASKETS.map(([n,t,f])=>{const w=el('div');w.append(el('dt','',n),el('dd','',weight(cur,f).toFixed(2)+'% of CPI'),el('dd','d',t+'.'));return w}));
 }
