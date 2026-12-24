@@ -1,0 +1,36 @@
+name: News headlines
+
+# Refreshes the headlines in the dashboard's news strip, every hour. GitHub runs this only from the default branch.
+# The file goes to its own branch, "news", which always holds one commit, so main is never touched.
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news
+
+jobs:
+  headlines:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect headlines
+        run: |
+          mkdir -p "$RUNNER_TEMP/news"
+          if git fetch --depth 1 origin news; then git show FETCH_HEAD:news.json > "$RUNNER_TEMP/before.json"; fi
+          python3 .github/news.py "$RUNNER_TEMP/news/news.json" "$RUNNER_TEMP/before.json"
+      - name: Publish
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/news"
+          git init -q -b news
+          git add news.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Update headlines'
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" news

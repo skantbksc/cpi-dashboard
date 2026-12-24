@@ -21,21 +21,23 @@ A one-page dashboard of India's consumer price inflation. Anyone with the link c
 | `index.html` | The whole dashboard: styles, page, script and a built-in copy of the first data. This is the source. Edit it directly; there is no build step. |
 | `xlsx.js` | SheetJS 0.18.5 (the `xlsx.full.min.js` build), unmodified. It loads only when someone uploads or downloads an Excel file. Keep the name and location. |
 | `pptxgen.js` | PptxGenJS 4.0.1 (the `pptxgen.bundle.js` build), unmodified. It loads only when someone downloads a CPI review. Keep the name and location. |
+| `.github/news.py`, `.github/workflows/news.yml` | Collect the headlines for the news strip every hour. See "The news strip". |
 | `CLAUDE.md` | This file. |
 
 The built-in data is one very long line, `<script type="application/json" id="seed">`. Avoid printing that line in full.
 
 ## What the page shows
 
+Under the title and "Saved versions", above the tabs, a rolling **News** strip shows price and inflation headlines from Indian dailies with their publication dates. Each opens in a new tab. It is on every tab. It pauses on hover or with its button, and stands still for people whose device is set to reduce motion.
+
 Tabs, in order:
 
-1. **Inflation, y-o-y:** a rolling ticker, the headline figure, then three sections.
-   - Ticker: headline, fuel, core and core ex precious metals for the present month, with the change from the previous month. This tab only. It pauses on hover or with its button, and stands still for people whose device is set to reduce motion.
+1. **Inflation, y-o-y:** the headline figure, then three sections.
    - Major components: tiles for food and beverages, fuel, core, and core ex precious metals, each with present and previous inflation.
    - Divisions: a dumbbell chart for the latest two months, sorted from highest to lowest in the latest month. Latest is orange, older is grey.
    - Groups: small sparklines, each on its own scale, because there are too many for full charts.
 2. **Momentum, m-o-m:** the same layout, using month-on-month change.
-3. **Contributions, %:** one view in percentage points that add up to headline y-o-y inflation, and one in shares that add up to 100%. Directly below them, two **diffusion** charts for the same months, headline and core: the weight of items whose annualised momentum is below 2%, 2–4%, 4–6% and above 6%, with the share above 4% over each bar.
+3. **Contributions, %:** one view in percentage points that add up to headline y-o-y inflation, and one in shares that add up to 100%. Directly below them, two **diffusion** charts for the same months, headline and core: the weight of items whose y-o-y inflation is below 2%, 2–4%, 4–6% and above 6%, with the share above 4% over each bar.
 4. **Definitions**
 5. **Retail prices (DOCA):** daily retail food prices from the Department of Consumer Affairs, with its own data and uploads. See "The retail prices tab".
 
@@ -72,6 +74,18 @@ Checked on 24 December 2026 against the workbooks: weekly averages, both Price M
 
 "Show on this device only" draws a file without saving it, and it goes when the page reloads.
 
+## The news strip
+
+The owner asked for clickable price and inflation news from major dailies (24 December 2026), then for its own strip named News below "Saved versions", with publication dates (25 December 2026). An earlier ticker of inflation figures was removed the same day, at the owner's request.
+
+- The papers' feeds cannot be read from a visitor's browser, and the page has no server. So a GitHub Actions workflow reads them every hour and saves `news.json` to the branch `news`, which always holds one commit. The page reads that file from `raw.githubusercontent.com`. Do not save it to `main`: a push made by a workflow does not rebuild GitHub Pages, and it would fill the history.
+- Scheduled workflows run only from `main`, so changes to the collector take effect after a merge. To run it at once, use **Actions > News headlines > Run workflow**. GitHub can pause schedules in a public repository after 60 days without activity; the same page turns them on again.
+- Papers: Economic Times, Business Standard, Mint, BusinessLine and Financial Express, from their own RSS feeds. To add one, change `PAPERS` in `news.py` and `NEWS_SITES` in `index.html`. Google News is not used, because its terms bar public display.
+- Only the headline, link, paper and time are kept. Do not add article text or pictures.
+- `news.py` picks stories by words in the headline (`TOPIC`, `GOODS`, `PRICE`, `SKIP`, `ABROAD`). It can miss a story or let an odd one in. No AI is used, and nobody reviews the choice.
+- The page shows up to eight headlines (`NEWS_MAX`), at most three from one paper and none older than five days. It accepts only `https` links on the listed papers' domains.
+- The page never waits for headlines. It first draws the last ones this browser saw (localStorage `cpi-news`). With none to show, the strip is hidden.
+
 ## The CPI review PowerPoint
 
 "Download CPI review" makes an editable seven-slide PowerPoint in the browser for the chosen month: cover, highlights, trends and contributions, diffusion, divisions, food, and non-food. Tables and charts are real PowerPoint objects. The owner asked for it, modelled on their own monthly review.
@@ -81,7 +95,7 @@ Checked on 24 December 2026 against the workbooks: weekly averages, both Price M
 - The tolerance band is 2 to 6 per cent (`BAND`). Update it if the target changes.
 - The pop-up has three optional fields: prepared by (remembered in that browser), projected headline inflation, and where the projection is from. None is saved to the database or sent to Gemini. No organisation name is built in, because the page is public.
 - **Reviewed text, written once and used by everyone.** The owner asked for less mechanical wording with Gemini, at no cost, without every visitor using up the free limit. So one person with an update login opens "Write or edit the text", drafts it with Gemini or edits it by hand, and presses "Save for everyone". Each later download for that month uses the saved text and never calls Gemini. With no saved text, or if Gemini fails, the standard text is used.
-  - Saved text lives in `cpiReviews/{month}-{code}`. The code is made from the printed figures the text rests on (`printOf`). If an upload or restore changes that month's figures, the code no longer matches and the text is not used. Adding a later month does not affect it. Changing `draftFacts` changes every code, so saved text would have to be written again. The diffusion shares (`X`) are left out of the code on purpose. Text saved before the diffusion slide existed still works, and that slide then has the standard text.
+  - Saved text lives in `cpiReviews/{month}-{code}`. The code is made from the printed figures the text rests on (`printOf`). If an upload or restore changes that month's figures, the code no longer matches and the text is not used. Adding a later month does not affect it. Changing `draftFacts` changes every code, so saved text would have to be written again. The diffusion shares (`X`) are left out of the code on purpose. The diffusion lines are saved under `diffy`. Text saved without them, or with lines for the earlier momentum version (`diff`), still works, and that slide then has the standard text.
   - The model never types a figure. It writes marks such as `{vegetables.m}` and the page fills in the calculated value (`draftFacts`, `draftPrompt`, `fill`).
   - `checkBullet` rejects typed digits, unknown marks, a figure without its series name, a wrong direction, swapped months, a wrong position against the tolerance band, sums, forecasts and causes. If one bullet fails, that slide keeps the standard text. The checks cannot catch every mistake, so the text must be read before it is saved. Text edited by hand is not checked.
   - Gemini runs through Firebase AI Logic with the Gemini Developer API on the Spark plan. Do not link billing: usage would then be charged. On the free tier Google may use what is sent to improve its products, so send only the CPI figures.
@@ -111,7 +125,7 @@ With `w` the item weight and `I(t)` the item index in month `t`:
 - y-o-y: `index(t) / index(t−12) − 1`, in %
 - m-o-m: `index(t) / index(t−1) − 1`, in %, not seasonally adjusted
 - Contribution of a part, in points: `sum over the part of w × (I(t) − I(t−12)) / sum over all items of w × I(t−12) × 100`
-- Diffusion (`spread`): each item's m-o-m change times 12, not compounded, sorted into the four brackets and added up by weight. Core shares are of the basket excluding food and fuel. The owner supplied reference charts for Oct and Nov 2025 and 2026: both 2025 months match exactly at one decimal, and 2026 matches within about 1 point, because a few items sit right at a bracket edge. Compounding does not match 2025.
+- Diffusion (`spread`): each item's y-o-y inflation, sorted into the four brackets and added up by weight. Exactly 2% and 4% count in the higher bracket, and exactly 6% in 4–6%. Core shares are of the basket excluding food and fuel. The owner first asked for annualised momentum (m-o-m times 12) and changed it to y-o-y on 24 December 2026.
 - Share: contribution / headline inflation × 100. It is left blank when headline inflation is very close to zero.
 
 The four parts on the contributions tab are food and beverages, fuel, core ex precious metals, and gold and silver. The last two together make core.
@@ -274,6 +288,7 @@ service cloud.firestore {
 2. **Beverages differ from the official release.** For Nov 2026 the dashboard gives 1.28% y-o-y for the Beverages group and MoSPI gives 1.18%. The Nov 2026 index is the same in both (104.79), so the workbook's Nov 2025 beverage values are the likely cause. The owner has been told and has not decided what to do.
 3. **Safari has not been tested.** Tests used Chrome.
 4. **No retail prices have been saved on the live database yet** (24 December 2026). Its rules now let the page read the `doca` documents. Saving, a conflict, a refused account and restoring were tested only on Firebase's local emulator.
+5. **Only Business Standard's feed has been tested** (24 December 2026). The other four papers' feed addresses, and GitHub's access to all five, were not. After the first run, read its log under **Actions > News headlines**: each feed has a line starting `ok` or `FAILED`.
 
 A save and a restore have both worked on the live database (23 December 2026). It then held two versions, with the one up to Nov 2026 in use.
 
@@ -285,4 +300,4 @@ A save and a restore have both worked on the live database (23 December 2026). I
 - If you change the shape of the stored data, old versions must still open, and the rules may need the same change.
 - Work on a branch and open a pull request, because `main` is the live site.
 
-Useful places in the script: `doca` (everything for the retail prices tab: `readPrices`, `mergePrices`, `savePrices`, `history`, `compare`), `flat` and `real` (placeholder months), `food`, `fuel`, `metal`, `core` and `BASKETS` (definitions), `parse` and `merge` (workbook), `infl` and `contrib` (calculations), `tiles` and `contributions` (drawing), `itemTile` and `matches` (item search), `ticker`, `save`, `restore` and `commit` (storage), `refresh` (loading), `sheet` (data downloads), `reviewFacts`, `reviewText`, `reviewDeck`, `writeDraft`, `savedReview` and `askGemini` (PowerPoint).
+Useful places in the script: `doca` (everything for the retail prices tab: `readPrices`, `mergePrices`, `savePrices`, `history`, `compare`), `flat` and `real` (placeholder months), `food`, `fuel`, `metal`, `core` and `BASKETS` (definitions), `parse` and `merge` (workbook), `infl` and `contrib` (calculations), `tiles` and `contributions` (drawing), `itemTile` and `matches` (item search), `getNews`, `pickNews` and `drawNews` (news strip), `save`, `restore` and `commit` (storage), `refresh` (loading), `sheet` (data downloads), `reviewFacts`, `reviewText`, `reviewDeck`, `writeDraft`, `savedReview` and `askGemini` (PowerPoint).
