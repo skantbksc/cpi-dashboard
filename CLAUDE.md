@@ -28,12 +28,11 @@ The built-in data is one very long line, `<script type="application/json" id="se
 
 ## What the page shows
 
-Under the title and "Saved versions", above the tabs, a rolling **News** strip shows price and inflation headlines from Indian dailies with their publication dates. Each opens in a new tab. It is on every tab, and pauses and stands still like the ticker.
+Under the title and "Saved versions", above the tabs, a rolling **News** strip shows price and inflation headlines from Indian dailies with their publication dates. Each opens in a new tab. It is on every tab. It pauses on hover or with its button, and stands still for people whose device is set to reduce motion.
 
 Tabs, in order:
 
-1. **Inflation, y-o-y:** a rolling ticker, the headline figure, then three sections.
-   - Ticker: headline, fuel, core and core ex precious metals for the present month, with the change from the previous month. This tab only. It pauses on hover or with its button, and stands still for people whose device is set to reduce motion.
+1. **Inflation, y-o-y:** the headline figure, then three sections.
    - Major components: tiles for food and beverages, fuel, core, and core ex precious metals, each with present and previous inflation.
    - Divisions: a dumbbell chart for the latest two months, sorted from highest to lowest in the latest month. Latest is orange, older is grey.
    - Groups: small sparklines, each on its own scale, because there are too many for full charts.
@@ -77,7 +76,7 @@ Checked on 24 December 2026 against the workbooks: weekly averages, both Price M
 
 ## The news strip
 
-The owner asked for clickable price and inflation news from major dailies (24 December 2026), then for its own strip named News below "Saved versions", with publication dates (25 December 2026).
+The owner asked for clickable price and inflation news from major dailies (24 December 2026), then for its own strip named News below "Saved versions", with publication dates (25 December 2026). An earlier ticker of inflation figures was removed the same day, at the owner's request.
 
 - The papers' feeds cannot be read from a visitor's browser, and the page has no server. So a GitHub Actions workflow reads them every hour and saves `news.json` to the branch `news`, which always holds one commit. The page reads that file from `raw.githubusercontent.com`. Do not save it to `main`: a push made by a workflow does not rebuild GitHub Pages, and it would fill the history.
 - Scheduled workflows run only from `main`, so changes to the collector take effect after a merge. To run it at once, use **Actions > News headlines > Run workflow**. GitHub can pause schedules in a public repository after 60 days without activity; the same page turns them on again.
@@ -301,4 +300,4 @@ A save and a restore have both worked on the live database (23 December 2026). I
 - If you change the shape of the stored data, old versions must still open, and the rules may need the same change.
 - Work on a branch and open a pull request, because `main` is the live site.
 
-Useful places in the script: `doca` (everything for the retail prices tab: `readPrices`, `mergePrices`, `savePrices`, `history`, `compare`), `flat` and `real` (placeholder months), `food`, `fuel`, `metal`, `core` and `BASKETS` (definitions), `parse` and `merge` (workbook), `infl` and `contrib` (calculations), `tiles` and `contributions` (drawing), `itemTile` and `matches` (item search), `ticker`, `getNews`, `pickNews` and `drawNews` (news strip), `save`, `restore` and `commit` (storage), `refresh` (loading), `sheet` (data downloads), `reviewFacts`, `reviewText`, `reviewDeck`, `writeDraft`, `savedReview` and `askGemini` (PowerPoint).
+Useful places in the script: `doca` (everything for the retail prices tab: `readPrices`, `mergePrices`, `savePrices`, `history`, `compare`), `flat` and `real` (placeholder months), `food`, `fuel`, `metal`, `core` and `BASKETS` (definitions), `parse` and `merge` (workbook), `infl` and `contrib` (calculations), `tiles` and `contributions` (drawing), `itemTile` and `matches` (item search), `getNews`, `pickNews` and `drawNews` (news strip), `save`, `restore` and `commit` (storage), `refresh` (loading), `sheet` (data downloads), `reviewFacts`, `reviewText`, `reviewDeck`, `writeDraft`, `savedReview` and `askGemini` (PowerPoint).
