@@ -75,11 +75,22 @@ def on_site(url, site):
     return p.scheme == 'https' and (host == site or host.endswith('.' + site))
 
 
+def mend(x):
+    """Repairs what some feeds get wrong: characters XML does not allow, and a bare & outside CDATA."""
+    x = re.sub(r'^\s*<\?xml[^>]*\?>', '', re.sub(r'[^\t\n\r\x20-\ud7ff\ue000-\ufffd\U00010000-\U0010ffff]', '', x))
+    parts = re.split(r'(<!\[CDATA\[.*?\]\]>)', x, flags=re.S)
+    return ''.join(p if p.startswith('<![CDATA[') else re.sub(r'&(?!(amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)', '&amp;', p) for p in parts)
+
+
 def read(url):
     q = urllib.request.Request(url, headers={
         'User-Agent': 'Mozilla/5.0 (compatible; headline-reader/1.0)', 'Accept': 'application/rss+xml, application/xml, text/xml, */*'})
     with urllib.request.urlopen(q, timeout=25) as r:
-        return ElementTree.fromstring(r.read(5_000_000).strip())
+        raw = r.read(5_000_000).strip()
+    try:
+        return ElementTree.fromstring(raw)
+    except ElementTree.ParseError:
+        return ElementTree.fromstring(mend(raw.decode('utf-8', 'replace')))
 
 
 def words(t):
@@ -101,15 +112,20 @@ def collect(previous, now):
                 print(f'FAILED  {paper}: {feed}: {e}')
                 continue
             answered += 1
-            kept = 0
+            kept, dates, unusable = 0, [], 0
             for i in items:
                 title = ' '.join(re.sub(r'<[^>]+>', '', unescape(i.findtext('title') or '')).split())
                 url = (i.findtext('link') or '').strip().split('?')[0].replace('http://', 'https://', 1)
                 at = when(i.findtext('pubDate'))
-                if title and len(title) <= 220 and at and on_site(url, site) and relevant(title):
+                if at:
+                    dates.append(at)
+                if not (title and len(title) <= 220 and at and on_site(url, site)):
+                    unusable += 1
+                elif relevant(title):
                     found.append({'t': title, 'u': url, 's': paper, 'd': stamp(min(at, now))})
                     kept += 1
-            print(f'ok      {paper}: {feed}: {len(items)} stories, {kept} about prices')
+            print(f'ok      {paper}: {feed}: {len(items)} stories, {kept} about prices, {unusable} unusable, '
+                  f'newest {stamp(max(dates)) if dates else "unknown"}')
     oldest = stamp(now - timedelta(days=DAYS))
     # Fresh copies come first, so a corrected headline replaces the one saved earlier.
     urls, pool, out = set(), [], []
