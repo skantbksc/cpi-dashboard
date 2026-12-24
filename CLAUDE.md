@@ -9,7 +9,7 @@ This repository is public. Never add passwords, email addresses, Firebase User U
 A one-page dashboard of India's consumer price inflation. Anyone with the link can view it. Approved people update it about once a month by uploading an Excel workbook on the page itself, and every viewer then sees the new figures.
 
 - Site: https://skantbksc.github.io/cpi-dashboard/
-- Hosting: GitHub Pages. Since 24 December 2026 it builds from the root of **`skant`**, not `main` (Settings > Pages), so a push to `skant` goes live after a few minutes. Keep `main` the same as `skant`: the news workflow runs from `main`.
+- Hosting: GitHub Pages, from the root of the branch chosen in Settings > Pages. A push to that branch goes live after a few minutes. The owner wants this to be `main` (25 December 2026). It was `skant` on 24 December, so check the setting before relying on it. The news workflow always runs from `main`.
 - Data: Google Firestore (Firebase project `cpi-dashboard-9e65f`), on the free Spark plan.
 
 **This GitHub version is the one to work on.** Two earlier copies exist outside this repository: one hosted on Claude and one standalone HTML file that keeps uploads in a single browser. They do not share data or code changes with this one. Bring nothing over from them without comparing first.
@@ -298,6 +298,6 @@ A save and a restore have both worked on the live database (23 December 2026). I
 - To test saving safely, use the Firebase emulators for Auth and Firestore with a made-up project id, and send the page's calls to `firestore.googleapis.com` and `identitytoolkit.googleapis.com` to the emulators, for example with Playwright request routing. Never test saves on the live project without the owner's agreement.
 - After a change, check: the reference values above; all five tabs; both themes; phone width; a valid upload, a faulty file, a wrong password, an account not in the rules, and a restore; and the page with the database unreachable.
 - If you change the shape of the stored data, old versions must still open, and the rules may need the same change.
-- Work on a branch and open a pull request, because `skant` is the live site. Then bring `main` level with it.
+- Work on a branch and open a pull request, because `main` is the live site (see Hosting). New versions go to `skant` for the owner to check, then to `main`.
 
 Useful places in the script: `doca` (everything for the retail prices tab: `readPrices`, `mergePrices`, `savePrices`, `history`, `compare`), `flat` and `real` (placeholder months), `food`, `fuel`, `metal`, `core` and `BASKETS` (definitions), `parse` and `merge` (workbook), `infl` and `contrib` (calculations), `tiles` and `contributions` (drawing), `itemTile` and `matches` (item search), `getNews`, `pickNews` and `drawNews` (news strip), `save`, `restore` and `commit` (storage), `refresh` (loading), `sheet` (data downloads), `reviewFacts`, `reviewText`, `reviewDeck`, `writeDraft`, `savedReview` and `askGemini` (PowerPoint).
