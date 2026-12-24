@@ -1,6 +1,6 @@
 # India CPI inflation dashboard: handover
 
-Read this before changing anything. It holds the purpose, decisions, formulas and setup of this project, so that work can continue without the original conversation. Status is as of 23 December 2026.
+Read this before changing anything. It holds the purpose, decisions, formulas and setup of this project, so that work can continue without the original conversation. Status is as of 24 December 2026.
 
 This repository is public. Never add passwords, email addresses, Firebase User UIDs or internal documents to it, including to this file.
 
@@ -20,6 +20,7 @@ A one-page dashboard of India's consumer price inflation. Anyone with the link c
 |---|---|
 | `index.html` | The whole dashboard: styles, page, script and a built-in copy of the first data. This is the source. Edit it directly; there is no build step. |
 | `xlsx.js` | SheetJS 0.18.5 (the `xlsx.full.min.js` build), unmodified. It loads only when someone uploads or downloads an Excel file. Keep the name and location. |
+| `pptxgen.js` | PptxGenJS 4.0.1 (the `pptxgen.bundle.js` build), unmodified. It loads only when someone downloads a CPI review. Keep the name and location. |
 | `CLAUDE.md` | This file. |
 
 The built-in data is one very long line, `<script type="application/json" id="seed">`. Avoid printing that line in full.
@@ -28,7 +29,8 @@ The built-in data is one very long line, `<script type="application/json" id="se
 
 Tabs, in order:
 
-1. **Inflation, y-o-y:** the headline figure on top, then three sections.
+1. **Inflation, y-o-y:** a rolling ticker, the headline figure, then three sections.
+   - Ticker: headline, fuel, core and core ex precious metals for the present month, with the change from the previous month. This tab only. It pauses on hover or with its button, and stands still for people whose device is set to reduce motion.
    - Major components: tiles for food and beverages, fuel, core, and core ex precious metals, each with present and previous inflation.
    - Divisions: a dumbbell chart for the latest two months, sorted from highest to lowest in the latest month. Latest is orange, older is grey.
    - Groups: small sparklines, each on its own scale, because there are too many for full charts.
@@ -38,7 +40,24 @@ Tabs, in order:
 
 The first three tabs end with **Find an item**: a search box with a dropdown of every item in the workbook. It shows the chosen item's y-o-y inflation, m-o-m momentum or contribution, depending on the tab, for the present and previous month with a 12-month trend. The choice is kept when switching tabs. Item contributions show three decimals because most are very small. It is a single block (`#find`) that the script moves to the end of the open tab.
 
-There is also a month picker, a "Download data" button on the first three tabs, a dark/white theme switch (dark by default, remembered per browser), "Choose Excel file…" at the top right, and "Saved versions" under the title.
+There is also a month picker, "Download data" and "Download CPI review" buttons on the first three tabs, a dark/white theme switch (dark by default, remembered per browser), "Choose Excel file…" at the top right, and "Saved versions" under the title.
+
+## The CPI review PowerPoint
+
+"Download CPI review" makes an editable six-slide PowerPoint in the browser for the chosen month: cover, highlights, trends and contributions, divisions, food, and non-food. Tables and charts are real PowerPoint objects. The owner asked for it, modelled on their own monthly review.
+
+- Figures come from `reviewFacts`, sentences from `reviewText`, and slides from `reviewDeck`. This standard text follows fixed rules, so it cannot explain causes such as weather or policy.
+- Momentum and base effect in basis points: momentum is headline m-o-m in the month, and base effect is the change in y-o-y inflation minus momentum. Together they equal the change in y-o-y inflation.
+- The tolerance band is 2 to 6 per cent (`BAND`). Update it if the target changes.
+- The pop-up has three optional fields: prepared by (remembered in that browser), projected headline inflation, and where the projection is from. None is saved to the database or sent to an AI model. No organisation name is built in, because the page is public.
+- **Text written by Gemini.** The owner asked for less mechanical wording, using Gemini and at no cost. "Write the text with Gemini" drafts all five text blocks, which the person can edit before downloading. The standard text is the fallback for any failure, including the free limit.
+  - The model never types a figure. It writes marks such as `{vegetables.m}` and the page fills in the calculated value (`draftFacts`, `draftPrompt`, `fill`).
+  - `checkBullet` rejects typed digits, unknown marks, a figure without its series name, a wrong direction, swapped months, a wrong position against the tolerance band, sums, forecasts and causes. If one bullet fails, that slide keeps the standard text. The checks cannot catch every mistake, so the page asks people to read the text.
+  - It runs through Firebase AI Logic with the Gemini Developer API on the Spark plan. Do not link billing: usage would then be charged. On the free tier Google may use what is sent to improve its products, so send only the CPI figures.
+  - `FIREBASE_APP_ID` and `RECAPTCHA_KEY` near the top of the script turn it on. Both are public. While either is empty, the button is hidden. Protection is App Check with reCAPTCHA Enterprise, which must be enforced for **Firebase AI Logic only**. Do not enforce it for Cloud Firestore: the page reads Firestore without App Check, so the dashboard would stop loading new data.
+  - `AI_MODELS` lists two free models. The second is tried once if the first is busy, over its limit or retired. Google retires models often, so check the names if the button stops working.
+  - The Firebase libraries load from Google only when someone presses the button.
+- A month can be chosen only if its year-earlier month holds real indices. See open point 1.
 
 ## How the figures are calculated
 
@@ -168,9 +187,11 @@ service cloud.firestore {
 
 ## Open points
 
-1. **No real upload yet.** On 23 December 2026 the live database was still empty, so the site was showing the built-in data. Reading, a refused wrong password and the rules' read limits were checked against the real project. Saving and restoring were tested only on Firebase's local emulator. To test: change one Nov 2026 value slightly in a copy of the workbook, upload it, check it on another device, then restore `CPI_Combined.xlsx`.
+1. **2024 holds placeholders, not real indices.** In the first data every item is exactly 100 in all 12 months of 2024. Anything compared with such a month is not a real figure: before this was hidden, the dashboard gave 4.10% y-o-y for Dec 2025, and the official figure was 1.33%. The owner chose to hide these figures (24 December 2026). So y-o-y, contributions and the CPI review start from January 2026, and momentum starts from February 2025, on screen and in downloads. `flat` finds the placeholder months and `real` blocks the comparisons. If a workbook with real 2024 indices is uploaded, the hidden months appear without a code change.
 2. **Beverages differ from the official release.** For Nov 2026 the dashboard gives 1.28% y-o-y for the Beverages group and MoSPI gives 1.18%. The Nov 2026 index is the same in both (104.79), so the workbook's Nov 2025 beverage values are the likely cause. The owner has been told and has not decided what to do.
 3. **Safari has not been tested.** Tests used Chrome.
+
+A save and a restore have both worked on the live database (23 December 2026). It then held two versions, with the one up to Nov 2026 in use.
 
 ## Working on it
 
@@ -180,4 +201,4 @@ service cloud.firestore {
 - If you change the shape of the stored data, old versions must still open, and the rules may need the same change.
 - Work on a branch and open a pull request, because `main` is the live site.
 
-Useful places in the script: `food`, `fuel`, `metal`, `core` and `BASKETS` (definitions), `parse` and `merge` (workbook), `infl` and `contrib` (calculations), `tiles` and `contributions` (drawing), `itemTile` and `matches` (item search), `save`, `restore` and `commit` (storage), `refresh` (loading), `sheet` (downloads).
+Useful places in the script: `flat` and `real` (placeholder months), `food`, `fuel`, `metal`, `core` and `BASKETS` (definitions), `parse` and `merge` (workbook), `infl` and `contrib` (calculations), `tiles` and `contributions` (drawing), `itemTile` and `matches` (item search), `ticker`, `save`, `restore` and `commit` (storage), `refresh` (loading), `sheet` (data downloads), `reviewFacts`, `reviewText`, `reviewDeck`, `writeDraft` and `askGemini` (PowerPoint).
