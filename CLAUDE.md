@@ -35,7 +35,7 @@ Tabs, in order:
    - Divisions: a dumbbell chart for the latest two months, sorted from highest to lowest in the latest month. Latest is orange, older is grey.
    - Groups: small sparklines, each on its own scale, because there are too many for full charts.
 2. **Momentum, m-o-m:** the same layout, using month-on-month change.
-3. **Contributions, %:** one view in percentage points that add up to headline y-o-y inflation, and one in shares that add up to 100%. Directly below them, two **diffusion** charts for the same months, headline and core: the weight of items whose annualised momentum is below 2%, 2–4%, 4–6% and above 6%, with the share above 4% over each bar.
+3. **Contributions, %:** one view in percentage points that add up to headline y-o-y inflation, and one in shares that add up to 100%. Directly below them, two **diffusion** charts for the same months, headline and core: the weight of items whose y-o-y inflation is below 2%, 2–4%, 4–6% and above 6%, with the share above 4% over each bar.
 4. **Definitions**
 5. **Retail prices (DOCA):** daily retail food prices from the Department of Consumer Affairs, with its own data and uploads. See "The retail prices tab".
 
@@ -81,7 +81,7 @@ Checked on 24 December 2026 against the workbooks: weekly averages, both Price M
 - The tolerance band is 2 to 6 per cent (`BAND`). Update it if the target changes.
 - The pop-up has three optional fields: prepared by (remembered in that browser), projected headline inflation, and where the projection is from. None is saved to the database or sent to Gemini. No organisation name is built in, because the page is public.
 - **Reviewed text, written once and used by everyone.** The owner asked for less mechanical wording with Gemini, at no cost, without every visitor using up the free limit. So one person with an update login opens "Write or edit the text", drafts it with Gemini or edits it by hand, and presses "Save for everyone". Each later download for that month uses the saved text and never calls Gemini. With no saved text, or if Gemini fails, the standard text is used.
-  - Saved text lives in `cpiReviews/{month}-{code}`. The code is made from the printed figures the text rests on (`printOf`). If an upload or restore changes that month's figures, the code no longer matches and the text is not used. Adding a later month does not affect it. Changing `draftFacts` changes every code, so saved text would have to be written again. The diffusion shares (`X`) are left out of the code on purpose. Text saved before the diffusion slide existed still works, and that slide then has the standard text.
+  - Saved text lives in `cpiReviews/{month}-{code}`. The code is made from the printed figures the text rests on (`printOf`). If an upload or restore changes that month's figures, the code no longer matches and the text is not used. Adding a later month does not affect it. Changing `draftFacts` changes every code, so saved text would have to be written again. The diffusion shares (`X`) are left out of the code on purpose. The diffusion lines are saved under `diffy`. Text saved without them, or with lines for the earlier momentum version (`diff`), still works, and that slide then has the standard text.
   - The model never types a figure. It writes marks such as `{vegetables.m}` and the page fills in the calculated value (`draftFacts`, `draftPrompt`, `fill`).
   - `checkBullet` rejects typed digits, unknown marks, a figure without its series name, a wrong direction, swapped months, a wrong position against the tolerance band, sums, forecasts and causes. If one bullet fails, that slide keeps the standard text. The checks cannot catch every mistake, so the text must be read before it is saved. Text edited by hand is not checked.
   - Gemini runs through Firebase AI Logic with the Gemini Developer API on the Spark plan. Do not link billing: usage would then be charged. On the free tier Google may use what is sent to improve its products, so send only the CPI figures.
@@ -111,7 +111,7 @@ With `w` the item weight and `I(t)` the item index in month `t`:
 - y-o-y: `index(t) / index(t−12) − 1`, in %
 - m-o-m: `index(t) / index(t−1) − 1`, in %, not seasonally adjusted
 - Contribution of a part, in points: `sum over the part of w × (I(t) − I(t−12)) / sum over all items of w × I(t−12) × 100`
-- Diffusion (`spread`): each item's m-o-m change times 12, not compounded, sorted into the four brackets and added up by weight. Core shares are of the basket excluding food and fuel. The owner supplied reference charts for Oct and Nov 2025 and 2026: both 2025 months match exactly at one decimal, and 2026 matches within about 1 point, because a few items sit right at a bracket edge. Compounding does not match 2025.
+- Diffusion (`spread`): each item's y-o-y inflation, sorted into the four brackets and added up by weight. Exactly 2% and 4% count in the higher bracket, and exactly 6% in 4–6%. Core shares are of the basket excluding food and fuel. The owner first asked for annualised momentum (m-o-m times 12) and changed it to y-o-y on 24 December 2026.
 - Share: contribution / headline inflation × 100. It is left blank when headline inflation is very close to zero.
 
 The four parts on the contributions tab are food and beverages, fuel, core ex precious metals, and gold and silver. The last two together make core.
