@@ -21,17 +21,19 @@ A one-page dashboard of India's consumer price inflation. Anyone with the link c
 | `index.html` | The whole dashboard: styles, page, script and a built-in copy of the first data. This is the source. Edit it directly; there is no build step. |
 | `xlsx.js` | SheetJS 0.18.5 (the `xlsx.full.min.js` build), unmodified. It loads only when someone uploads or downloads an Excel file. Keep the name and location. |
 | `pptxgen.js` | PptxGenJS 4.0.1 (the `pptxgen.bundle.js` build), unmodified. It loads only when someone downloads a CPI review. Keep the name and location. |
-| `.github/news.py`, `.github/workflows/news.yml` | Collect the ticker's headlines every hour. See "The ticker's headlines". |
+| `.github/news.py`, `.github/workflows/news.yml` | Collect the headlines for the news strip every hour. See "The news strip". |
 | `CLAUDE.md` | This file. |
 
 The built-in data is one very long line, `<script type="application/json" id="seed">`. Avoid printing that line in full.
 
 ## What the page shows
 
+Under the title and "Saved versions", above the tabs, a rolling **News** strip shows price and inflation headlines from Indian dailies with their publication dates. Each opens in a new tab. It is on every tab, and pauses and stands still like the ticker.
+
 Tabs, in order:
 
 1. **Inflation, y-o-y:** a rolling ticker, the headline figure, then three sections.
-   - Ticker: headline, fuel, core and core ex precious metals for the present month, with the change from the previous month. This tab only. It pauses on hover or with its button, and stands still for people whose device is set to reduce motion. Price and inflation headlines from Indian dailies run between the figures and open in a new tab.
+   - Ticker: headline, fuel, core and core ex precious metals for the present month, with the change from the previous month. This tab only. It pauses on hover or with its button, and stands still for people whose device is set to reduce motion.
    - Major components: tiles for food and beverages, fuel, core, and core ex precious metals, each with present and previous inflation.
    - Divisions: a dumbbell chart for the latest two months, sorted from highest to lowest in the latest month. Latest is orange, older is grey.
    - Groups: small sparklines, each on its own scale, because there are too many for full charts.
@@ -73,9 +75,9 @@ Checked on 24 December 2026 against the workbooks: weekly averages, both Price M
 
 "Show on this device only" draws a file without saving it, and it goes when the page reloads.
 
-## The ticker's headlines
+## The news strip
 
-The owner asked for clickable price and inflation news from major dailies in the ticker (24 December 2026).
+The owner asked for clickable price and inflation news from major dailies (24 December 2026), then for its own strip named News below "Saved versions", with publication dates (25 December 2026).
 
 - The papers' feeds cannot be read from a visitor's browser, and the page has no server. So a GitHub Actions workflow reads them every hour and saves `news.json` to the branch `news`, which always holds one commit. The page reads that file from `raw.githubusercontent.com`. Do not save it to `main`: a push made by a workflow does not rebuild GitHub Pages, and it would fill the history.
 - Scheduled workflows run only from `main`, so changes to the collector take effect after a merge. To run it at once, use **Actions > News headlines > Run workflow**. GitHub can pause schedules in a public repository after 60 days without activity; the same page turns them on again.
@@ -83,7 +85,7 @@ The owner asked for clickable price and inflation news from major dailies in the
 - Only the headline, link, paper and time are kept. Do not add article text or pictures.
 - `news.py` picks stories by words in the headline (`TOPIC`, `GOODS`, `PRICE`, `SKIP`, `ABROAD`). It can miss a story or let an odd one in. No AI is used, and nobody reviews the choice.
 - The page shows up to eight headlines (`NEWS_MAX`), at most three from one paper and none older than five days. It accepts only `https` links on the listed papers' domains.
-- The page never waits for headlines. If they cannot be loaded, the ticker shows the figures alone.
+- The page never waits for headlines. It first draws the last ones this browser saw (localStorage `cpi-news`). With none to show, the strip is hidden.
 
 ## The CPI review PowerPoint
 
@@ -299,4 +301,4 @@ A save and a restore have both worked on the live database (23 December 2026). I
 - If you change the shape of the stored data, old versions must still open, and the rules may need the same change.
 - Work on a branch and open a pull request, because `main` is the live site.
 
-Useful places in the script: `doca` (everything for the retail prices tab: `readPrices`, `mergePrices`, `savePrices`, `history`, `compare`), `flat` and `real` (placeholder months), `food`, `fuel`, `metal`, `core` and `BASKETS` (definitions), `parse` and `merge` (workbook), `infl` and `contrib` (calculations), `tiles` and `contributions` (drawing), `itemTile` and `matches` (item search), `ticker`, `getNews` and `pickNews` (headlines), `save`, `restore` and `commit` (storage), `refresh` (loading), `sheet` (data downloads), `reviewFacts`, `reviewText`, `reviewDeck`, `writeDraft`, `savedReview` and `askGemini` (PowerPoint).
+Useful places in the script: `doca` (everything for the retail prices tab: `readPrices`, `mergePrices`, `savePrices`, `history`, `compare`), `flat` and `real` (placeholder months), `food`, `fuel`, `metal`, `core` and `BASKETS` (definitions), `parse` and `merge` (workbook), `infl` and `contrib` (calculations), `tiles` and `contributions` (drawing), `itemTile` and `matches` (item search), `ticker`, `getNews`, `pickNews` and `drawNews` (news strip), `save`, `restore` and `commit` (storage), `refresh` (loading), `sheet` (data downloads), `reviewFacts`, `reviewText`, `reviewDeck`, `writeDraft`, `savedReview` and `askGemini` (PowerPoint).

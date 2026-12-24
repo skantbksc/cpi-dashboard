@@ -64,11 +64,11 @@ section{margin-top:36px}.sh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items
 #fl{position:absolute;z-index:40;left:0;right:0;top:calc(100% + 6px);max-height:320px;overflow:auto;overscroll-behavior:contain;list-style:none;margin:0;padding:5px;background:var(--tip);border:1px solid var(--tipl);border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.3)}#fl.up{top:auto;bottom:52px}
 #fl li{padding:8px 10px;border-radius:7px;cursor:pointer;font-size:14px;line-height:1.35;overflow-wrap:anywhere}#fl li small{display:block;font-size:12px;color:var(--lab)}#fl li.on{background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}#fl li[aria-selected=true]{font-weight:700}#fl li.no{cursor:default;color:var(--lab)}
 #fr .tile{padding:22px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none!important}#fr .value{font-size:clamp(44px,5vw,60px)}#fr .prev b{font-size:22px}#fr .eyebrow{flex-wrap:wrap}#fr .eyebrow p{flex-basis:100%;font-size:13px;color:var(--ink-dim)}
-#ticker{display:flex;align-items:stretch;min-height:46px;margin-bottom:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}#tkm{flex:none;display:flex;align-items:center;padding:0 16px;font-size:13px;color:#fff;background:#3d6cd0;white-space:nowrap}
+#ticker,#news{display:flex;align-items:stretch;min-height:46px;margin-bottom:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}#tkm,#nwm{flex:none;display:flex;align-items:center;padding:0 16px;font-size:13px;color:#fff;background:#3d6cd0;white-space:nowrap}
 .tw{flex:1;overflow:hidden}.tt{display:flex;height:100%}.tt ul{flex:none;min-width:100%;display:flex;justify-content:space-around;align-items:center;list-style:none;margin:0;padding:6px 0;animation:roll 30s linear infinite}.tt li{display:flex;align-items:center;gap:10px;padding:0 24px;font-size:14px;white-space:nowrap}.tt li>span{color:var(--lab);font-weight:600}.tt li>b{font:700 15px var(--mono)}.tt .pill{padding:3px 9px}
-@keyframes roll{to{transform:translateX(-100%)}}#ticker.off ul,.tw:hover ul,.tw:has(:focus-visible) ul{animation-play-state:paused}#tkp{flex:none;min-height:0;padding:0 14px;border:0;border-left:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink-dim)}#tkp:focus-visible{outline-offset:-2px}#tkp:hover{color:var(--accent)}#ticker.off .pa,#ticker:not(.off) .pl2{display:none}
-@media(prefers-reduced-motion:reduce){.tt ul{animation:none;flex:1 1 auto;min-width:0;flex-wrap:wrap;justify-content:flex-start}.tt li{flex-wrap:wrap;gap:4px 10px;padding:6px 16px}.tt ul+ul,#tkp,.tt .nw~.nw~.nw~.nw{display:none}.tt a{flex-wrap:wrap;white-space:normal;gap:4px 10px}}
-.tt em{font-style:normal}.tt a{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;border-radius:4px}.tt a:hover span{color:var(--accent);text-decoration:underline}.tt a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.tt a b{font:600 11px var(--sans);color:var(--tint);background:var(--accent-soft);padding:3px 8px;border-radius:6px}.tt a em{font-size:12px;color:var(--ink-dim)}
+@keyframes roll{to{transform:translateX(-100%)}}#ticker.off ul,#news.off ul,.tw:hover ul,.tw:has(:focus-visible) ul{animation-play-state:paused}#tkp,#nwp{flex:none;min-height:0;padding:0 14px;border:0;border-left:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink-dim)}#tkp:focus-visible,#nwp:focus-visible{outline-offset:-2px}#tkp:hover,#nwp:hover{color:var(--accent)}.off .pa,:is(#ticker,#news):not(.off) .pl2{display:none}
+@media(prefers-reduced-motion:reduce){.tt ul{animation:none;flex:1 1 auto;min-width:0;flex-wrap:wrap;justify-content:flex-start}.tt li{flex-wrap:wrap;gap:4px 10px;padding:6px 16px}.tt ul+ul,#tkp,#nwp,#nwt li:nth-child(n+4){display:none}.tt a{flex-wrap:wrap;white-space:normal;gap:4px 10px}}
+.tt em{font-style:normal}#news{margin:0 0 20px}.tt a{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;border-radius:4px}.tt a:hover span{color:var(--accent);text-decoration:underline}.tt a:focus-visible{outline-offset:3px}.tt a b{font:600 11px var(--sans);color:var(--tint);background:var(--accent-soft);padding:3px 8px;border-radius:6px}.tt a time{font-size:12px;color:var(--ink-dim)}
 #redb{display:grid;gap:14px}#redb[hidden],#redit[hidden]{display:none}#rtext{display:grid;gap:14px}#rtext[hidden],#raib[hidden]{display:none}#rtext textarea{width:100%;padding:10px 12px;font:15px/1.5 var(--sans);color:var(--ink);background:var(--panel-hi);border:1px solid var(--line);border-radius:10px;resize:vertical}
 #rform{justify-items:stretch}#rform label{display:block;margin-bottom:6px}#rform input{width:100%;height:44px;padding:0 12px;font:16px var(--sans);color:var(--ink);background:var(--panel-hi);border:1px solid var(--line);border-radius:10px}#rform input::placeholder{color:var(--ink-dim);opacity:1}.r2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;align-items:end}
 .eyebrow{display:flex;align-items:center;gap:8px}.eyebrow h2{font-size:15px;font-weight:600;color:var(--lab);margin:0}.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
@@ -114,10 +114,11 @@ button.db:hover{background:var(--hov);color:var(--ink);border-color:var(--line)}
 <button id="toppick">Choose Excel file…</button><button id="dup" hidden>Upload prices file…</button><button id="look"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span></span></button></div></header>
 <main><div class="hero"><div><h1 id="h1">Consumer price inflation</h1><p id="lead">Year-on-year change in price indices. All India, rural plus urban.</p><div class="row"><div class="stamp">Base 2024 = 100</div><button class="stamp" id="src" aria-haspopup="dialog" hidden><span class="dot"></span><span id="srct"></span><u>Saved versions</u></button></div></div>
 <div id="pickm" hidden><div><label for="month">Present month</label><select id="month"></select></div><button id="getdata">Download data</button><button id="getrev" aria-haspopup="dialog">Download CPI review</button><p id="getmsg" role="status" hidden></p></div></div>
+<div id="news" role="region" aria-label="Price and inflation news" hidden><b id="nwm">News</b><div class="tw"><div class="tt" id="nwt"></div></div><button id="nwp" aria-label="Pause the news" title="Pause"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pa" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="pl2" d="M7 4l13 8-13 8z"/></svg></button></div>
 <div class="tabs" role="tablist" aria-label="Sections"><button role="tab" id="t-dash" aria-controls="p-dash" aria-selected="true">Inflation, y-o-y</button><button role="tab" id="t-mom" aria-controls="p-dash" aria-selected="false">Momentum, m-o-m</button><button role="tab" id="t-con" aria-controls="p-con" aria-selected="false">Contributions, %</button><button role="tab" id="t-def" aria-controls="p-def" aria-selected="false">Definitions</button><button role="tab" id="t-doca" aria-controls="p-doca" aria-selected="false">Retail prices (DOCA)</button></div>
 <p id="state" role="status">Loading the saved data…</p>
 <div class="panel" id="p-dash" role="tabpanel" aria-labelledby="t-dash"><div id="dash" hidden>
-<div id="ticker" role="region" aria-label="Latest movements in year-on-year inflation, and price news" hidden><b id="tkm"></b><div class="tw"><div class="tt" id="tt"></div></div><button id="tkp" aria-label="Pause the ticker" title="Pause"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pa" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="pl2" d="M7 4l13 8-13 8z"/></svg></button></div>
+<div id="ticker" role="region" aria-label="Latest movements in year-on-year inflation" hidden><b id="tkm"></b><div class="tw"><div class="tt" id="tt"></div></div><button id="tkp" aria-label="Pause the ticker" title="Pause"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pa" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="pl2" d="M7 4l13 8-13 8z"/></svg></button></div>
 <div id="head"></div>
 <section><div class="sh"><h2>Major components</h2><p>Present month, with the previous month below.</p></div><div id="tiles"></div></section>
 <section><div class="sh"><h2 id="hdiv">Inflation by division</h2><p>Highest to lowest in the present month.</p><div class="key"><span><i></i><b id="k1"></b></span><span class="was"><i></i><b id="k2"></b></span></div></div><div class="card" id="divs"></div></section>
@@ -370,26 +371,20 @@ $('fq').onkeydown=e=>{const shut=$('fl').hidden,n=hits.length;
  else if(e.key==='Escape'&&!shut){e.preventDefault();closeList()}};
 // ---- ticker: the latest y-o-y rate and its change on the month, for the measures people watch most ----
 const TICK=['Headline','Fuel','Core','Core ex precious metals'];
-let tickOf=null;
 function ticker(ym,pv,comps){
- tickOf=[ym,pv,comps];$('ticker').hidden=mode!=='yoy';if(mode!=='yoy')return;$('tkm').textContent=name(ym);
- const run=twin=>{const u=el('ul'),figs=TICK.map(n=>comps.find(c=>c.n===n)).filter(Boolean).map(({n,a,b})=>{
+ $('ticker').hidden=mode!=='yoy';if(mode!=='yoy')return;$('tkm').textContent=name(ym);
+ const run=()=>{const u=el('ul');u.append(...TICK.map(n=>comps.find(c=>c.n===n)).filter(Boolean).map(({n,a,b})=>{
   const li=el('li'),d=b==null?null:r2(a-b);li.append(el('span','',n),el('b','',pct(a)));
-  if(d!=null)li.append(el('em','pill'+(d>0?' up':d<0?' down':''),d===0?'No change from '+name(pv):(d>0?'▲ +':'▼ −')+Math.abs(d).toFixed(2)+' pts from '+name(pv)));return li}),
-  heads=news.map(x=>{const li=el('li','nw'),a=el('a');a.href=x.u;a.target='_blank';a.rel='noopener noreferrer';if(twin)a.tabIndex=-1;a.append(el('b','',x.s),el('span','',x.t),el('em','',ago(x.d)));li.append(a);return li});
-  // Headlines are spread between the figures, so a figure is never far away.
-  figs.forEach((f,i)=>u.append(f,...heads.slice(Math.ceil(i*heads.length/figs.length),Math.ceil((i+1)*heads.length/figs.length))));if(twin)u.setAttribute('aria-hidden','true');return u};
- // Two identical runs follow each other, so the loop has no gap. Screen readers and the Tab key get one.
- const one=run(false),two=run(true);$('tt').replaceChildren(one,two);
- // With headlines the run is long, so its time follows its length: about 60 pixels a second.
- if(news.length){const t=Math.max(30,Math.round(one.offsetWidth/60))+'s';one.style.animationDuration=two.style.animationDuration=t}}
-// Tabbing to a headline can scroll the strip sideways. Put it back afterwards.
-document.querySelector('.tw').addEventListener('focusout',e=>{e.currentTarget.scrollLeft=0});
-// ---- headlines: .github/news.py collects them every hour into the repository's "news" branch ----
+  if(d!=null)li.append(el('em','pill'+(d>0?' up':d<0?' down':''),d===0?'No change from '+name(pv):(d>0?'▲ +':'▼ −')+Math.abs(d).toFixed(2)+' pts from '+name(pv)));return li}));return u};
+ // Two identical runs follow each other, so the loop has no gap. Screen readers get one.
+ const twin=run();twin.setAttribute('aria-hidden','true');$('tt').replaceChildren(run(),twin)}
+for(const[b,box,what]of[['tkp','ticker','ticker'],['nwp','news','news']])$(b).onclick=()=>{const off=$(box).classList.toggle('off'),t=off?'Play':'Pause';$(b).title=t;$(b).setAttribute('aria-label',t+' the '+what)};
+// ---- news strip: .github/news.py collects headlines every hour into the repository's "news" branch ----
 const NEWS_URL='https://raw.githubusercontent.com/skantbksc/cpi-dashboard/news/news.json',NEWS_MAX=8,NEWS_DAYS=5,
  NEWS_SITES={'Economic Times':'economictimes.indiatimes.com','Business Standard':'business-standard.com','Mint':'livemint.com','BusinessLine':'thehindubusinessline.com','Financial Express':'financialexpress.com'};
 let news=[],newsAt=0;
-const ago=d=>{const h=Math.floor((Date.now()-Date.parse(d))/36e5);return h<1?'Just now':h<24?h+(h===1?' hour ago':' hours ago'):h<48?'1 day ago':Math.floor(h/24)+' days ago'};
+// The date of publication in India, whatever the reader's own time zone.
+const newsDay=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'});
 // Newest first, at most three from one paper. Only links to the listed papers are used.
 function pickNews(items){const n={},out=[];
  for(const x of Array.isArray(items)?items:[]){let u;try{u=new URL(x.u)}catch(e){continue}
@@ -397,13 +392,22 @@ function pickNews(items){const n={},out=[];
   if(!site||u.protocol!=='https:'||!(u.hostname===site||u.hostname.endsWith('.'+site))||typeof x.t!=='string'||!x.t||!(age<NEWS_DAYS*864e5)||(n[x.s]||0)>=3)continue;
   n[x.s]=(n[x.s]||0)+1;out.push({t:x.t.slice(0,220),u:u.href,s:x.s,d:x.d});if(out.length>=NEWS_MAX)break}
  return out}
-// The dashboard never waits for this. If it fails, the ticker shows the figures alone.
+function drawNews(){
+ $('news').hidden=!news.length;if(!news.length)return;
+ const run=twin=>{const u=el('ul');u.append(...news.map(x=>{const li=el('li'),a=el('a'),t=el('time','',newsDay(x.d));a.href=x.u;a.target='_blank';a.rel='noopener noreferrer';t.dateTime=x.d;if(twin)a.tabIndex=-1;a.append(el('b','',x.s),el('span','',x.t),t);li.append(a);return li}));if(twin)u.setAttribute('aria-hidden','true');return u},one=run(false),two=run(true);
+ // As in the ticker, a second run closes the gap. The time follows the length: about 60 pixels a second.
+ $('nwt').replaceChildren(one,two);one.style.animationDuration=two.style.animationDuration=Math.max(30,Math.round(one.offsetWidth/60))+'s'}
+// Tabbing to a headline can scroll the strip sideways. Put it back afterwards.
+$('nwt').parentNode.addEventListener('focusout',e=>{e.currentTarget.scrollLeft=0});
+// The last headlines seen in this browser are drawn at once. The dashboard never waits for newer ones.
+try{news=pickNews(JSON.parse(localStorage.getItem('cpi-news')))}catch(e){}
+drawNews();
 async function getNews(){
  if(Date.now()-newsAt<18e5)return;newsAt=Date.now();
  try{const r=await fetch(NEWS_URL,{cache:'no-cache',signal:AbortSignal.timeout(15000)});if(!r.ok)throw 0;
-  const got=pickNews((await r.json()).items);if(JSON.stringify(got)===JSON.stringify(news))return;news=got;if(tickOf)ticker(...tickOf)}
+  const got=pickNews((await r.json()).items);if(JSON.stringify(got)===JSON.stringify(news))return;
+  news=got;drawNews();try{localStorage.setItem('cpi-news',JSON.stringify(got))}catch(e){}}
  catch(e){newsAt=Date.now()-15e5}}
-$('tkp').onclick=()=>{const off=$('ticker').classList.toggle('off'),t=off?'Play':'Pause';$('tkp').title=t;$('tkp').setAttribute('aria-label',t+' the ticker')};
 function tiles(){
  const mom=mode==='mom',K=mom?1:12,ms=usable(cur,K),sel=$('month');if(!ms.includes(wanted))wanted=null;
  const ym=wanted||ms[ms.length-1],pv=back(ym,1);
