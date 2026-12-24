@@ -49,14 +49,16 @@ There is also a month picker, "Download data" and "Download CPI review" buttons 
 - Figures come from `reviewFacts`, sentences from `reviewText`, and slides from `reviewDeck`. This standard text follows fixed rules, so it cannot explain causes such as weather or policy.
 - Momentum and base effect in basis points: momentum is headline m-o-m in the month, and base effect is the change in y-o-y inflation minus momentum. Together they equal the change in y-o-y inflation.
 - The tolerance band is 2 to 6 per cent (`BAND`). Update it if the target changes.
-- The pop-up has three optional fields: prepared by (remembered in that browser), projected headline inflation, and where the projection is from. None is saved to the database or sent to an AI model. No organisation name is built in, because the page is public.
-- **Text written by Gemini.** The owner asked for less mechanical wording, using Gemini and at no cost. "Write the text with Gemini" drafts all five text blocks, which the person can edit before downloading. The standard text is the fallback for any failure, including the free limit.
+- The pop-up has three optional fields: prepared by (remembered in that browser), projected headline inflation, and where the projection is from. None is saved to the database or sent to Gemini. No organisation name is built in, because the page is public.
+- **Reviewed text, written once and used by everyone.** The owner asked for less mechanical wording with Gemini, at no cost, without every visitor using up the free limit. So one person with an update login opens "Write or edit the text", drafts it with Gemini or edits it by hand, and presses "Save for everyone". Each later download for that month uses the saved text and never calls Gemini. With no saved text, or if Gemini fails, the standard text is used.
+  - Saved text lives in `cpiReviews/{month}-{code}`. The code is made from the printed figures the text rests on (`printOf`). If an upload or restore changes that month's figures, the code no longer matches and the text is not used. Adding a later month does not affect it. Changing `draftFacts` changes every code, so saved text would have to be written again.
   - The model never types a figure. It writes marks such as `{vegetables.m}` and the page fills in the calculated value (`draftFacts`, `draftPrompt`, `fill`).
-  - `checkBullet` rejects typed digits, unknown marks, a figure without its series name, a wrong direction, swapped months, a wrong position against the tolerance band, sums, forecasts and causes. If one bullet fails, that slide keeps the standard text. The checks cannot catch every mistake, so the page asks people to read the text.
-  - It runs through Firebase AI Logic with the Gemini Developer API on the Spark plan. Do not link billing: usage would then be charged. On the free tier Google may use what is sent to improve its products, so send only the CPI figures.
-  - `FIREBASE_APP_ID` and `RECAPTCHA_KEY` near the top of the script turn it on. Both are public. While either is empty, the button is hidden. Protection is App Check with reCAPTCHA Enterprise, which must be enforced for **Firebase AI Logic only**. Do not enforce it for Cloud Firestore: the page reads Firestore without App Check, so the dashboard would stop loading new data.
-  - `AI_MODELS` lists two free models. The second is tried once if the first is busy, over its limit or retired. Google retires models often, so check the names if the button stops working.
-  - The Firebase libraries load from Google only when someone presses the button.
+  - `checkBullet` rejects typed digits, unknown marks, a figure without its series name, a wrong direction, swapped months, a wrong position against the tolerance band, sums, forecasts and causes. If one bullet fails, that slide keeps the standard text. The checks cannot catch every mistake, so the text must be read before it is saved. Text edited by hand is not checked.
+  - Gemini runs through Firebase AI Logic with the Gemini Developer API on the Spark plan. Do not link billing: usage would then be charged. On the free tier Google may use what is sent to improve its products, so send only the CPI figures.
+  - The page checks that the account may save before it calls Gemini. In Firebase, "authenticated-users mode" for AI Logic and turning off sign-up enforce this. App Check with reCAPTCHA Enterprise must be enforced for **Firebase AI Logic only**. Do not enforce it for Cloud Firestore: the page reads Firestore without App Check, so the dashboard would stop loading new data.
+  - `FIREBASE_APP_ID` and `RECAPTCHA_KEY` near the top of the script are public. While either is empty, only the Gemini button is hidden.
+  - `AI_MODELS` lists two free models, both set to light thinking (`LOW`). The first version used a model that thinks at the highest level by default, which was slow. The second model is tried once if the first is slow, busy, over its limit or retired. Google retires models often. `why` turns errors into plain messages.
+  - The Firebase libraries load from Google only when someone presses the Gemini button.
 - A month can be chosen only if its year-earlier month holds real indices. See open point 1.
 
 ## How the figures are calculated
@@ -107,6 +109,7 @@ The page calls the Firestore and Firebase sign-in web addresses with `fetch`. It
 |---|---|
 | `cpi/current` | `version`: the id of the version everyone sees |
 | `cpiVersions/{id}` | `file`, `first`, `last`, `savedAt` |
+| `cpiReviews/{month}-{code}` | `text`: the reviewed review text as JSON, `savedAt` |
 | `cpiData/{id}` | `json`: a text copy of `{items: [{c, n, w}], names, months: {"YYYY-MM": [index per item, in item order]}}` |
 
 - Every upload is a new version. Versions are never changed or deleted. Restoring only changes `cpi/current`.
@@ -172,6 +175,18 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['version'])
         && existsAfter(/databases/$(database)/documents/cpiVersions/$(request.resource.data.version));
     }
+
+    // Reviewed text for the CPI review download, one entry per month and set of figures.
+    match /cpiReviews/{id} {
+      allow get: if true;
+      allow list: if isUploader();
+      allow create, update: if isUploader()
+        && id.matches('^[0-9]{4}-[0-9]{2}-[0-9a-z]{1,12}$')
+        && request.resource.data.keys().hasOnly(['text', 'savedAt'])
+        && request.resource.data.text is string
+        && request.resource.data.text.size() < 20000
+        && request.resource.data.savedAt == request.time;
+    }
   }
 }
 ```
@@ -201,4 +216,4 @@ A save and a restore have both worked on the live database (23 December 2026). I
 - If you change the shape of the stored data, old versions must still open, and the rules may need the same change.
 - Work on a branch and open a pull request, because `main` is the live site.
 
-Useful places in the script: `flat` and `real` (placeholder months), `food`, `fuel`, `metal`, `core` and `BASKETS` (definitions), `parse` and `merge` (workbook), `infl` and `contrib` (calculations), `tiles` and `contributions` (drawing), `itemTile` and `matches` (item search), `ticker`, `save`, `restore` and `commit` (storage), `refresh` (loading), `sheet` (data downloads), `reviewFacts`, `reviewText`, `reviewDeck`, `writeDraft` and `askGemini` (PowerPoint).
+Useful places in the script: `flat` and `real` (placeholder months), `food`, `fuel`, `metal`, `core` and `BASKETS` (definitions), `parse` and `merge` (workbook), `infl` and `contrib` (calculations), `tiles` and `contributions` (drawing), `itemTile` and `matches` (item search), `ticker`, `save`, `restore` and `commit` (storage), `refresh` (loading), `sheet` (data downloads), `reviewFacts`, `reviewText`, `reviewDeck`, `writeDraft`, `savedReview` and `askGemini` (PowerPoint).

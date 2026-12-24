@@ -69,7 +69,7 @@ section{margin-top:36px}.sh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items
 @keyframes roll{to{transform:translateX(-100%)}}#ticker.off ul,.tw:hover ul{animation-play-state:paused}#tkp{flex:none;min-height:0;padding:0 14px;border:0;border-left:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink-dim)}#tkp:focus-visible{outline-offset:-2px}#tkp:hover{color:var(--accent)}#ticker.off .pa,#ticker:not(.off) .pl2{display:none}
 @media(prefers-reduced-motion:reduce){.tt ul{animation:none;flex:1 1 auto;min-width:0;flex-wrap:wrap;justify-content:flex-start}.tt li{flex-wrap:wrap;gap:4px 10px;padding:6px 16px}.tt ul+ul,#tkp{display:none}}
 .tt em{font-style:normal}
-#rtext{display:grid;gap:14px}#rtext[hidden],#raib[hidden]{display:none}#rtext textarea{width:100%;padding:10px 12px;font:15px/1.5 var(--sans);color:var(--ink);background:var(--panel-hi);border:1px solid var(--line);border-radius:10px;resize:vertical}
+#redb{display:grid;gap:14px}#redb[hidden],#redit[hidden]{display:none}#rtext{display:grid;gap:14px}#rtext[hidden],#raib[hidden]{display:none}#rtext textarea{width:100%;padding:10px 12px;font:15px/1.5 var(--sans);color:var(--ink);background:var(--panel-hi);border:1px solid var(--line);border-radius:10px;resize:vertical}
 #rform{justify-items:stretch}#rform label{display:block;margin-bottom:6px}#rform input{width:100%;height:44px;padding:0 12px;font:16px var(--sans);color:var(--ink);background:var(--panel-hi);border:1px solid var(--line);border-radius:10px}#rform input::placeholder{color:var(--ink-dim);opacity:1}.r2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;align-items:end}
 .eyebrow{display:flex;align-items:center;gap:8px}.eyebrow h2{font-size:15px;font-weight:600;color:var(--lab);margin:0}.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
 .mid{display:grid;gap:12px;align-items:end}
@@ -123,9 +123,13 @@ dl{margin:0;width:100%}dl div{display:grid;grid-template-columns:minmax(0,1fr) a
 <div><label for="rby">Prepared by (optional)</label><input id="rby" maxlength="80" autocomplete="off" placeholder="Shown on the cover"></div>
 <div class="r2"><div><label for="rpr" id="rpl">Projected headline inflation, %</label><input id="rpr" inputmode="decimal" maxlength="8" autocomplete="off" placeholder="Optional, such as 4.0"></div><div><label for="rsr">Where the projection is from</label><input id="rsr" maxlength="60" autocomplete="off" placeholder="Optional"></div></div>
 <p class="soft" id="rnote">The text is written by fixed rules from the figures. It cannot explain causes, such as weather or policy, so read it before you share it.</p>
+<div class="row"><button type="button" id="redit">Write or edit the text</button></div>
+<div id="redb" hidden><p>For people who can update the dashboard. Text saved here is public and goes into everyone’s download for this month.</p><div class="r2"><div><label for="rem">Email</label><input type="email" id="rem" autocomplete="username"></div><div><label for="rpw">Password</label><input type="password" id="rpw" autocomplete="current-password"></div></div>
+<p class="soft" id="wnote"></p>
 <div class="row" id="raib" hidden><button type="button" id="rai">Write the text</button><button type="button" id="rst" hidden>Stop</button></div>
 <p id="wmsg" role="status" hidden></p>
 <div id="rtext" hidden></div>
+<div class="row"><button type="button" id="rsave">Save for everyone</button></div><p id="smsg" role="status" hidden></p></div>
 <div class="row"><button class="main" id="rgo">Download PowerPoint</button></div><p id="rmsg" role="status" hidden></p></form></dialog>
 <div class="panel" id="p-def" role="tabpanel" aria-labelledby="t-def" hidden><div class="card"><h2>What each figure covers</h2><dl id="defs"></dl><p class="soft">Divisions and groups follow the workbook’s own classification. Each index is the average of item indices, weighted by the workbook’s “shareinallindia” column. Inflation (y-o-y) is the change in that index from the same month a year earlier. Momentum (m-o-m) is the change from the month before, and is not seasonally adjusted. A contribution (in percentage points) is a part’s weighted index change over the year divided by the all-items index a year earlier, so the parts add up to headline inflation. Its share is that contribution divided by headline inflation.</p><p class="soft" id="flatn" hidden></p></div></div>
 </main>
@@ -371,8 +375,8 @@ const getVersion=async id=>{const[m,d]=await Promise.all([get('cpiVersions/'+id)
 const NOSAVE='The database can’t be reached right now, so nothing can be saved. Try again in a few minutes.';
 const remember=v=>{try{localStorage.setItem('cpi-data',JSON.stringify(v))}catch(e){}};
 function use(v){cur={items:v.data.items,names:{...NAMES,...v.data.names},months:v.data.months};curId=v.id;tiles();history()}
-async function signIn(){
- try{return(await api(LOGIN+'accounts:signInWithPassword?key='+encodeURIComponent(FIREBASE_KEY),{email:$('em').value.trim(),password:$('pw').value,returnSecureToken:true})).idToken}
+async function signIn(em=$('em'),pw=$('pw')){
+ try{return(await api(LOGIN+'accounts:signInWithPassword?key='+encodeURIComponent(FIREBASE_KEY),{email:em.value.trim(),password:pw.value,returnSecureToken:true})).idToken}
  catch(e){if(!e.text)throw e;const t=e.text;throw Object.assign(Error(),{login:true,own:
   /^(INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD|EMAIL_NOT_FOUND|INVALID_EMAIL)/.test(t)?'That email or password is not right. Nothing was changed.':
   /^TOO_MANY_ATTEMPTS/.test(t)?'Too many wrong attempts. Wait a few minutes, then try again. Nothing was changed.':
@@ -648,35 +652,86 @@ function takeDraft(out,T,A){
   if(bad){why[k]=bad;text[k]=T[k].map(plain)}else text[k]=f}
  return{text,why}}
 let writer=null,draft=null,ctl=null;
-const showWriter=()=>{$('raib').hidden=!writer;if(writer){$('rai').textContent=draft?'Write again':'Write the text with '+writer.name;$('rnote').textContent='The standard text follows fixed rules. '+writer.name+' can write it more naturally instead. Figures are put in by this page, and each point is checked against them. It gives no causes, such as weather or policy, so add those yourself. Read the text before you share it.'}};
+// Text saved for everyone, where this copy of the page has it
+let shared={open(){},text:async()=>null};
+// The figures the text rests on, as printed. Saved text belongs to exactly these figures.
+const printOf=(ym,A)=>{const t=JSON.stringify([ym,Object.keys(A.V).sort().map(k=>k+'='+d1(A.V[k])),Object.entries(A.N).sort()]);let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return ym+'-'+(4294967296*(2097151&b)+(a>>>0)).toString(36)};
+const edit=(ym,A,text,why={},ai=false)=>{draft={ym,data:cur,id:printOf(ym,A),ai};$('rtext').replaceChildren(...SECT.map(([k,l])=>{const d=el('div'),h=el('label','',l+(why[k]?' (standard text)':'')),a=el('textarea');h.htmlFor=a.id='rt-'+k;a.value=text[k].join('\n');a.rows=k==='head'?9:6;d.append(h,a);return d}));$('rtext').hidden=false;$('rgo').textContent='Download with this text'};
+const showWriter=()=>{$('raib').hidden=!writer;if(writer){$('rai').textContent=draft?.ai?'Write again':'Write the text with '+writer.name;$('wnote').textContent='The standard text follows fixed rules. '+writer.name+' can write it more naturally instead. Figures are put in by this page, and each point is checked against them. It gives no causes, such as weather or policy, so add those yourself. Read the text before you share it.'}};
 const dropDraft=()=>{$('wmsg').hidden=true;ctl?.abort();ctl=null;draft=null;$('rtext').replaceChildren();$('rtext').hidden=true;$('rai').disabled=false;$('rst').hidden=true;$('rgo').textContent='Download PowerPoint';showWriter()};
 const wsay=(t,err)=>{$('wmsg').textContent=t||'';$('wmsg').hidden=!t;$('wmsg').className=err?'err':'soft'};
 async function writeDraft(){rsay('');
- const ym=$('month').value,again=!!draft,mine=ctl=new AbortController();$('rai').disabled=true;$('rst').hidden=false;wsay(writer.name+' is writing. This can take up to a minute.');
+ const ym=$('month').value,again=!!draft?.ai,mine=ctl=new AbortController();$('rai').disabled=true;$('rst').hidden=false;wsay(writer.name+' is writing. This can take up to a minute.');
  try{const R=reviewFacts(ym),T=reviewText(R),A=draftFacts(R,T),out=await writer.write(draftPrompt(R,T,A),mine.signal,again);if(ctl!==mine)return;
   const{text,why}=takeDraft(out,T,A),n=Object.keys(why).length;console.info('Draft checks',why);
   if(n===SECT.length)wsay('The text from '+writer.name+' did not pass the checks, so nothing was changed. Try again, or download with the standard text.',true);
-  else{draft={ym,data:cur};$('rtext').replaceChildren(...SECT.map(([k,l])=>{const d=el('div'),h=el('label','',l+(why[k]?' (standard text)':'')),a=el('textarea');h.htmlFor=a.id='rt-'+k;a.value=text[k].join('\n');a.rows=k==='head'?9:6;d.append(h,a);return d}));$('rtext').hidden=false;$('rgo').textContent='Download with this text';
+  else{edit(ym,A,text,why,true);
    wsay('Read and edit the text below. Each line is one bullet.'+(n?' '+(n===1?'One slide keeps':n+' slides keep')+' the standard text, because '+writer.name+'’s version did not pass the checks.':''))}
- }catch(e){if(ctl!==mine)return;const c=e&&e.code;wsay(c==='cancelled'?'':c==='rate_limited'?'The limit for '+writer.name+' has been reached for now. Try later, or download with the standard text.':c==='not_granted'||c==='sampling_disabled'?writer.name+' is not allowed here. You can still download with the standard text.':writer.name+' could not write the text. Try again, or download with the standard text.',c!=='cancelled');if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(c))writer=null}
+ }catch(e){if(ctl!==mine)return;const c=e&&e.code;wsay(c==='cancelled'?'':e?.own?e.own:c==='rate_limited'?'The limit for '+writer.name+' has been reached for now. Try later, or download with the standard text.':c==='not_granted'||c==='sampling_disabled'?writer.name+' is not allowed here. You can still download with the standard text.':writer.name+' could not write the text. Try again, or download with the standard text.'+(c?' (Details: '+c+')':''),c!=='cancelled');if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(c))writer=null}
  finally{if(ctl===mine){ctl=null;$('rai').disabled=false;$('rst').hidden=true;showWriter()}}}
 $('rai').onclick=writeDraft;$('rst').onclick=()=>{const c=ctl;ctl=null;c?.abort();$('rai').disabled=false;$('rst').hidden=true;wsay('');showWriter()};
 const typed=()=>draft?Object.fromEntries(SECT.map(([k])=>[k,$('rt-'+k).value.split('\n').map(x=>x.replace(/^\s*[•*-]\s+/,'').trim()).filter(Boolean).map(text=>({text}))])):null;
-// Where the draft comes from in this copy of the page: Gemini, through Firebase AI Logic on the free plan. All values here are public.
-// Protection is App Check: Google answers only requests that come from this site. With either value empty, the button is not shown.
-const AI_SDK='https://www.gstatic.com/firebasejs/13.5.1/',AI_MODELS=['gemini-4-hydrogen','gemini-3.8-flash'];
-let brain;const loadBrain=()=>brain??=Promise.all(['app','app-check','ai'].map(n=>import(AI_SDK+'firebase-'+n+'.js'))).then(([a,c,g])=>{
+// ---- Review text for everyone: one person with an update login writes it once, with or without Gemini, and saves it.
+// Every download for those figures then uses the saved text, so visitors never call Gemini. ----
+const readReview=d=>{let t;try{t=JSON.parse(fields(d).text)}catch(e){return null}
+ return SECT.every(([k])=>Array.isArray(t?.[k])&&t[k].every(x=>typeof x==='string'))?{text:t,at:fields(d).savedAt}:null};
+const keep=new Map;
+async function savedReview(id){if(keep.has(id))return keep.get(id);
+ // 403 means that the database rules do not cover review texts yet
+ const d=await get('cpiReviews/'+id).catch(e=>{if(e.status===404||e.status===403)return null;throw e}),v=d&&readReview(d);if(v)keep.set(id,v);return v}
+const factsOf=ym=>{const R=reviewFacts(ym),T=reviewText(R),A=draftFacts(R,T);return{T,A,id:printOf(ym,A)}};
+const day=t=>{const d=new Date(t);return d.getDate()+' '+FULL[d.getMonth()]+' '+d.getFullYear()};
+async function reviewState(ym){const{id}=factsOf(ym);$('rnote').textContent='Checking for reviewed text…';let t;
+ try{const v=await savedReview(id);t=v?'This download uses the reviewed text saved on '+day(v.at)+'.':'No reviewed text is saved for these '+long(ym)+' figures, so this download uses the standard text. It follows fixed rules and gives no causes.'}
+ catch(e){t='The reviewed text could not be checked. The download may use the standard text.'}
+ if($('month').value===ym)$('rnote').textContent=t}
+shared={open(ym){if(!draft)$('redb').hidden=true;$('redit').hidden=!$('redb').hidden;$('smsg').hidden=true;reviewState(ym)},
+ text:async ym=>{const v=await savedReview(factsOf(ym).id);return v&&Object.fromEntries(SECT.map(([k])=>[k,v.text[k].map(text=>({text}))]))}};
+const ssay=(t,err)=>{$('smsg').textContent=t||'';$('smsg').hidden=!t;$('smsg').className=err?'err':'soft'};
+$('redit').onclick=async()=>{const ym=$('month').value,{T,A,id}=factsOf(ym);$('redit').disabled=true;const v=await savedReview(id).catch(()=>null);$('redit').disabled=false;
+ if($('month').value!==ym||!$('rdlg').open)return;edit(ym,A,v?v.text:Object.fromEntries(SECT.map(([k])=>[k,T[k].map(plain)])));$('redit').hidden=true;$('redb').hidden=false;showWriter();if(writer)$('rai').disabled=false};
+// Signs in and makes sure that this account may save, before anything is spent
+async function reviewer(){const x=!$('rem').value.trim()?$('rem'):!$('rpw').value?$('rpw'):null;if(x){x.focus();throw{own:'Enter your email and password first.'}}
+ const token=await signIn($('rem'),$('rpw'));
+ try{await api(STORE+DOCS+'/cpiReviews?pageSize=1&key='+encodeURIComponent(FIREBASE_KEY),null,token)}catch(e){if(e.status===403)throw{own:'This account cannot save review text. It is not on the list in the database rules, or the new rules are not in place yet.'};throw e}
+ return token}
+let saving=false;$('rsave').onclick=async()=>{if(saving||!draft)return;saving=true;$('rsave').disabled=true;ssay('Saving…');const d=draft;
+ try{const t=typed(),out=Object.fromEntries(SECT.map(([k])=>[k,t[k].map(x=>x.text)])),none=SECT.find(([k])=>!out[k].length);if(none)throw{own:'Add at least one line to '+none[1]+'.'};
+  if(JSON.stringify(out).length>15000)throw{own:'The text is too long. Shorten it and save again.'};
+  await commit([{update:{name:DOCS+'/cpiReviews/'+d.id,fields:text({text:JSON.stringify(out)})},updateTransforms:[{fieldPath:'savedAt',setToServerValue:'REQUEST_TIME'}]}],await reviewer());
+  keep.set(d.id,{text:out,at:new Date().toISOString()});ssay('Saved. Everyone’s download for '+long(d.ym)+' now uses this text.');reviewState(d.ym)}
+ catch(e){ssay(e.own||'The save could not be confirmed. Check your connection and try again.',true)}
+ saving=false;$('rsave').disabled=false};
+// ---- Gemini, through Firebase AI Logic on the free plan. All values here are public. Google answers only this site (App Check) and signed-in users.
+const AI_SDK='https://www.gstatic.com/firebasejs/13.5.1/',AI_MODELS=['gemini-helium','gemini-3.8-flash'];
+let brain;const loadBrain=()=>brain??=Promise.all(['app','app-check','auth','ai'].map(n=>import(AI_SDK+'firebase-'+n+'.js'))).then(([a,c,u,g])=>{
  const app=a.initializeApp({apiKey:FIREBASE_KEY,projectId:FIREBASE_PROJECT,appId:FIREBASE_APP_ID});
- c.initializeAppCheck(app,{provider:new c.ReCaptchaEnterpriseProvider(RECAPTCHA_KEY),isTokenAutoRefreshEnabled:false});
- const ai=g.getAI(app,{backend:new g.GoogleAIBackend()});return AI_MODELS.map(model=>g.getGenerativeModel(ai,{model,generationConfig:{responseMimeType:'application/json'}}))}).catch(e=>{brain=null;throw e});
-// Only the CPI figures are sent. A second model is tried once if the first is busy, over its free limit or retired.
+ const check=c.initializeAppCheck(app,{provider:new c.ReCaptchaEnterpriseProvider(RECAPTCHA_KEY),isTokenAutoRefreshEnabled:false});
+ const auth=u.initializeAuth(app,{persistence:u.inMemoryPersistence}),ai=g.getAI(app,{backend:new g.GoogleAIBackend()});
+ // Light thinking: these models otherwise think at length before they write, which made a draft slow.
+ return{ready:()=>c.getToken(check),login:(e,p)=>u.signInWithEmailAndPassword(auth,e,p),models:AI_MODELS.map(model=>g.getGenerativeModel(ai,{model,generationConfig:{responseMimeType:'application/json',thinkingConfig:{thinkingLevel:'LOW'}}}))}}).catch(e=>{brain=null;throw e});
+// Says what went wrong in words, with a short code for whoever has to fix it
+const why=e=>{const s=e?.customErrorData?.status,m=String(e?.message||e),c=String(e?.code||'');
+ const t=e?.slow?'Gemini took too long to answer.':e?.unusable?'Gemini answered, but its reply could not be read.':
+  /^app-?check\//i.test(c)?'App Check did not accept this site. In Firebase, check that the web app is registered under Security > App Check > Apps with the right site key.':
+  /^auth\//.test(c)?'Signing in to Gemini did not work.':
+  s===401||s===403&&/unauthenticated/i.test(m)?'Gemini did not accept the sign-in or App Check.':s===403?(/app ?check/i.test(m)?'App Check blocked the request.':'Google refused the request. AI Logic may not be fully set up in Firebase.'):
+  s===429?'The free limit for Gemini has been reached for now. Try again later.':s===404?'The Gemini model is not available any more, so the page needs an update.':s>=500?'Gemini is busy right now. Try again in a few minutes.':s===400?'Gemini did not accept the request, so the page needs an update.':
+  /import|module|load|fetch/i.test(m)&&!s?'Google could not be reached. A network or browser extension may be blocking it.':'Gemini could not write the text.';
+ const x=[s,c.replace(/^AI\//,''),s||!c?m.replace(/^.*?Error fetching from\s*/,'').replace(/https?:\S+/g,'').replace(/\((AI|appCheck|auth)\/[^)]*\)\.?$/,'').replace(/\s+/g,' ').slice(0,110):''].filter(Boolean).join(', ');
+ return t+' You can still use the text below.'+(e?.slow||s===429?'':' (Details: '+x+')')};
+// Only the CPI figures are sent. The second model is tried once if the first is slow, busy, over its free limit or retired.
 async function askGemini(prompt,signal){
- let last;for(const m of await loadBrain()){
-  try{const t=(await m.generateContent(prompt,{signal,timeout:120000})).response.text();return JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1))}
-  catch(e){last=e;const s=e?.customErrorData?.status;if(signal.aborted||![404,429,500,503].includes(s))break}}
- console.warn('Gemini',last);throw{code:last?.customErrorData?.status===429?'rate_limited':'failed'}}
+ const token=await reviewer().catch(e=>{throw e.own?e:{own:'The sign-in could not be checked. Check your connection and try again.'}});void token;let last;
+ try{const b=await loadBrain();await b.ready();await b.login($('rem').value.trim(),$('rpw').value);
+  for(const m of b.models){if(signal.aborted)break;const t0=Date.now();
+   try{const t=(await m.generateContent(prompt,{signal,timeout:45000})).response.text();console.info('Gemini',m.model,(Date.now()-t0)/1000+' s');
+    try{return JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1))}catch(e){last={unusable:true,message:'reply of '+t.length+' characters'}}}
+   catch(e){last=e?.name==='AbortError'&&!signal.aborted?{slow:true}:e;console.warn('Gemini',m.model,(Date.now()-t0)/1000+' s',e);if(signal.aborted||!last.slow&&![400,404,429,500,502,503,504].includes(e?.customErrorData?.status))break}}
+ }catch(e){last=e;console.warn('Gemini',e)}
+ throw signal.aborted?{code:'cancelled'}:{own:why(last)}}
 if(FIREBASE_APP_ID&&RECAPTCHA_KEY)writer={name:'Gemini',write:askGemini};
-$('getrev').onclick=()=>{const ym=$('month').value;if(!cur||!ym)return;const ok=fromReal(ym,12);$('rgo').disabled=$('rai').disabled=!ok;rsay(ok?'':'A review needs real indices from a year earlier. In the saved data, every item is 100 in '+long(back(ym,12))+', so choose a later month.',!ok);if(!draft||draft.ym!==ym||draft.data!==cur)dropDraft();showWriter();$('rh').textContent='CPI review, '+long(ym);$('rpl').textContent='Projected headline inflation for '+long(ym)+', %';try{$('rby').value||=localStorage.getItem('cpi-by')||''}catch(e){}$('rdlg').showModal()};
+$('getrev').onclick=()=>{const ym=$('month').value;if(!cur||!ym)return;const ok=fromReal(ym,12);$('rgo').disabled=$('rai').disabled=!ok;rsay(ok?'':'A review needs real indices from a year earlier. In the saved data, every item is 100 in '+long(back(ym,12))+', so choose a later month.',!ok);if(!draft||draft.ym!==ym||draft.data!==cur)dropDraft();showWriter();$('rh').textContent='CPI review, '+long(ym);$('rpl').textContent='Projected headline inflation for '+long(ym)+', %';try{$('rby').value||=localStorage.getItem('cpi-by')||''}catch(e){}$('rdlg').showModal();if(ok)shared.open(ym)};
 $('rx').onclick=()=>$('rdlg').close();$('rdlg').onclick=e=>{if(e.target===$('rdlg'))$('rdlg').close()};
 $('rform').onsubmit=async e=>{e.preventDefault();if($('rgo').disabled)return;
  const ym=$('month').value,by=$('rby').value.trim(),t=$('rpr').value.trim().replace(',','.').replace(/%$/,''),proj=t===''?null:Number(t);
@@ -685,7 +740,9 @@ $('rform').onsubmit=async e=>{e.preventDefault();if($('rgo').disabled)return;
  if(!saver){rsay('Files cannot be saved from this view. Open the page in a browser on a computer.',true);return}
  try{localStorage.setItem('cpi-by',by)}catch(e){}
  $('rgo').disabled=true;rsay('Making the slides…');
- try{await pptlib();const file='CPI-review-'+ym+'.pptx',data=await reviewDeck(ym,{by,proj,src:$('rsr').value.trim(),text:typed()});await saver.save({filename:file,data});rsay('Saved '+file+'.')}
+ try{if(draft&&draft.data!==cur){rsay('The figures have just been updated. Close this window and open it again.',true);$('rgo').disabled=false;return}
+  let text=typed(),miss='';if(!text)try{text=await shared.text(ym)}catch(e){miss=' The reviewed text could not be loaded, so the file has the standard text.'}
+  await pptlib();const file='CPI-review-'+ym+'.pptx',data=await reviewDeck(ym,{by,proj,src:$('rsr').value.trim(),text});await saver.save({filename:file,data});rsay('Saved '+file+'.'+miss)}
  catch(e){const c=e&&e.code;rsay(c==='declined'?'':c==='rate_limited'?'Finish the download that is already open, then try again.':e.own||'The slides could not be made. Try again, or open the page in a browser on a computer.',c!=='declined'&&c!=='rate_limited')}
  $('rgo').disabled=false};
 $('month').onchange=e=>{wanted=e.target.value;tiles()};
