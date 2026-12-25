@@ -28,7 +28,7 @@ The built-in data is one very long line, `<script type="application/json" id="se
 
 ## What the page shows
 
-Under the title and "Saved versions", above the tabs, a rolling **News** strip shows headlines from Indian dailies about inflation and the prices that drive it, with their publication dates. Each opens in a new tab. It is on every tab. It pauses on hover or with its button, and stands still for people whose device is set to reduce motion.
+Under the title and "Saved versions", above the tabs, a **News** strip shows headlines from Indian dailies about inflation and the prices that drive it, with their publication dates. Each opens in a new tab. It is on every tab. Four headlines show at once (three on a phone), and the list moves up by one every four seconds. It can also be scrolled by hand. It pauses on hover or with its button, and does not move by itself for people whose device is set to reduce motion.
 
 Tabs, in order:
 
@@ -76,7 +76,7 @@ Checked on 24 December 2026 against the workbooks: weekly averages, both Price M
 
 ## The news strip
 
-The owner asked for clickable price and inflation news from major dailies (24 December 2026), then for its own strip named News below "Saved versions", with publication dates, and for news on world crude and edible oil prices and other things that matter for India's inflation (25 December 2026). An earlier ticker of inflation figures was removed the same day, at the owner's request.
+The owner asked for clickable price and inflation news from major dailies (24 December 2026), then for its own strip named News below "Saved versions", with publication dates, and for news on world crude and edible oil prices and other things that matter for India's inflation (25 December 2026). The headlines first ran sideways in one line. The owner asked for three or four at once with an automatic vertical scroll, and did not want them grouped by subject (25 December 2026). An earlier ticker of inflation figures was removed the same day, at the owner's request.
 
 - The papers' feeds cannot be read from a visitor's browser, and the page has no server. So a GitHub Actions workflow reads them and saves `news.json` to the branch `news`, which always holds one commit. The page reads that file from `raw.githubusercontent.com`. Do not save it to `main`: a push made by a workflow does not rebuild GitHub Pages, and it would fill the history.
 - The workflow is scheduled twice an hour, but GitHub skips many runs: an hourly schedule ran only twice in the first 13 hours.
@@ -289,7 +289,7 @@ service cloud.firestore {
 2. **Beverages differ from the official release.** For Nov 2026 the dashboard gives 1.28% y-o-y for the Beverages group and MoSPI gives 1.18%. The Nov 2026 index is the same in both (104.79), so the workbook's Nov 2025 beverage values are the likely cause. The owner has been told and has not decided what to do.
 3. **Safari has not been tested.** Tests used Chrome.
 4. **No retail prices have been saved on the live database yet** (24 December 2026). Its rules now let the page read the `doca` documents. Saving, a conflict, a refused account and restoring were tested only on Firebase's local emulator.
-5. **Financial Express refuses the news workflow.** Up to 25 December 2026 it answered every run with an error or a faulty page. Do not work around this. The owner has been told it could be replaced with another paper. The commodity, farming, markets and industry feeds of Economic Times, Mint and BusinessLine have not been tested. The log under **Actions > News headlines** has a line for each feed, starting `ok` or `FAILED`.
+5. **Financial Express refuses the news workflow.** Up to 25 December 2026 it answered every run with an error or a faulty page. Do not work around this. The owner has been told it could be replaced with another paper. The other four papers' feeds all worked on 25 December 2026. The log under **Actions > News headlines** has a line for each feed, starting `ok` or `FAILED`.
 
 A save and a restore have both worked on the live database (23 December 2026). It then held two versions, with the one up to Nov 2026 in use.
 
@@ -301,4 +301,4 @@ A save and a restore have both worked on the live database (23 December 2026). I
 - If you change the shape of the stored data, old versions must still open, and the rules may need the same change.
 - Work on a branch and open a pull request, because `main` is the live site (see Hosting). New versions go to `skant` for the owner to check, then to `main`.
 
-Useful places in the script: `doca` (everything for the retail prices tab: `readPrices`, `mergePrices`, `savePrices`, `history`, `compare`), `flat` and `real` (placeholder months), `food`, `fuel`, `metal`, `core` and `BASKETS` (definitions), `parse` and `merge` (workbook), `infl` and `contrib` (calculations), `tiles` and `contributions` (drawing), `itemTile` and `matches` (item search), `getNews`, `pickNews` and `drawNews` (news strip), `save`, `restore` and `commit` (storage), `refresh` (loading), `sheet` (data downloads), `reviewFacts`, `reviewText`, `reviewDeck`, `writeDraft`, `savedReview` and `askGemini` (PowerPoint).
+Useful places in the script: `doca` (everything for the retail prices tab: `readPrices`, `mergePrices`, `savePrices`, `history`, `compare`), `flat` and `real` (placeholder months), `food`, `fuel`, `metal`, `core` and `BASKETS` (definitions), `parse` and `merge` (workbook), `infl` and `contrib` (calculations), `tiles` and `contributions` (drawing), `itemTile` and `matches` (item search), `getNews`, `pickNews`, `drawNews` and `stepNews` (news strip), `save`, `restore` and `commit` (storage), `refresh` (loading), `sheet` (data downloads), `reviewFacts`, `reviewText`, `reviewDeck`, `writeDraft`, `savedReview` and `askGemini` (PowerPoint).
