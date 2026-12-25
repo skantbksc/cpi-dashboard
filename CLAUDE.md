@@ -84,7 +84,7 @@ The owner asked for clickable price and inflation news from major dailies (24 De
 - Papers: Economic Times, Business Standard, Mint, BusinessLine and Financial Express, from their own RSS feeds on the economy, commodities, farming, markets and industry. To add one, change `PAPERS` in `news.py` and `NEWS_SITES` in `index.html`. Google News is not used, because its terms bar public display.
 - Only the headline, link, paper, time and subject are kept. Do not add article text or pictures.
 - `subject` in `news.py` sorts headlines by their words into `inflation`, `crude`, `edible`, `metal` (gold and silver) and `other` (farm goods, fuel, fertiliser, metals, monsoon, a sharply weaker rupee), or drops them. Other countries' inflation, share tips and trading advice are dropped. It can miss a story or let an odd one in. No AI is used, and nobody reviews the choice. The log lists the headlines it passed over, for improving the word lists.
-- The page shows the newest of each subject, up to the numbers in `NEWS_MIX` (12 in all), and none older than five days. It accepts only `https` links on the listed papers' domains.
+- The page shows the newest of each subject, up to the numbers in `NEWS_MIX` (12 in all). When at least six of them are from the last three days, older ones are left out, as the owner asked (25 December 2026). Otherwise it goes back up to five days, so that the strip is not nearly empty in a quiet week. It accepts only `https` links on the listed papers' domains.
 - The page never waits for headlines. It first draws the last ones this browser saw (localStorage `cpi-news`). With none to show, the strip is hidden.
 
 ## The CPI review PowerPoint
