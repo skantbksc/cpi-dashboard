@@ -1,7 +1,8 @@
-"""Collects recent Indian price and inflation headlines from the papers' own RSS feeds.
+"""Collects recent headlines on Indian inflation, and on world and home prices that feed into it,
+from the papers' own RSS feeds.
 
 Usage: python3 news.py OUT.json [PREVIOUS.json]
-Only the headline, link, paper and time are kept. No article text or picture is copied.
+Only the headline, link, paper, time and subject are kept. No article text or picture is copied.
 """
 import json, re, sys, urllib.request
 from datetime import datetime, timedelta, timezone
@@ -13,18 +14,26 @@ from xml.etree import ElementTree
 # Paper, the domain its links must be on, and its feeds. index.html has the same domains in NEWS_SITES.
 PAPERS = [
     ('Economic Times', 'economictimes.indiatimes.com', [
-        'https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms']),
+        'https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms',
+        'https://economictimes.indiatimes.com/markets/commodities/rssfeeds/1808152121.cms']),
     ('Business Standard', 'business-standard.com', [
-        'https://www.business-standard.com/rss/economy-102.rss']),
+        'https://www.business-standard.com/rss/economy-102.rss',
+        'https://www.business-standard.com/rss/markets/commodities-10608.rss',
+        'https://www.business-standard.com/rss/industry/agriculture-21704.rss',
+        'https://www.business-standard.com/rss/industry/news-21705.rss']),
     ('Mint', 'livemint.com', [
-        'https://www.livemint.com/rss/economy']),
+        'https://www.livemint.com/rss/economy',
+        'https://www.livemint.com/rss/markets',
+        'https://www.livemint.com/rss/industry']),
     ('BusinessLine', 'thehindubusinessline.com', [
-        'https://www.thehindubusinessline.com/economy/feeder/default.rss']),
+        'https://www.thehindubusinessline.com/economy/feeder/default.rss',
+        'https://www.thehindubusinessline.com/markets/commodities/feeder/default.rss',
+        'https://www.thehindubusinessline.com/economy/agri-business/feeder/default.rss']),
     ('Financial Express', 'financialexpress.com', [
         'https://www.financialexpress.com/policy/economy/feed/']),
 ]
 DAYS = 5         # older headlines are dropped
-KEEP = 60        # headlines kept in the file, so a quiet hour does not empty the ticker
+KEEP = 150       # headlines kept in the file, so a quiet hour does not empty the ticker
 IST = timezone(timedelta(hours=5, minutes=30))
 
 
@@ -32,25 +41,55 @@ def rx(s):
     return re.compile(s, re.I)
 
 
-# A headline is kept if it is about inflation itself, or names something people buy together with its price.
-TOPIC = rx(r'inflation|\bdeflation|\bCPI\b|\bWPI\b|price (rise|index|pressure|stabil)|cost of living|\brepo rate|\bMPC\b|monetary policy')
-GOODS = rx(r'\b(food|vegetables?|veggies|tomato(es)?|onions?|potato(es)?|pulses|dals?|tur|chana|wheat|atta|rice|paddy|sugar|milk|eggs?|'
-           r'edible oils?|palm oil|cooking oil|soya(bean)?|mustard|spices?|tea|coffee|cotton|fruits?|fuel|petrol|diesel|LPG|CNG|crude|oil|'
-           r'gas|electricity|power|gold|silver|retail|wholesale|consumer|commodity|commodities|essentials?|fertili[sz]ers?|cement|steel|medicines?|drug)\b')
+# 1. Inflation itself.
+TOPIC = rx(r'inflation|\bdeflation|\bCPI\b|\bWPI\b|price (index|pressure|stabil)|cost of living|\brepo rate|\bMPC\b|monetary policy')
+# 2. What drives it: something people or farms buy, or the world commodity behind it, together with its price, a move or its supply.
+CRUDE = rx(r'\b(crude|brent|WTI|OPEC\+?)(?!\w)|(?<!edible )(?<!palm )(?<!cooking )(?<!mustard )(?<!soya )(?<!soy )(?<!soybean )(?<!sunflower )(?<!vegetable )(?<!coconut )(?<!olive )\boil\b')
+EDIBLE = rx(r'\b((edible|palm|cooking|mustard|soya|soy|soybean|sunflower|vegetable|coconut) oils?|CPO|palmolein|soyoil|vanaspati|oilseeds?|soya ?beans?|rapeseed|mustard|groundnut)\b')
+METAL = rx(r'\b(gold|silver|bullion)\b')
+FARM = rx(r'\b(foodgrains?|food|vegetables?|veggies|tomato(es)?|onions?|potato(es)?|pulses|dals?|tur|urad|moong|chana|gram|wheat|atta|rice|paddy|maize|corn|'
+          r'sugar(cane)?|milk|dairy|eggs?|chicken|spices?|turmeric|cumin|jeera|chill?i(es)?|pepper|tea|coffee|cocoa|cotton|fruits?|crops?|kharif|rabi)\b')
+OTHER = rx(r'\b(fuel|petrol|diesel|ATF|LPG|LNG|CNG|PNG|natural gas|gas|coal|electricity|power|fertili[sz]ers?|urea|DAP|potash|cement|steel|copper|alumin(i)?um|'
+           r'medicines?|drug|retail|wholesale|consumer|commodity|commodities|essentials?|freight)\b')
 PRICE = rx(r'\b(prices?|pricier|costlier|cheaper|dearer|tariffs? (hike|cut)|MRP)\b')
-# Share tips, daily rate listings, the political party called CPI, and other countries' figures.
-SKIP = rx(r'share price|stock|\bshares?\b|target price|price target|\bIPO\b|\bNifty\b|\bSensex\b|check (latest )?(rates|prices)|'
-          r'(rates?|prices?) today|live updates|CPI ?\(M|CPI-M|CPIM|CPI (leader|MP|MLA|worker|general)')
-# US and UK count only in capitals, so the word "us" does not.
+# Price moves told without the word "price", such as "Brent slides towards $80". Only for goods that trade daily.
+MOVE = rx(r'\b(rises?|rose|gains?|jumps?|surges?|soars?|rall(y|ies)|climbs?|spikes?|firms?|rebounds?|recovers?|falls?|fell|drops?|slips?|slides?|slumps?|'
+          r'plunges?|tumbles?|sinks?|eases?|dips?|steady|steadies|record (high|low)|\w+-(month|year|week) (high|low)|per barrel|a barrel|surplus|glut|shortage)\b')
+SUPPLY = rx(r'\b(import (duty|duties|tax|curbs?|dependence)|(import|export)s? (ban|curbs?|quota|limits?)|(ban|curbs?|limits?) on \w+ (im|ex)ports?|imports?|exports?|stock limits?|'
+            r'buffer stocks?|stockpiles?|stocks|MSP|support price|sowing|acreage|output|production|harvest|arrivals|procurement|shortage|supply|supplies|crop loss|subsidy)\b')
+WEATHER = rx(r'\bmonsoon|\bel ni[nñ]o|\bla ni[nñ]a|\bheatwave|\bdeficient rain|\bunseasonal rain')
+RUPEE = rx(r'\brupee\b.*(record low|all-time low|weakens?|depreciat|slumps?|plunges?|slides?)|imported inflation')
+# Share tips, trading advice, daily rate listings, and the political party called CPI.
+SKIP = rx(r'share price|(?<!buffer )(?<!coal )(?<!food )(?<!foodgrain )(?<!wheat )(?<!rice )(?<!sugar )(?<!crude )\bstocks?\b(?! limit)|\bshares?\b(?! of)|target price|price target|'
+          r'\bIPO\b|\bNifty\b|\bSensex\b|\bETFs?\b|mutual fund|check (latest )?(rates|prices)|(rates?|prices?) today|live updates|\baccumulate\b|oversold|overbought|'
+          r'should you (buy|sell|invest)|(buy|sell) or (buy|sell|hold)|trading (strategy|guide)|\bbitcoin|\bcrypto|\bGI tag|home prices?|house prices?|'
+          r'CPI ?\(M|CPI-M|CPIM|CPI (leader|MP|MLA|worker|general)')
+# Other countries' inflation and home prices are left out. US and UK count only in capitals, so the word "us" does not.
 ABROAD = re.compile(r"\b(US|U\.S|UK|Fed|BoE|ECB|BoJ|(?i:America|American|Powell|Britain|British|euro ?zone|Germany|Japan|China|Chinese|"
                     r'Pakistan|Sri Lanka|Bangladesh|Turkey|Argentina|Russia|Australia|Canada|Iran|Nigeria))\b')
-HOME = rx(r'\bIndia|\bRBI\b|\bMPC\b|rupee|₹|\bRs\b|\bCentre\b|\bgovt\b|\bcrude\b|\boil\b')
+HOME = rx(r'\bIndia|\bRBI\b|\bMPC\b|rupee|₹|\bRs\b|\bCentre\b|\bgovt\b')
+WORLD = rx(r'\b(global|world|wheat|sugar|corn|soya ?beans?|natural gas|LNG|urea|DAP|fertili[sz]ers?|commodity|commodities|copper)\b')
 
 
-def relevant(t):
-    if SKIP.search(t) or (ABROAD.search(t) and not HOME.search(t)):
-        return False
-    return bool(TOPIC.search(t) or (GOODS.search(t) and PRICE.search(t)))
+def subject(t):
+    """Says what a headline is about: inflation, crude, edible, metal or other. None means it is not wanted."""
+    if SKIP.search(t):
+        return None
+    local = HOME.search(t) or not ABROAD.search(t)
+    if TOPIC.search(t) and local:
+        return 'inflation'
+    price, move, supply = PRICE.search(t), MOVE.search(t), SUPPLY.search(t)
+    if EDIBLE.search(t):
+        return 'edible' if price or move or supply else None
+    if CRUDE.search(t) and (price or move or re.search(r'\bOPEC', t)):
+        return 'crude'
+    if METAL.search(t):
+        return 'metal' if price or move else None
+    if not (local or WORLD.search(t)):
+        return None
+    if WEATHER.search(t) or RUPEE.search(t) or (FARM.search(t) and (price or supply)) or (OTHER.search(t) and price):
+        return 'other'
+    return None
 
 
 def when(s):
@@ -87,6 +126,8 @@ def read(url):
         'User-Agent': 'Mozilla/5.0 (compatible; headline-reader/1.0)', 'Accept': 'application/rss+xml, application/xml, text/xml, */*'})
     with urllib.request.urlopen(q, timeout=25) as r:
         raw = r.read(5_000_000).strip()
+    if re.match(rb'(<!--.*?-->\s*)*<(!doctype )?html', raw, re.I | re.S):
+        raise ValueError('sent a web page instead of its feed, so it is probably refusing automatic readers')
     try:
         return ElementTree.fromstring(raw)
     except ElementTree.ParseError:
@@ -112,7 +153,7 @@ def collect(previous, now):
                 print(f'FAILED  {paper}: {feed}: {e}')
                 continue
             answered += 1
-            kept, dates, unusable = 0, [], 0
+            kept, dates, unusable, passed = 0, [], 0, []
             for i in items:
                 title = ' '.join(re.sub(r'<[^>]+>', '', unescape(i.findtext('title') or '')).split())
                 url = (i.findtext('link') or '').strip().split('?')[0].replace('http://', 'https://', 1)
@@ -121,18 +162,22 @@ def collect(previous, now):
                     dates.append(at)
                 if not (title and len(title) <= 220 and at and on_site(url, site)):
                     unusable += 1
-                elif relevant(title):
-                    found.append({'t': title, 'u': url, 's': paper, 'd': stamp(min(at, now))})
+                elif subject(title):
+                    found.append({'t': title, 'u': url, 's': paper, 'd': stamp(min(at, now)), 'k': subject(title)})
                     kept += 1
+                else:
+                    passed.append(title)
             print(f'ok      {paper}: {feed}: {len(items)} stories, {kept} about prices, {unusable} unusable, '
                   f'newest {stamp(max(dates)) if dates else "unknown"}')
+            for t in passed:  # listed so that the word lists above can be improved
+                print('        passed over:', t)
     oldest = stamp(now - timedelta(days=DAYS))
     # Fresh copies come first, so a corrected headline replaces the one saved earlier.
     urls, pool, out = set(), [], []
     for x in found + previous:
-        if x['u'] not in urls and x['d'] >= oldest and relevant(x['t']):
+        if x['u'] not in urls and x['d'] >= oldest and subject(x['t']):
             urls.add(x['u'])
-            pool.append(x)
+            pool.append({**x, 'k': subject(x['t'])})
     # When several papers have the same story, the newest one is kept.
     for x in sorted(pool, key=lambda x: x['d'], reverse=True):
         if not any(same(x['t'], y['t']) for y in out):
@@ -155,4 +200,4 @@ if __name__ == '__main__':
     with open(sys.argv[1], 'w', encoding='utf-8') as f:
         json.dump({'updated': stamp(now), 'items': items}, f, ensure_ascii=False, indent=1)
     for x in items:
-        print(x['d'], x['s'], '|', x['t'], '|', x['u'])
+        print(x['d'], x['s'], '|', x['k'], '|', x['t'], '|', x['u'])

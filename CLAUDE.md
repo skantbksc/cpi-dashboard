@@ -21,14 +21,14 @@ A one-page dashboard of India's consumer price inflation. Anyone with the link c
 | `index.html` | The whole dashboard: styles, page, script and a built-in copy of the first data. This is the source. Edit it directly; there is no build step. |
 | `xlsx.js` | SheetJS 0.18.5 (the `xlsx.full.min.js` build), unmodified. It loads only when someone uploads or downloads an Excel file. Keep the name and location. |
 | `pptxgen.js` | PptxGenJS 4.0.1 (the `pptxgen.bundle.js` build), unmodified. It loads only when someone downloads a CPI review. Keep the name and location. |
-| `.github/news.py`, `.github/workflows/news.yml` | Collect the headlines for the news strip every hour. See "The news strip". |
+| `.github/news.py`, `.github/workflows/news.yml` | Collect the headlines for the news strip. See "The news strip". |
 | `CLAUDE.md` | This file. |
 
 The built-in data is one very long line, `<script type="application/json" id="seed">`. Avoid printing that line in full.
 
 ## What the page shows
 
-Under the title and "Saved versions", above the tabs, a rolling **News** strip shows price and inflation headlines from Indian dailies with their publication dates. Each opens in a new tab. It is on every tab. It pauses on hover or with its button, and stands still for people whose device is set to reduce motion.
+Under the title and "Saved versions", above the tabs, a rolling **News** strip shows headlines from Indian dailies about inflation and the prices that drive it, with their publication dates. Each opens in a new tab. It is on every tab. It pauses on hover or with its button, and stands still for people whose device is set to reduce motion.
 
 Tabs, in order:
 
@@ -76,14 +76,15 @@ Checked on 24 December 2026 against the workbooks: weekly averages, both Price M
 
 ## The news strip
 
-The owner asked for clickable price and inflation news from major dailies (24 December 2026), then for its own strip named News below "Saved versions", with publication dates (25 December 2026). An earlier ticker of inflation figures was removed the same day, at the owner's request.
+The owner asked for clickable price and inflation news from major dailies (24 December 2026), then for its own strip named News below "Saved versions", with publication dates, and for news on world crude and edible oil prices and other things that matter for India's inflation (25 December 2026). An earlier ticker of inflation figures was removed the same day, at the owner's request.
 
-- The papers' feeds cannot be read from a visitor's browser, and the page has no server. So a GitHub Actions workflow reads them every hour and saves `news.json` to the branch `news`, which always holds one commit. The page reads that file from `raw.githubusercontent.com`. Do not save it to `main`: a push made by a workflow does not rebuild GitHub Pages, and it would fill the history.
+- The papers' feeds cannot be read from a visitor's browser, and the page has no server. So a GitHub Actions workflow reads them and saves `news.json` to the branch `news`, which always holds one commit. The page reads that file from `raw.githubusercontent.com`. Do not save it to `main`: a push made by a workflow does not rebuild GitHub Pages, and it would fill the history.
+- The workflow is scheduled twice an hour, but GitHub skips many runs: an hourly schedule ran only twice in the first 13 hours.
 - Scheduled workflows run only from `main`, so changes to the collector take effect after a merge. To run it at once, use **Actions > News headlines > Run workflow**. GitHub can pause schedules in a public repository after 60 days without activity; the same page turns them on again.
-- Papers: Economic Times, Business Standard, Mint, BusinessLine and Financial Express, from their own RSS feeds. To add one, change `PAPERS` in `news.py` and `NEWS_SITES` in `index.html`. Google News is not used, because its terms bar public display.
-- Only the headline, link, paper and time are kept. Do not add article text or pictures.
-- `news.py` picks stories by words in the headline (`TOPIC`, `GOODS`, `PRICE`, `SKIP`, `ABROAD`). It can miss a story or let an odd one in. No AI is used, and nobody reviews the choice.
-- The page shows up to eight headlines (`NEWS_MAX`), at most three from one paper and none older than five days. It accepts only `https` links on the listed papers' domains.
+- Papers: Economic Times, Business Standard, Mint, BusinessLine and Financial Express, from their own RSS feeds on the economy, commodities, farming, markets and industry. To add one, change `PAPERS` in `news.py` and `NEWS_SITES` in `index.html`. Google News is not used, because its terms bar public display.
+- Only the headline, link, paper, time and subject are kept. Do not add article text or pictures.
+- `subject` in `news.py` sorts headlines by their words into `inflation`, `crude`, `edible`, `metal` (gold and silver) and `other` (farm goods, fuel, fertiliser, metals, monsoon, a sharply weaker rupee), or drops them. Other countries' inflation, share tips and trading advice are dropped. It can miss a story or let an odd one in. No AI is used, and nobody reviews the choice. The log lists the headlines it passed over, for improving the word lists.
+- The page shows the newest of each subject, up to the numbers in `NEWS_MIX` (12 in all). When at least six of them are from the last three days, older ones are left out, as the owner asked (25 December 2026). Otherwise it goes back up to five days, so that the strip is not nearly empty in a quiet week. It accepts only `https` links on the listed papers' domains.
 - The page never waits for headlines. It first draws the last ones this browser saw (localStorage `cpi-news`). With none to show, the strip is hidden.
 
 ## The CPI review PowerPoint
@@ -288,7 +289,7 @@ service cloud.firestore {
 2. **Beverages differ from the official release.** For Nov 2026 the dashboard gives 1.28% y-o-y for the Beverages group and MoSPI gives 1.18%. The Nov 2026 index is the same in both (104.79), so the workbook's Nov 2025 beverage values are the likely cause. The owner has been told and has not decided what to do.
 3. **Safari has not been tested.** Tests used Chrome.
 4. **No retail prices have been saved on the live database yet** (24 December 2026). Its rules now let the page read the `doca` documents. Saving, a conflict, a refused account and restoring were tested only on Firebase's local emulator.
-5. **Not every paper supplies headlines yet.** In the first run (25 December 2026) all five answered. Mint and Business Standard gave headlines, Economic Times and BusinessLine had none that matched, and Financial Express sent faulty XML, which `mend` now tries to repair. The log under **Actions > News headlines** has a line for each feed, starting `ok` or `FAILED`.
+5. **Financial Express refuses the news workflow.** Up to 25 December 2026 it answered every run with an error or a faulty page. Do not work around this. The owner has been told it could be replaced with another paper. The commodity, farming, markets and industry feeds of Economic Times, Mint and BusinessLine have not been tested. The log under **Actions > News headlines** has a line for each feed, starting `ok` or `FAILED`.
 
 A save and a restore have both worked on the live database (23 December 2026). It then held two versions, with the one up to Nov 2026 in use.
 
