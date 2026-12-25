@@ -114,7 +114,7 @@ button.db:hover{background:var(--hov);color:var(--ink);border-color:var(--line)}
 <button id="toppick">Choose Excel file…</button><button id="dup" hidden>Upload prices file…</button><button id="look"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span></span></button></div></header>
 <main><div class="hero"><div><h1 id="h1">Consumer price inflation</h1><p id="lead">Year-on-year change in price indices. All India, rural plus urban.</p><div class="row"><div class="stamp">Base 2024 = 100</div><button class="stamp" id="src" aria-haspopup="dialog" hidden><span class="dot"></span><span id="srct"></span><u>Saved versions</u></button></div></div>
 <div id="pickm" hidden><div><label for="month">Present month</label><select id="month"></select></div><button id="getdata">Download data</button><button id="getrev" aria-haspopup="dialog">Download CPI review</button><p id="getmsg" role="status" hidden></p></div></div>
-<div id="news" role="region" aria-label="Price and inflation news" hidden><b id="nwm">News</b><div class="tw"><div class="tt" id="nwt"></div></div><button id="nwp" aria-label="Pause the news" title="Pause"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pa" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="pl2" d="M7 4l13 8-13 8z"/></svg></button></div>
+<div id="news" role="region" aria-label="News on inflation and prices" hidden><b id="nwm">News</b><div class="tw"><div class="tt" id="nwt"></div></div><button id="nwp" aria-label="Pause the news" title="Pause"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pa" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="pl2" d="M7 4l13 8-13 8z"/></svg></button></div>
 <div class="tabs" role="tablist" aria-label="Sections"><button role="tab" id="t-dash" aria-controls="p-dash" aria-selected="true">Inflation, y-o-y</button><button role="tab" id="t-mom" aria-controls="p-dash" aria-selected="false">Momentum, m-o-m</button><button role="tab" id="t-con" aria-controls="p-con" aria-selected="false">Contributions, %</button><button role="tab" id="t-def" aria-controls="p-def" aria-selected="false">Definitions</button><button role="tab" id="t-doca" aria-controls="p-doca" aria-selected="false">Retail prices (DOCA)</button></div>
 <p id="state" role="status">Loading the saved data…</p>
 <div class="panel" id="p-dash" role="tabpanel" aria-labelledby="t-dash"><div id="dash" hidden>
@@ -368,19 +368,22 @@ $('fq').onkeydown=e=>{const shut=$('fl').hidden,n=hits.length;
  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(shut)openList('');else if(n)mark(e.key==='ArrowDown'?(on+1)%n:(on<=0?n:on)-1)}
  else if(e.key==='Enter'&&!shut){e.preventDefault();if(hits[on])choose(hits[on])}
  else if(e.key==='Escape'&&!shut){e.preventDefault();closeList()}};
-// ---- news strip: .github/news.py collects headlines every hour into the repository's "news" branch ----
-const NEWS_URL='https://raw.githubusercontent.com/skantbksc/cpi-dashboard/news/news.json',NEWS_MAX=8,NEWS_DAYS=5,
+// ---- news strip: .github/news.py collects headlines a few times a day into the repository's "news" branch ----
+const NEWS_URL='https://raw.githubusercontent.com/skantbksc/cpi-dashboard/news/news.json',NEWS_DAYS=5,NEWS_FRESH=3,NEWS_ENOUGH=6,
+ // How many headlines of each subject to show, so that daily oil and gold reports do not push out the rest.
+ NEWS_MIX={inflation:4,crude:2,edible:2,metal:1,other:3},
  NEWS_SITES={'Economic Times':'economictimes.indiatimes.com','Business Standard':'business-standard.com','Mint':'livemint.com','BusinessLine':'thehindubusinessline.com','Financial Express':'financialexpress.com'};
 let news=[],newsAt=0;
 // The date of publication in India, whatever the reader's own time zone.
 const newsDay=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'});
-// Newest first, at most three from one paper. Only links to the listed papers are used.
+// Newest first, up to the number in NEWS_MIX for each subject. Only links to the listed papers are used.
 function pickNews(items){const n={},out=[];
  for(const x of Array.isArray(items)?items:[]){let u;try{u=new URL(x.u)}catch(e){continue}
-  const site=Object.hasOwn(NEWS_SITES,x.s)&&NEWS_SITES[x.s],age=Date.now()-Date.parse(x.d);
-  if(!site||u.protocol!=='https:'||!(u.hostname===site||u.hostname.endsWith('.'+site))||typeof x.t!=='string'||!x.t||!(age<NEWS_DAYS*864e5)||(n[x.s]||0)>=3)continue;
-  n[x.s]=(n[x.s]||0)+1;out.push({t:x.t.slice(0,220),u:u.href,s:x.s,d:x.d});if(out.length>=NEWS_MAX)break}
- return out}
+  const site=Object.hasOwn(NEWS_SITES,x.s)&&NEWS_SITES[x.s],age=Date.now()-Date.parse(x.d),k=Object.hasOwn(NEWS_MIX,x.k)?x.k:'inflation';
+  if(!site||u.protocol!=='https:'||!(u.hostname===site||u.hostname.endsWith('.'+site))||typeof x.t!=='string'||!x.t||!(age<NEWS_DAYS*864e5)||(n[k]||0)>=NEWS_MIX[k])continue;
+  n[k]=(n[k]||0)+1;out.push({t:x.t.slice(0,220),u:u.href,s:x.s,d:x.d,k})}
+ // With enough news from the last three days, older news is left out. In a quiet week it stays, so the strip is not empty.
+ const fresh=out.filter(x=>Date.now()-Date.parse(x.d)<NEWS_FRESH*864e5);return fresh.length>=NEWS_ENOUGH?fresh:out}
 $('nwp').onclick=()=>{const off=$('news').classList.toggle('off'),t=off?'Play':'Pause';$('nwp').title=t;$('nwp').setAttribute('aria-label',t+' the news')};
 function drawNews(){
  $('news').hidden=!news.length;if(!news.length)return;
