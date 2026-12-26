@@ -51,8 +51,7 @@ section{margin-top:36px}.sh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items
 .pl b{position:absolute;top:4px;font:700 13px/20px var(--mono);white-space:nowrap;margin-left:13px}.pl b.l{transform:translateX(-100%);margin-left:-13px}.pl b.was{font-weight:400;font-size:12px;color:var(--ink-dim)}
 .lr.ax{padding:4px 0 2px}.lr.ax .pl{height:18px}.ax em{position:absolute;transform:translateX(-50%);font:normal 12px/18px var(--mono);color:var(--ink-dim)}
 #groups,.cols{columns:3;column-gap:36px;width:100%}.gb{break-inside:avoid;padding-bottom:18px}.gb h3{font-size:13px;line-height:1.35;font-weight:700;color:var(--tint);margin:0 0 2px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-.gd{display:flex;align-items:flex-end;gap:8px;border-bottom:1px solid var(--line);margin-bottom:2px}.gb .gd h3{flex:1;border:0;margin:0}.gd>button{flex:none;min-height:0;width:32px;height:32px;padding:0;margin:0 -8px 0 0;justify-content:center;border-color:transparent;background:transparent;color:var(--ink-dim);position:relative}.gd>button::after{content:"";position:absolute;inset:-4px}.gd>button svg{width:18px;height:18px}.gd>button:hover,.gd>button[aria-expanded=true]{color:var(--accent);background:var(--hov)}
-#lv{position:fixed;z-index:45;width:min(270px,calc(100vw - 24px));padding:12px;background:var(--tip);border:1px solid var(--tipl);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.35);font-size:13px;line-height:1.4}#lv>b{display:block;padding:0 8px;overflow-wrap:anywhere}#lv p{padding:0 8px;color:var(--lab);overflow-wrap:anywhere}#lv p:last-child{margin-top:6px}#lv p:empty{display:none}#lv p.err{color:var(--down)}#lv button{width:100%;justify-content:space-between;gap:12px;min-height:40px;margin-top:4px;padding:8px;border-color:transparent;background:transparent}#lv button:hover{background:var(--accent-soft)}#lv small{font-size:12px;font-weight:400;color:var(--lab)}
+#gdl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-left:auto}#gdl label{display:flex;gap:8px;align-items:center}#gdl select{margin:0;height:40px}#gsave{width:40px;padding:0;justify-content:center;border-color:transparent;background:transparent;color:var(--ink-dim)}#gsave:hover{color:var(--accent);background:var(--hov)}#gsmsg{flex-basis:100%;max-width:none;text-align:right;font-size:13px;overflow-wrap:anywhere}#gsmsg:empty{display:none}#gsmsg.err{color:var(--down)}@media(max-width:760px){#gdl{margin-left:0;flex-basis:100%;gap:8px}#gdl label{gap:5px}#gdl select{padding-inline:8px}#gsmsg{text-align:left}}
 .gr{display:grid;grid-template-columns:minmax(0,1fr) 78px 54px 10px;gap:8px;align-items:center;min-height:38px;padding:3px 0;font-size:13px;line-height:1.3}.gr svg{width:78px;height:26px;overflow:visible;display:block;touch-action:pan-y}.gr b{font:700 13px var(--mono);text-align:right}.gr em{font:normal 10px/1 var(--sans);color:var(--ink-dim)}.gr em.up{color:var(--down)}.gr em.down{color:var(--up)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.two .card{margin:0}.card>h3{font-size:15px;line-height:1.4;margin:0}
 .st{position:relative;height:250px;width:calc(100% - 40px);margin:18px 0 26px 40px}.st .y{position:absolute;left:0;right:0;height:1px;background:var(--line)}.st .y.o{background:var(--mut)}.st .y em{position:absolute;right:100%;top:-9px;padding-right:8px;font:normal 12px/18px var(--mono);color:var(--ink-dim);white-space:nowrap}
@@ -124,7 +123,7 @@ button.db:hover{background:var(--hov);color:var(--ink);border-color:var(--line)}
 <section><div class="sh"><h2>Major components</h2><span data-i="comps"></span></div><div id="tiles"></div></section>
 <section id="diffu" hidden><div class="sh"><h2>Diffusion of price increases</h2><span data-i="diffu"></span><div class="key" id="dkey"></div></div><div class="two"><div class="card"><h3>Headline: share of the CPI basket, %</h3><div class="st lb" id="sd1"></div></div><div class="card"><h3>Core: share of the basket excluding food and fuel, %</h3><div class="st lb" id="sd2"></div></div></div></section>
 <section><div class="sh"><h2 id="hdiv">Inflation by division</h2><span data-i="divs" data-l="divisions"></span><div class="key"><span><i></i><b id="k1"></b></span><span class="was"><i></i><b id="k2"></b></span></div></div><div class="card" id="divs"></div></section>
-<section><div class="sh"><h2>Group trends</h2><span data-i="groups"></span></div><div class="card"><div id="groups"></div></div></section>
+<section><div class="sh"><h2>Group trends</h2><span data-i="groups"></span><div id="gdl" role="group" aria-label="Download group trends data"><label>Level<select id="glevel"><option value="1">Division</option><option value="2" selected>Group</option><option value="3">Class</option></select></label><label>Period<select id="gspan"><option value="12">1Y</option><option value="36">3Y</option><option value="60">5Y</option><option value="0" selected>Max</option></select></label><button id="gsave" type="button" title="Download data (Excel)" aria-label="Download group trends data, Excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button></div><p id="gsmsg" role="status"></p></div><div class="card"><div id="groups"></div></div></section>
 </div></div>
 <div class="panel" id="p-con" role="tabpanel" aria-labelledby="t-con" hidden><div id="con" hidden>
 <section><div class="sh"><h2>What adds up to headline inflation</h2><span data-i="parts"></span></div><div id="ctiles" class="g4"></div></section>
@@ -527,8 +526,8 @@ function tiles(){
  const ax=el('div','lr ax'),axp=el('div','pl');axp.append(...ticks.map(q=>at('em','',q,(q<0?'−':'')+(st<1?Math.abs(q).toFixed(1):Math.abs(q))+'%')));ax.append(el('span'),axp);
  $('divs').replaceChildren(...divs.slice().sort((x,y)=>y.a-x.a).map(dumb),ax);
  // groups: one small line each, on its own scale
- about.groups=(last.length>1?name(last[0])+' to '+name(ym)+'. ':'')+'Each line has its own scale'+(mom?', and a dotted line marks zero':'')+'. The number is '+name(ym)+(last.length>1?', and the arrow is the change from '+name(pv):'')+'. The icon beside a division downloads its data as an Excel file, by division, group, class or item.';
- noLevels();$('groups').replaceChildren(...divs.map(d=>{const g=el('div','gb');g.append(divHead(d),...groups.filter(x=>x.k.startsWith(d.k+'.')).map(x=>{const r=el('div','gr'),q=x.b==null?0:r2(x.a-x.b),e=el('em',q>0?'up':q<0?'down':'',q>0?'▲':q<0?'▼':'');e.setAttribute('aria-label',q>0?'up':q<0?'down':'');r.append(el('span','',x.n),mini(last,x.v,x.n),el('b','',pct(x.a)),e);return r}));return g}));
+ about.groups=(last.length>1?name(last[0])+' to '+name(ym)+'. ':'')+'Each line has its own scale'+(mom?', and a dotted line marks zero':'')+'. The number is '+name(ym)+(last.length>1?', and the arrow is the change from '+name(pv):'')+'. Choose a level and a period to download the data of all divisions as an Excel file. 1Y, 3Y and 5Y end in '+name(ym)+', and Max has every month. Months without real figures are left out.';
+ $('gsmsg').textContent='';$('groups').replaceChildren(...divs.map(d=>{const g=el('div','gb');g.append(el('h3','',d.n),...groups.filter(x=>x.k.startsWith(d.k+'.')).map(x=>{const r=el('div','gr'),q=x.b==null?0:r2(x.a-x.b),e=el('em',q>0?'up':q<0?'down':'',q>0?'▲':q<0?'▼':'');e.setAttribute('aria-label',q>0?'up':q<0?'down':'');r.append(el('span','',x.n),mini(last,x.v,x.n),el('b','',pct(x.a)),e);return r}));return g}));
  if(mode==='con'){$('h1').textContent='Contributions to inflation';$('lead').textContent='How much each part of the basket adds to headline y-o-y inflation. All India, rural plus urban.';contributions(ym,pv,last)}
  if(docaOn)doca.head();
  drawItem=()=>{
@@ -645,41 +644,26 @@ $('getdata').onclick=async()=>{
   await saver.save({filename:t.file,data:new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})])});tell('Saved '+t.file+'.');
  }catch(e){const c=e&&e.code;tell(c==='declined'?'':c==='rate_limited'?'Finish the download that is already open, then try again.':'The file could not be saved. Try again, or open the page in a browser on a computer.',c!=='declined'&&c!=='rate_limited')}
  $('getdata').disabled=false};
-// ---- group trends: each division has an icon that offers its data at one of four levels ----
-const LEVELS=['Division','Group','Class','Item'];
-let lvBtn=null;
-function noLevels(){if(!lvBtn)return;lvBtn.setAttribute('aria-expanded','false');lvBtn=null;$('lv')?.remove()}
-const levelKeys=(k,n)=>n===3?cur.items.map(i=>i.c).filter(under(k)):keys(n+1).filter(x=>x===k||x.startsWith(k+'.'));
-function divHead(d){
- const h=el('div','gd'),b=el('button');b.type='button';b.title='Download data (Excel)';b.setAttribute('aria-label','Download data for '+d.n);b.setAttribute('aria-expanded','false');b.append($('fdata').firstElementChild.cloneNode(true));
- b.onclick=()=>{const was=lvBtn===b;noLevels();if(!was)openLevels(b,h,d)};h.append(el('h3','',d.n),b);return h}
-function openLevels(b,h,d){
- const p=el('div'),m=el('p');p.id='lv';p.setAttribute('role','group');p.setAttribute('aria-label','Download data for '+d.n);m.setAttribute('role','status');
- p.append(el('b','',d.n),el('p','','Download '+(mode==='mom'?'m-o-m momentum':'y-o-y inflation')+' by:'),...LEVELS.map((t,n)=>{const x=el('button','',t),c=levelKeys(d.k,n).length;x.type='button';x.append(el('small','',c+(c===1?' row':' rows')));x.onclick=()=>saveLevel(d,n,x,m);return x}),m);
- h.append(p);lvBtn=b;b.setAttribute('aria-expanded','true');
- const r=b.getBoundingClientRect(),H=p.offsetHeight+40;p.style.left=Math.max(12,Math.min(innerWidth-p.offsetWidth-12,r.right-p.offsetWidth))+'px';
- // above the icon when there is no room below; the 40px leave space for the message after a download
- if(r.bottom+6+H<innerHeight||r.top<H)p.style.top=Math.max(8,Math.min(r.bottom+6,innerHeight-H))+'px';else p.style.bottom=innerHeight-r.top+6+'px'}
-document.addEventListener('pointerdown',e=>{if(lvBtn&&!lvBtn.parentNode.contains(e.target))noLevels()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lvBtn){const b=lvBtn;noLevels();b.focus()}});
-addEventListener('scroll',noLevels,{passive:true});addEventListener('resize',noLevels);
-// One division at one level: a sheet of changes, a sheet of the indices behind them, and a note of what they are.
-function levelBook(d,n){
- const mom=mode==='mom',K=mom?1:12,ms=usable(cur,K),up=n>1?LEVELS.slice(1,n):[],at=(k,q)=>k.split('.').slice(0,q).join('.'),label=k=>cur.names[k]||k,item=new Map(cur.items.map(i=>[i.c,i.n]));
- const list=levelKeys(d.k,n).map(k=>({f:n===3?c=>c===k:under(k),lead:[k,n===3?item.get(k):label(k),...up.map((_,q)=>label(at(k,q+2)))]}));
- const sheetOf=(title,fn)=>({title,head:['Code',LEVELS[n],...up,'Weight (% of CPI)'],rows:list.map(x=>[...x.lead,weight(cur,x.f),...ms.map(m=>fn(m,x.f))])});
- return{ms,lead:2+up.length,file:'CPI-'+d.n.replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)+'-by-'+LEVELS[n].toLowerCase()+'-'+(mom?'momentum-mom':'inflation-yoy')+'-to-'+ms[ms.length-1]+'.xlsx',
+// ---- group trends download: all divisions at one level. 1Y, 3Y and 5Y end in the month picked at the top; Max has every month ----
+const LEVELS=['Division','Group','Class'];
+function levelBook(n,span){
+ const mom=mode==='mom',K=mom?1:12,all=usable(cur,K),ym=$('month').value,from=span?back(ym,span-1):'',ms=span?all.filter(m=>m>=from&&m<=ym):all,up=LEVELS.slice(0,n-1),label=k=>cur.names[k]||k;
+ const list=keys(n).map(k=>({f:under(k),lead:[k,label(k),...up.map((_,q)=>label(k.split('.').slice(0,q+1).join('.')))]}));
+ const sheetOf=(title,fn)=>({title,rows:[['Code',LEVELS[n-1],...up,'Weight (% of CPI)'],...list.map(x=>[...x.lead,weight(cur,x.f),...ms.map(m=>fn(m,x.f))])]});
+ return{ms,lead:n+1,file:'CPI-'+(mom?'momentum-mom':'inflation-yoy')+'-by-'+LEVELS[n-1].toLowerCase()+'-'+ms[0]+'-to-'+ms[ms.length-1]+'.xlsx',
   tables:[sheetOf(mom?'Momentum m-o-m %':'Inflation y-o-y %',(m,f)=>infl(cur,m,f,K)),sheetOf('Index 2024=100',(m,f)=>index(cur,m,f))],
-  about:[['Division',d.n],['Level',LEVELS[n]],['Measure',mom?'Momentum: month-on-month change in the index, %, not seasonally adjusted':'Inflation: year-on-year change in the index, %'],['Index',n===3?'Item index, 2024 = 100':'Average of item indices, weighted by their share of the CPI, 2024 = 100'],['Coverage','All India, rural plus urban'],['Source','India CPI inflation dashboard']]}}
-async function saveLevel(d,n,btn,m){
- const t=levelBook(d,n);btn.disabled=true;m.className='';m.textContent='';
+  about:[['Level',LEVELS[n-1]],['Months',name(ms[0])+' to '+name(ms[ms.length-1])],['Measure',mom?'Momentum: month-on-month change in the index, %, not seasonally adjusted':'Inflation: year-on-year change in the index, %'],['Index','Average of item indices, weighted by their share of the CPI, 2024 = 100'],['Coverage','All India, rural plus urban'],['Source','India CPI inflation dashboard']]}}
+$('glevel').onchange=$('gspan').onchange=()=>{$('gsmsg').textContent=''};
+$('gsave').onclick=async()=>{
+ if(!cur)return;const span=+$('gspan').value,t=levelBook(+$('glevel').value,span),b=$('gsave'),m=$('gsmsg'),k=t.ms.length;b.disabled=true;m.className='';m.textContent='';
  try{
   await sheetjs();const wb=XLSX.utils.book_new(),num=(v,z)=>v==null?'':{t:'n',v,z},add=(rows,w,title)=>{const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=w.map(wch=>({wch}));XLSX.utils.book_append_sheet(wb,ws,title)};
-  for(const q of t.tables)add([[...q.head,...t.ms.map(x=>num(Date.UTC(+x.slice(0,4),+x.slice(5)-1,1)/864e5+25569,'mmm-yy'))],...q.rows.map(r=>r.map((v,i)=>i<t.lead?v:num(v,i===t.lead?'0.0000':'0.00')))],[14,52,...Array(t.lead-2).fill(34),17,...t.ms.map(()=>8)],q.title);
+  for(const q of t.tables)add(q.rows.map((r,y)=>y?r.map((v,i)=>i<t.lead?v:num(v,i===t.lead?'0.0000':'0.00')):[...r,...t.ms.map(x=>num(Date.UTC(+x.slice(0,4),+x.slice(5)-1,1)/864e5+25569,'mmm-yy'))]),[9,58,...Array(t.lead-2).fill(40),17,...t.ms.map(()=>8)],q.title);
   add(t.about,[12,80],'About');
-  await saver.save({filename:t.file,data:new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})])});m.textContent='Saved '+t.file+'.'}
+  await saver.save({filename:t.file,data:new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})])});
+  m.textContent='Saved '+t.file+'.'+(k<span?' It has '+k+(k===1?' month':' months')+', because there are no earlier real figures.':'')}
  catch(e){m.className='err';m.textContent='The file could not be saved. Try again, or open the page in a browser on a computer.'}
- btn.disabled=false}
+ b.disabled=false};
 // ---- CPI review: an editable PowerPoint with tables, charts and commentary, made in the browser for the month in view ----
 const FULL=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const long=ym=>FULL[+ym.slice(5)-1]+' '+ym.slice(0,4),mon=ym=>FULL[+ym.slice(5)-1],tiny=ym=>name(ym).slice(0,3)+'-'+ym.slice(2,4);
