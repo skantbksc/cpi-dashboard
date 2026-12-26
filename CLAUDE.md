@@ -36,7 +36,7 @@ Tabs, in order:
    - Major components: tiles for food and beverages, fuel, core, and core ex precious metals, each with present and previous inflation.
    - Diffusion: two charts, headline and core, for up to 12 months. They show the weight of items whose y-o-y inflation is below 2%, 2–4%, 4–6% and above 6%, with the share above 4% over each bar. They were on the contributions tab until the owner moved them here (26 December 2026), because they show how widespread inflation is, not what adds up to it. Their download sheets moved with them.
    - Divisions: a dumbbell chart for the latest two months, sorted from highest to lowest in the latest month. Latest is orange, older is grey.
-   - Groups: small sparklines, each on its own scale, because there are too many for full charts.
+   - Groups: small sparklines, each on its own scale, because there are too many for full charts. A period selector beside the section's title (1Y, 3Y, 5Y or Max, at first 1Y) sets the months for both the sparklines and the download (`groupMonths`). It always ends in the month picked at the top. The download icon at the right opens the choice of level: division, group or class (`levelBook`). The file covers all divisions, with the figures of the open tab, the indices behind them, and a note. The owner asked for this in place of an icon on each division, and left out item level (26 December 2026).
 2. **Momentum, m-o-m:** the same layout, using month-on-month change, without the diffusion charts, which are about y-o-y inflation.
 3. **Contributions, %:** one view in percentage points that add up to headline y-o-y inflation, and one in shares that add up to 100%.
 4. **Definitions**
@@ -146,7 +146,7 @@ These were checked with separate calculations in Python, and against the officia
 One row per item and one column per month. The header row must be within the first 10 rows of a sheet.
 
 - Required columns: `itemcode`, `itemname`, `shareinallindia`, and month columns whose headings are dates, such as 01-12-2026.
-- Used if present: `divisionname`, `groupname`.
+- Used if present: `divisionname`, `groupname`, `classname`. Names not in the file come from `NAMES`. Class names are shown without the workbook's (D), (SD), (ND) and (S) marks.
 - The first data has 358 items, from Jan 2024 to Nov 2026.
 
 The page refuses a file with missing or repeated item codes, missing weights, missing index values, weights that do not add up to about 100, or food, fuel, gold or silver items that cannot be found under their usual codes.
