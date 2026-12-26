@@ -119,20 +119,21 @@ button.db:hover{background:var(--hov);color:var(--ink);border-color:var(--line)}
 <p id="state" role="status">Loading the saved data…</p>
 <div class="panel" id="p-dash" role="tabpanel" aria-labelledby="t-dash"><div id="dash" hidden>
 <div id="head"></div>
-<section><div class="sh"><h2>Major components</h2><p>Present month, with the previous month below.</p></div><div id="tiles"></div></section>
-<section id="diffu" hidden><div class="sh"><h2>Diffusion of price increases</h2><p id="dsub"></p><div class="key" id="dkey"></div></div><div class="two"><div class="card"><h3>Headline: share of the CPI basket, %</h3><div class="st lb" id="sd1"></div></div><div class="card"><h3>Core: share of the basket excluding food and fuel, %</h3><div class="st lb" id="sd2"></div></div></div></section>
-<section><div class="sh"><h2 id="hdiv">Inflation by division</h2><p>Highest to lowest in the present month.</p><div class="key"><span><i></i><b id="k1"></b></span><span class="was"><i></i><b id="k2"></b></span></div></div><div class="card" id="divs"></div></section>
-<section><div class="sh"><h2>Group trends</h2><p id="gsub"></p></div><div class="card"><div id="groups"></div></div></section>
+<section><div class="sh"><h2>Major components</h2><span data-i="comps"></span></div><div id="tiles"></div></section>
+<section id="diffu" hidden><div class="sh"><h2>Diffusion of price increases</h2><span data-i="diffu"></span><div class="key" id="dkey"></div></div><div class="two"><div class="card"><h3>Headline: share of the CPI basket, %</h3><div class="st lb" id="sd1"></div></div><div class="card"><h3>Core: share of the basket excluding food and fuel, %</h3><div class="st lb" id="sd2"></div></div></div></section>
+<section><div class="sh"><h2 id="hdiv">Inflation by division</h2><span data-i="divs" data-l="divisions"></span><div class="key"><span><i></i><b id="k1"></b></span><span class="was"><i></i><b id="k2"></b></span></div></div><div class="card" id="divs"></div></section>
+<section><div class="sh"><h2>Group trends</h2><span data-i="groups"></span></div><div class="card"><div id="groups"></div></div></section>
 </div></div>
 <div class="panel" id="p-con" role="tabpanel" aria-labelledby="t-con" hidden><div id="con" hidden>
-<section><div class="sh"><h2>What adds up to headline inflation</h2><p id="csub"></p></div><div id="ctiles" class="g4"></div></section>
-<section><div class="sh"><h2>Contributions over time</h2><div class="key" id="ckey"></div></div><div class="two"><div class="card"><h3>Percentage points, adding up to headline y-o-y inflation</h3><div class="st" id="st1"></div></div><div class="card"><h3>Share of headline inflation, adding up to 100%</h3><div class="st" id="st2"></div></div></div></section>
-<section><div class="sh"><h2>Contributions by division</h2><p>Largest to smallest in the present month.</p></div><div class="card" id="cdiv"></div></section>
-<section><div class="sh"><h2>Contributions by group</h2><p>Percentage points, then share of headline inflation.</p></div><div class="card"><div id="cgrp" class="cols"></div></div></section>
+<section><div class="sh"><h2>What adds up to headline inflation</h2><span data-i="parts"></span></div><div id="ctiles" class="g4"></div></section>
+<section><div class="sh"><h2>Contributions over time</h2><span data-i="trend"></span><div class="key" id="ckey"></div></div><div class="two"><div class="card"><h3>Percentage points, adding up to headline y-o-y inflation</h3><div class="st" id="st1"></div></div><div class="card"><h3>Share of headline inflation, adding up to 100%</h3><div class="st" id="st2"></div></div></div></section>
+<section><div class="sh"><h2>Contributions by division</h2><span data-i="cdiv"></span></div><div class="card" id="cdiv"></div></section>
+<section><div class="sh"><h2>Contributions by group</h2><span data-i="cgrp"></span></div><div class="card"><div id="cgrp" class="cols"></div></div></section>
 <p class="soft note">Figures are rounded, so the last digit of a sum can differ slightly.</p>
 </div></div>
-<section id="find" hidden><div class="sh"><h2 id="fh">Find an item</h2><p id="fsub"></p></div><div class="card"><div class="cb"><label for="fq">Item name</label><div class="cbx"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><input id="fq" type="text" role="combobox" aria-expanded="false" aria-controls="fl" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type a name, such as rice or petrol"><button id="fb" type="button" tabindex="-1" aria-label="Show all items"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div><ul id="fl" role="listbox" aria-label="Items" hidden></ul></div><p id="fn" class="soft" role="status"></p><div id="fr" hidden></div></div></section>
+<section id="find" hidden><div class="sh"><h2 id="fh">Find an item</h2><span data-i="find"></span></div><div class="card"><div class="cb"><label for="fq">Item name</label><div class="cbx"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><input id="fq" type="text" role="combobox" aria-expanded="false" aria-controls="fl" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type a name, such as rice or petrol"><button id="fb" type="button" tabindex="-1" aria-label="Show all items"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div><ul id="fl" role="listbox" aria-label="Items" hidden></ul></div><p id="fn" class="soft" role="status"></p><div id="fr" hidden></div></div></section>
 <div id="tip" hidden></div>
+<div id="dinfo" role="tooltip" hidden></div>
 <input type="file" id="file" accept=".xlsx,.xls" hidden>
 <dialog id="dlg" aria-labelledby="dlgh"><div class="dh"><h2 id="dlgh">Update data</h2><button id="dlgx">Close</button></div>
 <form class="card" id="pwc"><div class="pwr"><div><label for="em">Email</label><input type="email" id="em" autocomplete="username"></div><div><label for="pw">Password</label><input type="password" id="pw" autocomplete="current-password"></div></div><p class="soft">Sign-in is needed only to save an update or restore a version.</p></form>
@@ -190,7 +191,6 @@ button.db:hover{background:var(--hov);color:var(--ink);border-color:var(--line)}
 <div class="row" id="dchips"></div><svg id="dline" role="img" aria-label="Price trend of the chosen items"></svg><p class="soft" id="dlnote"></p></div></section>
 <section><div class="sh"><h2 id="dyh">The same period in earlier years</h2><span data-i="dyears"></span><p id="dysub"></p></div><div class="card"><div class="dset"><label for="dyitem">Item or group</label><select id="dyitem"></select></div><div id="dyears" class="dfull"></div></div><div class="card"><div class="dh3"><h3>All items and groups</h3><span data-i="dytab"></span></div><div class="ipick" id="ypick"></div><div class="dscroll" id="dytab" tabindex="0" role="region" aria-label="The same period in earlier years, all items"></div></div></section>
 </div>
-<div id="dinfo" role="tooltip" hidden></div>
 <p class="soft note">Source: Department of Consumer Affairs (DOCA) retail prices, averaged across centres. Prices are per kg unless shown. Weeks average Monday to Friday. The unfinished month is compared with the same days of other months. Group and overall figures use CPI weights and leave out garlic, ginger and broken rice, except in the rows that say they include them.</p>
 </div></div>
 <div class="panel" id="p-def" role="tabpanel" aria-labelledby="t-def" hidden><div class="card"><h2>What each figure covers</h2><dl id="defs"></dl><p class="soft">Divisions and groups follow the workbook’s own classification. Each index is the average of item indices, weighted by the workbook’s “shareinallindia” column. Inflation (y-o-y) is the change in that index from the same month a year earlier. Momentum (m-o-m) is the change from the month before, and is not seasonally adjusted. A contribution (in percentage points) is a part’s weighted index change over the year divided by the all-items index a year earlier, so the parts add up to headline inflation. Its share is that contribution divided by headline inflation.</p><p class="soft">Diffusion shows how widespread price increases are. Items are grouped into brackets by their y-o-y inflation and added up by weight. Exactly 2% and 4% count in the higher bracket, and exactly 6% counts in 4–6%. Core shares are of the basket excluding food and fuel.</p><p class="soft" id="flatn" hidden></p></div></div>
@@ -295,14 +295,31 @@ function stack(box,ms,cols,tops,fmt,unit,parts=PARTS,head='headline'){
   if(tops){const t=el('span','t',fmt(tops[i]));t.style.bottom=Y(up[i])+'%';c.append(t)}
   const lab=el('em',(ms.length-1-i)%3?'alt':'',MON[+m.slice(5)-1]);if(i===0||m.endsWith('-01'))lab.append(el('br'),m.slice(0,4));c.append(lab);
   c.onpointermove=e=>{tip.textContent=[name(m)+(tops?'  '+head+' '+(parts===PARTS?pct(tops[i]):fmt(tops[i])+'%'):''),...parts.map((p,k)=>fmt(cols[i][k]).padStart(7)+'  '+p[0]).reverse()].join('\n');tip.hidden=false;tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,e.clientX+14))+'px';tip.style.top=Math.max(8,e.clientY-tip.offsetHeight-12)+'px'};c.onpointerleave=()=>{tip.hidden=true};return c}))}
+// the i buttons on every tab: hover or focus shows the note, a click keeps it open
+let pinned=null,shownBy=null;
+function info(b,text){const p=$('dinfo');p.textContent=text;p.hidden=false;const r=b.getBoundingClientRect(),h=p.offsetHeight,w=p.offsetWidth;p.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2))+'px';p.style.top=(r.bottom+8+h<innerHeight||r.top<h+16?r.bottom+8:r.top-h-8)+'px';shownBy=b}
+function noInfo(){$('dinfo').hidden=true;if(pinned)pinned.setAttribute('aria-expanded','false');pinned=shownBy=null}
+function iBtn(label,text){const b=el('button','inf','i');b.type='button';b.setAttribute('aria-label','What this shows: '+label);b.setAttribute('aria-expanded','false');b.setAttribute('aria-describedby','dinfo');
+ b.onpointerenter=e=>{if(e.pointerType==='mouse'&&!pinned)info(b,text())};b.onpointerleave=e=>{if(e.pointerType==='mouse'&&pinned!==b&&!pinned)noInfo()};
+ b.onfocus=()=>{if(!pinned&&b.matches(':focus-visible'))info(b,text())};b.onblur=()=>{if(shownBy===b)noInfo()};
+ b.onclick=e=>{e.stopPropagation();const was=pinned===b;noInfo();if(!was){info(b,text());pinned=b;b.setAttribute('aria-expanded','true')}};return b}
+document.addEventListener('click',()=>noInfo());addEventListener('scroll',()=>noInfo(),{passive:true});
+// notes for the inflation, momentum and contributions tabs; those that name a month or a figure are written as the tab is drawn
+const about={
+ comps:'Present month, with the previous month below.',
+ diffu:'Items grouped by their y-o-y inflation and added up by weight. The figure above each bar is the share above 4%.',
+ divs:'Highest to lowest in the present month.',
+ trend:'How much each part added to headline y-o-y inflation in each month, for up to 12 months. The first chart is in percentage points, and the second is the share of headline inflation.',
+ cdiv:'Largest to smallest in the present month.',
+ cgrp:'The first number is the contribution in percentage points, and the second is the share of headline inflation.'};
+for(const s of document.querySelectorAll('#p-dash [data-i],#p-con [data-i],#find [data-i]'))s.append(iBtn(s.dataset.l||s.previousElementSibling.textContent.toLowerCase(),()=>about[s.dataset.i]));
 function diffusion(last){
  const ms=last.filter(m=>real(cur,m,12)),one=v=>v.toFixed(1);if(!ms.length)return;
- $('dsub').textContent='Items grouped by their y-o-y inflation and added up by weight. The figure above each bar is the share above 4%.';
  $('dkey').replaceChildren(...BANDS.map(([n,col])=>{const k=el('span'),i=el('i');i.style.background=col;k.append(i,el('b','',n.replace('-','–')));return k}));
  for(const[id,f]of[['sd1',()=>true],['sd2',core]]){const t=ms.map(m=>spread(cur,m,f));stack($(id),ms,t,t.map(over4),one,'',BANDS,'above 4%:')}}
 function contributions(ym,pv,last){
  const all=()=>true,H=contrib(cur,ym,all),HP=contrib(cur,pv,all),at=f=>{const v=contrib(cur,ym,f);return{v,s:share(v,H)}},C=at(core);
- $('csub').textContent='The four parts add up to '+pct(H)+' in '+name(ym)+', and their shares add up to 100%. Core as a whole is the last two parts: '+n2(C.v)+' points, or '+n1(C.s)+'.';
+ about.parts='The four parts add up to '+pct(H)+' in '+name(ym)+', and their shares add up to 100%. Core as a whole is the last two parts: '+n2(C.v)+' points, or '+n1(C.s)+'.';
  $('ctiles').replaceChildren(...PARTS.map(([n,f,col])=>{const{v,s}=at(f),b=contrib(cur,pv,f),t=el('article','tile'),h=el('div','eyebrow'),dot=el('i'),mid=el('div'),val=el('div','value',n2(v)),p=el('div','prev'),l=el('div'),r=el('div'),d=b==null?null:r2(r2(v)-r2(b));
   dot.style.background=col;h.append(dot,el('h2','',n));val.append(el('span','unit','pts'));mid.append(val,el('div','period','Contribution, '+name(ym)));l.append(el('span','','Share of headline'),el('b','',n1(s)));p.append(l);
   if(d!=null){r.append(el('span','','Previous, '+name(pv)),el('b','',n2(b)+' pts'));p.append(r)}
@@ -440,14 +457,14 @@ function tiles(){
  const ax=el('div','lr ax'),axp=el('div','pl');axp.append(...ticks.map(q=>at('em','',q,(q<0?'−':'')+(st<1?Math.abs(q).toFixed(1):Math.abs(q))+'%')));ax.append(el('span'),axp);
  $('divs').replaceChildren(...divs.slice().sort((x,y)=>y.a-x.a).map(dumb),ax);
  // groups: one small line each, on its own scale
- $('gsub').textContent=(last.length>1?name(last[0])+' to '+name(ym)+'. ':'')+'Each line has its own scale'+(mom?', and a dotted line marks zero':'')+'. The number is '+name(ym)+(last.length>1?', and the arrow is the change from '+name(pv):'')+'.';
+ about.groups=(last.length>1?name(last[0])+' to '+name(ym)+'. ':'')+'Each line has its own scale'+(mom?', and a dotted line marks zero':'')+'. The number is '+name(ym)+(last.length>1?', and the arrow is the change from '+name(pv):'')+'.';
  $('groups').replaceChildren(...divs.map(d=>{const g=el('div','gb');g.append(el('h3','',d.n),...groups.filter(x=>x.k.startsWith(d.k+'.')).map(x=>{const r=el('div','gr'),q=x.b==null?0:r2(x.a-x.b),e=el('em',q>0?'up':q<0?'down':'',q>0?'▲':q<0?'▼':'');e.setAttribute('aria-label',q>0?'up':q<0?'down':'');r.append(el('span','',x.n),mini(last,x.v,x.n),el('b','',pct(x.a)),e);return r}));return g}));
  if(mode==='con'){$('h1').textContent='Contributions to inflation';$('lead').textContent='How much each part of the basket adds to headline y-o-y inflation. All India, rural plus urban.';contributions(ym,pv,last)}
  if(docaOn)doca.head();
  drawItem=()=>{
   const it=cur.items.find(i=>i.c===picked);if(!it)picked=null;if(document.activeElement!==$('fq')||it)$('fq').value=it?it.n:'';
   $('fn').hidden=!!it;$('fn').textContent='Choose one of the '+cur.items.length+' items to see its figures.';$('fr').hidden=!it;$('fr').replaceChildren(...(it?[itemTile(it,ym,pv,last,row,tile)]:[]))};
- $('fsub').textContent=mode==='con'?'See how much one item adds to headline inflation.':'See the '+(mom?'month-on-month momentum':'year-on-year inflation')+' of one item.';
+ about.find=mode==='con'?'See how much one item adds to headline inflation.':'See the '+(mom?'month-on-month momentum':'year-on-year inflation')+' of one item.';
  (mode==='con'?$('con'):$('dash')).append($('find'));$('find').hidden=false;closeList();drawItem();
  $('dash').hidden=false;
  const fl=Object.keys(cur.months).filter(m=>flat(cur,m)).sort();$('flatn').hidden=!fl.length;$('flatn').textContent=fl.length?'Every item in the saved data is exactly 100 in '+(fl.length>1?fl.length+' months, from '+name(fl[0])+' to '+name(fl[fl.length-1]):name(fl[0]))+'. These are placeholders, not real prices, so no figures that compare with them are shown.':'';
@@ -997,7 +1014,7 @@ function makeSeries(meta){
   grp('Vegetables including garlic',V2),grp('Spices including ginger',S2,'100 g'),grp('Weighted price including both',whole({...P,Vegetables:V2,Spices:S2}))]}
 const idx=n=>S.findIndex(x=>x.n===n);
 
-// ---- the i buttons: hover or focus shows the note, a click keeps it open ----
+// ---- notes for the i buttons on this tab ----
 const freqWord=()=>({d:'day',w:'week (Monday to Friday average)',m:'month ('+(basis==='a'?'average of every day':'Monday to Friday average')+')'});
 const RED='Red is a rise and green is a fall. Stronger colour means a bigger change, and the colour stops deepening at 10%.';
 const PART=()=>'The unfinished month ('+MON[+last.slice(5,7)-1]+' 1 to '+ +last.slice(8)+') is compared with the same days of the other month.';
@@ -1016,16 +1033,8 @@ const NOTE={
  dyears:()=>'The price change of one item over the same dates in each year, so you can see whether this year is unusual. For example, March to December in 2026, 2025, 2024 and so on.',
  dytab:()=>'The same comparison for every commodity or group you select: one row each, and one column per year. Each cell is the % price change over the same dates in that year.\n\n'+RED+' A blank cell means there is no price for that year.\n\nUse “Commodities shown” to choose rows.'};
 const tileNote=n=>'The change in the '+(n===S[0].n?'weighted average price of all items':'weighted average price of '+n.toLowerCase())+' between your two dates, with the price on each date.'+(n===S[0].n?' Garlic, ginger and broken rice are left out. The line shows this average over the latest periods up to your To date.':({Cereals:' Covers rice, wheat, atta, maida, bajra, jowar, ragi and suji.',Pulses:' Covers gram, tur, urad, moong and masoor dal, and besan.',Vegetables:' Covers potato, onion, tomato and brinjal. Garlic is left out.','Edible oils':' Covers groundnut and mustard oil, vanaspati, and refined oil (soya and sunflower). Palm oil has no weight here.'}[n]||''));
-let pinned=null,shownBy=null;
-function info(b,text){const p=$('dinfo');p.textContent=text;p.hidden=false;const r=b.getBoundingClientRect(),h=p.offsetHeight,w=p.offsetWidth;p.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2))+'px';p.style.top=(r.bottom+8+h<innerHeight||r.top<h+16?r.bottom+8:r.top-h-8)+'px';shownBy=b}
-function noInfo(){$('dinfo').hidden=true;if(pinned)pinned.setAttribute('aria-expanded','false');pinned=shownBy=null}
-function iBtn(label,text){const b=el('button','inf','i');b.type='button';b.setAttribute('aria-label','What this shows: '+label);b.setAttribute('aria-expanded','false');b.setAttribute('aria-describedby','dinfo');
- b.onpointerenter=e=>{if(e.pointerType==='mouse'&&!pinned)info(b,text())};b.onpointerleave=e=>{if(e.pointerType==='mouse'&&pinned!==b&&!pinned)noInfo()};
- b.onfocus=()=>{if(!pinned&&b.matches(':focus-visible'))info(b,text())};b.onblur=()=>{if(shownBy===b)noInfo()};
- b.onclick=e=>{e.stopPropagation();const was=pinned===b;noInfo();if(!was){info(b,text());pinned=b;b.setAttribute('aria-expanded','true')}};return b}
 const LABEL={hctl:'choices',hline:'history chart',hcal:'year by year table',htab:'all items and groups',dctl:'choices',dtiles:'overall and by group',dbars:'price change by item',dline:'price trend',dyears:'same period in earlier years',dytab:'all items and groups by year'};
 for(const s of document.querySelectorAll('#p-doca [data-i]'))s.append(iBtn(LABEL[s.dataset.i],NOTE[s.dataset.i]));
-document.addEventListener('click',()=>noInfo());addEventListener('scroll',()=>noInfo(),{passive:true});
 
 // ---- which commodities the two tables show; one choice serves both ----
 let chosen=new Set,openPick=null;
