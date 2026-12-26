@@ -64,6 +64,7 @@ section{margin-top:36px}.sh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items
 #fl{position:absolute;z-index:40;left:0;right:0;top:calc(100% + 6px);max-height:320px;overflow:auto;overscroll-behavior:contain;list-style:none;margin:0;padding:5px;background:var(--tip);border:1px solid var(--tipl);border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.3)}#fl.up{top:auto;bottom:52px}
 #fl li{padding:8px 10px;border-radius:7px;cursor:pointer;font-size:14px;line-height:1.35;overflow-wrap:anywhere}#fl li small{display:block;font-size:12px;color:var(--lab)}#fl li.on{background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}#fl li[aria-selected=true]{font-weight:700}#fl li.no{cursor:default;color:var(--lab)}
 #fr .tile{padding:22px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none!important}#fr .value{font-size:clamp(44px,5vw,60px)}#fr .prev b{font-size:22px}#fr .eyebrow{flex-wrap:wrap}#fr .eyebrow p{flex-basis:100%;font-size:13px;color:var(--ink-dim)}
+#fbars{display:grid;gap:18px;border-top:1px solid var(--line);padding-top:20px}#fbars h3{font-size:15px;line-height:1.4;margin:0}#fbar{display:block;width:100%;height:300px;touch-action:pan-y}#fbar text{font:12px var(--mono)}#fbar text.b{font-weight:700}#fmsg{align-self:center}@media(max-width:560px){#fbars .dset:first-child{flex:1 0 100%}#fbars .seg{width:fit-content}}#fmsg.err{color:var(--down)}
 #news{--nh:40px;--nv:4;display:flex;align-items:stretch;margin-bottom:20px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}#nwm{flex:none;display:flex;align-items:center;padding:0 16px;font-size:13px;color:#fff;background:#3d6cd0;white-space:nowrap}
 #nwt{position:relative;flex:1;max-height:calc(var(--nh)*var(--nv));overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--mut) transparent}#nwt ul{list-style:none;margin:0;padding:0}#nwt li{height:var(--nh)}#nwt li+li,#nwt ul+ul li{box-shadow:inset 0 1px var(--line)}
 #nwt a{display:grid;grid-template-columns:128px minmax(0,1fr) auto;gap:14px;align-items:center;height:100%;padding:0 16px;font-size:14px;color:var(--ink);text-decoration:none}#nwt a:hover span{color:var(--accent);text-decoration:underline}#nwt a:focus-visible{outline-offset:-3px}#nwt a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#nwt a b{justify-self:start;font:600 11px var(--sans);color:var(--tint);background:var(--accent-soft);padding:3px 8px;border-radius:6px;white-space:nowrap}#nwt a time{font-size:12px;color:var(--ink-dim);white-space:nowrap}
@@ -131,7 +132,8 @@ button.db:hover{background:var(--hov);color:var(--ink);border-color:var(--line)}
 <section><div class="sh"><h2>Contributions by group</h2><span data-i="cgrp"></span></div><div class="card"><div id="cgrp" class="cols"></div></div></section>
 <p class="soft note">Figures are rounded, so the last digit of a sum can differ slightly.</p>
 </div></div>
-<section id="find" hidden><div class="sh"><h2 id="fh">Find an item</h2><span data-i="find"></span></div><div class="card"><div class="cb"><label for="fq">Item name</label><div class="cbx"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><input id="fq" type="text" role="combobox" aria-expanded="false" aria-controls="fl" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type a name, such as rice or petrol"><button id="fb" type="button" tabindex="-1" aria-label="Show all items"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div><ul id="fl" role="listbox" aria-label="Items" hidden></ul></div><p id="fn" class="soft" role="status"></p><div id="fr" hidden></div></div></section>
+<section id="find" hidden><div class="sh"><h2 id="fh">Find an item</h2><span data-i="find"></span></div><div class="card"><div class="cb"><label for="fq">Item name</label><div class="cbx"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><input id="fq" type="text" role="combobox" aria-expanded="false" aria-controls="fl" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type a name, such as rice or petrol"><button id="fb" type="button" tabindex="-1" aria-label="Show all items"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div><ul id="fl" role="listbox" aria-label="Items" hidden></ul></div><p id="fn" class="soft" role="status"></p><div id="fr" hidden></div>
+<div id="fbars" hidden><h3 id="fbh"></h3><div class="dtools"><div class="dset"><span class="dl" id="fsl">Time span</span><div class="seg" role="group" aria-labelledby="fsl" id="fspan"></div></div><div class="dset"><label for="ffrom">From</label><select id="ffrom"></select></div><div class="dset"><label for="fto">To</label><select id="fto"></select></div></div><svg id="fbar" role="img"></svg><div class="dtools"><button id="fdata">Download item data</button><button id="fpng">Download chart</button><span class="soft" id="fmsg" role="status"></span></div></div></div></section>
 <div id="tip" hidden></div>
 <div id="dinfo" role="tooltip" hidden></div>
 <input type="file" id="file" accept=".xlsx,.xls" hidden>
@@ -357,10 +359,82 @@ function itemTile(it,ym,pv,last,row,tile){
  if(mode==='con'){
   const all=()=>true,a=contrib(cur,ym,only),b=contrib(cur,pv,only),h=el('div','eyebrow'),mid=el('div','mid'),v=el('div'),val=el('div','value',p3(a)),p=el('div','prev'),l=el('div'),r=el('div');
   t=el('article','tile');h.append(el('i'),el('h2','',it.n));val.append(el('span','unit','pts'));v.append(val,el('div','period','Contribution, '+name(ym)));mid.append(v);
-  if(last.length>1)mid.append(spark(last,last.map(m=>contrib(cur,m,only)),it.n,x=>p3(x)+' pts'));
   l.append(el('span','','Share of headline'),el('b','',n1(share(a,contrib(cur,ym,all)))));r.append(el('span','','Previous, '+name(pv)),el('b','',b==null?'Not available':p3(b)+' pts'));p.append(l,r);t.append(h,mid,p)
  }else t=tile({...row('',only),n:it.n});
- t.classList.add('hl');t.querySelector('.eyebrow').append(sub);return t}
+ t.querySelector('.spark')?.remove();t.classList.add('hl');t.querySelector('.eyebrow').append(sub);return t}
+// The chosen item's bar chart. A quick choice ends in the month picked at the top; "All" and From/To do not depend on it.
+const SPANS=[[6,'6 months'],[12,'1 year'],[36,'3 years'],[60,'5 years'],[120,'10 years']];
+let spanned={n:12},bars=null;
+const onward=(a,b)=>{const t=[];for(let m=b;m>=a;m=back(m,1))t.unshift(m);return t};
+function drawBars(it,ym){
+ const con=mode==='con',K=mode==='mom'?1:12,ms=usable(cur,K),first=ms[0],end=ms[ms.length-1],only=c=>c===it.c,clip=m=>m<first?first:m;
+ let a=clip(back(ym,11)),b=ym;
+ if(spanned.all){a=first;b=end}else if(spanned.n)a=clip(back(ym,spanned.n-1));else if(spanned.to>=first&&spanned.from<=end){a=clip(spanned.from);b=spanned.to>end?end:spanned.to}
+ const list=onward(a,b),v=list.map(m=>real(cur,m,K)?con?contrib(cur,m,only):infl(cur,m,only,K):null);
+ bars={it,con,list,v,fmt:con?p3:n2,unit:con?'':'%',what:con?'Contribution to headline y-o-y inflation, percentage points':mode==='mom'?'Momentum, m-o-m, %':'Inflation, y-o-y, %',file:mode==='mom'?'momentum-mom':con?'contribution-yoy':'inflation-yoy'};
+ $('fbh').textContent=it.n+': '+bars.what[0].toLowerCase()+bars.what.slice(1);
+ const total=onward(first,end).length,opts=[...SPANS.filter(([n])=>n<total).map(([n,t])=>[t,{n},clip(back(ym,n-1)),ym]),['All',{all:true},first,end]];
+ let hit=opts.findIndex(o=>o[2]===a&&o[3]===b&&(spanned.all?o[1].all:o[1].n===spanned.n));if(hit<0)hit=opts.findIndex(o=>o[2]===a&&o[3]===b);
+ const had=$('fspan').contains(document.activeElement);
+ $('fspan').replaceChildren(...opts.map(([t,q],i)=>{const x=el('button','',t);x.type='button';x.setAttribute('aria-pressed',i===hit);x.onclick=()=>{spanned=q;drawItem()};return x}));
+ if(had)$('fspan').children[Math.max(0,hit)].focus();
+ for(const[id,val]of[['ffrom',a],['fto',b]]){const g=new Map;for(const m of ms.slice().reverse()){const y=m.slice(0,4);if(!g.has(y)){const o=el('optgroup');o.label=y;g.set(y,o)}const o=el('option','',name(m));o.value=m;g.get(y).append(o)}$(id).replaceChildren(...g.values());$(id).value=val}
+ $('fmsg').textContent='';$('fbars').hidden=false;paintBars()}
+$('ffrom').onchange=$('fto').onchange=()=>{const[a,b]=[$('ffrom').value,$('fto').value].sort();spanned={from:a,to:b};drawItem()};
+// One layout for the page and the downloaded picture, as a list of shapes. Colours are names, set by whoever draws it.
+function barShapes({list,v,fmt,unit,con},W,H){
+ const got=v.filter(x=>x!=null),mn=Math.min(0,...got),mx=Math.max(0,...got),raw=Math.max(mx-mn,con?.005:.1)/5,e=10**Math.floor(Math.log10(raw)),st=e*[1,2,5,10].find(q=>q*e>=raw-1e-12),dec=Math.max(0,Math.ceil(-Math.log10(st)-1e-9));
+ const lo=Math.floor(mn/st+1e-9),hi=Math.max(lo+1,Math.ceil(mx/st-1e-9)),ticks=[];for(let q=lo;q<=hi;q++)ticks.push([q*st,(q<0?'−':'')+Math.abs(q*st).toFixed(dec)+unit]);
+ const L=Math.max(...ticks.map(t=>t[1].length))*7.3+10,T=22,B=H-(lo<0?58:42),n=list.length,w=(W-L)/n,X=i=>L+(i+.5)*w,Y=x=>B-(x/st-lo)/(hi-lo)*(B-T),S=[],bw=Math.max(1,Math.min(w*.74,56));
+ for(const[q,t]of ticks)S.push({line:[L,Y(q),W,Y(q)],c:q===0?'mut':'line'},{text:t,x:L-8,y:Y(q)+4,a:'end',c:'dim'});
+ const words=v.map(x=>x==null?'':fmt(x)),wide=w>=Math.max(...words.map(t=>t.length))*7.3+4;
+ v.forEach((x,i)=>{if(x==null)return;const y0=Y(0),y=Y(x),h=Math.abs(y-y0),r=Math.min(4,bw/2,h),s=x<0?-1:1,l=X(i)-bw/2,R=l+bw;
+  if(h>0)S.push({path:`M${l} ${y0}V${y+s*r}Q${l} ${y} ${l+r} ${y}H${R-r}Q${R} ${y} ${R} ${y+s*r}V${y0}Z`,c:'accent'});
+  if(wide)S.push({text:words[i],x:X(i),y:x<0?y+15:y-6,a:'middle',c:'ink',b:true})});
+ const step=[1,2,3,6,12,24,60].find(q=>q*w>=34)||120;let named=false;
+ list.forEach((m,i)=>{const y=+m.slice(0,4),k=+m.slice(5)-1;if((y*12+k)%step)return;const t=(q,row)=>S.push({text:q,x:Math.min(X(i),W-q.length*3.7),y:H-22+row*16,a:'middle',c:'dim'});
+  if(step>=12)t(String(y),0);else{t(MON[k],0);if(!named||k===0)t(String(y),1);named=true}});
+ return{S,L,T,B,w}}
+function paintBars(){
+ const s=$('fbar'),W=s.clientWidth,H=s.clientHeight;if(!bars||!W)return;
+ const{list,v,fmt,con,it,what}=bars,{S,L,T,B,w}=barShapes(bars,W,H),C={mut:'var(--mut)',line:'var(--line)',dim:'var(--ink-dim)',ink:'var(--ink)',accent:'var(--accent)'},hov=sv('rect',{y:T,height:B-T,width:w,style:'fill:var(--hov)',visibility:'hidden'}),tip=$('tip'),say=i=>name(list[i])+': '+(v[i]==null?'no figure':fmt(v[i])+(con?' pts':'%'));
+ s.setAttribute('viewBox','0 0 '+W+' '+H);s.setAttribute('aria-label',it.n+', '+what+'. '+say(0)+(list.length>1?'. '+say(list.length-1):'')+'. Download item data has every figure.');
+ s.replaceChildren(hov,...S.map(q=>{if(q.line){const[x1,y1,x2,y2]=q.line;return sv('line',{x1,y1,x2,y2,style:'stroke:'+C[q.c]})}if(q.path)return sv('path',{d:q.path,style:'fill:'+C[q.c]});const t=sv('text',{x:q.x,y:q.y,'text-anchor':q.a,class:q.b?'b':'',style:'fill:'+C[q.c]});t.textContent=q.text;return t}));
+ const off=()=>{hov.setAttribute('visibility','hidden');tip.hidden=true};
+ s.onpointermove=s.onpointerdown=e=>{const x=e.clientX-s.getBoundingClientRect().left-L;if(x<0)return off();const i=Math.min(list.length-1,Math.floor(x/w));hov.setAttribute('x',L+i*w);hov.setAttribute('visibility','visible');tip.textContent=say(i);tip.hidden=false;tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,e.clientX-tip.offsetWidth/2))+'px';tip.style.top=Math.max(8,e.clientY-tip.offsetHeight-14)+'px'};
+ // after a tap the figure stays until the next tap or scroll, because a finger hides the bar
+ s.onpointerleave=e=>{if(e.pointerType==='mouse')off()};s.onpointercancel=off;barsOff=off}
+let barsOff=()=>{};
+document.addEventListener('pointerdown',e=>{if(!$('fbar').contains(e.target))barsOff()});addEventListener('scroll',()=>barsOff(),{passive:true});
+new ResizeObserver(()=>paintBars()).observe($('fbar'));
+const barsFile=x=>'CPI-'+bars.it.n.replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)+'-'+bars.file+'-'+bars.list[0]+'-to-'+bars.list[bars.list.length-1]+x;
+async function barsSave(btn,ext,make){
+ const file=barsFile(ext),m=$('fmsg');btn.disabled=true;m.className='soft';m.textContent='';
+ try{await saver.save({filename:file,data:await make({...bars})});m.textContent='Saved '+file+'.'}
+ catch(e){m.className='err';m.textContent='The file could not be saved. Try again, or open the page in a browser on a computer.'}
+ btn.disabled=false}
+$('fdata').onclick=()=>barsSave($('fdata'),'.xlsx',async({it,con,list,v,what})=>{
+ const d=cur,k=d.items.indexOf(it);await sheetjs();
+ const num=(x,z)=>x==null?'':{t:'n',v:x,z},wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet([['Month',what,...(con?['Share of headline inflation, %']:[]),'Item index (2024 = 100)'],
+  ...list.map((m,i)=>[num(Date.UTC(+m.slice(0,4),+m.slice(5)-1,1)/864e5+25569,'mmm-yy'),num(v[i],con?'0.000':'0.00'),...(con?[num(share(v[i],contrib(d,m,()=>true)),'0.00')]:[]),num(d.months[m]?.[k],'0.00')])]);
+ ws['!cols']=[{wch:10},{wch:con?56:22},...(con?[{wch:30}]:[]),{wch:24}];XLSX.utils.book_append_sheet(wb,ws,'Data');
+ const about=XLSX.utils.aoa_to_sheet([['Item',it.n],['Item code',it.c],['Part of',place(it).join(', ')],['Weight, % of CPI',num(it.w,'0.0000')],['Measure',what],['Coverage','All India, rural plus urban'],['Source','India CPI inflation dashboard, calculated from item indices (2024 = 100)']]);
+ about['!cols']=[{wch:18},{wch:70}];XLSX.utils.book_append_sheet(wb,about,'About');
+ return new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})])});
+// The picture is always on white, so that it fits a report or slide whatever theme is in use.
+$('fpng').onclick=()=>barsSave($('fpng'),'.png',async b=>{
+ await Promise.all(['700 22px Inter','400 14px Inter','400 12px "IBM Plex Mono"','700 12px "IBM Plex Mono"'].map(f=>document.fonts.load(f))).catch(()=>{});
+ const W=800,P=28,c=el('canvas'),g=c.getContext('2d'),css=getComputedStyle(document.documentElement),sans=css.getPropertyValue('--sans'),mono=css.getPropertyValue('--mono'),C={mut:'#a3adb8',line:'#dce1e8',dim:'#56616d',ink:'#141a21',accent:'#2f63cf'};
+ g.font='700 22px '+sans;const rows=[''];for(const w of b.it.n.split(' ')){const t=(rows[rows.length-1]+' '+w).trim();if(g.measureText(t).width>W-2*P&&rows[rows.length-1])rows.push(w);else rows[rows.length-1]=t}
+ const top=P+rows.length*28+34,H=top+340+44;c.width=W*3;c.height=H*3;g.scale(3,3);g.fillStyle='#fff';g.fillRect(0,0,W,H);
+ const put=(t,x,y,f,col,a='start')=>{g.font=f;g.fillStyle=col;g.textAlign=a;g.fillText(t,x,y)};
+ rows.forEach((t,i)=>put(t,P,P+18+i*28,'700 22px '+sans,C.ink));
+ put(b.what+(b.list.length>1?', '+name(b.list[0])+' to ':', ')+name(b.list[b.list.length-1]),P,top-20,'400 14px '+sans,C.dim);
+ put('Source: India CPI inflation dashboard, calculated from item indices (2024 = 100). All India, rural plus urban.',P,H-18,'400 11px '+sans,C.dim);
+ g.save();g.translate(P,top);
+ for(const q of barShapes(b,W-2*P,340).S){if(q.line){g.strokeStyle=C[q.c];g.lineWidth=1;g.beginPath();g.moveTo(q.line[0],q.line[1]);g.lineTo(q.line[2],q.line[3]);g.stroke()}else if(q.path){g.fillStyle=C[q.c];g.fill(new Path2D(q.path))}else put(q.text,q.x,q.y,(q.b?'700':'400')+' 12px '+mono,C[q.c],q.a==='middle'?'center':q.a)}
+ g.restore();
+ return new Promise((ok,no)=>c.toBlob(x=>x?ok(x):no(Error('no picture')),'image/png'))});
 function matches(q){
  const w=q.toLowerCase().split(/\s+/).filter(Boolean);if(!w.length)return cur.items;
  return cur.items.map((i,k)=>{const n=i.n.toLowerCase(),g=place(i).join(' ').toLowerCase();
@@ -463,8 +537,8 @@ function tiles(){
  if(docaOn)doca.head();
  drawItem=()=>{
   const it=cur.items.find(i=>i.c===picked);if(!it)picked=null;if(document.activeElement!==$('fq')||it)$('fq').value=it?it.n:'';
-  $('fn').hidden=!!it;$('fn').textContent='Choose one of the '+cur.items.length+' items to see its figures.';$('fr').hidden=!it;$('fr').replaceChildren(...(it?[itemTile(it,ym,pv,last,row,tile)]:[]))};
- about.find=mode==='con'?'See how much one item adds to headline inflation.':'See the '+(mom?'month-on-month momentum':'year-on-year inflation')+' of one item.';
+  $('fn').hidden=!!it;$('fn').textContent='Choose one of the '+cur.items.length+' items to see its figures.';$('fr').hidden=!it;$('fr').replaceChildren(...(it?[itemTile(it,ym,pv,last,row,tile)]:[]));if(it)drawBars(it,ym);else{bars=null;$('fbars').hidden=true}};
+ about.find=mode==='con'?'See how much one item adds to headline inflation.':'See the '+(mom?'month-on-month momentum':'year-on-year inflation')+' of one item.';about.find+=' The bars show one figure a month. Choose a time span, or set the first and last month. Longer spans appear as more months are added. The downloads hold the item and months in the chart.';
  (mode==='con'?$('con'):$('dash')).append($('find'));$('find').hidden=false;closeList();drawItem();
  $('dash').hidden=false;
  const fl=Object.keys(cur.months).filter(m=>flat(cur,m)).sort();$('flatn').hidden=!fl.length;$('flatn').textContent=fl.length?'Every item in the saved data is exactly 100 in '+(fl.length>1?fl.length+' months, from '+name(fl[0])+' to '+name(fl[fl.length-1]):name(fl[0]))+'. These are placeholders, not real prices, so no figures that compare with them are shown.':'';
