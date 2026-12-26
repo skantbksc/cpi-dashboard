@@ -120,13 +120,13 @@ button.db:hover{background:var(--hov);color:var(--ink);border-color:var(--line)}
 <div class="panel" id="p-dash" role="tabpanel" aria-labelledby="t-dash"><div id="dash" hidden>
 <div id="head"></div>
 <section><div class="sh"><h2>Major components</h2><p>Present month, with the previous month below.</p></div><div id="tiles"></div></section>
+<section id="diffu" hidden><div class="sh"><h2>Diffusion of price increases</h2><p id="dsub"></p><div class="key" id="dkey"></div></div><div class="two"><div class="card"><h3>Headline: share of the CPI basket, %</h3><div class="st lb" id="sd1"></div></div><div class="card"><h3>Core: share of the basket excluding food and fuel, %</h3><div class="st lb" id="sd2"></div></div></div></section>
 <section><div class="sh"><h2 id="hdiv">Inflation by division</h2><p>Highest to lowest in the present month.</p><div class="key"><span><i></i><b id="k1"></b></span><span class="was"><i></i><b id="k2"></b></span></div></div><div class="card" id="divs"></div></section>
 <section><div class="sh"><h2>Group trends</h2><p id="gsub"></p></div><div class="card"><div id="groups"></div></div></section>
 </div></div>
 <div class="panel" id="p-con" role="tabpanel" aria-labelledby="t-con" hidden><div id="con" hidden>
 <section><div class="sh"><h2>What adds up to headline inflation</h2><p id="csub"></p></div><div id="ctiles" class="g4"></div></section>
 <section><div class="sh"><h2>Contributions over time</h2><div class="key" id="ckey"></div></div><div class="two"><div class="card"><h3>Percentage points, adding up to headline y-o-y inflation</h3><div class="st" id="st1"></div></div><div class="card"><h3>Share of headline inflation, adding up to 100%</h3><div class="st" id="st2"></div></div></div></section>
-<section><div class="sh"><h2>Diffusion of price increases</h2><p id="dsub"></p><div class="key" id="dkey"></div></div><div class="two"><div class="card"><h3>Headline: share of the CPI basket, %</h3><div class="st lb" id="sd1"></div></div><div class="card"><h3>Core: share of the basket excluding food and fuel, %</h3><div class="st lb" id="sd2"></div></div></div></section>
 <section><div class="sh"><h2>Contributions by division</h2><p>Largest to smallest in the present month.</p></div><div class="card" id="cdiv"></div></section>
 <section><div class="sh"><h2>Contributions by group</h2><p>Percentage points, then share of headline inflation.</p></div><div class="card"><div id="cgrp" class="cols"></div></div></section>
 <p class="soft note">Figures are rounded, so the last digit of a sum can differ slightly.</p>
@@ -310,7 +310,6 @@ function contributions(ym,pv,last){
  $('ckey').replaceChildren(...PARTS.map(([n,,col])=>{const k=el('span'),i=el('i');i.style.background=col;k.append(i,el('b','',n));return k}));
  const hs=last.map(m=>contrib(cur,m,all)),pp=last.map(m=>PARTS.map(p=>contrib(cur,m,p[1])));
  stack($('st1'),last,pp,hs,n2,'');stack($('st2'),last,pp.map((c,i)=>c.map(v=>share(v,hs[i])??0)),null,n1,'%');
- diffusion(last);
  const divs=keys(1).map(k=>({k,n:cur.names[k]||k,...at(under(k))})),r=[Math.min(0,...divs.map(d=>d.v)),Math.max(.01,...divs.map(d=>d.v))],row=(n,v,s,c)=>{const x=el('div','cr '+(c||'')),b=el('div','bar');if(!c){const i=el('i',v<0?'n':'');i.style.left=(Math.min(0,v)-r[0])/(r[1]-r[0])*100+'%';i.style.width=Math.abs(v)/(r[1]-r[0])*100+'%';b.append(i)}x.append(el('span','',n),b,el('b','',c==='hd'?v:n2(v)),el('b','',c==='hd'?s:n1(s)));return x};
  $('cdiv').replaceChildren(row('Division','Points','Share','hd'),...divs.slice().sort((a,b)=>b.v-a.v).map(d=>row(d.n,d.v,d.s)),row('Headline inflation',H,share(H,H),'sum'));
  const gk=keys(2);$('cgrp').replaceChildren(...divs.map(d=>{const g=el('div','gb'),h=el('h3','ch');h.append(el('span','',d.n),el('b','',n2(d.v)),el('b','',n1(d.s)));g.append(h,...gk.filter(x=>x.startsWith(d.k+'.')).map(k=>{const q=at(under(k)),w=el('div','cg');w.append(el('span','',cur.names[k]||k),el('b','',n2(q.v)),el('b','',n1(q.s)));return w}));return g}));
@@ -429,6 +428,8 @@ function tiles(){
   t.append(h,mid,p);return t};
  const top=tile(comps[0]);top.classList.add('hl');$('head').replaceChildren(top);
  $('tiles').replaceChildren(...comps.slice(1).map(tile));
+ // diffusion is about y-o-y inflation, so the momentum tab, which shares this panel, does not show it
+ $('diffu').hidden=mode!=='yoy';if(mode==='yoy')diffusion(last);
  // divisions: a dumbbell a row, on one shared scale
  const all=divs.flatMap(d=>[d.a,d.b]).filter(x=>x!=null),mn=Math.min(...all),mx=Math.max(...all),st=[.1,.2,.5,1,2,5,10,20,50].find(q=>(mx-mn)/q<=6)||100,lo=Math.floor(mn/st)*st,hi=Math.max(lo+st,Math.ceil(mx/st)*st),X=v=>(v-lo)/(hi-lo)*100+'%',ticks=[];for(let q=0;lo+q*st<=hi+st/1e3;q++)ticks.push(+(lo+q*st).toFixed(1));
  $('k1').textContent=name(ym);$('k2').textContent=name(pv);document.querySelector('.key .was').hidden=divs.every(d=>d.b==null);
@@ -545,7 +546,7 @@ function sheet(){
   return{title,rows}};
  const diff=(title,f)=>({title,rows:[...BANDS.map(([n],q)=>['Bracket','',n.replace('-',' to ')+', y-o-y inflation','',...ms.map(m=>{const t=spread(cur,m,f);return t?r2(t[q]):''})]),['Subtotal','','Above 4%','',...ms.map(m=>{const t=spread(cur,m,f);return t?r2(over4(t)):''})]]});
  return{ms,head:['Level','Code','Series','Weight (% of CPI)'],file:(con?'CPI-contributions-yoy-to-':mode==='mom'?'CPI-momentum-mom-to-':'CPI-inflation-yoy-to-')+end+'.xlsx',
-  tables:con?[table('Percentage points',(m,f)=>contrib(cur,m,f)),table('Share of headline %',(m,f,i)=>share(contrib(cur,m,f),hs[i])),diff('Diffusion headline %',()=>true),diff('Diffusion core %',core)]:[table(mode==='mom'?'Momentum m-o-m %':'Inflation y-o-y %',(m,f)=>infl(cur,m,f,K))]}}
+  tables:con?[table('Percentage points',(m,f)=>contrib(cur,m,f)),table('Share of headline %',(m,f,i)=>share(contrib(cur,m,f),hs[i]))]:[table(mode==='mom'?'Momentum m-o-m %':'Inflation y-o-y %',(m,f)=>infl(cur,m,f,K)),...(mode==='mom'?[]:[diff('Diffusion headline %',()=>true),diff('Diffusion core %',core)])]}}
 $('getdata').onclick=async()=>{
  if(!cur)return;const t=sheet();
  if(saver===undefined){tell('Downloads are still getting ready. Try again in a moment.');return}
