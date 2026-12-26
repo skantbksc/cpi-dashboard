@@ -371,7 +371,7 @@ $('fq').onkeydown=e=>{const shut=$('fl').hidden,n=hits.length;
 const NEWS_URL='https://raw.githubusercontent.com/skantbksc/cpi-dashboard/news/news.json',NEWS_DAYS=5,NEWS_FRESH=3,NEWS_ENOUGH=6,
  // How many headlines of each subject to show, so that daily oil and gold reports do not push out the rest.
  NEWS_MIX={inflation:4,crude:2,edible:2,metal:1,other:3},
- NEWS_SITES={'Economic Times':'economictimes.indiatimes.com','Business Standard':'business-standard.com','Mint':'livemint.com','BusinessLine':'thehindubusinessline.com','Financial Express':'financialexpress.com'};
+ NEWS_SITES={'Economic Times':'economictimes.indiatimes.com','Business Standard':'business-standard.com','Mint':'livemint.com','BusinessLine':'thehindubusinessline.com','The Hindu':'thehindu.com'};
 let news=[],newsAt=0;
 // The date of publication in India, whatever the reader's own time zone.
 const newsDay=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'});

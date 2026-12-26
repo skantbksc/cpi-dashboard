@@ -29,8 +29,9 @@ PAPERS = [
         'https://www.thehindubusinessline.com/economy/feeder/default.rss',
         'https://www.thehindubusinessline.com/markets/commodities/feeder/default.rss',
         'https://www.thehindubusinessline.com/economy/agri-business/feeder/default.rss']),
-    ('Financial Express', 'financialexpress.com', [
-        'https://www.financialexpress.com/policy/economy/feed/']),
+    ('The Hindu', 'thehindu.com', [
+        'https://www.thehindu.com/business/Economy/feeder/default.rss',
+        'https://www.thehindu.com/business/agri-business/feeder/default.rss']),
 ]
 DAYS = 5         # older headlines are dropped
 KEEP = 150       # headlines kept in the file, so a quiet hour does not empty the ticker
