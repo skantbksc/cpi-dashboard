@@ -32,12 +32,13 @@ Under the title and "Saved versions", above the tabs, a **News** strip shows hea
 
 Tabs, in order:
 
-1. **Inflation, y-o-y:** the headline figure, then three sections.
+1. **Inflation, y-o-y:** the headline figure, then four sections.
    - Major components: tiles for food and beverages, fuel, core, and core ex precious metals, each with present and previous inflation.
+   - Diffusion: two charts, headline and core, for up to 12 months. They show the weight of items whose y-o-y inflation is below 2%, 2–4%, 4–6% and above 6%, with the share above 4% over each bar. They were on the contributions tab until the owner moved them here (26 December 2026), because they show how widespread inflation is, not what adds up to it. Their download sheets moved with them.
    - Divisions: a dumbbell chart for the latest two months, sorted from highest to lowest in the latest month. Latest is orange, older is grey.
    - Groups: small sparklines, each on its own scale, because there are too many for full charts.
-2. **Momentum, m-o-m:** the same layout, using month-on-month change.
-3. **Contributions, %:** one view in percentage points that add up to headline y-o-y inflation, and one in shares that add up to 100%. Directly below them, two **diffusion** charts for the same months, headline and core: the weight of items whose y-o-y inflation is below 2%, 2–4%, 4–6% and above 6%, with the share above 4% over each bar.
+2. **Momentum, m-o-m:** the same layout, using month-on-month change, without the diffusion charts, which are about y-o-y inflation.
+3. **Contributions, %:** one view in percentage points that add up to headline y-o-y inflation, and one in shares that add up to 100%.
 4. **Definitions**
 5. **Retail prices (DOCA):** daily retail food prices from the Department of Consumer Affairs, with its own data and uploads. See "The retail prices tab".
 
