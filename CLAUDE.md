@@ -36,13 +36,16 @@ Tabs, in order:
    - Major components: tiles for food and beverages, fuel, core, and core ex precious metals, each with present and previous inflation.
    - Diffusion: two charts, headline and core, for up to 12 months. They show the weight of items whose y-o-y inflation is below 2%, 2–4%, 4–6% and above 6%, with the share above 4% over each bar. They were on the contributions tab until the owner moved them here (26 December 2026), because they show how widespread inflation is, not what adds up to it. Their download sheets moved with them.
    - Divisions: a dumbbell chart for the latest two months, sorted from highest to lowest in the latest month. Latest is orange, older is grey.
-   - Groups: small sparklines, each on its own scale, because there are too many for full charts.
+   - Groups: small sparklines, each on its own scale, because there are too many for full charts. A period selector beside the section's title (1Y, 3Y, 5Y or Max, at first 1Y) sets the months for both the sparklines and the download (`groupMonths`). It always ends in the month picked at the top. The download icon at the right opens the choice of level: division, group or class (`levelBook`). The file covers all divisions, with the figures of the open tab, the indices behind them, and a note. The owner asked for this in place of an icon on each division, and left out item level (26 December 2026).
 2. **Momentum, m-o-m:** the same layout, using month-on-month change, without the diffusion charts, which are about y-o-y inflation.
 3. **Contributions, %:** one view in percentage points that add up to headline y-o-y inflation, and one in shares that add up to 100%.
 4. **Definitions**
 5. **Retail prices (DOCA):** daily retail food prices from the Department of Consumer Affairs, with its own data and uploads. See "The retail prices tab".
 
-The first three tabs end with **Find an item**: a search box with a dropdown of every item in the workbook. It shows the chosen item's y-o-y inflation, m-o-m momentum or contribution, depending on the tab, for the present and previous month with a 12-month trend. The choice is kept when switching tabs. Item contributions show three decimals because most are very small. It is a single block (`#find`) that the script moves to the end of the open tab.
+The first three tabs end with **Find an item**: a search box with a dropdown of every item in the workbook. It shows the chosen item's y-o-y inflation, m-o-m momentum or contribution, depending on the tab, as a bar chart (26 December 2026, at the owner's request). The owner had the present and previous figures above the chart removed the same day, so do not put them back. The choice is kept when switching tabs. Item contributions show three decimals because most are very small. It is a single block (`#find`) that the script moves to the end of the open tab.
+
+- The chart starts with up to 12 months ending in the month picked at the top. The reader can choose 6 months, 1, 3, 5 or 10 years, or all, or set the first and last month. A quick choice is offered only when the data is longer than it, so more appear as months are added. Months before the first real figure cannot be chosen.
+- Two subtle line icons above the chart, at the right, download the data (Excel) and the chart (PNG). The owner asked for icons in place of buttons (26 December 2026). Both are for the item, measure and months in the chart. The PNG is always on white, for reports and slides. `barShapes` lays out both the chart on the page and the PNG, so they stay alike.
 
 Each section on the first three tabs has an "i" button beside its heading that holds its explanation, as on the retail prices tab. The owner asked for this (26 December 2026), so do not put explanations back under the headings. The texts are in `about`; those that name a month or a figure are written when the tab is drawn.
 
@@ -143,7 +146,7 @@ These were checked with separate calculations in Python, and against the officia
 One row per item and one column per month. The header row must be within the first 10 rows of a sheet.
 
 - Required columns: `itemcode`, `itemname`, `shareinallindia`, and month columns whose headings are dates, such as 01-12-2026.
-- Used if present: `divisionname`, `groupname`.
+- Used if present: `divisionname`, `groupname`, `classname`. Names not in the file come from `NAMES`. Class names are shown without the workbook's (D), (SD), (ND) and (S) marks.
 - The first data has 358 items, from Jan 2024 to Nov 2026.
 
 The page refuses a file with missing or repeated item codes, missing weights, missing index values, weights that do not add up to about 100, or food, fuel, gold or silver items that cannot be found under their usual codes.
@@ -304,4 +307,4 @@ A save and a restore have both worked on the live database (23 December 2026). I
 - If you change the shape of the stored data, old versions must still open, and the rules may need the same change.
 - Work on a branch and open a pull request, because `main` is the live site (see Hosting). New versions go to `skant` for the owner to check, then to `main`.
 
-Useful places in the script: `doca` (everything for the retail prices tab: `readPrices`, `mergePrices`, `savePrices`, `history`, `compare`), `flat` and `real` (placeholder months), `food`, `fuel`, `metal`, `core` and `BASKETS` (definitions), `parse` and `merge` (workbook), `infl` and `contrib` (calculations), `tiles` and `contributions` (drawing), `itemTile` and `matches` (item search), `iBtn` and `about` ("i" buttons, shared with the retail prices tab), `getNews`, `pickNews`, `drawNews` and `stepNews` (news strip), `save`, `restore` and `commit` (storage), `refresh` (loading), `sheet` (data downloads), `reviewFacts`, `reviewText`, `reviewDeck`, `writeDraft`, `savedReview` and `askGemini` (PowerPoint).
+Useful places in the script: `doca` (everything for the retail prices tab: `readPrices`, `mergePrices`, `savePrices`, `history`, `compare`), `flat` and `real` (placeholder months), `food`, `fuel`, `metal`, `core` and `BASKETS` (definitions), `parse` and `merge` (workbook), `infl` and `contrib` (calculations), `tiles` and `contributions` (drawing), `matches` (item search), `drawBars`, `barShapes` and `paintBars` (item bar chart), `iBtn` and `about` ("i" buttons, shared with the retail prices tab), `getNews`, `pickNews`, `drawNews` and `stepNews` (news strip), `save`, `restore` and `commit` (storage), `refresh` (loading), `sheet` (data downloads), `reviewFacts`, `reviewText`, `reviewDeck`, `writeDraft`, `savedReview` and `askGemini` (PowerPoint).

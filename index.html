@@ -51,6 +51,9 @@ section{margin-top:36px}.sh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items
 .pl b{position:absolute;top:4px;font:700 13px/20px var(--mono);white-space:nowrap;margin-left:13px}.pl b.l{transform:translateX(-100%);margin-left:-13px}.pl b.was{font-weight:400;font-size:12px;color:var(--ink-dim)}
 .lr.ax{padding:4px 0 2px}.lr.ax .pl{height:18px}.ax em{position:absolute;transform:translateX(-50%);font:normal 12px/18px var(--mono);color:var(--ink-dim)}
 #groups,.cols{columns:3;column-gap:36px;width:100%}.gb{break-inside:avoid;padding-bottom:18px}.gb h3{font-size:13px;line-height:1.35;font-weight:700;color:var(--tint);margin:0 0 2px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.sh:has(#gper){align-items:center}#gper{display:flex;gap:8px;align-items:center;align-self:center}#gper select{margin:0;height:40px}#gdl{position:relative;margin-left:auto;align-self:center}#gsave{width:40px;padding:0;justify-content:center;border-color:transparent;background:transparent;color:var(--ink-dim)}#gsave:hover,#gsave[aria-expanded=true]{color:var(--accent);background:var(--hov)}
+#glv{position:absolute;z-index:45;right:0;top:calc(100% + 6px);width:210px;padding:10px;background:var(--tip);border:1px solid var(--tipl);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.35)}#glv p{padding:2px 8px 4px;font-size:13px;color:var(--lab)}#glv button{width:100%;justify-content:space-between;gap:12px;padding:8px;border-color:transparent;background:transparent}#glv button:hover{background:var(--accent-soft)}#glv small{font-size:12px;font-weight:400;color:var(--lab)}
+#gsmsg{flex-basis:100%;max-width:none;text-align:right;font-size:13px;overflow-wrap:anywhere}#gsmsg:empty{display:none}#gsmsg.err{color:var(--down)}@media(max-width:560px){#gper span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}#gsmsg{text-align:left}}
 .gr{display:grid;grid-template-columns:minmax(0,1fr) 78px 54px 10px;gap:8px;align-items:center;min-height:38px;padding:3px 0;font-size:13px;line-height:1.3}.gr svg{width:78px;height:26px;overflow:visible;display:block;touch-action:pan-y}.gr b{font:700 13px var(--mono);text-align:right}.gr em{font:normal 10px/1 var(--sans);color:var(--ink-dim)}.gr em.up{color:var(--down)}.gr em.down{color:var(--up)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.two .card{margin:0}.card>h3{font-size:15px;line-height:1.4;margin:0}
 .st{position:relative;height:250px;width:calc(100% - 40px);margin:18px 0 26px 40px}.st .y{position:absolute;left:0;right:0;height:1px;background:var(--line)}.st .y.o{background:var(--mut)}.st .y em{position:absolute;right:100%;top:-9px;padding-right:8px;font:normal 12px/18px var(--mono);color:var(--ink-dim);white-space:nowrap}
@@ -63,7 +66,7 @@ section{margin-top:36px}.sh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items
 #fq{width:100%;height:46px;padding:0 50px 0 42px;font:16px var(--sans);color:var(--ink);background:var(--panel-hi);border:1px solid var(--line);border-radius:10px;text-overflow:ellipsis}#fq::placeholder{color:var(--ink-dim);opacity:1}#fq:hover{border-color:var(--accent)}#fb{position:absolute;right:3px;top:3px;width:40px;padding:0;justify-content:center;border:0;background:transparent;color:var(--ink-dim)}
 #fl{position:absolute;z-index:40;left:0;right:0;top:calc(100% + 6px);max-height:320px;overflow:auto;overscroll-behavior:contain;list-style:none;margin:0;padding:5px;background:var(--tip);border:1px solid var(--tipl);border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.3)}#fl.up{top:auto;bottom:52px}
 #fl li{padding:8px 10px;border-radius:7px;cursor:pointer;font-size:14px;line-height:1.35;overflow-wrap:anywhere}#fl li small{display:block;font-size:12px;color:var(--lab)}#fl li.on{background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}#fl li[aria-selected=true]{font-weight:700}#fl li.no{cursor:default;color:var(--lab)}
-#fr .tile{padding:22px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none!important}#fr .value{font-size:clamp(44px,5vw,60px)}#fr .prev b{font-size:22px}#fr .eyebrow{flex-wrap:wrap}#fr .eyebrow p{flex-basis:100%;font-size:13px;color:var(--ink-dim)}
+#fbars{display:grid;gap:18px;border-top:1px solid var(--line);padding-top:20px}#fbars h3{font-size:18px;line-height:1.35;margin:0;overflow-wrap:anywhere}#fbm{font-size:14px}#fbw{font-size:13px}#fbar{display:block;width:100%;height:300px;touch-action:pan-y}#fbar text{font:12px var(--mono)}#fbar text.b{font-weight:700}#fbt{display:flex;align-items:flex-start;gap:2px}#fbt>div{flex:1;margin-right:12px}#fbt button{flex:none;width:40px;padding:0;justify-content:center;border-color:transparent;background:transparent;color:var(--ink-dim)}#fbt button:hover{color:var(--accent);background:var(--hov)}#fmsg{font-size:13px;overflow-wrap:anywhere}#fmsg:empty{display:none}@media(max-width:560px){#fbars .dset:first-child{flex:1 0 100%}#fbars .seg{width:fit-content}}#fmsg.err{color:var(--down)}
 #news{--nh:40px;--nv:4;display:flex;align-items:stretch;margin-bottom:20px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}#nwm{flex:none;display:flex;align-items:center;padding:0 16px;font-size:13px;color:#fff;background:#3d6cd0;white-space:nowrap}
 #nwt{position:relative;flex:1;max-height:calc(var(--nh)*var(--nv));overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--mut) transparent}#nwt ul{list-style:none;margin:0;padding:0}#nwt li{height:var(--nh)}#nwt li+li,#nwt ul+ul li{box-shadow:inset 0 1px var(--line)}
 #nwt a{display:grid;grid-template-columns:128px minmax(0,1fr) auto;gap:14px;align-items:center;height:100%;padding:0 16px;font-size:14px;color:var(--ink);text-decoration:none}#nwt a:hover span{color:var(--accent);text-decoration:underline}#nwt a:focus-visible{outline-offset:-3px}#nwt a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#nwt a b{justify-self:start;font:600 11px var(--sans);color:var(--tint);background:var(--accent-soft);padding:3px 8px;border-radius:6px;white-space:nowrap}#nwt a time{font-size:12px;color:var(--ink-dim);white-space:nowrap}
@@ -122,7 +125,7 @@ button.db:hover{background:var(--hov);color:var(--ink);border-color:var(--line)}
 <section><div class="sh"><h2>Major components</h2><span data-i="comps"></span></div><div id="tiles"></div></section>
 <section id="diffu" hidden><div class="sh"><h2>Diffusion of price increases</h2><span data-i="diffu"></span><div class="key" id="dkey"></div></div><div class="two"><div class="card"><h3>Headline: share of the CPI basket, %</h3><div class="st lb" id="sd1"></div></div><div class="card"><h3>Core: share of the basket excluding food and fuel, %</h3><div class="st lb" id="sd2"></div></div></div></section>
 <section><div class="sh"><h2 id="hdiv">Inflation by division</h2><span data-i="divs" data-l="divisions"></span><div class="key"><span><i></i><b id="k1"></b></span><span class="was"><i></i><b id="k2"></b></span></div></div><div class="card" id="divs"></div></section>
-<section><div class="sh"><h2>Group trends</h2><span data-i="groups"></span></div><div class="card"><div id="groups"></div></div></section>
+<section><div class="sh"><h2>Group trends</h2><span data-i="groups"></span><label id="gper"><span>Period</span><select id="gspan"><option value="12" selected>1Y</option><option value="36">3Y</option><option value="60">5Y</option><option value="0">Max</option></select></label><div id="gdl"><button id="gsave" type="button" title="Download data (Excel)" aria-label="Download group trends data, Excel" aria-expanded="false" aria-controls="glv"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button><div id="glv" role="group" aria-label="Level of the data" hidden></div></div><p id="gsmsg" role="status"></p></div><div class="card"><div id="groups"></div></div></section>
 </div></div>
 <div class="panel" id="p-con" role="tabpanel" aria-labelledby="t-con" hidden><div id="con" hidden>
 <section><div class="sh"><h2>What adds up to headline inflation</h2><span data-i="parts"></span></div><div id="ctiles" class="g4"></div></section>
@@ -131,7 +134,8 @@ button.db:hover{background:var(--hov);color:var(--ink);border-color:var(--line)}
 <section><div class="sh"><h2>Contributions by group</h2><span data-i="cgrp"></span></div><div class="card"><div id="cgrp" class="cols"></div></div></section>
 <p class="soft note">Figures are rounded, so the last digit of a sum can differ slightly.</p>
 </div></div>
-<section id="find" hidden><div class="sh"><h2 id="fh">Find an item</h2><span data-i="find"></span></div><div class="card"><div class="cb"><label for="fq">Item name</label><div class="cbx"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><input id="fq" type="text" role="combobox" aria-expanded="false" aria-controls="fl" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type a name, such as rice or petrol"><button id="fb" type="button" tabindex="-1" aria-label="Show all items"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div><ul id="fl" role="listbox" aria-label="Items" hidden></ul></div><p id="fn" class="soft" role="status"></p><div id="fr" hidden></div></div></section>
+<section id="find" hidden><div class="sh"><h2 id="fh">Find an item</h2><span data-i="find"></span></div><div class="card"><div class="cb"><label for="fq">Item name</label><div class="cbx"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><input id="fq" type="text" role="combobox" aria-expanded="false" aria-controls="fl" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type a name, such as rice or petrol"><button id="fb" type="button" tabindex="-1" aria-label="Show all items"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div><ul id="fl" role="listbox" aria-label="Items" hidden></ul></div><p id="fn" class="soft" role="status"></p>
+<div id="fbars" hidden><div id="fbt"><div><h3 id="fbh"></h3><p id="fbm"></p><p id="fbw" class="soft"></p></div><button id="fdata" type="button" title="Download data (Excel)" aria-label="Download item data, Excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button><button id="fpng" type="button" title="Download chart (picture)" aria-label="Download chart, picture"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20v-7h4v7zM9.5 20V4h4v16zM19 9v11M16 17l3 3 3-3"/></svg></button></div><div class="dtools"><div class="dset"><span class="dl" id="fsl">Time span</span><div class="seg" role="group" aria-labelledby="fsl" id="fspan"></div></div><div class="dset"><label for="ffrom">From</label><select id="ffrom"></select></div><div class="dset"><label for="fto">To</label><select id="fto"></select></div></div><svg id="fbar" role="img"></svg><p class="soft" id="fmsg" role="status"></p></div></div></section>
 <div id="tip" hidden></div>
 <div id="dinfo" role="tooltip" hidden></div>
 <input type="file" id="file" accept=".xlsx,.xls" hidden>
@@ -216,6 +220,9 @@ const BASKETS=[
  ['Core','All items except food and beverages, and fuel',c=>!food(c)&&!fuel(c)],
  ['Core ex precious metals','Core without gold and silver. The gold item in the data also includes diamond and platinum jewellery',c=>!food(c)&&!fuel(c)&&!metal(c)]];
 const NAMES={"01": "Food and beverages", "01.1": "Food", "01.2": "Beverages", "01.3": "Services for processing primary goods for food", "02": "Paan, tobacco and intoxicants", "02.1": "Alcoholic beverages", "02.3": "Paan and tobacco", "03": "Clothing and footwear", "03.1": "Clothing", "03.2": "Footwear", "04": "Housing, water, electricity, gas and other fuels", "04.1": "Actual rental payments made for housing", "04.3": "Maintenance, repair and security of the dwelling", "04.4": "Water supply and miscellaneous services relating to the dwelling", "04.5": "Electricity, gas and other fuels", "05": "Furnishings, household equipment and routine household maintenance", "05.1": "Furniture, furnishings, and loose carpets", "05.2": "Household textiles", "05.3": "Household appliances", "05.4": "Glassware, tableware and household utensils", "05.5": "Tools and equipment for house and garden", "05.6": "Goods and services for routine household maintenance", "06": "Health", "06.1": "Medicines and health products", "06.2": "Outpatient care services", "06.3": "Inpatient care services", "06.4": "Other health services", "07": "Transport", "07.1": "Purchase of vehicles", "07.2": "Operation of personal transport equipment", "07.3": "Passenger transport services", "07.4": "Transport services for goods", "08": "Information and communication", "08.1": "Information and communication equipment", "08.3": "Information and communication services", "09": "Recreation, sport and culture", "09.1": "Recreational durables", "09.2": "Other recreational goods", "09.3": "Garden products and pets", "09.4": "Recreational services", "09.5": "Cultural goods", "09.6": "Cultural services", "09.7": "Newspapers, books and stationery", "10": "Education services", "10.1": "Early childhood and primary education", "10.2": "Secondary education", "10.4": "Higher education", "10.5": "Education not defined by level", "11": "Restaurants and accommodation services", "11.1": "Food and beverage serving services", "11.2": "Accommodation services", "13": "Personal care, social protection and miscellaneous goods and services", "13.1": "Personal care", "13.2": "Other personal effects", "13.9": "Other services"};
+// Class names, from the same workbook, without its marks for durables, non-durables and services: (D), (SD), (ND) and (S).
+const bare=t=>t.replace(/\s*\((?:ND|SD|D|S)\)$/,'');
+Object.assign(NAMES,{"01.1.1": "Cereals and cereal products", "01.1.2": "Meat, fresh, chilled or frozen", "01.1.3": "Fish and other seafood", "01.1.4": "Milk, other dairy products and eggs", "01.1.5": "Oils and fats", "01.1.6": "Fruits and nuts", "01.1.7": "Vegetables, tubers, plantains, cooking bananas and pulses", "01.1.8": "Sugar, confectionery and desserts", "01.1.9": "Ready-made food and other food products", "01.2.1": "Fruit and vegetable juices", "01.2.2": "Coffee and coffee substitutes", "01.2.3": "Tea, maté and other plant-derived products for infusion", "01.2.4": "Cocoa drinks", "01.2.5": "Water", "01.2.6": "Soft drinks", "01.2.9": "Other beverages", "01.3.0": "Services for processing primary goods for food", "02.1.1": "Spirits and liquors", "02.1.2": "Wine", "02.1.3": "Beer", "02.1.9": "Other alcoholic beverages", "02.3.0": "Paan and other tobacco products", "03.1.1": "Clothing materials", "03.1.2": "Garments", "03.1.3": "Other articles of clothing and clothing accessories", "03.1.4": "Cleaning, ironing, dry cleaning, dyeing, repair, tailoring and hire of clothing", "03.2.1": "Shoes and other footwear", "04.1.1": "Actual rental payments made by tenants for main residence", "04.3.1": "Security equipment and materials for dwelling maintenance and repair", "04.3.2": "Services for the maintenance, repair and security of the dwelling", "04.4.1": "Water supply", "04.4.4": "Other services related to the dwelling", "04.5.1": "Electricity", "04.5.2": "Gas", "04.5.3": "Liquid fuels", "04.5.4": "Solid fuels", "05.1.1": "Furniture, furnishings and loose carpets", "05.2.1": "Household textiles", "05.3.1": "Major electric and other household appliances", "05.3.2": "Small household appliances", "05.4.0": "Glassware, tableware and household utensils", "05.5.2": "Non-motorized tools and miscellaneous accessories", "05.6.1": "Non-durable household goods", "05.6.2": "Domestic services and household services", "06.1.1": "Medicines", "06.1.2": "Medical products", "06.1.3": "Assistive products", "06.2.3": "Other outpatient care services", "06.3.1": "Inpatient curative and rehabilitative services", "06.4.1": "Diagnostic imaging services and medical laboratory services", "07.1.1": "Motor cars", "07.1.2": "Motorcycles", "07.1.3": "Bicycles", "07.2.1": "Parts and accessories for personal transport equipment", "07.2.2": "Fuels and lubricants for personal transport equipment", "07.3.1": "Passenger transport by railway", "07.3.2": "Passenger transport by road", "07.3.3": "Passenger transport by air", "07.3.4": "Passenger transport by sea and inland waterway", "07.4.1": "Postal and courier services", "08.1.1": "Telephone instrument (landline)", "08.1.2": "Mobile handset", "08.1.3": "Information processing equipment", "08.1.4": "Audio-visual devices", "08.1.5": "Unrecorded recording media", "08.3.3": "Internet access provision services and online storage services", "08.3.4": "Telephone charges: mobile and landline", "08.3.9": "Other information and communication services", "09.1.1": "Photographic and cinematographic equipment and optical instruments", "09.2.1": "Games, toys and hobby-related articles", "09.2.2": "Sporting, camping and open-air recreation equipment", "09.3.1": "Garden products, plants and flowers", "09.3.2": "Pets and pet products", "09.4.6": "Recreational and sporting services", "09.5.1": "Musical instruments", "09.6.1": "Services provided by cinemas, theatres and concert venues", "09.6.3": "Photographic services", "09.7.1": "Books", "09.7.2": "Newspapers and periodicals", "09.7.4": "Stationery and drawing materials", "10.1.0": "Early childhood and primary education", "10.2.0": "Secondary education", "10.4.0": "Higher education", "10.5.0": "Education not defined by level", "11.1.1": "Restaurants, cafés and the like", "11.2.0": "Accommodation services", "13.1.1": "Appliances for personal care", "13.1.2": "Other appliances, articles and products for personal care", "13.1.3": "Hairdressing salons and personal grooming establishments", "13.2.1": "Jewellery and watches", "13.2.9": "Other personal effects n.e.c.", "13.9.0": "Other services"});
 const r2=x=>Math.round((x+Number.EPSILON)*100)/100;
 const back=(ym,n)=>{let[y,m]=ym.split('-').map(Number);m-=n;while(m<1){m+=12;y--}return y+'-'+String(m).padStart(2,'0')};
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -242,7 +249,7 @@ function parse(buf){
  const wb=XLSX.read(buf,{type:'array'}),d1904=!!wb.Workbook?.WBProps?.date1904;let rows,hr=-1;
  for(const s of wb.SheetNames){rows=XLSX.utils.sheet_to_json(wb.Sheets[s],{header:1,raw:true,defval:null});hr=rows.slice(0,10).findIndex(r=>r.some(c=>norm(c)==='itemcode'));if(hr>=0)break}
  if(hr<0)throw Error('No “itemcode” column was found. Use the same layout as the CPI_Combined workbook.');
- const H=rows[hr],col=n=>H.findIndex(h=>norm(h)===n),ci=col('itemcode'),cn=col('itemname'),cw=col('shareinallindia'),cd=col('divisionname'),cg=col('groupname'),names={};
+ const H=rows[hr],col=n=>H.findIndex(h=>norm(h)===n),ci=col('itemcode'),cn=col('itemname'),cw=col('shareinallindia'),cd=col('divisionname'),cg=col('groupname'),cc=col('classname'),names={};
  if(cn<0||cw<0)throw Error('The column “'+(cn<0?'itemname':'shareinallindia')+'” is missing.');
  const mc=[],seen=new Set;H.forEach((h,k)=>{const m=monthOf(h,d1904);if(!m)return;if(seen.has(m))throw Error(name(m)+' appears in two columns.');seen.add(m);mc.push([m,k])});
  if(!mc.length)throw Error('No month columns were found. Month headings should be dates, such as 01-12-2026.');
@@ -253,7 +260,7 @@ function parse(buf){
   if(codes.has(c)){bad.push('row '+row+' repeats item '+c);return}codes.add(c);
   if(!(w>0))bad.push('row '+row+' has no weight');
   items.push({c,n:String(r[cn]??''),w});
-  const q2=c.split('.');if(cd>=0&&r[cd])names[q2[0]]=String(r[cd]);if(cg>=0&&r[cg])names[q2[0]+'.'+q2[1]]=String(r[cg]);
+  const q2=c.split('.');if(cd>=0&&r[cd])names[q2[0]]=String(r[cd]);if(cg>=0&&r[cg])names[q2[0]+'.'+q2[1]]=String(r[cg]);if(cc>=0&&r[cc]&&q2.length>3)names[q2.slice(0,3).join('.')]=bare(String(r[cc]).trim());
   for(const[m,k]of mc){const v=num(r[k]);if(!(v>0))bad.push('row '+row+' has no valid index for '+name(m));months[m].push(v)}});
  if(bad.length)throw Error(bad.length+(bad.length===1?' problem':' problems')+' in the file: '+bad.slice(0,4).join('; ')+(bad.length>4?'; and more':'')+'.');
  const d={items,months,names},t=weight(d,()=>true);
@@ -352,15 +359,79 @@ function mini(ms,vs,title){
 let picked=null,drawItem=()=>{},hits=[],on=-1;
 const place=i=>{const q=i.c.split('.');return[cur.names[q[0]+'.'+q[1]],cur.names[q[0]]].filter((x,k,a)=>x&&a.indexOf(x)===k)};
 const p3=v=>{const t=Math.abs(v).toFixed(3);return(v<0&&+t?'−':'')+t};
-function itemTile(it,ym,pv,last,row,tile){
- const only=c=>c===it.c,sub=el('p','',place(it).join(', ')+'. Weight: '+(it.w<.005?'less than 0.01':it.w.toFixed(2))+'% of CPI.');let t;
- if(mode==='con'){
-  const all=()=>true,a=contrib(cur,ym,only),b=contrib(cur,pv,only),h=el('div','eyebrow'),mid=el('div','mid'),v=el('div'),val=el('div','value',p3(a)),p=el('div','prev'),l=el('div'),r=el('div');
-  t=el('article','tile');h.append(el('i'),el('h2','',it.n));val.append(el('span','unit','pts'));v.append(val,el('div','period','Contribution, '+name(ym)));mid.append(v);
-  if(last.length>1)mid.append(spark(last,last.map(m=>contrib(cur,m,only)),it.n,x=>p3(x)+' pts'));
-  l.append(el('span','','Share of headline'),el('b','',n1(share(a,contrib(cur,ym,all)))));r.append(el('span','','Previous, '+name(pv)),el('b','',b==null?'Not available':p3(b)+' pts'));p.append(l,r);t.append(h,mid,p)
- }else t=tile({...row('',only),n:it.n});
- t.classList.add('hl');t.querySelector('.eyebrow').append(sub);return t}
+// The chosen item's bar chart. A quick choice ends in the month picked at the top; "All" and From/To do not depend on it.
+const SPANS=[[6,'6 months'],[12,'1 year'],[36,'3 years'],[60,'5 years'],[120,'10 years']];
+let spanned={n:12},bars=null;
+const onward=(a,b)=>{const t=[];for(let m=b;m>=a;m=back(m,1))t.unshift(m);return t};
+function drawBars(it,ym){
+ const con=mode==='con',K=mode==='mom'?1:12,ms=usable(cur,K),first=ms[0],end=ms[ms.length-1],only=c=>c===it.c,clip=m=>m<first?first:m;
+ let a=clip(back(ym,11)),b=ym;
+ if(spanned.all){a=first;b=end}else if(spanned.n)a=clip(back(ym,spanned.n-1));else if(spanned.to>=first&&spanned.from<=end){a=clip(spanned.from);b=spanned.to>end?end:spanned.to}
+ const list=onward(a,b),v=list.map(m=>real(cur,m,K)?con?contrib(cur,m,only):infl(cur,m,only,K):null);
+ bars={it,con,list,v,fmt:con?p3:n2,unit:con?'':'%',what:con?'Contribution to headline y-o-y inflation, percentage points':mode==='mom'?'Momentum, m-o-m, %':'Inflation, y-o-y, %',file:mode==='mom'?'momentum-mom':con?'contribution-yoy':'inflation-yoy'};
+ $('fbh').textContent=it.n;$('fbm').textContent=bars.what;$('fbw').textContent=place(it).join(', ')+'. Weight: '+(it.w<.005?'less than 0.01':it.w.toFixed(2))+'% of CPI.';
+ const total=onward(first,end).length,opts=[...SPANS.filter(([n])=>n<total).map(([n,t])=>[t,{n},clip(back(ym,n-1)),ym]),['All',{all:true},first,end]];
+ let hit=opts.findIndex(o=>o[2]===a&&o[3]===b&&(spanned.all?o[1].all:o[1].n===spanned.n));if(hit<0)hit=opts.findIndex(o=>o[2]===a&&o[3]===b);
+ const had=$('fspan').contains(document.activeElement);
+ $('fspan').replaceChildren(...opts.map(([t,q],i)=>{const x=el('button','',t);x.type='button';x.setAttribute('aria-pressed',i===hit);x.onclick=()=>{spanned=q;drawItem()};return x}));
+ if(had)$('fspan').children[Math.max(0,hit)].focus();
+ for(const[id,val]of[['ffrom',a],['fto',b]]){const g=new Map;for(const m of ms.slice().reverse()){const y=m.slice(0,4);if(!g.has(y)){const o=el('optgroup');o.label=y;g.set(y,o)}const o=el('option','',name(m));o.value=m;g.get(y).append(o)}$(id).replaceChildren(...g.values());$(id).value=val}
+ $('fmsg').textContent='';$('fbars').hidden=false;paintBars()}
+$('ffrom').onchange=$('fto').onchange=()=>{const[a,b]=[$('ffrom').value,$('fto').value].sort();spanned={from:a,to:b};drawItem()};
+// One layout for the page and the downloaded picture, as a list of shapes. Colours are names, set by whoever draws it.
+function barShapes({list,v,fmt,unit,con},W,H){
+ const got=v.filter(x=>x!=null),mn=Math.min(0,...got),mx=Math.max(0,...got),raw=Math.max(mx-mn,con?.005:.1)/5,e=10**Math.floor(Math.log10(raw)),st=e*[1,2,5,10].find(q=>q*e>=raw-1e-12),dec=Math.max(0,Math.ceil(-Math.log10(st)-1e-9));
+ const lo=Math.floor(mn/st+1e-9),hi=Math.max(lo+1,Math.ceil(mx/st-1e-9)),ticks=[];for(let q=lo;q<=hi;q++)ticks.push([q*st,(q<0?'−':'')+Math.abs(q*st).toFixed(dec)+unit]);
+ const L=Math.max(...ticks.map(t=>t[1].length))*7.3+10,T=22,B=H-(lo<0?58:42),n=list.length,w=(W-L)/n,X=i=>L+(i+.5)*w,Y=x=>B-(x/st-lo)/(hi-lo)*(B-T),S=[],bw=Math.max(1,Math.min(w*.74,56));
+ for(const[q,t]of ticks)S.push({line:[L,Y(q),W,Y(q)],c:q===0?'mut':'line'},{text:t,x:L-8,y:Y(q)+4,a:'end',c:'dim'});
+ const words=v.map(x=>x==null?'':fmt(x)),wide=w>=Math.max(...words.map(t=>t.length))*7.3+4;
+ v.forEach((x,i)=>{if(x==null)return;const y0=Y(0),y=Y(x),h=Math.abs(y-y0),r=Math.min(4,bw/2,h),s=x<0?-1:1,l=X(i)-bw/2,R=l+bw;
+  if(h>0)S.push({path:`M${l} ${y0}V${y+s*r}Q${l} ${y} ${l+r} ${y}H${R-r}Q${R} ${y} ${R} ${y+s*r}V${y0}Z`,c:'accent'});
+  if(wide)S.push({text:words[i],x:X(i),y:x<0?y+15:y-6,a:'middle',c:'ink',b:true})});
+ const step=[1,2,3,6,12,24,60].find(q=>q*w>=34)||120;let named=false;
+ list.forEach((m,i)=>{const y=+m.slice(0,4),k=+m.slice(5)-1;if((y*12+k)%step)return;const t=(q,row)=>S.push({text:q,x:Math.min(X(i),W-q.length*3.7),y:H-22+row*16,a:'middle',c:'dim'});
+  if(step>=12)t(String(y),0);else{t(MON[k],0);if(!named||k===0)t(String(y),1);named=true}});
+ return{S,L,T,B,w}}
+function paintBars(){
+ const s=$('fbar'),W=s.clientWidth,H=s.clientHeight;if(!bars||!W)return;
+ const{list,v,fmt,con,it,what}=bars,{S,L,T,B,w}=barShapes(bars,W,H),C={mut:'var(--mut)',line:'var(--line)',dim:'var(--ink-dim)',ink:'var(--ink)',accent:'var(--accent)'},hov=sv('rect',{y:T,height:B-T,width:w,style:'fill:var(--hov)',visibility:'hidden'}),tip=$('tip'),say=i=>name(list[i])+': '+(v[i]==null?'no figure':fmt(v[i])+(con?' pts':'%'));
+ s.setAttribute('viewBox','0 0 '+W+' '+H);s.setAttribute('aria-label',it.n+', '+what+'. '+say(0)+(list.length>1?'. '+say(list.length-1):'')+'. The data download has every figure.');
+ s.replaceChildren(hov,...S.map(q=>{if(q.line){const[x1,y1,x2,y2]=q.line;return sv('line',{x1,y1,x2,y2,style:'stroke:'+C[q.c]})}if(q.path)return sv('path',{d:q.path,style:'fill:'+C[q.c]});const t=sv('text',{x:q.x,y:q.y,'text-anchor':q.a,class:q.b?'b':'',style:'fill:'+C[q.c]});t.textContent=q.text;return t}));
+ const off=()=>{hov.setAttribute('visibility','hidden');tip.hidden=true};
+ s.onpointermove=s.onpointerdown=e=>{const x=e.clientX-s.getBoundingClientRect().left-L;if(x<0)return off();const i=Math.min(list.length-1,Math.floor(x/w));hov.setAttribute('x',L+i*w);hov.setAttribute('visibility','visible');tip.textContent=say(i);tip.hidden=false;tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,e.clientX-tip.offsetWidth/2))+'px';tip.style.top=Math.max(8,e.clientY-tip.offsetHeight-14)+'px'};
+ // after a tap the figure stays until the next tap or scroll, because a finger hides the bar
+ s.onpointerleave=e=>{if(e.pointerType==='mouse')off()};s.onpointercancel=off;barsOff=off}
+let barsOff=()=>{};
+document.addEventListener('pointerdown',e=>{if(!$('fbar').contains(e.target))barsOff()});addEventListener('scroll',()=>barsOff(),{passive:true});
+new ResizeObserver(()=>paintBars()).observe($('fbar'));
+const barsFile=x=>'CPI-'+bars.it.n.replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)+'-'+bars.file+'-'+bars.list[0]+'-to-'+bars.list[bars.list.length-1]+x;
+async function barsSave(btn,ext,make){
+ const file=barsFile(ext),m=$('fmsg');btn.disabled=true;m.className='soft';m.textContent='';
+ try{await saver.save({filename:file,data:await make({...bars})});m.textContent='Saved '+file+'.'}
+ catch(e){m.className='err';m.textContent='The file could not be saved. Try again, or open the page in a browser on a computer.'}
+ btn.disabled=false}
+$('fdata').onclick=()=>barsSave($('fdata'),'.xlsx',async({it,con,list,v,what})=>{
+ const d=cur,k=d.items.indexOf(it);await sheetjs();
+ const num=(x,z)=>x==null?'':{t:'n',v:x,z},wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet([['Month',what,...(con?['Share of headline inflation, %']:[]),'Item index (2024 = 100)'],
+  ...list.map((m,i)=>[num(Date.UTC(+m.slice(0,4),+m.slice(5)-1,1)/864e5+25569,'mmm-yy'),num(v[i],con?'0.000':'0.00'),...(con?[num(share(v[i],contrib(d,m,()=>true)),'0.00')]:[]),num(d.months[m]?.[k],'0.00')])]);
+ ws['!cols']=[{wch:10},{wch:con?56:22},...(con?[{wch:30}]:[]),{wch:24}];XLSX.utils.book_append_sheet(wb,ws,'Data');
+ const about=XLSX.utils.aoa_to_sheet([['Item',it.n],['Item code',it.c],['Part of',place(it).join(', ')],['Weight, % of CPI',num(it.w,'0.0000')],['Measure',what],['Coverage','All India, rural plus urban'],['Source','India CPI inflation dashboard, calculated from item indices (2024 = 100)']]);
+ about['!cols']=[{wch:18},{wch:70}];XLSX.utils.book_append_sheet(wb,about,'About');
+ return new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})])});
+// The picture is always on white, so that it fits a report or slide whatever theme is in use.
+$('fpng').onclick=()=>barsSave($('fpng'),'.png',async b=>{
+ await Promise.all(['700 22px Inter','400 14px Inter','400 12px "IBM Plex Mono"','700 12px "IBM Plex Mono"'].map(f=>document.fonts.load(f))).catch(()=>{});
+ const W=800,P=28,c=el('canvas'),g=c.getContext('2d'),css=getComputedStyle(document.documentElement),sans=css.getPropertyValue('--sans'),mono=css.getPropertyValue('--mono'),C={mut:'#a3adb8',line:'#dce1e8',dim:'#56616d',ink:'#141a21',accent:'#2f63cf'};
+ g.font='700 22px '+sans;const rows=[''];for(const w of b.it.n.split(' ')){const t=(rows[rows.length-1]+' '+w).trim();if(g.measureText(t).width>W-2*P&&rows[rows.length-1])rows.push(w);else rows[rows.length-1]=t}
+ const top=P+rows.length*28+34,H=top+340+44;c.width=W*3;c.height=H*3;g.scale(3,3);g.fillStyle='#fff';g.fillRect(0,0,W,H);
+ const put=(t,x,y,f,col,a='start')=>{g.font=f;g.fillStyle=col;g.textAlign=a;g.fillText(t,x,y)};
+ rows.forEach((t,i)=>put(t,P,P+18+i*28,'700 22px '+sans,C.ink));
+ put(b.what+(b.list.length>1?', '+name(b.list[0])+' to ':', ')+name(b.list[b.list.length-1]),P,top-20,'400 14px '+sans,C.dim);
+ put('Source: India CPI inflation dashboard, calculated from item indices (2024 = 100). All India, rural plus urban.',P,H-18,'400 11px '+sans,C.dim);
+ g.save();g.translate(P,top);
+ for(const q of barShapes(b,W-2*P,340).S){if(q.line){g.strokeStyle=C[q.c];g.lineWidth=1;g.beginPath();g.moveTo(q.line[0],q.line[1]);g.lineTo(q.line[2],q.line[3]);g.stroke()}else if(q.path){g.fillStyle=C[q.c];g.fill(new Path2D(q.path))}else put(q.text,q.x,q.y,(q.b?'700':'400')+' 12px '+mono,C[q.c],q.a==='middle'?'center':q.a)}
+ g.restore();
+ return new Promise((ok,no)=>c.toBlob(x=>x?ok(x):no(Error('no picture')),'image/png'))});
 function matches(q){
  const w=q.toLowerCase().split(/\s+/).filter(Boolean);if(!w.length)return cur.items;
  return cur.items.map((i,k)=>{const n=i.n.toLowerCase(),g=place(i).join(' ').toLowerCase();
@@ -434,8 +505,8 @@ function tiles(){
  sel.replaceChildren(...ms.slice().reverse().map(m=>{const o=el('option','',name(m));o.value=m;return o}));sel.value=ym;$('pickm').hidden=docaOn;
  const last=ms.slice(0,ms.indexOf(ym)+1).slice(-12);
  $('h1').textContent=mom?'Consumer price momentum':'Consumer price inflation';$('lead').textContent=(mom?'Month-on-month change in price indices, not seasonally adjusted.':'Year-on-year change in price indices.')+' All India, rural plus urban.';$('hdiv').textContent=(mom?'Momentum':'Inflation')+' by division';
- const row=(k,f)=>({n:cur.names[k]||k,k,v:last.map(m=>infl(cur,m,f,K)),a:infl(cur,ym,f,K),b:infl(cur,pv,f,K)});
- const divs=keys(1).map(k=>row(k,under(k))),groups=keys(2).map(k=>row(k,under(k))),comps=BASKETS.map(([n,,f])=>({...row('',f),n}));
+ const row=(k,f,t=last)=>({n:cur.names[k]||k,k,v:t.map(m=>infl(cur,m,f,K)),a:infl(cur,ym,f,K),b:infl(cur,pv,f,K)});
+ const divs=keys(1).map(k=>row(k,under(k))),gms=groupMonths(),groups=keys(2).map(k=>row(k,under(k),gms)),comps=BASKETS.map(([n,,f])=>({...row('',f),n}));
  const tile=({n,v:vs,a,b})=>{
   const t=el('article','tile'),h=el('div','eyebrow'),mid=el('div','mid'),v=el('div'),val=el('div','value',pct(a).slice(0,-1)),p=el('div','prev'),l=el('div'),d=b==null?null:r2(a-b);
   h.append(el('i'),el('h2','',n));val.append(el('span','unit','%'));v.append(val,el('div','period','Present, '+name(ym)));mid.append(v);
@@ -457,14 +528,14 @@ function tiles(){
  const ax=el('div','lr ax'),axp=el('div','pl');axp.append(...ticks.map(q=>at('em','',q,(q<0?'−':'')+(st<1?Math.abs(q).toFixed(1):Math.abs(q))+'%')));ax.append(el('span'),axp);
  $('divs').replaceChildren(...divs.slice().sort((x,y)=>y.a-x.a).map(dumb),ax);
  // groups: one small line each, on its own scale
- about.groups=(last.length>1?name(last[0])+' to '+name(ym)+'. ':'')+'Each line has its own scale'+(mom?', and a dotted line marks zero':'')+'. The number is '+name(ym)+(last.length>1?', and the arrow is the change from '+name(pv):'')+'.';
- $('groups').replaceChildren(...divs.map(d=>{const g=el('div','gb');g.append(el('h3','',d.n),...groups.filter(x=>x.k.startsWith(d.k+'.')).map(x=>{const r=el('div','gr'),q=x.b==null?0:r2(x.a-x.b),e=el('em',q>0?'up':q<0?'down':'',q>0?'▲':q<0?'▼':'');e.setAttribute('aria-label',q>0?'up':q<0?'down':'');r.append(el('span','',x.n),mini(last,x.v,x.n),el('b','',pct(x.a)),e);return r}));return g}));
+ about.groups=(gms.length>1?name(gms[0])+' to '+name(ym)+'. ':'')+'Each line has its own scale'+(mom?', and a dotted line marks zero':'')+'. The number is '+name(ym)+(last.length>1?', and the arrow is the change from '+name(pv):'')+'. The period sets the months for both the lines and the download, and ends in the month picked at the top. Months without real figures are left out. The icon at the right downloads all divisions as an Excel file, by division, group or class.';
+ $('gsmsg').textContent='';$('groups').replaceChildren(...divs.map(d=>{const g=el('div','gb');g.append(el('h3','',d.n),...groups.filter(x=>x.k.startsWith(d.k+'.')).map(x=>{const r=el('div','gr'),q=x.b==null?0:r2(x.a-x.b),e=el('em',q>0?'up':q<0?'down':'',q>0?'▲':q<0?'▼':'');e.setAttribute('aria-label',q>0?'up':q<0?'down':'');r.append(el('span','',x.n),mini(gms,x.v,x.n),el('b','',pct(x.a)),e);return r}));return g}));
  if(mode==='con'){$('h1').textContent='Contributions to inflation';$('lead').textContent='How much each part of the basket adds to headline y-o-y inflation. All India, rural plus urban.';contributions(ym,pv,last)}
  if(docaOn)doca.head();
  drawItem=()=>{
   const it=cur.items.find(i=>i.c===picked);if(!it)picked=null;if(document.activeElement!==$('fq')||it)$('fq').value=it?it.n:'';
-  $('fn').hidden=!!it;$('fn').textContent='Choose one of the '+cur.items.length+' items to see its figures.';$('fr').hidden=!it;$('fr').replaceChildren(...(it?[itemTile(it,ym,pv,last,row,tile)]:[]))};
- about.find=mode==='con'?'See how much one item adds to headline inflation.':'See the '+(mom?'month-on-month momentum':'year-on-year inflation')+' of one item.';
+  $('fn').hidden=!!it;$('fn').textContent='Choose one of the '+cur.items.length+' items to see its figures.';if(it)drawBars(it,ym);else{bars=null;$('fbars').hidden=true}};
+ about.find=mode==='con'?'See how much one item adds to headline inflation.':'See the '+(mom?'month-on-month momentum':'year-on-year inflation')+' of one item.';about.find+=' The bars show one figure a month. Choose a time span, or set the first and last month. Longer spans appear as more months are added. The two icons above the chart download its data as an Excel file and the chart as a picture.';
  (mode==='con'?$('con'):$('dash')).append($('find'));$('find').hidden=false;closeList();drawItem();
  $('dash').hidden=false;
  const fl=Object.keys(cur.months).filter(m=>flat(cur,m)).sort();$('flatn').hidden=!fl.length;$('flatn').textContent=fl.length?'Every item in the saved data is exactly 100 in '+(fl.length>1?fl.length+' months, from '+name(fl[0])+' to '+name(fl[fl.length-1]):name(fl[0]))+'. These are placeholders, not real prices, so no figures that compare with them are shown.':'';
@@ -575,6 +646,34 @@ $('getdata').onclick=async()=>{
   await saver.save({filename:t.file,data:new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})])});tell('Saved '+t.file+'.');
  }catch(e){const c=e&&e.code;tell(c==='declined'?'':c==='rate_limited'?'Finish the download that is already open, then try again.':'The file could not be saved. Try again, or open the page in a browser on a computer.',c!=='declined'&&c!=='rate_limited')}
  $('getdata').disabled=false};
+// ---- group trends: one period, ending in the month picked at the top, for both the lines and the download of all divisions at one level ----
+const LEVELS=['Division','Group','Class'];
+function groupMonths(){const ym=$('month').value,span=+$('gspan').value,from=span?back(ym,span-1):'';return usable(cur,mode==='mom'?1:12).filter(m=>m>=from&&m<=ym)}
+function levelBook(n){
+ const mom=mode==='mom',K=mom?1:12,ms=groupMonths(),up=LEVELS.slice(0,n-1),label=k=>cur.names[k]||k;
+ const list=keys(n).map(k=>({f:under(k),lead:[k,label(k),...up.map((_,q)=>label(k.split('.').slice(0,q+1).join('.')))]}));
+ const sheetOf=(title,fn)=>({title,rows:[['Code',LEVELS[n-1],...up,'Weight (% of CPI)'],...list.map(x=>[...x.lead,weight(cur,x.f),...ms.map(m=>fn(m,x.f))])]});
+ return{ms,lead:n+1,file:'CPI-'+(mom?'momentum-mom':'inflation-yoy')+'-by-'+LEVELS[n-1].toLowerCase()+'-'+ms[0]+'-to-'+ms[ms.length-1]+'.xlsx',
+  tables:[sheetOf(mom?'Momentum m-o-m %':'Inflation y-o-y %',(m,f)=>infl(cur,m,f,K)),sheetOf('Index 2024=100',(m,f)=>index(cur,m,f))],
+  about:[['Level',LEVELS[n-1]],['Months',name(ms[0])+' to '+name(ms[ms.length-1])],['Measure',mom?'Momentum: month-on-month change in the index, %, not seasonally adjusted':'Inflation: year-on-year change in the index, %'],['Index','Average of item indices, weighted by their share of the CPI, 2024 = 100'],['Coverage','All India, rural plus urban'],['Source','India CPI inflation dashboard']]}}
+$('gspan').onchange=()=>{if(cur)tiles()};
+function levels(open){$('glv').hidden=!open;$('gsave').setAttribute('aria-expanded',open)}
+$('gsave').onclick=()=>{
+ if(!cur||!$('glv').hidden)return levels(false);
+ $('glv').replaceChildren(el('p','','Download by'),...LEVELS.map((t,i)=>{const x=el('button','',t);x.type='button';x.append(el('small','',keys(i+1).length+' rows'));x.onclick=()=>{levels(false);$('gsave').focus();saveLevel(i+1)};return x}));levels(true)};
+document.addEventListener('pointerdown',e=>{if(!$('gdl').contains(e.target))levels(false)});
+$('gdl').addEventListener('focusout',e=>{if(e.relatedTarget&&!$('gdl').contains(e.relatedTarget))levels(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('glv').hidden){levels(false);$('gsave').focus()}});
+async function saveLevel(n){
+ const span=+$('gspan').value,t=levelBook(n),b=$('gsave'),m=$('gsmsg'),k=t.ms.length;b.disabled=true;m.className='';m.textContent='';
+ try{
+  await sheetjs();const wb=XLSX.utils.book_new(),num=(v,z)=>v==null?'':{t:'n',v,z},add=(rows,w,title)=>{const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=w.map(wch=>({wch}));XLSX.utils.book_append_sheet(wb,ws,title)};
+  for(const q of t.tables)add(q.rows.map((r,y)=>y?r.map((v,i)=>i<t.lead?v:num(v,i===t.lead?'0.0000':'0.00')):[...r,...t.ms.map(x=>num(Date.UTC(+x.slice(0,4),+x.slice(5)-1,1)/864e5+25569,'mmm-yy'))]),[9,58,...Array(t.lead-2).fill(40),17,...t.ms.map(()=>8)],q.title);
+  add(t.about,[12,80],'About');
+  await saver.save({filename:t.file,data:new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})])});
+  m.textContent='Saved '+t.file+'.'+(k<span?' It has '+k+(k===1?' month':' months')+', because there are no earlier real figures.':'')}
+ catch(e){m.className='err';m.textContent='The file could not be saved. Try again, or open the page in a browser on a computer.'}
+ b.disabled=false}
 // ---- CPI review: an editable PowerPoint with tables, charts and commentary, made in the browser for the month in view ----
 const FULL=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const long=ym=>FULL[+ym.slice(5)-1]+' '+ym.slice(0,4),mon=ym=>FULL[+ym.slice(5)-1],tiny=ym=>name(ym).slice(0,3)+'-'+ym.slice(2,4);
