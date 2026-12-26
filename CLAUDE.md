@@ -44,6 +44,8 @@ Tabs, in order:
 
 The first three tabs end with **Find an item**: a search box with a dropdown of every item in the workbook. It shows the chosen item's y-o-y inflation, m-o-m momentum or contribution, depending on the tab, for the present and previous month with a 12-month trend. The choice is kept when switching tabs. Item contributions show three decimals because most are very small. It is a single block (`#find`) that the script moves to the end of the open tab.
 
+Each section on the first three tabs has an "i" button beside its heading that holds its explanation, as on the retail prices tab. The owner asked for this (26 December 2026), so do not put explanations back under the headings. The texts are in `about`; those that name a month or a figure are written when the tab is drawn.
+
 There is also a month picker, "Download data" and "Download CPI review" buttons on the first three tabs, a dark/white theme switch (dark by default, remembered per browser), "Choose Excel file…" at the top right, and "Saved versions" under the title.
 
 ## The retail prices tab
@@ -302,4 +304,4 @@ A save and a restore have both worked on the live database (23 December 2026). I
 - If you change the shape of the stored data, old versions must still open, and the rules may need the same change.
 - Work on a branch and open a pull request, because `main` is the live site (see Hosting). New versions go to `skant` for the owner to check, then to `main`.
 
-Useful places in the script: `doca` (everything for the retail prices tab: `readPrices`, `mergePrices`, `savePrices`, `history`, `compare`), `flat` and `real` (placeholder months), `food`, `fuel`, `metal`, `core` and `BASKETS` (definitions), `parse` and `merge` (workbook), `infl` and `contrib` (calculations), `tiles` and `contributions` (drawing), `itemTile` and `matches` (item search), `getNews`, `pickNews`, `drawNews` and `stepNews` (news strip), `save`, `restore` and `commit` (storage), `refresh` (loading), `sheet` (data downloads), `reviewFacts`, `reviewText`, `reviewDeck`, `writeDraft`, `savedReview` and `askGemini` (PowerPoint).
+Useful places in the script: `doca` (everything for the retail prices tab: `readPrices`, `mergePrices`, `savePrices`, `history`, `compare`), `flat` and `real` (placeholder months), `food`, `fuel`, `metal`, `core` and `BASKETS` (definitions), `parse` and `merge` (workbook), `infl` and `contrib` (calculations), `tiles` and `contributions` (drawing), `itemTile` and `matches` (item search), `iBtn` and `about` ("i" buttons, shared with the retail prices tab), `getNews`, `pickNews`, `drawNews` and `stepNews` (news strip), `save`, `restore` and `commit` (storage), `refresh` (loading), `sheet` (data downloads), `reviewFacts`, `reviewText`, `reviewDeck`, `writeDraft`, `savedReview` and `askGemini` (PowerPoint).
