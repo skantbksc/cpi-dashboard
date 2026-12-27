@@ -62,7 +62,7 @@ Two of these files open on a sheet named "Chart", with an editable Excel chart a
 - Contributions (`partsChart`): stacked columns for food, fuel and core, with a line for headline. It covers the six months ending in the month picked, or fewer where there are not that many real figures. The owner's picture had April to November 2026, and the owner then asked for the latest six (27 December 2026).
 - SheetJS cannot write charts. `chartXml` writes the chart and `addChart` puts it into the finished file. The chart's figures are not rounded first, so a label can differ by 0.1 from rounding the two-decimal figure on the page: 4.148 is 4.1 on the chart and 4.15 on the page.
 - All text in both charts is in Arial, as the owner asked (27 December 2026).
-- Do not set right alignment on the category axis (`algn` or `lblAlgn`). With it, Excel on the owner's Mac drew every name about half a category below its bars, which LibreOffice did not show. The shorter lines of each name start with fixed spaces instead, so that they end level at the axis. LibreOffice ignores those spaces. The new version still had to be checked in Excel when this was written.
+- Do not set right alignment on the category axis (`algn` or `lblAlgn`). With it, Excel on the owner's Mac drew every name about half a category below its bars, which LibreOffice did not show. The shorter lines of each name start with fixed spaces instead, so that they end level at the axis. LibreOffice ignores those spaces. The owner confirmed in Excel that the names now line up (27 December 2026).
 
 ## The retail prices tab
 
