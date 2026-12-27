@@ -1,0 +1,54 @@
+name: CPI data
+
+# Brings the dashboard's CPI data up to date from MoSPI's data portal. See "The automatic update" in CLAUDE.md.
+# MoSPI releases CPI at 4 PM India time (10:30 UTC) on the 12th, or a day or two later when that is a holiday.
+# GitHub often skips or delays scheduled runs, so many are asked for, and each keeps looking for 90 minutes.
+# Once the month is saved, later runs only pick up revisions. If someone uploads the month first, they do nothing.
+on:
+  schedule:
+    - cron: '11,41 10-16 12-15 * *'
+    - cron: '23 3,15 13-28 * *'
+  workflow_dispatch:
+    inputs:
+      save:
+        description: Save the update (untick to only see what would change)
+        type: boolean
+        default: true
+      from:
+        description: First month to read again, such as 2025-01 (leave empty for the latest two months)
+        type: string
+        default: ''
+  pull_request:
+    paths: ['.github/cpi_update.py', '.github/workflows/cpi.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cpi-${{ github.event_name == 'pull_request' && 'check' || 'save' }}
+
+jobs:
+  update:
+    if: github.event_name == 'pull_request' || github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check only
+        if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && !inputs.save)
+        env:
+          FROM: ${{ inputs.from }}
+        run: python3 .github/cpi_update.py --check --from "$FROM"
+      - name: Update on schedule
+        if: github.event_name == 'schedule'
+        env:
+          CPI_EMAIL: ${{ secrets.CPI_EMAIL }}
+          CPI_PASSWORD: ${{ secrets.CPI_PASSWORD }}
+        run: python3 .github/cpi_update.py --wait 90
+      - name: Update on request
+        if: github.event_name == 'workflow_dispatch' && inputs.save
+        env:
+          CPI_EMAIL: ${{ secrets.CPI_EMAIL }}
+          CPI_PASSWORD: ${{ secrets.CPI_PASSWORD }}
+          FROM: ${{ inputs.from }}
+        run: python3 .github/cpi_update.py --manual --from "$FROM"

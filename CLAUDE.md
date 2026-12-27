@@ -6,7 +6,7 @@ This repository is public. Never add passwords, email addresses, Firebase User U
 
 ## What this is
 
-A one-page dashboard of India's consumer price inflation. Anyone with the link can view it. Approved people update it about once a month by uploading an Excel workbook on the page itself, and every viewer then sees the new figures.
+A one-page dashboard of India's consumer price inflation. Anyone with the link can view it. A GitHub job adds the new month from MoSPI's data portal on release day (see "The automatic update"). Approved people can also upload an Excel workbook on the page itself. Every viewer then sees the new figures.
 
 - Site: https://skantbksc.github.io/cpi-dashboard/
 - Hosting: GitHub Pages, from the root of the branch chosen in Settings > Pages. A push to that branch goes live after a few minutes. The owner wants this to be `main` (25 December 2026). It was `skant` on 24 December, so check the setting before relying on it. The news workflow always runs from `main`.
@@ -22,6 +22,7 @@ A one-page dashboard of India's consumer price inflation. Anyone with the link c
 | `xlsx.js` | SheetJS 0.18.5 (the `xlsx.full.min.js` build), unmodified. It loads only when someone uploads or downloads an Excel file. Keep the name and location. |
 | `pptxgen.js` | PptxGenJS 4.0.1 (the `pptxgen.bundle.js` build), unmodified. It loads only when someone downloads a CPI review. Keep the name and location. |
 | `.github/news.py`, `.github/workflows/news.yml` | Collect the headlines for the news strip. See "The news strip". |
+| `.github/cpi_update.py`, `.github/workflows/cpi.yml` | Add the new CPI month from MoSPI's portal. See "The automatic update". |
 | `CLAUDE.md` | This file. |
 
 The built-in data is one very long line, `<script type="application/json" id="seed">`. Avoid printing that line in full.
@@ -156,6 +157,22 @@ One row per item and one column per month. The header row must be within the fir
 The page refuses a file with missing or repeated item codes, missing weights, missing index values, weights that do not add up to about 100, or food, fuel, gold or silver items that cannot be found under their usual codes.
 
 Months in the file are added or replaced. Saved months that are not in the file are kept, but only if the list of items is the same; otherwise the file must contain every month. Before saving, the page shows what will change. A file that changes nothing is not saved.
+
+## The automatic update
+
+The owner asked for the dashboard to pull the latest two months for all 358 items on release day (27 December 2026), without using Claude tokens. So it is plain Python run by a GitHub Actions workflow, "CPI data", with no AI.
+
+- **Source:** `https://api.mospi.gov.in/api/cpi/getCPIData`, the address behind MoSPI's eSankhyiki portal. It needs no login. It is not in MoSPI's API manual, so it could change without notice; the run then fails and changes nothing. Item codes equal the workbook's. Match by code, never by row order. It has real indices from January 2025 only. It gives no weights, so the saved weights are kept.
+- **When:** MoSPI releases CPI at 4 PM India time on the 12th, or the next working day. No time is published for the portal. Runs are asked for from 3:41 PM on the 12th to the 15th, and each looks every five minutes for up to 90 minutes. Two runs a day from the 13th to the 28th catch late data and revisions.
+- **What:** the new month and the month before it, because MoSPI revises. Any month missing in between is added too.
+- **If someone has already uploaded that month on the page, scheduled runs do nothing** and do not ask MoSPI (the owner's instruction, 27 December 2026). They also leave the data alone if someone restored another version after an automatic update. The next release still reads the month before again.
+- **Checks before saving:** all item codes present, every index valid, and the indices worked out from the items within 0.05 of MoSPI's own headline and division indices. Month-on-month changes above 25% are listed in the run's summary but do not stop it. If a check fails, nothing is saved.
+- **Saving:** the same three writes as an upload, in one commit, so it is listed under "Saved versions" as "MoSPI portal, Dec 2026" and can be undone there.
+- **Login:** its own Firebase account, whose User UID is in the Firestore rules, with the email and password in the repository secrets `CPI_EMAIL` and `CPI_PASSWORD`. Never write them anywhere else.
+- **By hand:** **Actions > CPI data > Run workflow**. Untick "Save the update" to only see what would change. "First month to read again" re-reads from that month; `2025-01` replaces every real month with MoSPI's figures. A run by hand may replace uploaded data.
+- **Failures:** the run is marked failed, and GitHub can email about it. A month still missing on the 16th also counts as a failure. A pull request that changes these files runs the check without saving.
+- Tests can point the script at local servers with `MOSPI_URL`, `STORE_URL`, `LOGIN_URL` and `CPI_TODAY`.
+- If the repository becomes private, the job still works, but waiting uses the account's monthly Actions minutes. Shorten `--wait` then.
 
 ## How data is stored
 
