@@ -650,8 +650,10 @@ function saveLevel(n){
 // ---- the editable charts in the major components and contributions downloads, in the formats the owner gave. Both end in the month picked at the top ----
 // Their figures are not rounded first, because 4.148 would become 4.15 and then show as 4.2.
 const inW=f=>'('+weight(cur,f).toFixed(1)+')';
+// The names must end level at the axis. Excel centres the lines of an axis name, and with right alignment set in the chart it drew every name about half a category too low (27 December 2026).
+// So the chart keeps Excel's own settings, and the shorter lines start with fixed spaces, counted for Arial.
 function compsChart(ym){
- const raw=(m,f)=>real(cur,m,12)?(index(cur,m,f)/index(cur,back(m,12),f)-1)*100:null,names=['Headline','Food and Beverages\n','Fuel ','Headline excl.\nFood and Fuel ','Headline excl. Food,\nFuel and Jewellery\n'];
+ const raw=(m,f)=>real(cur,m,12)?(index(cur,m,f)/index(cur,back(m,12),f)-1)*100:null,gap=k=>'\u00a0'.repeat(k),names=['Headline','Food and Beverages\n'+gap(24),'Fuel ',gap(11)+'Headline excl.\nFood and Fuel ','Headline excl. Food,\n'+gap(3)+'Fuel and Jewellery\n'+gap(23)];
  return{title:'a. Inflation across Major Categories',sub:'(Y-o-y, per cent)',head:'Component (weight, % of CPI)',labels:BASKETS.map(([,,f],i)=>names[i]+(i?inW(f):'')),
   series:[[back(ym,1),'939598'],[ym,'B0322E']].map(([m,color])=>({name:tiny(m),color,values:BASKETS.map(([,,f])=>raw(m,f))})).filter(s=>s.values.every(v=>v!=null))}}
 // The latest six months, or fewer where there are not that many real figures.
@@ -666,7 +668,7 @@ function chartSheet(c){
 function chartXml(c){
  const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;'),n=c.labels.length,ink='221F20',FACE='Arial',fill=k=>'<a:solidFill><a:srgbClr val="'+k+'"/></a:solidFill>',none='<a:ln><a:noFill/></a:ln>',edge=(w,k)=>'<a:ln w="'+w+'">'+fill(k)+'</a:ln>';
  const run=(size,k,o='b="0" i="0"')=>'sz="'+size+'" '+o+'>'+fill(k)+'<a:latin typeface="'+FACE+'"/><a:cs typeface="'+FACE+'"/>';
- const text=(size,k,pp='',body='')=>'<c:txPr><a:bodyPr'+body+'/><a:lstStyle/><a:p><a:pPr'+pp+'><a:defRPr '+run(size,k)+'</a:defRPr></a:pPr><a:endParaRPr lang="en-IN"/></a:p></c:txPr>';
+ const text=(size,k,body='')=>'<c:txPr><a:bodyPr'+body+'/><a:lstStyle/><a:p><a:pPr><a:defRPr '+run(size,k)+'</a:defRPr></a:pPr><a:endParaRPr lang="en-IN"/></a:p></c:txPr>';
  const strs=(ref,v)=>'<c:strRef><c:f>'+ref+'</c:f><c:strCache><c:ptCount val="'+v.length+'"/>'+v.map((x,i)=>'<c:pt idx="'+i+'"><c:v>'+esc(x)+'</c:v></c:pt>').join('')+'</c:strCache></c:strRef>';
  const box=(x,y,w,h,inner='')=>'<c:layout><c:manualLayout>'+inner+'<c:xMode val="edge"/><c:yMode val="edge"/><c:x val="'+x+'"/><c:y val="'+y+'"/><c:w val="'+w+'"/><c:h val="'+h+'"/></c:manualLayout></c:layout>',INNER='<c:layoutTarget val="inner"/>';
  const para=(t,...a)=>'<a:p><a:pPr algn="ctr"/><a:r><a:rPr lang="en-IN" '+run(...a)+'</a:rPr><a:t>'+esc(t)+'</a:t></a:r></a:p>';
@@ -684,9 +686,8 @@ function chartXml(c){
   +'<c:plotArea>'+(c.stack?box(.087,.161,.865,.543,INNER):box(.298,.161,.682,.684,INNER))
   +'<c:barChart><c:barDir val="'+(c.stack?'col':'bar')+'"/><c:grouping val="'+(c.stack?'stacked':'clustered')+'"/><c:varyColors val="0"/>'+c.series.filter(s=>!s.line).map(ser).join('')+'<c:gapWidth val="'+(c.stack?150:88)+'"/><c:overlap val="'+(c.stack?100:0)+'"/>'+AX+'</c:barChart>'
   +(lines.length?'<c:lineChart><c:grouping val="standard"/><c:varyColors val="0"/>'+lines.map(ser).join('')+'<c:marker val="1"/>'+AX+'</c:lineChart>':'')
-  // the names are held level and centred on their bars, with the settings Office itself writes
   // in the bar chart the categories run from the top down, so "max" puts the value axis at the bottom
-  +'<c:catAx><c:axId val="111"/><c:scaling><c:orientation val="'+(c.stack?'minMax':'maxMin')+'"/></c:scaling><c:delete val="0"/><c:axPos val="'+(c.stack?'b':'l')+'"/><c:numFmt formatCode="General" sourceLinked="0"/><c:majorTickMark val="out"/><c:minorTickMark val="none"/><c:tickLblPos val="low"/>'+axis+(c.stack?text(1200,ink,'',' rot="-5400000" vert="horz"'):text(1200,ink,' algn="r"',' rot="0" spcFirstLastPara="1" vertOverflow="ellipsis" vert="horz" wrap="square" anchor="ctr" anchorCtr="1"'))+'<c:crossAx val="222"/><c:crossesAt val="0"/><c:auto val="0"/><c:lblAlgn val="'+(c.stack?'ctr':'r')+'"/><c:lblOffset val="100"/><c:tickLblSkip val="1"/><c:noMultiLvlLbl val="1"/></c:catAx>'
+  +'<c:catAx><c:axId val="111"/><c:scaling><c:orientation val="'+(c.stack?'minMax':'maxMin')+'"/></c:scaling><c:delete val="0"/><c:axPos val="'+(c.stack?'b':'l')+'"/><c:numFmt formatCode="General" sourceLinked="0"/><c:majorTickMark val="out"/><c:minorTickMark val="none"/><c:tickLblPos val="low"/>'+axis+(c.stack?text(1200,ink,' rot="-5400000" vert="horz"'):text(1200,ink,' rot="-60000000" vert="horz"'))+'<c:crossAx val="222"/><c:crosses val="autoZero"/><c:auto val="1"/><c:lblAlgn val="ctr"/><c:lblOffset val="100"/><c:noMultiLvlLbl val="0"/></c:catAx>'
   +'<c:valAx><c:axId val="222"/><c:scaling><c:orientation val="minMax"/><c:max val="'+max+'"/><c:min val="'+min+'"/></c:scaling><c:delete val="0"/><c:axPos val="'+(c.stack?'l':'b')+'"/><c:numFmt formatCode="0" sourceLinked="0"/><c:majorTickMark val="out"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/>'+axis+text(1200,ink)+'<c:crossAx val="111"/><c:crosses val="'+(c.stack?'autoZero':'max')+'"/><c:crossBetween val="between"/><c:majorUnit val="'+step+'"/></c:valAx><c:spPr><a:noFill/></c:spPr></c:plotArea>'
   // a legend set to the right lists stacked parts from the top down, as in the format; its place is still at the bottom
   +'<c:legend><c:legendPos val="'+(c.stack?'r':'b')+'"/>'+(c.stack?box(.1,.85,.78,.125):box(.27,.925,.6,.07))+'<c:overlay val="0"/>'+text(1200,ink)+'</c:legend><c:plotVisOnly val="1"/><c:dispBlanksAs val="gap"/></c:chart><c:spPr>'+fill('FFFFFF')+(c.stack?edge(12700,ink):none)+'</c:spPr></c:chartSpace>'}
