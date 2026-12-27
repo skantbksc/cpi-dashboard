@@ -30,7 +30,7 @@ main{max-width:1180px;margin:auto;padding:0 24px 64px}
 .hero{padding:36px 0 24px;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:end}.hero>div:first-child{flex:1 1 420px}
 h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 8px;font-weight:800}
 p{margin:0;max-width:680px}.hero p,.soft{color:var(--ink-dim)}.err{color:var(--down);font-weight:600}
-#pickm{display:grid;grid-template-columns:repeat(3,auto);gap:10px;align-items:end}#pickm select,#getdata,#getrev{height:42px}#getmsg{grid-column:1/-1;width:0;min-width:100%;font-size:13px;line-height:1.4;color:var(--ink-dim)}#getmsg.err{color:var(--down)}
+#pickm{display:grid;grid-template-columns:repeat(2,auto);gap:10px;align-items:end}#pickm select,#getrev{height:42px}
 .stamp{margin-top:16px;display:inline-flex;gap:8px;align-items:center;font:12px var(--mono);color:var(--tint);background:var(--accent-soft);border:1px solid rgba(91,141,239,.3);padding:6px 12px;border-radius:999px}
 button.stamp{min-height:0;border-color:var(--line);background:transparent;color:var(--ink-dim);text-align:left;white-space:normal}button.stamp:hover{color:var(--accent)}button.stamp u{text-underline-offset:3px}
 label{font-size:13px;font-weight:600;color:var(--ink-dim)}
@@ -116,7 +116,7 @@ button.db:hover{background:var(--hov);color:var(--ink);border-color:var(--line)}
 <header class="topbar"><div><div class="brand"><div class="mark">CPI</div><div><b>CPI Dashboard</b><span>Consumer price inflation, India</span></div></div>
 <button id="toppick">Choose Excel file…</button><button id="dup" hidden>Upload prices file…</button><button id="look"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span></span></button></div></header>
 <main><div class="hero"><div><h1 id="h1">Consumer price inflation</h1><p id="lead">Year-on-year change in price indices. All India, rural plus urban.</p><div class="row"><div class="stamp">Base 2024 = 100</div><button class="stamp" id="src" aria-haspopup="dialog" hidden><span class="dot"></span><span id="srct"></span><u>Saved versions</u></button></div></div>
-<div id="pickm" hidden><div><label for="month">Present month</label><select id="month"></select></div><button id="getdata">Download data</button><button id="getrev" aria-haspopup="dialog">Download CPI review</button><p id="getmsg" role="status" hidden></p></div></div>
+<div id="pickm" hidden><div><label for="month">Present month</label><select id="month"></select></div><button id="getrev" aria-haspopup="dialog">Download CPI review</button></div></div>
 <div id="news" role="region" aria-label="News on inflation and prices" hidden><b id="nwm">News</b><div id="nwt"></div><button id="nwp" aria-label="Pause the news" title="Pause"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pa" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="pl2" d="M7 4l13 8-13 8z"/></svg></button></div>
 <div class="tabs" role="tablist" aria-label="Sections"><button role="tab" id="t-dash" aria-controls="p-dash" aria-selected="true">Inflation, y-o-y</button><button role="tab" id="t-mom" aria-controls="p-dash" aria-selected="false">Momentum, m-o-m</button><button role="tab" id="t-con" aria-controls="p-con" aria-selected="false">Contributions, %</button><button role="tab" id="t-def" aria-controls="p-def" aria-selected="false">Definitions</button><button role="tab" id="t-doca" aria-controls="p-doca" aria-selected="false">Retail prices (DOCA)</button></div>
 <p id="state" role="status">Loading the saved data…</p>
@@ -340,7 +340,7 @@ function contributions(ym,pv,last){
  $('con').hidden=false}
 let gn=0,mode='yoy';const NS='http://www.w3.org/2000/svg',sv=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
 function spark(ms,vs,title,fmt=pct){
- const box=el('div','spark'),s=sv('svg',{viewBox:'0 0 100 64',preserveAspectRatio:'none',role:'img','aria-label':title+', '+name(ms[0])+' to '+name(ms[ms.length-1])+'. Download data has every figure.'}),lo=Math.min(0,...vs),hi=Math.max(0,...vs,lo+.1);
+ const box=el('div','spark'),s=sv('svg',{viewBox:'0 0 100 64',preserveAspectRatio:'none',role:'img','aria-label':title+', '+name(ms[0])+' to '+name(ms[ms.length-1])+': '+fmt(vs[0])+' to '+fmt(vs[vs.length-1])}),lo=Math.min(0,...vs),hi=Math.max(0,...vs,lo+.1);
  const x=i=>i/(vs.length-1)*100,y=v=>60-(v-lo)/(hi-lo)*54,pts=vs.map((v,i)=>x(i)+','+y(v)).join(' '),ne={'vector-effect':'non-scaling-stroke','stroke-linecap':'round','stroke-linejoin':'round',fill:'none'};
  const dot=i=>{const d='M'+x(i)+' '+y(vs[i])+'h0';mk.setAttribute('d',d);ring.setAttribute('d',d)};
  const ring=sv('path',{...ne,style:'stroke:var(--panel)','stroke-width':12}),mk=sv('path',{...ne,style:'stroke:var(--accent)','stroke-width':8}),gid='g'+(++gn),df=sv('defs',{}),lg=sv('linearGradient',{id:gid,x1:0,y1:0,x2:0,y2:1});
@@ -624,9 +624,8 @@ $('file').onchange=async e=>{
   if(cur&&!res.added.length&&!res.changed&&!res.weights){say('This file matches the saved data. There is nothing to update.');return}
   pending={res,file:f.name.slice(0,120),base,stamp};say('');showPreview();
  }catch(x){say(x.message||'The file could not be read.',true)}};
-// ---- download: every month and series behind the page in view ----
+// ---- every month and series behind the page in view, laid out as tables. No button uses this since "Download data" was removed; it is kept for downloads on single sections ----
 let saver;
-function tell(t,err){$('getmsg').textContent=t;$('getmsg').hidden=!t;$('getmsg').className=err?'err':''}
 function sheet(){
  const K=mode==='mom'?1:12,con=mode==='con',ms=usable(cur,K),end=ms[ms.length-1],hs=con?ms.map(m=>contrib(cur,m,()=>true)):[];
  const table=(title,fn)=>{const line=(lv,k,n,f)=>[lv,k,n,r2(weight(cur,f)),...ms.map((m,i)=>{const v=fn(m,f,i);return v==null?'':r2(v)})],rows=con?[line('Headline','','All items',()=>true),...PARTS.map(([n,f])=>line('Component','',n,f)),line('Subtotal','','Core (core ex precious metals plus gold and silver)',core)]:BASKETS.map(([n,,f])=>line('Component','',n,f));
@@ -635,17 +634,6 @@ function sheet(){
  const diff=(title,f)=>({title,rows:[...BANDS.map(([n],q)=>['Bracket','',n.replace('-',' to ')+', y-o-y inflation','',...ms.map(m=>{const t=spread(cur,m,f);return t?r2(t[q]):''})]),['Subtotal','','Above 4%','',...ms.map(m=>{const t=spread(cur,m,f);return t?r2(over4(t)):''})]]});
  return{ms,head:['Level','Code','Series','Weight (% of CPI)'],file:(con?'CPI-contributions-yoy-to-':mode==='mom'?'CPI-momentum-mom-to-':'CPI-inflation-yoy-to-')+end+'.xlsx',
   tables:con?[table('Percentage points',(m,f)=>contrib(cur,m,f)),table('Share of headline %',(m,f,i)=>share(contrib(cur,m,f),hs[i]))]:[table(mode==='mom'?'Momentum m-o-m %':'Inflation y-o-y %',(m,f)=>infl(cur,m,f,K)),...(mode==='mom'?[]:[diff('Diffusion headline %',()=>true),diff('Diffusion core %',core)])]}}
-$('getdata').onclick=async()=>{
- if(!cur)return;const t=sheet();
- if(saver===undefined){tell('Downloads are still getting ready. Try again in a moment.');return}
- if(!saver){try{await navigator.clipboard.writeText(t.tables.map(q=>[[q.title],[...t.head,...t.ms.map(name)],...q.rows].map(r=>r.join('\t')).join('\n')).join('\n\n'));tell('Copied. Paste it into Excel.')}catch(e){tell('The data could not be copied in this browser.',true)}return}
- $('getdata').disabled=true;
- try{
-  await sheetjs();const serial=m=>Date.UTC(+m.slice(0,4),+m.slice(5)-1,1)/864e5+25569,wb=XLSX.utils.book_new();
-  for(const q of t.tables){const ws=XLSX.utils.aoa_to_sheet([[...t.head,...t.ms.map(m=>({t:'n',v:serial(m),z:'mmm-yy'}))],...q.rows.map(r=>r.map((v,i)=>i>2&&v!==''?{t:'n',v,z:'0.00'}:v))]);ws['!cols']=[{wch:11},{wch:7},{wch:62},{wch:17},...t.ms.map(()=>({wch:8}))];XLSX.utils.book_append_sheet(wb,ws,q.title)}
-  await saver.save({filename:t.file,data:new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})])});tell('Saved '+t.file+'.');
- }catch(e){const c=e&&e.code;tell(c==='declined'?'':c==='rate_limited'?'Finish the download that is already open, then try again.':'The file could not be saved. Try again, or open the page in a browser on a computer.',c!=='declined'&&c!=='rate_limited')}
- $('getdata').disabled=false};
 // ---- group trends: one period, ending in the month picked at the top, for both the lines and the download of all divisions at one level ----
 const LEVELS=['Division','Group','Class'];
 function groupMonths(){const ym=$('month').value,span=+$('gspan').value,from=span?back(ym,span-1):'';return usable(cur,mode==='mom'?1:12).filter(m=>m>=from&&m<=ym)}
@@ -1390,8 +1378,8 @@ for(const m of['p','c'])$('dm-'+m).onclick=()=>{measure=m;$('dm-p').setAttribute
 let wide=0;const chartRO=new ResizeObserver(()=>{const w=$('dbody').clientWidth;if(!daily.size||!w||w===wide)return;wide=w;if(view==='c')line();else chart(S[hi],hKeys())});chartRO.observe($('dbody'));
 makeSeries(WEIGHTS);hi=idx('Rice');picks=['Onion','Tomato','Potato'].map(idx);yItem=idx('Onion');chosen=new Set(MAIN.map(idx));buildPick('hpick');buildPick('ypick');pickLabel();
 return{open,check,head}})();
-const tabs=[...document.querySelectorAll('.tabs [role=tab]')],setMode=m=>{if(m===mode)return;mode=m;tell('');if(cur)tiles()},show=t=>{for(const b of tabs){const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1}
- const id=t.getAttribute('aria-controls');for(const p of document.querySelectorAll('.panel'))p.hidden=p.id!==id;$(id).setAttribute('aria-labelledby',t.id);const data=id==='p-dash'||id==='p-con';$('getdata').hidden=$('getrev').hidden=!data;$('tip').hidden=true;if(!data)tell('');if(t.id==='t-con')setMode('con');if(t.id==='t-dash')setMode('yoy');if(t.id==='t-mom')setMode('mom');
+const tabs=[...document.querySelectorAll('.tabs [role=tab]')],setMode=m=>{if(m===mode)return;mode=m;if(cur)tiles()},show=t=>{for(const b of tabs){const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1}
+ const id=t.getAttribute('aria-controls');for(const p of document.querySelectorAll('.panel'))p.hidden=p.id!==id;$(id).setAttribute('aria-labelledby',t.id);const data=id==='p-dash'||id==='p-con';$('getrev').hidden=!data;$('tip').hidden=true;if(t.id==='t-con')setMode('con');if(t.id==='t-dash')setMode('yoy');if(t.id==='t-mom')setMode('mom');
  const was=docaOn;docaOn=id==='p-doca';$('toppick').hidden=docaOn;$('dup').hidden=!docaOn;document.querySelector('.hero .row').hidden=docaOn;document.body.classList.toggle('doca',docaOn);if(docaOn){$('pickm').hidden=true;doca.open()}else if(was&&cur)tiles()};
 tabs.forEach((b,i)=>{b.onclick=()=>show(b);b.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=tabs[(i+d+tabs.length)%tabs.length];show(n);n.focus()}}});show(tabs[0]);
 let ready=false,stamp=null,listed=false,asking=false,tries=0,timer;
