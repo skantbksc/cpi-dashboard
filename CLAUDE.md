@@ -1,6 +1,6 @@
 # India CPI inflation dashboard: handover
 
-Read this before changing anything. It holds the purpose, decisions, formulas and setup of this project, so that work can continue without the original conversation. Status is as of 24 December 2026.
+Read this before changing anything. It holds the purpose, decisions, formulas and setup of this project, so that work can continue without the original conversation. Status is as of 27 December 2026.
 
 This repository is public. Never add passwords, email addresses, Firebase User UIDs or internal documents to it, including to this file.
 
@@ -34,7 +34,7 @@ Tabs, in order:
 
 1. **Inflation, y-o-y:** the headline figure, then four sections.
    - Major components: tiles for food and beverages, fuel, core, and core ex precious metals, each with present and previous inflation.
-   - Diffusion: two charts, headline and core, for up to 12 months. They show the weight of items whose y-o-y inflation is below 2%, 2–4%, 4–6% and above 6%, with the share above 4% over each bar. They were on the contributions tab until the owner moved them here (26 December 2026), because they show how widespread inflation is, not what adds up to it. Their download sheets moved with them.
+   - Diffusion: two charts, headline and core, for up to 12 months. They show the weight of items whose y-o-y inflation is below 2%, 2–4%, 4–6% and above 6%, with the share above 4% over each bar. They were on the contributions tab until the owner moved them here (26 December 2026), because they show how widespread inflation is, not what adds up to it.
    - Divisions: a dumbbell chart for the latest two months, sorted from highest to lowest in the latest month. Latest is orange, older is grey.
    - Groups: small sparklines, each on its own scale, because there are too many for full charts. A period selector beside the section's title (1Y, 3Y, 5Y or Max, at first 1Y) sets the months for both the sparklines and the download (`groupMonths`). It always ends in the month picked at the top. The download icon at the right opens the choice of level: division, group or class (`levelBook`). The file covers all divisions, with the figures of the open tab, the indices behind them, and a note. The owner asked for this in place of an icon on each division, and left out item level (26 December 2026).
 2. **Momentum, m-o-m:** the same layout, using month-on-month change, without the diffusion charts, which are about y-o-y inflation.
@@ -49,7 +49,11 @@ The first three tabs end with **Find an item**: a search box with a dropdown of 
 
 Each section on the first three tabs has an "i" button beside its heading that holds its explanation, as on the retail prices tab. The owner asked for this (26 December 2026), so do not put explanations back under the headings. The texts are in `about`; those that name a month or a figure are written when the tab is drawn.
 
-There is also a month picker, "Download data" and "Download CPI review" buttons on the first three tabs, a dark/white theme switch (dark by default, remembered per browser), "Choose Excel file…" at the top right, and "Saved versions" under the title.
+There is also a month picker and a "Download CPI review" button on the first three tabs, a dark/white theme switch (dark by default, remembered per browser), "Choose Excel file…" at the top right, and "Saved versions" under the title. The owner had the "Download data" button beside the month picker removed (27 December 2026), because Group trends has its own download. Instead, the same subtle icon as on Group trends sits at the right of three headings and saves an Excel file in one tap, for every month with real figures (`BOOKS`, written by `saveBook`):
+
+- Major components: headline and the four components, with weights and indices, for the open tab's measure.
+- Diffusion: the four brackets and the share above 4%, for headline and core.
+- "What adds up to headline inflation": contributions in points and shares for the components, divisions and groups. This one icon covers the whole contributions tab.
 
 ## The retail prices tab
 
@@ -284,7 +288,7 @@ service cloud.firestore {
 
 - Rising inflation is red and falling inflation is green. The owner asked for this.
 - Dark panels with a blue accent, Inter and IBM Plex Mono fonts, plus a white theme. Check every change in both themes.
-- No data table tab and no "Update data" tab. The owner had both removed in favour of the download button and the upload button at the top right. The upload preview, messages and saved versions open in a pop-up panel.
+- No data table tab and no "Update data" tab. The owner had both removed in favour of downloads and the upload button at the top right. The upload preview, messages and saved versions open in a pop-up panel.
 - The layout must work at phone width (about 380px) without sideways scrolling.
 - Firestore was chosen over Supabase because the data changes only once a month and free Supabase projects pause when idle.
 - Text from workbooks or the database is always added with `textContent`, never as HTML. Keep it that way.
@@ -307,4 +311,4 @@ A save and a restore have both worked on the live database (23 December 2026). I
 - If you change the shape of the stored data, old versions must still open, and the rules may need the same change.
 - Work on a branch and open a pull request, because `main` is the live site (see Hosting). New versions go to `skant` for the owner to check, then to `main`.
 
-Useful places in the script: `doca` (everything for the retail prices tab: `readPrices`, `mergePrices`, `savePrices`, `history`, `compare`), `flat` and `real` (placeholder months), `food`, `fuel`, `metal`, `core` and `BASKETS` (definitions), `parse` and `merge` (workbook), `infl` and `contrib` (calculations), `tiles` and `contributions` (drawing), `matches` (item search), `drawBars`, `barShapes` and `paintBars` (item bar chart), `iBtn` and `about` ("i" buttons, shared with the retail prices tab), `getNews`, `pickNews`, `drawNews` and `stepNews` (news strip), `save`, `restore` and `commit` (storage), `refresh` (loading), `sheet` (data downloads), `reviewFacts`, `reviewText`, `reviewDeck`, `writeDraft`, `savedReview` and `askGemini` (PowerPoint).
+Useful places in the script: `doca` (everything for the retail prices tab: `readPrices`, `mergePrices`, `savePrices`, `history`, `compare`), `flat` and `real` (placeholder months), `food`, `fuel`, `metal`, `core` and `BASKETS` (definitions), `parse` and `merge` (workbook), `infl` and `contrib` (calculations), `tiles` and `contributions` (drawing), `matches` (item search), `drawBars`, `barShapes` and `paintBars` (item bar chart), `iBtn` and `about` ("i" buttons, shared with the retail prices tab), `getNews`, `pickNews`, `drawNews` and `stepNews` (news strip), `save`, `restore` and `commit` (storage), `refresh` (loading), `levelBook`, `BOOKS` and `saveBook` (section downloads), `reviewFacts`, `reviewText`, `reviewDeck`, `writeDraft`, `savedReview` and `askGemini` (PowerPoint).
