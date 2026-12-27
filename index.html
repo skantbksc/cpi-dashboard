@@ -654,9 +654,9 @@ function compsChart(ym){
  const raw=(m,f)=>real(cur,m,12)?(index(cur,m,f)/index(cur,back(m,12),f)-1)*100:null,names=['Headline','Food and Beverages\n','Fuel ','Headline excl.\nFood and Fuel ','Headline excl. Food,\nFuel and Jewellery\n'];
  return{title:'a. Inflation across Major Categories',sub:'(Y-o-y, per cent)',head:'Component (weight, % of CPI)',labels:BASKETS.map(([,,f],i)=>names[i]+(i?inW(f):'')),
   series:[[back(ym,1),'939598'],[ym,'B0322E']].map(([m,color])=>({name:tiny(m),color,values:BASKETS.map(([,,f])=>raw(m,f))})).filter(s=>s.values.every(v=>v!=null))}}
-// From April, when the financial year starts, but at least six months where there are that many.
+// The latest six months, or fewer where there are not that many real figures.
 function partsChart(ym){
- const m=+ym.slice(5),from=back(ym,Math.max(5,(m+8)%12)),ms=usable(cur).filter(x=>x>=from&&x<=ym);
+ const from=back(ym,5),ms=usable(cur).filter(x=>x>=from&&x<=ym);
  return{stack:true,title:'b. Drivers of CPI Headline Inflation',sub:'(Contribution in percentage points)',head:'Month',labels:ms.map(tiny),
   series:[['Food and Beverages '+inW(food),'B74F4B',food],['Fuel '+inW(fuel),'77B18F',fuel],['CPI excl. Food and Fuel '+inW(core),'939598',core],['CPI Headline (Per cent)','221F20',()=>true]].map(([name,color,f],i)=>({name,color,line:i===3,values:ms.map(x=>contrib(cur,x,f))}))}}
 // SheetJS cannot write charts, so the chart's own files are added to the finished workbook, which is a zip. The chart reads the cells of the sheet "Chart", the first one.
@@ -684,8 +684,9 @@ function chartXml(c){
   +'<c:plotArea>'+(c.stack?box(.087,.161,.865,.543,INNER):box(.298,.161,.682,.684,INNER))
   +'<c:barChart><c:barDir val="'+(c.stack?'col':'bar')+'"/><c:grouping val="'+(c.stack?'stacked':'clustered')+'"/><c:varyColors val="0"/>'+c.series.filter(s=>!s.line).map(ser).join('')+'<c:gapWidth val="'+(c.stack?150:88)+'"/><c:overlap val="'+(c.stack?100:0)+'"/>'+AX+'</c:barChart>'
   +(lines.length?'<c:lineChart><c:grouping val="standard"/><c:varyColors val="0"/>'+lines.map(ser).join('')+'<c:marker val="1"/>'+AX+'</c:lineChart>':'')
+  // the names are held level and centred on their bars, with the settings Office itself writes
   // in the bar chart the categories run from the top down, so "max" puts the value axis at the bottom
-  +'<c:catAx><c:axId val="111"/><c:scaling><c:orientation val="'+(c.stack?'minMax':'maxMin')+'"/></c:scaling><c:delete val="0"/><c:axPos val="'+(c.stack?'b':'l')+'"/><c:numFmt formatCode="General" sourceLinked="0"/><c:majorTickMark val="out"/><c:minorTickMark val="none"/><c:tickLblPos val="low"/>'+axis+(c.stack?text(1200,ink,'',' rot="-5400000" vert="horz"'):text(1200,ink,' algn="r"'))+'<c:crossAx val="222"/><c:crossesAt val="0"/><c:auto val="0"/><c:lblAlgn val="'+(c.stack?'ctr':'r')+'"/><c:lblOffset val="100"/><c:noMultiLvlLbl val="1"/></c:catAx>'
+  +'<c:catAx><c:axId val="111"/><c:scaling><c:orientation val="'+(c.stack?'minMax':'maxMin')+'"/></c:scaling><c:delete val="0"/><c:axPos val="'+(c.stack?'b':'l')+'"/><c:numFmt formatCode="General" sourceLinked="0"/><c:majorTickMark val="out"/><c:minorTickMark val="none"/><c:tickLblPos val="low"/>'+axis+(c.stack?text(1200,ink,'',' rot="-5400000" vert="horz"'):text(1200,ink,' algn="r"',' rot="0" spcFirstLastPara="1" vertOverflow="ellipsis" vert="horz" wrap="square" anchor="ctr" anchorCtr="1"'))+'<c:crossAx val="222"/><c:crossesAt val="0"/><c:auto val="0"/><c:lblAlgn val="'+(c.stack?'ctr':'r')+'"/><c:lblOffset val="100"/><c:tickLblSkip val="1"/><c:noMultiLvlLbl val="1"/></c:catAx>'
   +'<c:valAx><c:axId val="222"/><c:scaling><c:orientation val="minMax"/><c:max val="'+max+'"/><c:min val="'+min+'"/></c:scaling><c:delete val="0"/><c:axPos val="'+(c.stack?'l':'b')+'"/><c:numFmt formatCode="0" sourceLinked="0"/><c:majorTickMark val="out"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/>'+axis+text(1200,ink)+'<c:crossAx val="111"/><c:crosses val="'+(c.stack?'autoZero':'max')+'"/><c:crossBetween val="between"/><c:majorUnit val="'+step+'"/></c:valAx><c:spPr><a:noFill/></c:spPr></c:plotArea>'
   // a legend set to the right lists stacked parts from the top down, as in the format; its place is still at the bottom
   +'<c:legend><c:legendPos val="'+(c.stack?'r':'b')+'"/>'+(c.stack?box(.1,.85,.78,.125):box(.27,.925,.6,.07))+'<c:overlay val="0"/>'+text(1200,ink)+'</c:legend><c:plotVisOnly val="1"/><c:dispBlanksAs val="gap"/></c:chart><c:spPr>'+fill('FFFFFF')+(c.stack?edge(12700,ink):none)+'</c:spPr></c:chartSpace>'}
