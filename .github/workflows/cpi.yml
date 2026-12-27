@@ -2,13 +2,15 @@ name: CPI data
 
 # Brings the dashboard's CPI data up to date from MoSPI's data portal. See "The automatic update" in CLAUDE.md.
 # MoSPI releases CPI at 4 PM India time (10:30 UTC), between the 11th and the 15th, so nothing is scheduled later.
-# GitHub often skips or delays scheduled runs, so many are asked for, from 1:41 PM India time. A run that starts early
-# looks once, waits until 3:55 PM, then looks every five minutes, for almost three hours in all.
+# The owner uploads the workbook if the data is not there by 5 PM, so no look is made after that that day. GitHub starts
+# only a few of the scheduled runs, hours apart, so runs are asked for from 5:41 AM India time. The first to start looks
+# once, waits until 3:55 PM, then looks every five minutes until 5 PM. One job can last six hours at most, so an early
+# run waits in two jobs. A run that GitHub starts after 5 PM does nothing.
 # Once the month is saved, later runs only pick up revisions. If someone uploads the month first, the figures are left
 # alone. The time the portal first had the month goes to the branch "release-times".
 on:
   schedule:
-    - cron: '11,41 8-16 11-15 * *'
+    - cron: '11,41 0-10 11-15 * *'
   workflow_dispatch:
     inputs:
       save:
@@ -29,10 +31,18 @@ concurrency:
   group: cpi-${{ github.event_name == 'pull_request' && 'check' || 'save' }}
 
 jobs:
-  update:
-    if: github.event_name == 'pull_request' || github.ref_name == github.event.repository.default_branch
+  hold:
+    if: github.event_name == 'schedule' && github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
-    timeout-minutes: 200
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/cpi_update.py --hold
+  update:
+    needs: hold
+    if: "!cancelled() && (github.event_name == 'pull_request' || github.ref_name == github.event.repository.default_branch)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
     env:
       SAVING: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.save) }}
     steps:
@@ -63,7 +73,7 @@ jobs:
         env:
           CPI_EMAIL: ${{ secrets.CPI_EMAIL }}
           CPI_PASSWORD: ${{ secrets.CPI_PASSWORD }}
-        run: python3 .github/cpi_update.py --wait 170 --times "$TIMES"
+        run: python3 .github/cpi_update.py --wait --times "$TIMES"
       - name: Update on request
         if: github.event_name == 'workflow_dispatch' && inputs.save
         env:

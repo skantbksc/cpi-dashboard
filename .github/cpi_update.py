@@ -1,12 +1,13 @@
 """Brings the dashboard's saved CPI data up to date with MoSPI's data portal.
 
-Usage: python3 .github/cpi_update.py [--check] [--from YYYY-MM] [--wait MINUTES] [--manual] [--times FOLDER]
+Usage: python3 .github/cpi_update.py [--check] [--from YYYY-MM] [--wait | --hold] [--manual] [--times FOLDER]
 
 It reads the new month and the month before it (or every month from --from) for all items, checks them against
 MoSPI's own headline and division indices, and saves a new version in the same way as an upload on the page.
 --check shows what would change and saves nothing. It needs no login.
---wait keeps looking for that many minutes when the new month is due but not published yet.
+--wait keeps looking until 5 PM India time when the new month is due but not published yet, and does nothing after 5 PM.
 If someone has already uploaded the new month on the page, a scheduled run does nothing.
+--hold only keeps an early run waiting until 11:15 AM, because one GitHub job can last six hours at most.
 --manual is for runs started by a person: it may replace a version that someone uploaded or chose on the page.
 --times keeps a table in that folder of when the portal was first seen with each month.
 The login comes from CPI_EMAIL and CPI_PASSWORD. No AI is used. See "The automatic update" in CLAUDE.md.
@@ -32,11 +33,20 @@ DOCS = f'projects/{PROJECT}/databases/(default)/documents'
 
 RELEASE_DAY = 11       # MoSPI releases CPI between the 11th and the 15th
 LOOK_FROM = datetime.time(15, 55)  # always at 4 PM India time, so waiting runs look from just before that
-LATE = (15, 20)        # from 8 PM on the 15th, a month that is still missing makes the run fail, so that GitHub can email
+LOOK_TO = datetime.time(17, 0)     # after this the owner uploads the workbook instead
+HOLD_TO = datetime.time(11, 15)    # an early run is held until then, and the update itself starts after that
+LAST_DAY = 15          # at 5 PM on this day a month that is still missing makes the run fail, so that GitHub can email
 CLOSE = 0.05           # largest allowed gap between an index worked out from the items and MoSPI's own
 JUMP = 25              # month-on-month changes above this, in %, are listed for a person to look at
 MARK = 'MoSPI portal, '  # how the file names of automatic versions start
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+SHIFT = datetime.timedelta(0)
+if os.environ.get('CPI_NOW'):  # for tests: pretend that it is this India time, such as 2027-01-12T16:10
+    SHIFT = datetime.datetime.fromisoformat(os.environ['CPI_NOW']).replace(tzinfo=IST) - datetime.datetime.now(IST)
+
+
+def clock():
+    return datetime.datetime.now(IST) + SHIFT
 
 
 class Stop(Exception):
@@ -157,7 +167,7 @@ class Times:
         # A run by hand long after a release says nothing about when the month appeared.
         if not self.wanted(ym) or (there and manual and ym not in self.seen):
             return
-        now = datetime.datetime.now(IST)
+        now = clock()
         self.seen.setdefault(ym, {})['found' if there else 'missing'] = now.isoformat(timespec='minutes')
         if there:
             say(f'{name(ym)} was first seen on MoSPI’s portal at {self.show(ym, "found")}. '
@@ -253,11 +263,27 @@ def save(data, file, stamp):
 
 
 # ---- the update ----
-def pause(now, left):
-    """Seconds until the next look: five minutes, or until just before 4 PM. None if that is after the wait ends."""
-    first = datetime.datetime.combine(now.date(), LOOK_FROM, IST)
-    seconds = max(300, (first - now).total_seconds())
-    return seconds if seconds <= left else None
+def pause(now):
+    """Seconds until the next look: at 3:55 PM, then every five minutes, with the last at 5 PM.
+    None after that, and None in the early morning, when the wait would outlast the job."""
+    first, last = (datetime.datetime.combine(now.date(), t, IST) for t in (LOOK_FROM, LOOK_TO))
+    if now >= last or first - now > datetime.timedelta(hours=4, minutes=45):
+        return None
+    return (first - now if now < first else min(datetime.timedelta(minutes=5), last - now)).total_seconds()
+
+
+def hold(target):
+    """Waits until 11:15 AM, unless the month is already on the portal."""
+    left = (datetime.datetime.combine(clock().date(), HOLD_TO, IST) - clock()).total_seconds()
+    if not 0 < left < 340 * 60:
+        return
+    try:
+        if page(target, 1)['data']:
+            return
+    except Stop as e:
+        print(e, flush=True)
+    print(f'Waiting {left / 60:.0f} minutes, until 11:15 AM India time.', flush=True)
+    time.sleep(left)
 
 
 def left_alone(target, cid, saved):
@@ -276,17 +302,22 @@ def main():
     ap.add_argument('--check', action='store_true')
     ap.add_argument('--manual', action='store_true')
     ap.add_argument('--from', dest='start', default='')
-    ap.add_argument('--wait', type=float, default=0)
+    ap.add_argument('--wait', action='store_true')
+    ap.add_argument('--hold', action='store_true')
     ap.add_argument('--times', default='')
     args = ap.parse_args()
     times = Times(args.times)
     if args.start and not re.fullmatch(r'20\d\d-(0[1-9]|1[0-2])', args.start):
         raise Stop('Write the first month as year-month, such as 2025-01.')
 
-    today = datetime.datetime.now(IST).date()
-    if os.environ.get('CPI_TODAY'):  # for tests
-        today = datetime.date.fromisoformat(os.environ['CPI_TODAY'])
-    target, stop_at = back(today.strftime('%Y-%m'), 1), time.monotonic() + args.wait * 60
+    today = clock().date()
+    target = back(today.strftime('%Y-%m'), 1)
+    if args.hold:
+        hold(target)
+        return
+    if args.wait and clock().time() >= LOOK_TO:
+        say('GitHub started this run after 5 PM India time, so it did nothing.')
+        return
     while True:
         # Read the dashboard first, each time round: someone may upload the workbook while this waits.
         current = get('cpi/current')
@@ -301,7 +332,7 @@ def main():
             times.note(target, bool(latest), args.manual)
         except Stop as e:  # the portal is unreachable, or the month is only partly there
             latest, problem = None, e
-        rest = pause(datetime.datetime.now(IST), stop_at - time.monotonic())
+        rest = pause(clock()) if args.wait else None
         if latest or today.day < RELEASE_DAY or rest is None:
             break
         print(f'{name(target)} is not ready on MoSPI’s portal yet. Looking again in {rest / 60:.0f} minutes.', flush=True)
@@ -312,8 +343,7 @@ def main():
     if problem:
         raise problem
     if not latest:
-        now = datetime.datetime.now(IST)
-        if (today.day if os.environ.get('CPI_TODAY') else now.day, now.hour) >= LATE:
+        if today.day > LAST_DAY or today.day == LAST_DAY and clock().time() >= LOOK_TO:
             raise Stop(f'{name(target)} is still not on MoSPI’s portal. Look there, or upload the workbook on the page.')
         say(f'{name(target)} is not on MoSPI’s portal yet. Nothing was changed.')
         if not (args.manual or args.check):
