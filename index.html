@@ -128,10 +128,10 @@ button.db:hover{background:var(--hov);color:var(--ink);border-color:var(--line)}
 <section><div class="sh"><h2>Group trends</h2><span data-i="groups"></span><label id="gper"><span>Period</span><select id="gspan"><option value="12" selected>1Y</option><option value="36">3Y</option><option value="60">5Y</option><option value="0">Max</option></select></label><div id="gdl"><button id="gsave" class="dl" type="button" title="Download data (Excel)" aria-label="Download group trends data, Excel" aria-expanded="false" aria-controls="glv"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button><div id="glv" role="group" aria-label="Level of the data" hidden></div></div><p id="gsmsg" class="dlm" role="status"></p></div><div class="card"><div id="groups"></div></div></section>
 </div></div>
 <div class="panel" id="p-con" role="tabpanel" aria-labelledby="t-con" hidden><div id="con" hidden>
-<section><div class="sh"><h2>What adds up to headline inflation</h2><span data-i="parts"></span><button class="dl" data-dl="parts" type="button" title="Download data (Excel)" aria-label="Download contributions data, Excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button><p class="dlm" role="status"></p></div><div id="ctiles" class="g4"></div></section>
+<section><div class="sh"><h2>What adds up to headline inflation</h2><span data-i="parts"></span><button class="dl" data-dl="parts" type="button" title="Download data (Excel)" aria-label="Download headline and major component contributions, Excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button><p class="dlm" role="status"></p></div><div id="ctiles" class="g4"></div></section>
 <section><div class="sh"><h2>Contributions over time</h2><span data-i="trend"></span><div class="key" id="ckey"></div></div><div class="two"><div class="card"><h3>Percentage points, adding up to headline y-o-y inflation</h3><div class="st" id="st1"></div></div><div class="card"><h3>Share of headline inflation, adding up to 100%</h3><div class="st" id="st2"></div></div></div></section>
 <section><div class="sh"><h2>Contributions by division</h2><span data-i="cdiv"></span></div><div class="card" id="cdiv"></div></section>
-<section><div class="sh"><h2>Contributions by group</h2><span data-i="cgrp"></span></div><div class="card"><div id="cgrp" class="cols"></div></div></section>
+<section><div class="sh"><h2>Contributions by group</h2><span data-i="cgrp"></span><button class="dl" data-dl="cgrp" type="button" title="Download data (Excel)" aria-label="Download contributions by division and group, Excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button><p class="dlm" role="status"></p></div><div class="card"><div id="cgrp" class="cols"></div></div></section>
 <p class="soft note">Figures are rounded, so the last digit of a sum can differ slightly.</p>
 </div></div>
 <section id="find" hidden><div class="sh"><h2 id="fh">Find an item</h2><span data-i="find"></span></div><div class="card"><div class="cb"><label for="fq">Item name</label><div class="cbx"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><input id="fq" type="text" role="combobox" aria-expanded="false" aria-controls="fl" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type a name, such as rice or petrol"><button id="fb" type="button" tabindex="-1" aria-label="Show all items"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div><ul id="fl" role="listbox" aria-label="Items" hidden></ul></div><p id="fn" class="soft" role="status"></p>
@@ -313,12 +313,12 @@ function iBtn(label,text){const b=el('button','inf','i');b.type='button';b.setAt
 document.addEventListener('click',()=>noInfo());addEventListener('scroll',()=>noInfo(),{passive:true});
 // notes for the inflation, momentum and contributions tabs; those that name a month or a figure are written as the tab is drawn
 const about={
- comps:'Present month, with the previous month below. The icon at the right downloads headline and the four components as an Excel file, for every month with real figures.',
+ comps:'Present month, with the previous month below. The icon at the right downloads headline and the four components as an Excel file, for every month with real figures. On the inflation tab, the file also has an editable chart of the present and previous month.',
  diffu:'Items grouped by their y-o-y inflation and added up by weight. The figure above each bar is the share above 4%. The icon at the right downloads both charts’ figures as an Excel file, for every month with real figures.',
  divs:'Highest to lowest in the present month.',
  trend:'How much each part added to headline y-o-y inflation in each month, for up to 12 months. The first chart is in percentage points, and the second is the share of headline inflation.',
  cdiv:'Largest to smallest in the present month.',
- cgrp:'The first number is the contribution in percentage points, and the second is the share of headline inflation.'};
+ cgrp:'The first number is the contribution in percentage points, and the second is the share of headline inflation. The icon at the right downloads the contributions of every division and group as an Excel file, for every month with real figures.'};
 for(const s of document.querySelectorAll('#p-dash [data-i],#p-con [data-i],#find [data-i]'))s.append(iBtn(s.dataset.l||s.previousElementSibling.textContent.toLowerCase(),()=>about[s.dataset.i]));
 function diffusion(last){
  const ms=last.filter(m=>real(cur,m,12)),one=v=>v.toFixed(1);if(!ms.length)return;
@@ -326,7 +326,7 @@ function diffusion(last){
  for(const[id,f]of[['sd1',()=>true],['sd2',core]]){const t=ms.map(m=>spread(cur,m,f));stack($(id),ms,t,t.map(over4),one,'',BANDS,'above 4%:')}}
 function contributions(ym,pv,last){
  const all=()=>true,H=contrib(cur,ym,all),HP=contrib(cur,pv,all),at=f=>{const v=contrib(cur,ym,f);return{v,s:share(v,H)}},C=at(core);
- about.parts='The four parts add up to '+pct(H)+' in '+name(ym)+', and their shares add up to 100%. Core as a whole is the last two parts: '+n2(C.v)+' points, or '+n1(C.s)+'. The icon at the right downloads the contributions of these parts and of every division and group as an Excel file, for every month with real figures.';
+ about.parts='The four parts add up to '+pct(H)+' in '+name(ym)+', and their shares add up to 100%. Core as a whole is the last two parts: '+n2(C.v)+' points, or '+n1(C.s)+'. The icon at the right downloads headline and these parts as an Excel file, for every month with real figures, with an editable chart of what drives headline inflation.';
  $('ctiles').replaceChildren(...PARTS.map(([n,f,col])=>{const{v,s}=at(f),b=contrib(cur,pv,f),t=el('article','tile'),h=el('div','eyebrow'),dot=el('i'),mid=el('div'),val=el('div','value',n2(v)),p=el('div','prev'),l=el('div'),r=el('div'),d=b==null?null:r2(r2(v)-r2(b));
   dot.style.background=col;h.append(dot,el('h2','',n));val.append(el('span','unit','pts'));mid.append(val,el('div','period','Contribution, '+name(ym)));l.append(el('span','','Share of headline'),el('b','',n1(s)));p.append(l);
   if(d!=null){r.append(el('span','','Previous, '+name(pv)),el('b','',n2(b)+' pts'));p.append(r)}
@@ -647,23 +647,90 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('glv').hidden){l
 function saveLevel(n){
  const span=+$('gspan').value,t=levelBook(n),k=t.ms.length;
  return saveBook(t,$('gsave'),$('gsmsg'),k<span?' It has '+k+(k===1?' month':' months')+', because there are no earlier real figures.':'')}
+// ---- the editable charts in the major components and contributions downloads, in the formats the owner gave. Both end in the month picked at the top ----
+// Their figures are not rounded first, because 4.148 would become 4.15 and then show as 4.2.
+const inW=f=>'('+weight(cur,f).toFixed(1)+')';
+// The names must end level at the axis. Excel centres the lines of an axis name, and with right alignment set in the chart it drew every name about half a category too low (27 December 2026).
+// So the chart keeps Excel's own settings, and the shorter lines start with fixed spaces, counted for Arial.
+function compsChart(ym){
+ const raw=(m,f)=>real(cur,m,12)?(index(cur,m,f)/index(cur,back(m,12),f)-1)*100:null,gap=k=>'\u00a0'.repeat(k),names=['Headline','Food and Beverages\n'+gap(24),'Fuel ',gap(11)+'Headline excl.\nFood and Fuel ','Headline excl. Food,\n'+gap(3)+'Fuel and Jewellery\n'+gap(23)];
+ return{title:'a. Inflation across Major Categories',sub:'(Y-o-y, per cent)',head:'Component (weight, % of CPI)',labels:BASKETS.map(([,,f],i)=>names[i]+(i?inW(f):'')),
+  series:[[back(ym,1),'939598'],[ym,'B0322E']].map(([m,color])=>({name:tiny(m),color,values:BASKETS.map(([,,f])=>raw(m,f))})).filter(s=>s.values.every(v=>v!=null))}}
+// The latest six months, or fewer where there are not that many real figures.
+function partsChart(ym){
+ const from=back(ym,5),ms=usable(cur).filter(x=>x>=from&&x<=ym);
+ return{stack:true,title:'b. Drivers of CPI Headline Inflation',sub:'(Contribution in percentage points)',head:'Month',labels:ms.map(tiny),
+  series:[['Food and Beverages '+inW(food),'B74F4B',food],['Fuel '+inW(fuel),'77B18F',fuel],['CPI excl. Food and Fuel '+inW(core),'939598',core],['CPI Headline (Per cent)','221F20',()=>true]].map(([name,color,f],i)=>({name,color,line:i===3,values:ms.map(x=>contrib(cur,x,f))}))}}
+// SheetJS cannot write charts, so the chart's own files are added to the finished workbook, which is a zip. The chart reads the cells of the sheet "Chart", the first one.
+function chartSheet(c){
+ const ws=XLSX.utils.aoa_to_sheet([[c.head,...c.series.map(s=>s.name)],...c.labels.map((l,i)=>[l,...c.series.map(s=>({t:'n',v:s.values[i],z:'0.0'}))]),[],['The chart follows these cells.'],['Change one and the chart changes.']]);
+ ws['!cols']=[{wch:c.stack?10:30},...c.series.map(s=>({wch:Math.max(9,s.name.length+1)})),{wch:3}];ws['!rows']=[{},...c.labels.map(l=>({hpt:16*l.split('\n').length}))];return ws}
+function chartXml(c){
+ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;'),n=c.labels.length,ink='221F20',FACE='Arial',fill=k=>'<a:solidFill><a:srgbClr val="'+k+'"/></a:solidFill>',none='<a:ln><a:noFill/></a:ln>',edge=(w,k)=>'<a:ln w="'+w+'">'+fill(k)+'</a:ln>';
+ const run=(size,k,o='b="0" i="0"')=>'sz="'+size+'" '+o+'>'+fill(k)+'<a:latin typeface="'+FACE+'"/><a:cs typeface="'+FACE+'"/>';
+ const text=(size,k,body='')=>'<c:txPr><a:bodyPr'+body+'/><a:lstStyle/><a:p><a:pPr><a:defRPr '+run(size,k)+'</a:defRPr></a:pPr><a:endParaRPr lang="en-IN"/></a:p></c:txPr>';
+ const strs=(ref,v)=>'<c:strRef><c:f>'+ref+'</c:f><c:strCache><c:ptCount val="'+v.length+'"/>'+v.map((x,i)=>'<c:pt idx="'+i+'"><c:v>'+esc(x)+'</c:v></c:pt>').join('')+'</c:strCache></c:strRef>';
+ const box=(x,y,w,h,inner='')=>'<c:layout><c:manualLayout>'+inner+'<c:xMode val="edge"/><c:yMode val="edge"/><c:x val="'+x+'"/><c:y val="'+y+'"/><c:w val="'+w+'"/><c:h val="'+h+'"/></c:manualLayout></c:layout>',INNER='<c:layoutTarget val="inner"/>';
+ const para=(t,...a)=>'<a:p><a:pPr algn="ctr"/><a:r><a:rPr lang="en-IN" '+run(...a)+'</a:rPr><a:t>'+esc(t)+'</a:t></a:r></a:p>';
+ // whole-number axis steps, with room above the highest figure for its label
+ const sum=(i,sign)=>c.series.reduce((s,x)=>s+(x.line?0:Math.max(0,sign*x.values[i])),0)*sign,all=[...c.series.flatMap(s=>s.values),...(c.stack?c.labels.flatMap((l,i)=>[sum(i,1),sum(i,-1)]):[])];
+ const top=Math.max(1,Math.ceil(Math.max(...all)*1.05)),low=Math.min(0,Math.floor(Math.min(...all)*1.05)),step=Math.ceil((top-low)/12),max=Math.ceil(top/step)*step,min=Math.floor(low/step)*step;
+ const labels=(k,pos)=>'<c:dLbls><c:numFmt formatCode="0.0" sourceLinked="0"/><c:spPr><a:noFill/>'+none+'</c:spPr>'+text(1200,k)+'<c:dLblPos val="'+pos+'"/><c:showLegendKey val="0"/><c:showVal val="1"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="0"/><c:showBubbleSize val="0"/></c:dLbls>';
+ const ser=s=>{const i=c.series.indexOf(s),col='BCDE'[i];return'<c:ser><c:idx val="'+i+'"/><c:order val="'+i+'"/><c:tx>'+strs('Chart!$'+col+'$1',[s.name])+'</c:tx>'
+  +(s.line?'<c:spPr><a:ln w="31750" cap="rnd">'+fill(s.color)+'<a:round/></a:ln></c:spPr><c:marker><c:symbol val="diamond"/><c:size val="14"/><c:spPr>'+fill(s.color)+none+'</c:spPr></c:marker>'+labels(ink,'t')
+   :'<c:spPr>'+fill(s.color)+none+'</c:spPr><c:invertIfNegative val="0"/>'+(c.stack?'':labels(s.color,'outEnd')))
+  +'<c:cat>'+strs('Chart!$A$2:$A$'+(n+1),c.labels)+'</c:cat><c:val><c:numRef><c:f>Chart!$'+col+'$2:$'+col+'$'+(n+1)+'</c:f><c:numCache><c:formatCode>0.0</c:formatCode><c:ptCount val="'+n+'"/>'+s.values.map((v,k)=>'<c:pt idx="'+k+'"><c:v>'+v+'</c:v></c:pt>').join('')+'</c:numCache></c:numRef></c:val>'+(s.line?'<c:smooth val="0"/>':'')+'</c:ser>'};
+ const AX='<c:axId val="111"/><c:axId val="222"/>',lines=c.series.filter(s=>s.line),axis='<c:spPr>'+edge(15875,ink)+'</c:spPr>';
+ return'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><c:roundedCorners val="0"/><c:chart>'
+  +'<c:title><c:tx><c:rich><a:bodyPr/><a:lstStyle/>'+para(c.title,1400,ink,'b="1" i="0"')+para(c.sub,1200,ink,'b="0" i="1"')+'</c:rich></c:tx><c:overlay val="0"/></c:title><c:autoTitleDeleted val="0"/>'
+  +'<c:plotArea>'+(c.stack?box(.087,.161,.865,.543,INNER):box(.298,.161,.682,.684,INNER))
+  +'<c:barChart><c:barDir val="'+(c.stack?'col':'bar')+'"/><c:grouping val="'+(c.stack?'stacked':'clustered')+'"/><c:varyColors val="0"/>'+c.series.filter(s=>!s.line).map(ser).join('')+'<c:gapWidth val="'+(c.stack?150:88)+'"/><c:overlap val="'+(c.stack?100:0)+'"/>'+AX+'</c:barChart>'
+  +(lines.length?'<c:lineChart><c:grouping val="standard"/><c:varyColors val="0"/>'+lines.map(ser).join('')+'<c:marker val="1"/>'+AX+'</c:lineChart>':'')
+  // in the bar chart the categories run from the top down, so "max" puts the value axis at the bottom
+  +'<c:catAx><c:axId val="111"/><c:scaling><c:orientation val="'+(c.stack?'minMax':'maxMin')+'"/></c:scaling><c:delete val="0"/><c:axPos val="'+(c.stack?'b':'l')+'"/><c:numFmt formatCode="General" sourceLinked="0"/><c:majorTickMark val="out"/><c:minorTickMark val="none"/><c:tickLblPos val="low"/>'+axis+(c.stack?text(1200,ink,' rot="-5400000" vert="horz"'):text(1200,ink,' rot="-60000000" vert="horz"'))+'<c:crossAx val="222"/><c:crosses val="autoZero"/><c:auto val="1"/><c:lblAlgn val="ctr"/><c:lblOffset val="100"/><c:noMultiLvlLbl val="0"/></c:catAx>'
+  +'<c:valAx><c:axId val="222"/><c:scaling><c:orientation val="minMax"/><c:max val="'+max+'"/><c:min val="'+min+'"/></c:scaling><c:delete val="0"/><c:axPos val="'+(c.stack?'l':'b')+'"/><c:numFmt formatCode="0" sourceLinked="0"/><c:majorTickMark val="out"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/>'+axis+text(1200,ink)+'<c:crossAx val="111"/><c:crosses val="'+(c.stack?'autoZero':'max')+'"/><c:crossBetween val="between"/><c:majorUnit val="'+step+'"/></c:valAx><c:spPr><a:noFill/></c:spPr></c:plotArea>'
+  // a legend set to the right lists stacked parts from the top down, as in the format; its place is still at the bottom
+  +'<c:legend><c:legendPos val="'+(c.stack?'r':'b')+'"/>'+(c.stack?box(.1,.85,.78,.125):box(.27,.925,.6,.07))+'<c:overlay val="0"/>'+text(1200,ink)+'</c:legend><c:plotVisOnly val="1"/><c:dispBlanksAs val="gap"/></c:chart><c:spPr>'+fill('FFFFFF')+(c.stack?edge(12700,ink):none)+'</c:spPr></c:chartSpace>'}
+function addChart(bytes,c){
+ const zip=XLSX.CFB.read(new Uint8Array(bytes),{type:'array'}),dec=new TextDecoder,enc=new TextEncoder,head='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',OFF='http://schemas.openxmlformats.org/officeDocument/2006/relationships',REL='http://schemas.openxmlformats.org/package/2006/relationships';
+ const put=(p,s)=>XLSX.CFB.utils.cfb_add(zip,'/'+p,enc.encode(s)),swap=(p,a,b)=>{const f=XLSX.CFB.find(zip,'/'+p),s=f&&dec.decode(new Uint8Array(f.content));if(!s||!s.includes(a))throw Error('The chart could not be added.');put(p,s.replace(a,()=>b))};
+ const rels=(type,target)=>head+'<Relationships xmlns="'+REL+'"><Relationship Id="rId1" Type="'+OFF+'/'+type+'" Target="'+target+'"/></Relationships>',at=(tag,col,row)=>'<xdr:'+tag+'><xdr:col>'+col+'</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>'+row+'</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:'+tag+'>';
+ put('xl/charts/chart1.xml',chartXml(c));
+ put('xl/drawings/drawing1.xml',head+'<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><xdr:oneCellAnchor>'+at('from',c.series.length+2,0)+'<xdr:ext cx="6858000" cy="5295900"/><xdr:graphicFrame macro=""><xdr:nvGraphicFramePr><xdr:cNvPr id="2" name="Chart" descr="'+c.title+', '+c.series.map(s=>s.name).join(' and ')+'"/><xdr:cNvGraphicFramePr/></xdr:nvGraphicFramePr><xdr:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/></xdr:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:chart xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:r="'+OFF+'" r:id="rId1"/></a:graphicData></a:graphic></xdr:graphicFrame><xdr:clientData/></xdr:oneCellAnchor></xdr:wsDr>');
+ put('xl/drawings/_rels/drawing1.xml.rels',rels('chart','../charts/chart1.xml'));put('xl/worksheets/_rels/sheet1.xml.rels',rels('drawing','../drawings/drawing1.xml'));
+ // labels on two or three lines need a wrapped style, which SheetJS cannot write; the sheet prints on one page
+ const xfs=dec.decode(new Uint8Array(XLSX.CFB.find(zip,'/xl/styles.xml').content)).match(/<cellXfs count="(\d+)">/);
+ swap('xl/styles.xml',xfs[0],'<cellXfs count="'+(+xfs[1]+1)+'">');swap('xl/styles.xml','</cellXfs>','<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment wrapText="1"/></xf></cellXfs>');
+ c.labels.forEach((l,i)=>{if(l.includes('\n'))swap('xl/worksheets/sheet1.xml','<c r="A'+(i+2)+'"','<c r="A'+(i+2)+'" s="'+xfs[1]+'"')});
+ swap('xl/worksheets/sheet1.xml','<ignoredErrors>','<pageMargins left="0.5" right="0.5" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToHeight="1"/><ignoredErrors>');
+ swap('xl/worksheets/sheet1.xml','<dimension','<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension');
+ swap('xl/worksheets/sheet1.xml','</worksheet>','<drawing xmlns:r="'+OFF+'" r:id="rId1"/></worksheet>');
+ swap('[Content_Types].xml','</Types>','<Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/><Override PartName="/xl/charts/chart1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawingml.chart+xml"/></Types>');
+ return XLSX.CFB.write(zip,{type:'array',fileType:'zip',compression:true})}
 // ---- the download icons on major components, diffusion and contributions: every month with real figures ----
 const BOOKS={
  comps(){
   const mom=mode==='mom',K=mom?1:12,ms=usable(cur,K);
   const sheetOf=(title,fn)=>({title,rows:[['Component','Weight (% of CPI)'],...BASKETS.map(([n,,f])=>[n,weight(cur,f),...ms.map(m=>fn(m,f))])]});
-  return{ms,lead:1,wide:[28,17],file:'CPI-'+(mom?'momentum-mom':'inflation-yoy')+'-major-components',
+  return{ms,lead:1,wide:[28,17],chart:mom?null:compsChart($('month').value),file:'CPI-'+(mom?'momentum-mom':'inflation-yoy')+'-major-components',
    tables:[sheetOf(mom?'Momentum m-o-m %':'Inflation y-o-y %',(m,f)=>infl(cur,m,f,K)),sheetOf('Index 2024=100',(m,f)=>index(cur,m,f))],about:bookNotes(mom)}},
  diffu(){
   const ms=usable(cur),sheetOf=(title,f)=>{const t=ms.map(m=>spread(cur,m,f));return{title,rows:[['Item inflation, y-o-y'],...BANDS.map(([n],k)=>[n.replace('-',' to '),...t.map(x=>x&&x[k])]),['Above 4% (sum of the last two)',...t.map(x=>x&&over4(x))]]}};
   return{ms,lead:1,wide:[32],file:'CPI-diffusion-yoy',tables:[sheetOf('Headline %',()=>true),sheetOf('Core %',core)],
    about:[['Measure','Items sorted by their year-on-year inflation and added up by weight, %'],['Brackets','Exactly 2% and 4% count in the higher bracket, and exactly 6% in 4 to 6%'],['Headline','Share of the CPI basket'],['Core','Share of the basket excluding food and beverages, and fuel'],...bookNotes().slice(2)]}},
+ // headline and major components, with the chart
  parts(){
-  const ms=usable(cur),all=()=>true,hs=ms.map(m=>contrib(cur,m,all)),list=[['Headline','','All items',all],...PARTS.map(([n,f])=>['Component','',n,f]),['Subtotal','','Core (core ex precious metals plus gold and silver)',core]];
-  for(const d of keys(1)){list.push(['Division',d,cur.names[d]||d,under(d)]);for(const g of keys(2))if(g.startsWith(d+'.'))list.push(['Group',g,cur.names[g]||g,under(g)])}
-  const sheetOf=(title,fn)=>({title,rows:[['Level','Code','Series','Weight (% of CPI)'],...list.map(([l,k,n,f])=>[l,k,n,weight(cur,f),...ms.map((m,i)=>fn(contrib(cur,m,f),hs[i]))])]});
-  return{ms,lead:3,wide:[11,7,62,17],file:'CPI-contributions-yoy',tables:[sheetOf('Percentage points',v=>v),sheetOf('Share of headline %',share)],
-   about:[['Percentage points','How much each part adds to headline year-on-year inflation. The four components add up to headline, and so do the divisions'],['Share of headline','Contribution divided by headline inflation, %. Blank when headline inflation is very close to zero'],...bookNotes().slice(2)]}}};
+  const list=[['Headline','All items',()=>true],...PARTS.map(([n,f])=>['Component',n,f]),['Subtotal','Core (core ex precious metals plus gold and silver)',core]];
+  return{...contribBook(['Level','Series'],list,'The four components add up to headline'),wide:[11,52,17],chart:partsChart($('month').value),file:'CPI-contributions-yoy-major-components'}},
+ // divisions and their groups, with headline as the total
+ cgrp(){
+  const list=[['Headline','','All items',()=>true]],row=(l,k)=>[l,k,cur.names[k]||k,under(k)];
+  for(const d of keys(1))list.push(row('Division',d),...keys(2).filter(g=>g.startsWith(d+'.')).map(g=>row('Group',g)));
+  return{...contribBook(['Level','Code','Series'],list,'The divisions add up to headline, and the groups in a division add up to that division'),wide:[11,7,62,17],file:'CPI-contributions-yoy-by-division-and-group'}}};
+function contribBook(heads,list,sums){
+ const ms=usable(cur),hs=ms.map(m=>contrib(cur,m,()=>true)),sheetOf=(title,fn)=>({title,rows:[[...heads,'Weight (% of CPI)'],...list.map(r=>{const f=r[r.length-1];return[...r.slice(0,-1),weight(cur,f),...ms.map((m,i)=>fn(contrib(cur,m,f),hs[i]))]})]});
+ return{ms,lead:heads.length,tables:[sheetOf('Percentage points',v=>v),sheetOf('Share of headline %',share)],
+  about:[['Percentage points','How much each part adds to headline year-on-year inflation. '+sums],['Share of headline','Contribution divided by headline inflation, %. Blank when headline inflation is very close to zero'],...bookNotes().slice(2)]}}
 for(const b of document.querySelectorAll('[data-dl]'))b.onclick=()=>{
  if(!cur)return;const t=BOOKS[b.dataset.dl](),a=t.ms[0],z=t.ms[t.ms.length-1];
  t.file+='-'+a+'-to-'+z+'.xlsx';t.about.unshift(['Months',name(a)+' to '+name(z)]);saveBook(t,b,b.nextElementSibling)};
@@ -671,9 +738,10 @@ async function saveBook(t,b,m,note=''){
  b.disabled=true;m.className='dlm';m.textContent='';
  try{
   await sheetjs();const wb=XLSX.utils.book_new(),num=(v,z)=>v==null?'':{t:'n',v,z},add=(rows,w,title)=>{const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=w.map(wch=>({wch}));XLSX.utils.book_append_sheet(wb,ws,title)};
+  if(t.chart)XLSX.utils.book_append_sheet(wb,chartSheet(t.chart),'Chart');
   for(const q of t.tables)add(q.rows.map((r,y)=>y?r.map((v,i)=>i<t.lead?v:num(v,i<t.wide.length?'0.0000':'0.00')):[...r,...t.ms.map(x=>num(Date.UTC(+x.slice(0,4),+x.slice(5)-1,1)/864e5+25569,'mmm-yy'))]),[...t.wide,...t.ms.map(()=>8)],q.title);
   add(t.about,[18,100],'About');
-  await saver.save({filename:t.file,data:new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})])});
+  const out=XLSX.write(wb,{type:'array',bookType:'xlsx'});await saver.save({filename:t.file,data:new Blob([t.chart?addChart(out,t.chart):out])});
   m.textContent='Saved '+t.file+'.'+note}
  catch(e){m.className='dlm err';m.textContent='The file could not be saved. Try again, or open the page in a browser on a computer.'}
  b.disabled=false}
