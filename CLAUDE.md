@@ -55,6 +55,13 @@ There is also a month picker and a "Download CPI review" button on the first thr
 - Diffusion: the four brackets and the share above 4%, for headline and core.
 - "What adds up to headline inflation": contributions in points and shares for the components, divisions and groups. This one icon covers the whole contributions tab.
 
+Two of these files open on a sheet named "Chart", with an editable Excel chart and the cells it follows (27 December 2026). The owner gave a picture of each and asked for that format strictly, so keep the titles (with "a." and "b."), names, order, colours and layout.
+
+- Major components, on the inflation tab only (`compsChart`): bars for the month picked at the top and the month before. January 2026 has one bar each, because December 2025 is not a real figure.
+- Contributions (`partsChart`): stacked columns for food, fuel and core, with a line for headline. It runs from April, when the financial year starts, to the month picked, and covers at least six months where there are that many. The owner's picture had April to November 2026.
+- SheetJS cannot write charts. `chartXml` writes the chart and `addChart` puts it into the finished file. The chart's figures are not rounded first, so a label can differ by 0.1 from rounding the two-decimal figure on the page: 4.148 is 4.1 on the chart and 4.15 on the page.
+- The pictures use a font that could not be identified. The charts use Constantia, with Cambria for the subtitle. Both come with Microsoft Office.
+
 ## The retail prices tab
 
 Added on the `shubham` branch on 24 December 2026, at the request of Shubham, who is growing this into a wider price dashboard. The code holds **no prices**: the tab stays empty until someone uploads the workbook. Do not add prices to this public repository without asking.
@@ -311,4 +318,4 @@ A save and a restore have both worked on the live database (23 December 2026). I
 - If you change the shape of the stored data, old versions must still open, and the rules may need the same change.
 - Work on a branch and open a pull request, because `main` is the live site (see Hosting). New versions go to `skant` for the owner to check, then to `main`.
 
-Useful places in the script: `doca` (everything for the retail prices tab: `readPrices`, `mergePrices`, `savePrices`, `history`, `compare`), `flat` and `real` (placeholder months), `food`, `fuel`, `metal`, `core` and `BASKETS` (definitions), `parse` and `merge` (workbook), `infl` and `contrib` (calculations), `tiles` and `contributions` (drawing), `matches` (item search), `drawBars`, `barShapes` and `paintBars` (item bar chart), `iBtn` and `about` ("i" buttons, shared with the retail prices tab), `getNews`, `pickNews`, `drawNews` and `stepNews` (news strip), `save`, `restore` and `commit` (storage), `refresh` (loading), `levelBook`, `BOOKS` and `saveBook` (section downloads), `reviewFacts`, `reviewText`, `reviewDeck`, `writeDraft`, `savedReview` and `askGemini` (PowerPoint).
+Useful places in the script: `doca` (everything for the retail prices tab: `readPrices`, `mergePrices`, `savePrices`, `history`, `compare`), `flat` and `real` (placeholder months), `food`, `fuel`, `metal`, `core` and `BASKETS` (definitions), `parse` and `merge` (workbook), `infl` and `contrib` (calculations), `tiles` and `contributions` (drawing), `matches` (item search), `drawBars`, `barShapes` and `paintBars` (item bar chart), `iBtn` and `about` ("i" buttons, shared with the retail prices tab), `getNews`, `pickNews`, `drawNews` and `stepNews` (news strip), `save`, `restore` and `commit` (storage), `refresh` (loading), `levelBook`, `BOOKS` and `saveBook` (section downloads), `compsChart`, `partsChart`, `chartXml` and `addChart` (Excel charts), `reviewFacts`, `reviewText`, `reviewDeck`, `writeDraft`, `savedReview` and `askGemini` (PowerPoint).
