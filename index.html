@@ -51,9 +51,14 @@ section{margin-top:36px}.sh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items
 .pl b{position:absolute;top:4px;font:700 13px/20px var(--mono);white-space:nowrap;margin-left:13px}.pl b.l{transform:translateX(-100%);margin-left:-13px}.pl b.was{font-weight:400;font-size:12px;color:var(--ink-dim)}
 .lr.ax{padding:4px 0 2px}.lr.ax .pl{height:18px}.ax em{position:absolute;transform:translateX(-50%);font:normal 12px/18px var(--mono);color:var(--ink-dim)}
 #groups,.cols{columns:3;column-gap:36px;width:100%}.gb{break-inside:avoid;padding-bottom:18px}.gb h3{font-size:13px;line-height:1.35;font-weight:700;color:var(--tint);margin:0 0 2px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-.sh:has(.dl){align-items:center}.sh>.dl{margin-left:auto}.key+.dl{margin-left:0}#gper{display:flex;gap:8px;align-items:center;align-self:center}#gper select{margin:0;height:40px}#gdl{position:relative;margin-left:auto;align-self:center}.dl{width:40px;padding:0;justify-content:center;border-color:transparent;background:transparent;color:var(--ink-dim)}.dl:hover,.dl[aria-expanded=true]{color:var(--accent);background:var(--hov)}
+.sh:has(.dl){align-items:center}.sh>.dl{margin-left:auto}.key+.dl{margin-left:0}#gdl{position:relative;margin-left:auto;align-self:center}.dl{width:40px;padding:0;justify-content:center;border-color:transparent;background:transparent;color:var(--ink-dim)}.dl:hover,.dl[aria-expanded=true]{color:var(--accent);background:var(--hov)}
 #glv{position:absolute;z-index:45;right:0;top:calc(100% + 6px);width:210px;padding:10px;background:var(--tip);border:1px solid var(--tipl);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.35)}#glv p{padding:2px 8px 4px;font-size:13px;color:var(--lab)}#glv button{width:100%;justify-content:space-between;gap:12px;padding:8px;border-color:transparent;background:transparent}#glv button:hover{background:var(--accent-soft)}#glv small{font-size:12px;font-weight:400;color:var(--lab)}
-.sh .dlm{flex-basis:100%;max-width:none;text-align:right;font-size:13px;overflow-wrap:anywhere}.sh .dlm:empty{display:none}.sh .dlm.err{color:var(--down)}@media(max-width:560px){#gper span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.sh .dlm{text-align:left;order:2}.key:has(+.dl){order:1;margin-left:0}.key+.dl{margin-left:auto}.sh:has(.dl){column-gap:8px}.sh .dl{width:32px}}
+.sh .dlm{flex-basis:100%;max-width:none;text-align:right;font-size:13px;overflow-wrap:anywhere}.sh .dlm:empty{display:none}.sh .dlm.err{color:var(--down)}@media(max-width:560px){.sh .dlm{text-align:left;order:2}.key:has(+.dl){order:1;margin-left:0}.key+.dl{margin-left:auto}.sh:has(.dl){column-gap:8px}.sh .dl{width:32px}}
+/* period picker: a calendar button that opens a start and an end month, then quick choices */
+.per{position:relative;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cal{gap:8px;padding:8px 12px}.cal svg{flex:none}.cal[aria-expanded=true]{border-color:var(--accent);color:var(--accent)}
+.calp{position:absolute;z-index:45;left:0;top:calc(100% + 6px);width:300px;max-width:calc(100vw - 64px);padding:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;background:var(--tip);border:1px solid var(--tipl);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.35)}.calp label{color:var(--lab)}.calp select{width:100%;height:42px;padding-inline:8px}.calp .main{grid-column:1/-1;justify-content:center}.calp .main:hover{color:#fff}
+#dkey{order:1;flex-basis:100%;margin-left:0}.sh .key+.dl{margin-left:auto}.sh:has(#dkey) .dlm{order:2}
+@media(max-width:560px){.sh>.per{flex-basis:100%;order:1}.sh:has(>.per) .dlm{order:2}}
 .gr{display:grid;grid-template-columns:minmax(0,1fr) 78px 54px 10px;gap:8px;align-items:center;min-height:38px;padding:3px 0;font-size:13px;line-height:1.3}.gr svg{width:78px;height:26px;overflow:visible;display:block;touch-action:pan-y}.gr b{font:700 13px var(--mono);text-align:right}.gr em{font:normal 10px/1 var(--sans);color:var(--ink-dim)}.gr em.up{color:var(--down)}.gr em.down{color:var(--up)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.two .card{margin:0}.card>h3{font-size:15px;line-height:1.4;margin:0}
 .st{position:relative;height:250px;width:calc(100% - 40px);margin:18px 0 26px 40px}.st .y{position:absolute;left:0;right:0;height:1px;background:var(--line)}.st .y.o{background:var(--mut)}.st .y em{position:absolute;right:100%;top:-9px;padding-right:8px;font:normal 12px/18px var(--mono);color:var(--ink-dim);white-space:nowrap}
@@ -66,7 +71,7 @@ section{margin-top:36px}.sh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items
 #fq{width:100%;height:46px;padding:0 50px 0 42px;font:16px var(--sans);color:var(--ink);background:var(--panel-hi);border:1px solid var(--line);border-radius:10px;text-overflow:ellipsis}#fq::placeholder{color:var(--ink-dim);opacity:1}#fq:hover{border-color:var(--accent)}#fb{position:absolute;right:3px;top:3px;width:40px;padding:0;justify-content:center;border:0;background:transparent;color:var(--ink-dim)}
 #fl{position:absolute;z-index:40;left:0;right:0;top:calc(100% + 6px);max-height:320px;overflow:auto;overscroll-behavior:contain;list-style:none;margin:0;padding:5px;background:var(--tip);border:1px solid var(--tipl);border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.3)}#fl.up{top:auto;bottom:52px}
 #fl li{padding:8px 10px;border-radius:7px;cursor:pointer;font-size:14px;line-height:1.35;overflow-wrap:anywhere}#fl li small{display:block;font-size:12px;color:var(--lab)}#fl li.on{background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}#fl li[aria-selected=true]{font-weight:700}#fl li.no{cursor:default;color:var(--lab)}
-#fbars{display:grid;gap:18px;border-top:1px solid var(--line);padding-top:20px}#fbars h3{font-size:18px;line-height:1.35;margin:0;overflow-wrap:anywhere}#fbm{font-size:14px}#fbw{font-size:13px}#fbar{display:block;width:100%;height:300px;touch-action:pan-y}#fbar text{font:12px var(--mono)}#fbar text.b{font-weight:700}#fbt{display:flex;align-items:flex-start;gap:2px}#fbt>div{flex:1;margin-right:12px}#fbt button{flex:none;width:40px;padding:0;justify-content:center;border-color:transparent;background:transparent;color:var(--ink-dim)}#fbt button:hover{color:var(--accent);background:var(--hov)}#fmsg{font-size:13px;overflow-wrap:anywhere}#fmsg:empty{display:none}@media(max-width:560px){#fbars .dset:first-child{flex:1 0 100%}#fbars .seg{width:fit-content}}#fmsg.err{color:var(--down)}
+#fbars{display:grid;gap:18px;border-top:1px solid var(--line);padding-top:20px}#fbars h3{font-size:18px;line-height:1.35;margin:0;overflow-wrap:anywhere}#fbm{font-size:14px}#fbw{font-size:13px}#fbar{display:block;width:100%;height:300px;touch-action:pan-y}#fbar text{font:12px var(--mono)}#fbar text.b{font-weight:700}#fbt{display:flex;align-items:flex-start;gap:2px}#fbt>div{flex:1;margin-right:12px}#fbt button{flex:none;width:40px;padding:0;justify-content:center;border-color:transparent;background:transparent;color:var(--ink-dim)}#fbt button:hover{color:var(--accent);background:var(--hov)}#fmsg{font-size:13px;overflow-wrap:anywhere}#fmsg:empty{display:none}#fmsg.err{color:var(--down)}
 #news{--nh:40px;--nv:4;display:flex;align-items:stretch;margin-bottom:20px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}#nwm{flex:none;display:flex;align-items:center;padding:0 16px;font-size:13px;color:#fff;background:#3d6cd0;white-space:nowrap}
 #nwt{position:relative;flex:1;max-height:calc(var(--nh)*var(--nv));overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--mut) transparent}#nwt ul{list-style:none;margin:0;padding:0}#nwt li{height:var(--nh)}#nwt li+li,#nwt ul+ul li{box-shadow:inset 0 1px var(--line)}
 #nwt a{display:grid;grid-template-columns:128px minmax(0,1fr) auto;gap:14px;align-items:center;height:100%;padding:0 16px;font-size:14px;color:var(--ink);text-decoration:none}#nwt a:hover span{color:var(--accent);text-decoration:underline}#nwt a:focus-visible{outline-offset:-3px}#nwt a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#nwt a b{justify-self:start;font:600 11px var(--sans);color:var(--tint);background:var(--accent-soft);padding:3px 8px;border-radius:6px;white-space:nowrap}#nwt a time{font-size:12px;color:var(--ink-dim);white-space:nowrap}
@@ -122,20 +127,20 @@ button.db:hover{background:var(--hov);color:var(--ink);border-color:var(--line)}
 <p id="state" role="status">Loading the saved data…</p>
 <div class="panel" id="p-dash" role="tabpanel" aria-labelledby="t-dash"><div id="dash" hidden>
 <div id="head"></div>
-<section><div class="sh"><h2>Major components</h2><span data-i="comps"></span><button class="dl" data-dl="comps" type="button" title="Download data (Excel)" aria-label="Download major components data, Excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button><p class="dlm" role="status"></p></div><div id="tiles"></div></section>
-<section id="diffu" hidden><div class="sh"><h2>Diffusion of price increases</h2><span data-i="diffu"></span><div class="key" id="dkey"></div><button class="dl" data-dl="diffu" type="button" title="Download data (Excel)" aria-label="Download diffusion data, Excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button><p class="dlm" role="status"></p></div><div class="two"><div class="card"><h3>Headline: share of the CPI basket, %</h3><div class="st lb" id="sd1"></div></div><div class="card"><h3>Core: share of the basket excluding food and fuel, %</h3><div class="st lb" id="sd2"></div></div></div></section>
-<section><div class="sh"><h2 id="hdiv">Inflation by division</h2><span data-i="divs" data-l="divisions"></span><div class="key"><span><i></i><b id="k1"></b></span><span class="was"><i></i><b id="k2"></b></span></div></div><div class="card" id="divs"></div></section>
-<section><div class="sh"><h2>Group trends</h2><span data-i="groups"></span><label id="gper"><span>Period</span><select id="gspan"><option value="12" selected>1Y</option><option value="36">3Y</option><option value="60">5Y</option><option value="0">Max</option></select></label><div id="gdl"><button id="gsave" class="dl" type="button" title="Download data (Excel)" aria-label="Download group trends data, Excel" aria-expanded="false" aria-controls="glv"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button><div id="glv" role="group" aria-label="Level of the data" hidden></div></div><p id="gsmsg" class="dlm" role="status"></p></div><div class="card"><div id="groups"></div></div></section>
+<section><div class="sh"><h2>Major components</h2><span data-i="comps"></span><div class="per" id="cmper"></div><button class="dl" data-dl="comps" type="button" title="Download data (Excel)" aria-label="Download major components data, Excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button><p class="dlm" role="status"></p></div><div id="tiles"></div></section>
+<section id="diffu" hidden><div class="sh"><h2>Diffusion of price increases</h2><span data-i="diffu"></span><div class="per" id="dfper"></div><div class="key" id="dkey"></div><button class="dl" data-dl="diffu" type="button" title="Download data (Excel)" aria-label="Download diffusion data, Excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button><p class="dlm" role="status"></p></div><div class="two"><div class="card"><h3>Headline: share of the CPI basket, %</h3><div class="st lb" id="sd1"></div></div><div class="card"><h3>Core: share of the basket excluding food and fuel, %</h3><div class="st lb" id="sd2"></div></div></div></section>
+<section><div class="sh"><h2 id="hdiv">Inflation by division</h2><span data-i="divs" data-l="divisions"></span><div class="per" id="dvper"></div><div class="key"><span><i></i><b id="k1"></b></span><span class="was"><i></i><b id="k2"></b></span></div></div><div class="card" id="divs"></div></section>
+<section><div class="sh"><h2>Group trends</h2><span data-i="groups"></span><div class="per" id="gtper"></div><div id="gdl"><button id="gsave" class="dl" type="button" title="Download data (Excel)" aria-label="Download group trends data, Excel" aria-expanded="false" aria-controls="glv"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button><div id="glv" role="group" aria-label="Level of the data" hidden></div></div><p id="gsmsg" class="dlm" role="status"></p></div><div class="card"><div id="groups"></div></div></section>
 </div></div>
 <div class="panel" id="p-con" role="tabpanel" aria-labelledby="t-con" hidden><div id="con" hidden>
 <section><div class="sh"><h2>What adds up to headline inflation</h2><span data-i="parts"></span><button class="dl" data-dl="parts" type="button" title="Download data (Excel)" aria-label="Download headline and major component contributions, Excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button><p class="dlm" role="status"></p></div><div id="ctiles" class="g4"></div></section>
 <section><div class="sh"><h2>Contributions over time</h2><span data-i="trend"></span><div class="key" id="ckey"></div></div><div class="two"><div class="card"><h3>Percentage points, adding up to headline y-o-y inflation</h3><div class="st" id="st1"></div></div><div class="card"><h3>Share of headline inflation, adding up to 100%</h3><div class="st" id="st2"></div></div></div></section>
-<section><div class="sh"><h2>Contributions by division</h2><span data-i="cdiv"></span></div><div class="card" id="cdiv"></div></section>
-<section><div class="sh"><h2>Contributions by group</h2><span data-i="cgrp"></span><button class="dl" data-dl="cgrp" type="button" title="Download data (Excel)" aria-label="Download contributions by division and group, Excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button><p class="dlm" role="status"></p></div><div class="card"><div id="cgrp" class="cols"></div></div></section>
+<section><div class="sh"><h2>Contributions by division</h2><span data-i="cdiv"></span><div class="per" id="dcper"></div><button class="dl" data-dl="cdiv" type="button" title="Download data (Excel)" aria-label="Download contributions by division, Excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button><p class="dlm" role="status"></p></div><div class="card" id="cdiv"></div></section>
+<section><div class="sh"><h2>Contributions by group</h2><span data-i="cgrp"></span><div class="per" id="gcper"></div><button class="dl" data-dl="cgrp" type="button" title="Download data (Excel)" aria-label="Download contributions by group, Excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button><p class="dlm" role="status"></p></div><div class="card"><div id="cgrp" class="cols"></div></div></section>
 <p class="soft note">Figures are rounded, so the last digit of a sum can differ slightly.</p>
 </div></div>
 <section id="find" hidden><div class="sh"><h2 id="fh">Find an item</h2><span data-i="find"></span></div><div class="card"><div class="cb"><label for="fq">Item name</label><div class="cbx"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><input id="fq" type="text" role="combobox" aria-expanded="false" aria-controls="fl" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type a name, such as rice or petrol"><button id="fb" type="button" tabindex="-1" aria-label="Show all items"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div><ul id="fl" role="listbox" aria-label="Items" hidden></ul></div><p id="fn" class="soft" role="status"></p>
-<div id="fbars" hidden><div id="fbt"><div><h3 id="fbh"></h3><p id="fbm"></p><p id="fbw" class="soft"></p></div><button id="fdata" type="button" title="Download data (Excel)" aria-label="Download item data, Excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button><button id="fpng" type="button" title="Download chart (picture)" aria-label="Download chart, picture"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20v-7h4v7zM9.5 20V4h4v16zM19 9v11M16 17l3 3 3-3"/></svg></button></div><div class="dtools"><div class="dset"><span class="dl" id="fsl">Time span</span><div class="seg" role="group" aria-labelledby="fsl" id="fspan"></div></div><div class="dset"><label for="ffrom">From</label><select id="ffrom"></select></div><div class="dset"><label for="fto">To</label><select id="fto"></select></div></div><svg id="fbar" role="img"></svg><p class="soft" id="fmsg" role="status"></p></div></div></section>
+<div id="fbars" hidden><div id="fbt"><div><h3 id="fbh"></h3><p id="fbm"></p><p id="fbw" class="soft"></p></div><button id="fdata" type="button" title="Download data (Excel)" aria-label="Download item data, Excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button><button id="fpng" type="button" title="Download chart (picture)" aria-label="Download chart, picture"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20v-7h4v7zM9.5 20V4h4v16zM19 9v11M16 17l3 3 3-3"/></svg></button></div><div class="dtools"><div class="per" id="fper"></div></div><svg id="fbar" role="img"></svg><p class="soft" id="fmsg" role="status"></p></div></div></section>
 <div id="tip" hidden></div>
 <div id="dinfo" role="tooltip" hidden></div>
 <input type="file" id="file" accept=".xlsx,.xls" hidden>
@@ -296,11 +301,13 @@ const spread=(d,ym,f)=>{if(!real(d,ym,12))return null;const A=d.months[ym],B=d.m
 const over4=t=>t[2]+t[3];
 function stack(box,ms,cols,tops,fmt,unit,parts=PARTS,head='headline'){
  const up=cols.map(c=>c.reduce((s,v)=>s+Math.max(0,v),0)),dn=cols.map(c=>c.reduce((s,v)=>s+Math.min(0,v),0)),r=nice(Math.min(0,...dn.map(v=>v>-.005?0:v)),Math.max(.1,...up)-1e-6,5),Y=v=>(v-r.lo)/(r.hi-r.lo)*100,W=100/ms.length,tip=$('tip');
+ // past 14 months the figures no longer fit on the bars, and only some months are named
+ const long=ms.length>14,step=[3,6,12,24,60].find(q=>ms.length/q<=10)||120,skip=m=>(+m.slice(0,4)*12+ +m.slice(5)-1)%step;
  box.replaceChildren(...r.t.map(q=>{const y=el('div','y'+(q===0?' o':'')),e=el('em','',String(q).replace('-','−')+unit);y.style.bottom=Y(q)+'%';y.append(e);return y}),...ms.map((m,i)=>{
   const c=el('div','c');c.style.left=i*W+'%';c.style.width=W+'%';let a=0,b=0;
-  cols[i].forEach((v,k)=>{const x=el('i'),from=v>=0?a:b+v;if(v>=0)a+=v;else b+=v;x.style.bottom=Y(from)+'%';x.style.height=Math.abs(v)/(r.hi-r.lo)*100+'%';x.style.backgroundColor=parts===PARTS?PARTS[k][2]:parts[k][1];if(parts!==PARTS&&v>=7){x.textContent=v.toFixed(ms.length>8?0:1);x.style.color=parts[k][2]}c.append(x)});
-  if(tops){const t=el('span','t',fmt(tops[i]));t.style.bottom=Y(up[i])+'%';c.append(t)}
-  const lab=el('em',(ms.length-1-i)%3?'alt':'',MON[+m.slice(5)-1]);if(i===0||m.endsWith('-01'))lab.append(el('br'),m.slice(0,4));c.append(lab);
+  cols[i].forEach((v,k)=>{const x=el('i'),from=v>=0?a:b+v;if(v>=0)a+=v;else b+=v;x.style.bottom=Y(from)+'%';x.style.height=Math.abs(v)/(r.hi-r.lo)*100+'%';x.style.backgroundColor=parts===PARTS?PARTS[k][2]:parts[k][1];if(parts!==PARTS&&v>=7&&!long){x.textContent=v.toFixed(ms.length>8?0:1);x.style.color=parts[k][2]}c.append(x)});
+  if(tops&&!long){const t=el('span','t',fmt(tops[i]));t.style.bottom=Y(up[i])+'%';c.append(t)}
+  const lab=el('em',!long&&(ms.length-1-i)%3?'alt':'',long&&skip(m)?'':MON[+m.slice(5)-1]);if(long?!skip(m)&&m.endsWith('-01'):i===0||m.endsWith('-01'))lab.append(el('br'),m.slice(0,4));c.append(lab);
   c.onpointermove=e=>{tip.textContent=[name(m)+(tops?'  '+head+' '+(parts===PARTS?pct(tops[i]):fmt(tops[i])+'%'):''),...parts.map((p,k)=>fmt(cols[i][k]).padStart(7)+'  '+p[0]).reverse()].join('\n');tip.hidden=false;tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,e.clientX+14))+'px';tip.style.top=Math.max(8,e.clientY-tip.offsetHeight-12)+'px'};c.onpointerleave=()=>{tip.hidden=true};return c}))}
 // the i buttons on every tab: hover or focus shows the note, a click keeps it open
 let pinned=null,shownBy=null;
@@ -312,16 +319,16 @@ function iBtn(label,text){const b=el('button','inf','i');b.type='button';b.setAt
  b.onclick=e=>{e.stopPropagation();const was=pinned===b;noInfo();if(!was){info(b,text());pinned=b;b.setAttribute('aria-expanded','true')}};return b}
 document.addEventListener('click',()=>noInfo());addEventListener('scroll',()=>noInfo(),{passive:true});
 // notes for the inflation, momentum and contributions tabs; those that name a month or a figure are written as the tab is drawn
+const DLNOTE=x=>'The icon at the right downloads the contributions of every '+x+' as an Excel file. The calendar and the choices beside it set the months in that file; the figures below stay on the month picked at the top.';
 const about={
- comps:'Present month, with the previous month below. The icon at the right downloads headline and the four components as an Excel file, for every month with real figures. On the inflation tab, the file also has an editable chart of the present and previous month.',
- diffu:'Items grouped by their y-o-y inflation and added up by weight. The figure above each bar is the share above 4%. The icon at the right downloads both charts’ figures as an Excel file, for every month with real figures.',
- divs:'Highest to lowest in the present month.',
+ diffu:'Items grouped by their y-o-y inflation and added up by weight. The figure above each bar is the share above 4%. The calendar sets the months of both charts and of the Excel file from the icon at the right.',
+ divs:'Highest to lowest in the later month, in orange. The grey dots are the earlier month. The calendar sets which two months are compared, and “Previous month” goes back to the month picked at the top and the one before.',
  trend:'How much each part added to headline y-o-y inflation in each month, for up to 12 months. The first chart is in percentage points, and the second is the share of headline inflation.',
- cdiv:'Largest to smallest in the present month.',
- cgrp:'The first number is the contribution in percentage points, and the second is the share of headline inflation. The icon at the right downloads the contributions of every division and group as an Excel file, for every month with real figures.'};
+ cdiv:'Largest to smallest in the present month. '+DLNOTE('division'),
+ cgrp:'The first number is the contribution in percentage points, and the second is the share of headline inflation. '+DLNOTE('group')};
 for(const s of document.querySelectorAll('#p-dash [data-i],#p-con [data-i],#find [data-i]'))s.append(iBtn(s.dataset.l||s.previousElementSibling.textContent.toLowerCase(),()=>about[s.dataset.i]));
-function diffusion(last){
- const ms=last.filter(m=>real(cur,m,12)),one=v=>v.toFixed(1);if(!ms.length)return;
+function diffusion(){
+ const ms=diffPer.months(),one=v=>v.toFixed(1);if(!ms.length)return;
  $('dkey').replaceChildren(...BANDS.map(([n,col])=>{const k=el('span'),i=el('i');i.style.background=col;k.append(i,el('b','',n.replace('-','–')));return k}));
  for(const[id,f]of[['sd1',()=>true],['sd2',core]]){const t=ms.map(m=>spread(cur,m,f));stack($(id),ms,t,t.map(over4),one,'',BANDS,'above 4%:')}}
 function contributions(ym,pv,last){
@@ -337,6 +344,7 @@ function contributions(ym,pv,last){
  const divs=keys(1).map(k=>({k,n:cur.names[k]||k,...at(under(k))})),r=[Math.min(0,...divs.map(d=>d.v)),Math.max(.01,...divs.map(d=>d.v))],row=(n,v,s,c)=>{const x=el('div','cr '+(c||'')),b=el('div','bar');if(!c){const i=el('i',v<0?'n':'');i.style.left=(Math.min(0,v)-r[0])/(r[1]-r[0])*100+'%';i.style.width=Math.abs(v)/(r[1]-r[0])*100+'%';b.append(i)}x.append(el('span','',n),b,el('b','',c==='hd'?v:n2(v)),el('b','',c==='hd'?s:n1(s)));return x};
  $('cdiv').replaceChildren(row('Division','Points','Share','hd'),...divs.slice().sort((a,b)=>b.v-a.v).map(d=>row(d.n,d.v,d.s)),row('Headline inflation',H,share(H,H),'sum'));
  const gk=keys(2);$('cgrp').replaceChildren(...divs.map(d=>{const g=el('div','gb'),h=el('h3','ch');h.append(el('span','',d.n),el('b','',n2(d.v)),el('b','',n1(d.s)));g.append(h,...gk.filter(x=>x.startsWith(d.k+'.')).map(k=>{const q=at(under(k)),w=el('div','cg');w.append(el('span','',cur.names[k]||k),el('b','',n2(q.v)),el('b','',n1(q.s)));return w}));return g}));
+ for(const q of[divPer,grpPer])q.draw(usable(cur),ym);
  $('con').hidden=false}
 let gn=0,mode='yoy';const NS='http://www.w3.org/2000/svg',sv=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
 function spark(ms,vs,title,fmt=pct){
@@ -359,25 +367,52 @@ function mini(ms,vs,title){
 let picked=null,drawItem=()=>{},hits=[],on=-1;
 const place=i=>{const q=i.c.split('.');return[cur.names[q[0]+'.'+q[1]],cur.names[q[0]]].filter((x,k,a)=>x&&a.indexOf(x)===k)};
 const p3=v=>{const t=Math.abs(v).toFixed(3);return(v<0&&+t?'−':'')+t};
-// The chosen item's bar chart. A quick choice ends in the month picked at the top; "All" and From/To do not depend on it.
-const SPANS=[[6,'6 months'],[12,'1 year'],[36,'3 years'],[60,'5 years'],[120,'10 years']];
-let spanned={n:12},bars=null;
+// ---- period picker, for the charts and downloads of a section ----
+// A quick choice ends in the month picked at the top; "All" and the calendar do not depend on it. Choices above one year are left out until the data is longer than them.
+const SPANS=[[6,'6M'],[12,'1Y'],[36,'3Y'],[60,'5Y'],[120,'10Y']];
+function picker(host,what,start,use,{spans=SPANS,all=true,join=' to '}={}){
+ let s=start,ms=[],ym='',a='',b='';
+ const cal=el('button','cal'),lab=el('span'),pop=el('div','calp'),seg=el('div','seg'),ok=el('button','main','Apply'),from=el('select'),to=el('select');
+ const ic=sv('svg',{width:18,height:18,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':1.8,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'});ic.append(sv('path',{d:'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3 10h18M8 2.5V7M16 2.5V7'}));
+ cal.type=ok.type='button';cal.title='Choose the start and end month';cal.setAttribute('aria-expanded','false');cal.append(ic,lab);
+ pop.id=host.id+'-pop';pop.hidden=true;pop.setAttribute('role','group');pop.setAttribute('aria-label','Start and end month, '+what);cal.setAttribute('aria-controls',pop.id);
+ seg.setAttribute('role','group');seg.setAttribute('aria-label','Quick periods, '+what);
+ for(const[x,t]of[[from,'Start month'],[to,'End month']]){const d=el('div'),l=el('label','',t);x.id=host.id+(x===from?'-from':'-to');l.htmlFor=x.id;d.append(l,x);pop.append(d)}
+ pop.append(ok);host.append(cal,pop,seg);
+ const clip=m=>m<ms[0]?ms[0]:m,open=v=>{pop.hidden=!v;cal.setAttribute('aria-expanded',v)},set=q=>{s=q;draw(ms,ym);use()};
+ function draw(list,month){
+  ms=list;ym=month;const first=ms[0],end=ms[ms.length-1];a=clip(back(ym,(start.n||12)-1));b=ym;
+  if(s.all){a=first;b=end}else if(s.n)a=clip(back(ym,s.n-1));else if(s.to>=first&&s.from<=end){a=clip(s.from);b=s.to>end?end:s.to}
+  const total=onward(first,end).length,opts=[...spans.filter(([n])=>n<=12||n<total).map(([n,t])=>[t,{n},clip(back(ym,n-1)),ym]),...(all?[['All',{all:true},first,end]]:[])];
+  let hit=opts.findIndex(o=>o[2]===a&&o[3]===b&&(s.all?o[1].all:o[1].n===s.n));if(hit<0)hit=opts.findIndex(o=>o[2]===a&&o[3]===b);
+  const had=seg.contains(document.activeElement);
+  seg.replaceChildren(...opts.map(([t,q],i)=>{const x=el('button','',t);x.type='button';x.setAttribute('aria-pressed',i===hit);if(spans===SPANS)x.setAttribute('aria-label',q.all?'All months':q.n<12?q.n+' months':q.n/12+(q.n>12?' years':' year'));x.onclick=()=>{open(false);set(q)};return x}));
+  seg.hidden=!opts.length;if(had&&opts.length)seg.children[Math.max(0,hit)].focus();
+  lab.textContent=a===b?name(a):name(a)+join+name(b);cal.setAttribute('aria-label','Choose the start and end month, '+what+'. Now '+lab.textContent)}
+ cal.onclick=()=>{
+  if(!pop.hidden||!ms.length)return open(false);
+  for(const[x,val]of[[from,a],[to,b]]){const g=new Map;for(const m of ms.slice().reverse()){const y=m.slice(0,4);if(!g.has(y)){const o=el('optgroup');o.label=y;g.set(y,o)}const o=el('option','',name(m));o.value=m;g.get(y).append(o)}x.replaceChildren(...g.values());x.value=val}
+  open(true)};
+ ok.onclick=()=>{const[x,y]=[from.value,to.value].sort();open(false);cal.focus();set({from:x,to:y})};
+ document.addEventListener('pointerdown',e=>{if(!pop.contains(e.target)&&!cal.contains(e.target))open(false)});
+ host.addEventListener('focusout',e=>{if(e.relatedTarget&&!pop.contains(e.relatedTarget)&&e.relatedTarget!==cal)open(false)});
+ host.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){open(false);cal.focus()}});
+ return{draw,range:()=>[a,b],months:()=>ms.filter(m=>m>=a&&m<=b)}}
+const perMsg=id=>()=>{$(id).parentNode.querySelector('.dlm').textContent=''};
+const divPer=picker($('dcper'),'download by division',{all:true},perMsg('dcper')),grpPer=picker($('gcper'),'download by group',{all:true},perMsg('gcper')),itemPer=picker($('fper'),'item chart',{n:12},()=>drawItem()),
+ // on the inflation and momentum tabs the period sets both the charts of a section and its Excel file
+ compPer=picker($('cmper'),'major components',{n:12},()=>tiles()),diffPer=picker($('dfper'),'diffusion',{n:12},()=>tiles()),groupPer=picker($('gtper'),'group trends',{n:12},()=>tiles()),
+ pairPer=picker($('dvper'),'divisions',{n:2},()=>tiles(),{spans:[[2,'Previous month']],all:false,join:' vs '});
+// The chosen item's bar chart, for the months in its period picker.
+let bars=null;
 const onward=(a,b)=>{const t=[];for(let m=b;m>=a;m=back(m,1))t.unshift(m);return t};
 function drawBars(it,ym){
- const con=mode==='con',K=mode==='mom'?1:12,ms=usable(cur,K),first=ms[0],end=ms[ms.length-1],only=c=>c===it.c,clip=m=>m<first?first:m;
- let a=clip(back(ym,11)),b=ym;
- if(spanned.all){a=first;b=end}else if(spanned.n)a=clip(back(ym,spanned.n-1));else if(spanned.to>=first&&spanned.from<=end){a=clip(spanned.from);b=spanned.to>end?end:spanned.to}
+ const con=mode==='con',K=mode==='mom'?1:12,ms=usable(cur,K),only=c=>c===it.c;
+ itemPer.draw(ms,ym);const[a,b]=itemPer.range();
  const list=onward(a,b),v=list.map(m=>real(cur,m,K)?con?contrib(cur,m,only):infl(cur,m,only,K):null);
  bars={it,con,list,v,fmt:con?p3:n2,unit:con?'':'%',what:con?'Contribution to headline y-o-y inflation, percentage points':mode==='mom'?'Momentum, m-o-m, %':'Inflation, y-o-y, %',file:mode==='mom'?'momentum-mom':con?'contribution-yoy':'inflation-yoy'};
  $('fbh').textContent=it.n;$('fbm').textContent=bars.what;$('fbw').textContent=place(it).join(', ')+'. Weight: '+(it.w<.005?'less than 0.01':it.w.toFixed(2))+'% of CPI.';
- const total=onward(first,end).length,opts=[...SPANS.filter(([n])=>n<total).map(([n,t])=>[t,{n},clip(back(ym,n-1)),ym]),['All',{all:true},first,end]];
- let hit=opts.findIndex(o=>o[2]===a&&o[3]===b&&(spanned.all?o[1].all:o[1].n===spanned.n));if(hit<0)hit=opts.findIndex(o=>o[2]===a&&o[3]===b);
- const had=$('fspan').contains(document.activeElement);
- $('fspan').replaceChildren(...opts.map(([t,q],i)=>{const x=el('button','',t);x.type='button';x.setAttribute('aria-pressed',i===hit);x.onclick=()=>{spanned=q;drawItem()};return x}));
- if(had)$('fspan').children[Math.max(0,hit)].focus();
- for(const[id,val]of[['ffrom',a],['fto',b]]){const g=new Map;for(const m of ms.slice().reverse()){const y=m.slice(0,4);if(!g.has(y)){const o=el('optgroup');o.label=y;g.set(y,o)}const o=el('option','',name(m));o.value=m;g.get(y).append(o)}$(id).replaceChildren(...g.values());$(id).value=val}
  $('fmsg').textContent='';$('fbars').hidden=false;paintBars()}
-$('ffrom').onchange=$('fto').onchange=()=>{const[a,b]=[$('ffrom').value,$('fto').value].sort();spanned={from:a,to:b};drawItem()};
 // One layout for the page and the downloaded picture, as a list of shapes. Colours are names, set by whoever draws it.
 function barShapes({list,v,fmt,unit,con},W,H){
  const got=v.filter(x=>x!=null),mn=Math.min(0,...got),mx=Math.max(0,...got),raw=Math.max(mx-mn,con?.005:.1)/5,e=10**Math.floor(Math.log10(raw)),st=e*[1,2,5,10].find(q=>q*e>=raw-1e-12),dec=Math.max(0,Math.ceil(-Math.log10(st)-1e-9));
@@ -505,22 +540,25 @@ function tiles(){
  sel.replaceChildren(...ms.slice().reverse().map(m=>{const o=el('option','',name(m));o.value=m;return o}));sel.value=ym;$('pickm').hidden=docaOn;
  const last=ms.slice(0,ms.indexOf(ym)+1).slice(-12);
  $('h1').textContent=mom?'Consumer price momentum':'Consumer price inflation';$('lead').textContent=(mom?'Month-on-month change in price indices, not seasonally adjusted.':'Year-on-year change in price indices.')+' All India, rural plus urban.';$('hdiv').textContent=(mom?'Momentum':'Inflation')+' by division';
- const row=(k,f,t=last)=>({n:cur.names[k]||k,k,v:t.map(m=>infl(cur,m,f,K)),a:infl(cur,ym,f,K),b:infl(cur,pv,f,K)});
- const divs=keys(1).map(k=>row(k,under(k))),gms=groupMonths(),groups=keys(2).map(k=>row(k,under(k),gms)),comps=BASKETS.map(([n,,f])=>({...row('',f),n}));
+ for(const q of[compPer,diffPer,pairPer,groupPer])q.draw(ms,ym);
+ // t: the months of the line, a: the figure for the month at, b: the figure for the month before, or another month
+ const row=(k,f,t,at,was)=>({n:cur.names[k]||k,k,v:t.map(m=>infl(cur,m,f,K)),a:infl(cur,at,f,K),b:was?infl(cur,was,f,K):null});
+ const cms=compPer.months(),[p0,p1]=pairPer.range(),gms=groupPer.months(),gz=groupPer.range()[1];
+ const divs=keys(1).map(k=>row(k,under(k),[],p1,p0===p1?null:p0)),groups=keys(2).map(k=>row(k,under(k),gms,gz,back(gz,1))),comps=BASKETS.map(([n,,f])=>({...row('',f,cms,ym,pv),n}));
  const tile=({n,v:vs,a,b})=>{
   const t=el('article','tile'),h=el('div','eyebrow'),mid=el('div','mid'),v=el('div'),val=el('div','value',pct(a).slice(0,-1)),p=el('div','prev'),l=el('div'),d=b==null?null:r2(a-b);
   h.append(el('i'),el('h2','',n));val.append(el('span','unit','%'));v.append(val,el('div','period','Present, '+name(ym)));mid.append(v);
-  if(last.length>1)mid.append(spark(last,vs,n));
+  if(cms.length>1)mid.append(spark(cms,vs,n));
   l.append(el('span','','Previous, '+name(pv)),el('b','',b==null?'Not available':pct(b)));p.append(l);
   if(d!=null)p.append(el('div','pill'+(d>0?' up':d<0?' down':''),d===0?'No change':(d>0?'+':'−')+Math.abs(d).toFixed(2)+' pts'));
   t.append(h,mid,p);return t};
  const top=tile(comps[0]);top.classList.add('hl');$('head').replaceChildren(top);
  $('tiles').replaceChildren(...comps.slice(1).map(tile));
  // diffusion is about y-o-y inflation, so the momentum tab, which shares this panel, does not show it
- $('diffu').hidden=mode!=='yoy';if(mode==='yoy')diffusion(last);
+ $('diffu').hidden=mode!=='yoy';if(mode==='yoy')diffusion();
  // divisions: a dumbbell a row, on one shared scale
  const all=divs.flatMap(d=>[d.a,d.b]).filter(x=>x!=null),mn=Math.min(...all),mx=Math.max(...all),st=[.1,.2,.5,1,2,5,10,20,50].find(q=>(mx-mn)/q<=6)||100,lo=Math.floor(mn/st)*st,hi=Math.max(lo+st,Math.ceil(mx/st)*st),X=v=>(v-lo)/(hi-lo)*100+'%',ticks=[];for(let q=0;lo+q*st<=hi+st/1e3;q++)ticks.push(+(lo+q*st).toFixed(1));
- $('k1').textContent=name(ym);$('k2').textContent=name(pv);document.querySelector('.key .was').hidden=divs.every(d=>d.b==null);
+ $('k1').textContent=name(p1);$('k2').textContent=name(p0);document.querySelector('.key .was').hidden=divs.every(d=>d.b==null);
  const at=(t,c,v,x)=>{const e=el(t,c,x);e.style.left=X(v);return e},dumb=d=>{
   const p=el('div','pl'),r=el('div','lr');p.append(...ticks.map(q=>at('div','z',q)));
   if(d.b!=null){const u=at('u','',Math.min(d.a,d.b));u.style.width=Math.abs(d.a-d.b)/(hi-lo)*100+'%';p.append(u,at('i','was',d.b),at('b',d.b<=d.a?'was l':'was',d.b,pct(d.b)))}
@@ -528,14 +566,15 @@ function tiles(){
  const ax=el('div','lr ax'),axp=el('div','pl');axp.append(...ticks.map(q=>at('em','',q,(q<0?'−':'')+(st<1?Math.abs(q).toFixed(1):Math.abs(q))+'%')));ax.append(el('span'),axp);
  $('divs').replaceChildren(...divs.slice().sort((x,y)=>y.a-x.a).map(dumb),ax);
  // groups: one small line each, on its own scale
- about.groups=(gms.length>1?name(gms[0])+' to '+name(ym)+'. ':'')+'Each line has its own scale'+(mom?', and a dotted line marks zero':'')+'. The number is '+name(ym)+(last.length>1?', and the arrow is the change from '+name(pv):'')+'. The period sets the months for both the lines and the download, and ends in the month picked at the top. Months without real figures are left out. The icon at the right downloads all divisions as an Excel file, by division, group or class.';
+ about.comps='The figures are for '+name(ym)+', the month picked at the top, with the month before below. The calendar sets the months of the lines, here and beside the headline figure, and of the Excel file from the icon at the right.'+(mom?'':' The file also has an editable chart that compares the last month of the period with the month before.');
+ about.groups='Each line has its own scale'+(mom?', and a dotted line marks zero':'')+'. The number is for '+name(gz)+', the last month of the period, and the arrow is the change from the month before. The calendar sets the months of both the lines and the download. Months without real figures are left out. The icon at the right downloads all divisions as an Excel file, by division, group or class.';
  for(const m of document.querySelectorAll('.dlm'))m.textContent='';$('groups').replaceChildren(...divs.map(d=>{const g=el('div','gb');g.append(el('h3','',d.n),...groups.filter(x=>x.k.startsWith(d.k+'.')).map(x=>{const r=el('div','gr'),q=x.b==null?0:r2(x.a-x.b),e=el('em',q>0?'up':q<0?'down':'',q>0?'▲':q<0?'▼':'');e.setAttribute('aria-label',q>0?'up':q<0?'down':'');r.append(el('span','',x.n),mini(gms,x.v,x.n),el('b','',pct(x.a)),e);return r}));return g}));
  if(mode==='con'){$('h1').textContent='Contributions to inflation';$('lead').textContent='How much each part of the basket adds to headline y-o-y inflation. All India, rural plus urban.';contributions(ym,pv,last)}
  if(docaOn)doca.head();
  drawItem=()=>{
   const it=cur.items.find(i=>i.c===picked);if(!it)picked=null;if(document.activeElement!==$('fq')||it)$('fq').value=it?it.n:'';
   $('fn').hidden=!!it;$('fn').textContent='Choose one of the '+cur.items.length+' items to see its figures.';if(it)drawBars(it,ym);else{bars=null;$('fbars').hidden=true}};
- about.find=mode==='con'?'See how much one item adds to headline inflation.':'See the '+(mom?'month-on-month momentum':'year-on-year inflation')+' of one item.';about.find+=' The bars show one figure a month. Choose a time span, or set the first and last month. Longer spans appear as more months are added. The two icons above the chart download its data as an Excel file and the chart as a picture.';
+ about.find=mode==='con'?'See how much one item adds to headline inflation.':'See the '+(mom?'month-on-month momentum':'year-on-year inflation')+' of one item.';about.find+=' The bars show one figure a month. Choose a time span, or use the calendar to set the start and end month. Longer spans appear as more months are added. The two icons above the chart download its data as an Excel file and the chart as a picture.';
  (mode==='con'?$('con'):$('dash')).append($('find'));$('find').hidden=false;closeList();drawItem();
  $('dash').hidden=false;
  const fl=Object.keys(cur.months).filter(m=>flat(cur,m)).sort();$('flatn').hidden=!fl.length;$('flatn').textContent=fl.length?'Every item in the saved data is exactly 100 in '+(fl.length>1?fl.length+' months, from '+name(fl[0])+' to '+name(fl[fl.length-1]):name(fl[0]))+'. These are placeholders, not real prices, so no figures that compare with them are shown.':'';
@@ -625,18 +664,16 @@ $('file').onchange=async e=>{
   pending={res,file:f.name.slice(0,120),base,stamp};say('');showPreview();
  }catch(x){say(x.message||'The file could not be read.',true)}};
 let saver;
-// ---- group trends: one period, ending in the month picked at the top, for both the lines and the download of all divisions at one level ----
+// ---- group trends: one period for both the lines and the download of all divisions at one level ----
 const LEVELS=['Division','Group','Class'];
-function groupMonths(){const ym=$('month').value,span=+$('gspan').value,from=span?back(ym,span-1):'';return usable(cur,mode==='mom'?1:12).filter(m=>m>=from&&m<=ym)}
 const bookNotes=mom=>[['Measure',mom?'Momentum: month-on-month change in the index, %, not seasonally adjusted':'Inflation: year-on-year change in the index, %'],['Index','Average of item indices, weighted by their share of the CPI, 2024 = 100'],['Coverage','All India, rural plus urban'],['Source','India CPI inflation dashboard']];
 function levelBook(n){
- const mom=mode==='mom',K=mom?1:12,ms=groupMonths(),up=LEVELS.slice(0,n-1),label=k=>cur.names[k]||k;
+ const mom=mode==='mom',K=mom?1:12,ms=groupPer.months(),up=LEVELS.slice(0,n-1),label=k=>cur.names[k]||k;
  const list=keys(n).map(k=>({f:under(k),lead:[k,label(k),...up.map((_,q)=>label(k.split('.').slice(0,q+1).join('.')))]}));
  const sheetOf=(title,fn)=>({title,rows:[['Code',LEVELS[n-1],...up,'Weight (% of CPI)'],...list.map(x=>[...x.lead,weight(cur,x.f),...ms.map(m=>fn(m,x.f))])]});
  return{ms,lead:n+1,wide:[9,58,...Array(n-1).fill(40),17],file:'CPI-'+(mom?'momentum-mom':'inflation-yoy')+'-by-'+LEVELS[n-1].toLowerCase()+'-'+ms[0]+'-to-'+ms[ms.length-1]+'.xlsx',
   tables:[sheetOf(mom?'Momentum m-o-m %':'Inflation y-o-y %',(m,f)=>infl(cur,m,f,K)),sheetOf('Index 2024=100',(m,f)=>index(cur,m,f))],
   about:[['Level',LEVELS[n-1]],['Months',name(ms[0])+' to '+name(ms[ms.length-1])],...bookNotes(mom)]}}
-$('gspan').onchange=()=>{if(cur)tiles()};
 function levels(open){$('glv').hidden=!open;$('gsave').setAttribute('aria-expanded',open)}
 $('gsave').onclick=()=>{
  if(!cur||!$('glv').hidden)return levels(false);
@@ -644,10 +681,8 @@ $('gsave').onclick=()=>{
 document.addEventListener('pointerdown',e=>{if(!$('gdl').contains(e.target))levels(false)});
 $('gdl').addEventListener('focusout',e=>{if(e.relatedTarget&&!$('gdl').contains(e.relatedTarget))levels(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('glv').hidden){levels(false);$('gsave').focus()}});
-function saveLevel(n){
- const span=+$('gspan').value,t=levelBook(n),k=t.ms.length;
- return saveBook(t,$('gsave'),$('gsmsg'),k<span?' It has '+k+(k===1?' month':' months')+', because there are no earlier real figures.':'')}
-// ---- the editable charts in the major components and contributions downloads, in the formats the owner gave. Both end in the month picked at the top ----
+const saveLevel=n=>saveBook(levelBook(n),$('gsave'),$('gsmsg'));
+// ---- the editable charts in the major components and contributions downloads, in the formats the owner gave. The first ends in the last month of its section's period, the second in the month picked at the top ----
 // Their figures are not rounded first, because 4.148 would become 4.15 and then show as 4.2.
 const inW=f=>'('+weight(cur,f).toFixed(1)+')';
 // The names must end level at the axis. Excel centres the lines of an axis name, and with right alignment set in the chart it drew every name about half a category too low (27 December 2026).
@@ -707,34 +742,36 @@ function addChart(bytes,c){
  swap('xl/worksheets/sheet1.xml','</worksheet>','<drawing xmlns:r="'+OFF+'" r:id="rId1"/></worksheet>');
  swap('[Content_Types].xml','</Types>','<Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/><Override PartName="/xl/charts/chart1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawingml.chart+xml"/></Types>');
  return XLSX.CFB.write(zip,{type:'array',fileType:'zip',compression:true})}
-// ---- the download icons on major components, diffusion and contributions: every month with real figures ----
+// ---- the download icons on major components, diffusion and contributions: every month with real figures, or the months in the section's period picker ----
 const BOOKS={
  comps(){
-  const mom=mode==='mom',K=mom?1:12,ms=usable(cur,K);
+  const mom=mode==='mom',K=mom?1:12,ms=compPer.months();
   const sheetOf=(title,fn)=>({title,rows:[['Component','Weight (% of CPI)'],...BASKETS.map(([n,,f])=>[n,weight(cur,f),...ms.map(m=>fn(m,f))])]});
-  return{ms,lead:1,wide:[28,17],chart:mom?null:compsChart($('month').value),file:'CPI-'+(mom?'momentum-mom':'inflation-yoy')+'-major-components',
+  return{ms,lead:1,wide:[28,17],chart:mom?null:compsChart(compPer.range()[1]),file:'CPI-'+(mom?'momentum-mom':'inflation-yoy')+'-major-components',
    tables:[sheetOf(mom?'Momentum m-o-m %':'Inflation y-o-y %',(m,f)=>infl(cur,m,f,K)),sheetOf('Index 2024=100',(m,f)=>index(cur,m,f))],about:bookNotes(mom)}},
  diffu(){
-  const ms=usable(cur),sheetOf=(title,f)=>{const t=ms.map(m=>spread(cur,m,f));return{title,rows:[['Item inflation, y-o-y'],...BANDS.map(([n],k)=>[n.replace('-',' to '),...t.map(x=>x&&x[k])]),['Above 4% (sum of the last two)',...t.map(x=>x&&over4(x))]]}};
+  const ms=diffPer.months(),sheetOf=(title,f)=>{const t=ms.map(m=>spread(cur,m,f));return{title,rows:[['Item inflation, y-o-y'],...BANDS.map(([n],k)=>[n.replace('-',' to '),...t.map(x=>x&&x[k])]),['Above 4% (sum of the last two)',...t.map(x=>x&&over4(x))]]}};
   return{ms,lead:1,wide:[32],file:'CPI-diffusion-yoy',tables:[sheetOf('Headline %',()=>true),sheetOf('Core %',core)],
    about:[['Measure','Items sorted by their year-on-year inflation and added up by weight, %'],['Brackets','Exactly 2% and 4% count in the higher bracket, and exactly 6% in 4 to 6%'],['Headline','Share of the CPI basket'],['Core','Share of the basket excluding food and beverages, and fuel'],...bookNotes().slice(2)]}},
  // headline and major components, with the chart
  parts(){
   const list=[['Headline','All items',()=>true],...PARTS.map(([n,f])=>['Component',n,f]),['Subtotal','Core (core ex precious metals plus gold and silver)',core]];
   return{...contribBook(['Level','Series'],list,'The four components add up to headline'),wide:[11,52,17],chart:partsChart($('month').value),file:'CPI-contributions-yoy-major-components'}},
- // divisions and their groups, with headline as the total
- cgrp(){
-  const list=[['Headline','','All items',()=>true]],row=(l,k)=>[l,k,cur.names[k]||k,under(k)];
-  for(const d of keys(1))list.push(row('Division',d),...keys(2).filter(g=>g.startsWith(d+'.')).map(g=>row('Group',g)));
-  return{...contribBook(['Level','Code','Series'],list,'The divisions add up to headline, and the groups in a division add up to that division'),wide:[11,7,62,17],file:'CPI-contributions-yoy-by-division-and-group'}}};
-function contribBook(heads,list,sums){
- const ms=usable(cur),hs=ms.map(m=>contrib(cur,m,()=>true)),sheetOf=(title,fn)=>({title,rows:[[...heads,'Weight (% of CPI)'],...list.map(r=>{const f=r[r.length-1];return[...r.slice(0,-1),weight(cur,f),...ms.map((m,i)=>fn(contrib(cur,m,f),hs[i]))]})]});
+ // one level each, with headline as the total, for the months in the section's period picker
+ cdiv(){return contribLevel(1,divPer)},
+ cgrp(){return contribLevel(2,grpPer)}};
+function contribLevel(n,per){
+ const[a,b]=per.range(),up=n>1?[LEVELS[0]]:[],label=k=>cur.names[k]||k;
+ const list=[['','Headline (all items)',...up.map(()=>''),()=>true],...keys(n).map(k=>[k,label(k),...up.map(()=>label(k.split('.')[0])),under(k)])];
+ return{...contribBook(['Code',LEVELS[n-1],...up],list,'The '+LEVELS[n-1].toLowerCase()+'s add up to headline',usable(cur).filter(m=>m>=a&&m<=b)),wide:[9,58,...up.map(()=>48),17],file:'CPI-contributions-yoy-by-'+LEVELS[n-1].toLowerCase()}}
+function contribBook(heads,list,sums,ms=usable(cur)){
+ const hs=ms.map(m=>contrib(cur,m,()=>true)),sheetOf=(title,fn)=>({title,rows:[[...heads,'Weight (% of CPI)'],...list.map(r=>{const f=r[r.length-1];return[...r.slice(0,-1),weight(cur,f),...ms.map((m,i)=>fn(contrib(cur,m,f),hs[i]))]})]});
  return{ms,lead:heads.length,tables:[sheetOf('Percentage points',v=>v),sheetOf('Share of headline %',share)],
   about:[['Percentage points','How much each part adds to headline year-on-year inflation. '+sums],['Share of headline','Contribution divided by headline inflation, %. Blank when headline inflation is very close to zero'],...bookNotes().slice(2)]}}
 for(const b of document.querySelectorAll('[data-dl]'))b.onclick=()=>{
  if(!cur)return;const t=BOOKS[b.dataset.dl](),a=t.ms[0],z=t.ms[t.ms.length-1];
  t.file+='-'+a+'-to-'+z+'.xlsx';t.about.unshift(['Months',name(a)+' to '+name(z)]);saveBook(t,b,b.nextElementSibling)};
-async function saveBook(t,b,m,note=''){
+async function saveBook(t,b,m){
  b.disabled=true;m.className='dlm';m.textContent='';
  try{
   await sheetjs();const wb=XLSX.utils.book_new(),num=(v,z)=>v==null?'':{t:'n',v,z},add=(rows,w,title)=>{const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=w.map(wch=>({wch}));XLSX.utils.book_append_sheet(wb,ws,title)};
@@ -742,7 +779,7 @@ async function saveBook(t,b,m,note=''){
   for(const q of t.tables)add(q.rows.map((r,y)=>y?r.map((v,i)=>i<t.lead?v:num(v,i<t.wide.length?'0.0000':'0.00')):[...r,...t.ms.map(x=>num(Date.UTC(+x.slice(0,4),+x.slice(5)-1,1)/864e5+25569,'mmm-yy'))]),[...t.wide,...t.ms.map(()=>8)],q.title);
   add(t.about,[18,100],'About');
   const out=XLSX.write(wb,{type:'array',bookType:'xlsx'});await saver.save({filename:t.file,data:new Blob([t.chart?addChart(out,t.chart):out])});
-  m.textContent='Saved '+t.file+'.'+note}
+  m.textContent='Saved '+t.file+'.'}
  catch(e){m.className='dlm err';m.textContent='The file could not be saved. Try again, or open the page in a browser on a computer.'}
  b.disabled=false}
 // ---- CPI review: an editable PowerPoint with tables, charts and commentary, made in the browser for the month in view ----
