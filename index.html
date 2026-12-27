@@ -399,7 +399,7 @@ function picker(host,what,start,use,{spans=SPANS,all=true,join=' to '}={}){
  host.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){open(false);cal.focus()}});
  return{draw,range:()=>[a,b],months:()=>ms.filter(m=>m>=a&&m<=b)}}
 const perMsg=id=>()=>{$(id).parentNode.querySelector('.dlm').textContent=''};
-const divPer=picker($('dcper'),'download by division',{all:true},perMsg('dcper')),grpPer=picker($('gcper'),'download by group',{all:true},perMsg('gcper')),itemPer=picker($('fper'),'item chart',{n:12},()=>drawItem()),
+const divPer=picker($('dcper'),'download by division',{n:12},perMsg('dcper')),grpPer=picker($('gcper'),'download by group',{n:12},perMsg('gcper')),itemPer=picker($('fper'),'item chart',{n:12},()=>drawItem()),
  // on the inflation and momentum tabs the period sets both the charts of a section and its Excel file
  compPer=picker($('cmper'),'major components',{n:12},()=>tiles()),diffPer=picker($('dfper'),'diffusion',{n:12},()=>tiles()),groupPer=picker($('gtper'),'group trends',{n:12},()=>tiles()),
  pairPer=picker($('dvper'),'divisions',{n:2},()=>tiles(),{spans:[[2,'Previous month']],all:false,join:' vs '});
@@ -1267,7 +1267,7 @@ document.addEventListener('pointerdown',e=>{if(openPick&&!openPick.contains(e.ta
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('dinfo').hidden)noInfo();else if(openPick){const b=openPick.firstChild;closePick();b.focus()}});
 
 // ---- history ----
-function hRange(f){const a=keys(f);he=a[a.length-1];hs=f==='m'?(hmo?a[0]:back(a,he,3)):f==='w'?back(a,he,1):a[Math.max(0,a.length-61)];hf=f;page=0}
+function hRange(f){const a=keys(f);he=a[a.length-1];hs=f==='m'?(hmo?a[0]:back(a,he,1)):f==='w'?back(a,he,1):a[Math.max(0,a.length-61)];hf=f;page=0}
 const back=(a,k,y)=>{const t=(+k.slice(0,4)-y)+k.slice(4);return a.find(x=>x>=t)||a[0]};
 const LONG=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const hKeys=()=>keys(hf).slice(at(hf,hs),at(hf,he)+1).filter(k=>hf!=='m'||!hmo||+k.slice(5)===hmo);
@@ -1326,7 +1326,7 @@ function tile(s,big){
  const ib=el('span');ib.dataset.i='';ib.append(iBtn(s.n,()=>tileNote(s.n)));h.append(el('i'),el('h2','',s.n),ib);if(c!=null)val.append(el('span','unit','%'));v.append(val,el('div','period',c==null?'Not all prices exist for this start':'Change over the chosen period'));m.append(v);
  for(const[l,x]of[['From, '+lab(kind,from),a],['To, '+lab(kind,to),b]]){const d=el('div');d.append(el('span','',l),el('b','',rs(x)));p.append(d)}
  t.append(h,m,p);
- if(big){const f=kind,ks=keys(f).slice(0,at(f,to)+1).slice(-26).filter(k=>value(s,f,k)!=null),vs=ks.map(k=>value(s,f,k));if(vs.length>1){const lo=Math.min(...vs),hi=Math.max(...vs),g=sv('svg',{viewBox:'0 0 100 64',preserveAspectRatio:'none',role:'img','aria-label':'Overall average price, '+lab(f,ks[0])+' to '+lab(f,to)}),box=el('div','spark'),cp=el('div','cap'),c1=el('span'),X=i=>i/(vs.length-1)*100;
+ if(big){const f=kind,ks=keys(f).slice(0,at(f,to)+1).slice(f==='m'?-12:-26).filter(k=>value(s,f,k)!=null),vs=ks.map(k=>value(s,f,k));if(vs.length>1){const lo=Math.min(...vs),hi=Math.max(...vs),g=sv('svg',{viewBox:'0 0 100 64',preserveAspectRatio:'none',role:'img','aria-label':'Overall average price, '+lab(f,ks[0])+' to '+lab(f,to)}),box=el('div','spark'),cp=el('div','cap'),c1=el('span'),X=i=>i/(vs.length-1)*100;
   g.append(sv('polyline',{points:vs.map((v,i)=>X(i)+','+(58-(v-lo)/(hi-lo||1)*50)).join(' '),fill:'none',style:'stroke:var(--accent)','stroke-width':2.2,'vector-effect':'non-scaling-stroke','stroke-linejoin':'round'}));
   const rest=()=>c1.textContent=lab(f,ks[0])+': '+rs(vs[0]);g.onpointermove=e=>{const r=g.getBoundingClientRect(),i=Math.max(0,Math.min(vs.length-1,Math.round((e.clientX-r.left)/r.width*(vs.length-1))));c1.textContent=lab(f,ks[i])+': '+rs(vs[i])};g.onpointerleave=rest;rest();cp.append(c1,el('span','',lab(f,to)));box.append(g,cp);m.append(box)}}
  return t}
@@ -1492,7 +1492,7 @@ $('dfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f|
 const setView=v=>{closePick();noInfo();view=v;$('dhist').hidden=v!=='h';$('dcomp').hidden=v!=='c';$('dv-h').setAttribute('aria-pressed',v==='h');$('dv-c').setAttribute('aria-pressed',v==='c');v==='h'?history():compare()};
 $('dv-h').onclick=()=>setView('h');$('dv-c').onclick=()=>setView('c');
 // one month is most useful across every year, so picking it opens the full range
-$('hmo').onchange=e=>{const was=hmo;hmo=+e.target.value;page=0;if(hmo&&!was)hs=keys('m')[0];if(!hmo)hs=back(keys('m'),he,3);history()};$('hi').onchange=e=>{hi=+e.target.value;history()};$('dadd').onchange=e=>{if(e.target.value!=='')toggle(+e.target.value)};
+$('hmo').onchange=e=>{const was=hmo;hmo=+e.target.value;page=0;if(hmo&&!was)hs=keys('m')[0];if(!hmo)hs=back(keys('m'),he,1);history()};$('hi').onchange=e=>{hi=+e.target.value;history()};$('dadd').onchange=e=>{if(e.target.value!=='')toggle(+e.target.value)};
 $('dspan').onchange=line;$('dyitem').onchange=e=>{yItem=+e.target.value;years()};
 for(const m of['p','c'])$('dm-'+m).onclick=()=>{measure=m;$('dm-p').setAttribute('aria-pressed',m==='p');$('dm-c').setAttribute('aria-pressed',m==='c');line()};
 let wide=0;const chartRO=new ResizeObserver(()=>{const w=$('dbody').clientWidth;if(!daily.size||!w||w===wide)return;wide=w;if(view==='c')line();else chart(S[hi],hKeys())});chartRO.observe($('dbody'));
