@@ -49,11 +49,12 @@ The first three tabs end with **Find an item**: a search box with a dropdown of 
 
 Each section on the first three tabs has an "i" button beside its heading that holds its explanation, as on the retail prices tab. The owner asked for this (26 December 2026), so do not put explanations back under the headings. The texts are in `about`; those that name a month or a figure are written when the tab is drawn.
 
-There is also a month picker and a "Download CPI review" button on the first three tabs, a dark/white theme switch (dark by default, remembered per browser), "Choose Excel file…" at the top right, and "Saved versions" under the title. The owner had the "Download data" button beside the month picker removed (27 December 2026), because Group trends has its own download. Instead, the same subtle icon as on Group trends sits at the right of three headings and saves an Excel file in one tap, for every month with real figures (`BOOKS`, written by `saveBook`):
+There is also a month picker and a "Download CPI review" button on the first three tabs, a dark/white theme switch (dark by default, remembered per browser), "Choose Excel file…" at the top right, and "Saved versions" under the title. The owner had the "Download data" button beside the month picker removed (27 December 2026), because Group trends has its own download. Instead, the same subtle icon as on Group trends sits at the right of four headings and saves an Excel file in one tap, for every month with real figures (`BOOKS`, written by `saveBook`):
 
 - Major components: headline and the four components, with weights and indices, for the open tab's measure.
 - Diffusion: the four brackets and the share above 4%, for headline and core.
-- "What adds up to headline inflation": contributions in points and shares for the components, divisions and groups. This one icon covers the whole contributions tab.
+- "What adds up to headline inflation": contributions in points and shares for headline and the major components only.
+- "Contributions by group": the same for every division and group, with headline as the total. The owner had these moved out of the file above (27 December 2026).
 
 Two of these files open on a sheet named "Chart", with an editable Excel chart and the cells it follows (27 December 2026). The owner gave a picture of each and asked for that format strictly, so keep the titles (with "a." and "b."), names, order, colours and layout.
 

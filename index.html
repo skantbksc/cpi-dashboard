@@ -128,10 +128,10 @@ button.db:hover{background:var(--hov);color:var(--ink);border-color:var(--line)}
 <section><div class="sh"><h2>Group trends</h2><span data-i="groups"></span><label id="gper"><span>Period</span><select id="gspan"><option value="12" selected>1Y</option><option value="36">3Y</option><option value="60">5Y</option><option value="0">Max</option></select></label><div id="gdl"><button id="gsave" class="dl" type="button" title="Download data (Excel)" aria-label="Download group trends data, Excel" aria-expanded="false" aria-controls="glv"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button><div id="glv" role="group" aria-label="Level of the data" hidden></div></div><p id="gsmsg" class="dlm" role="status"></p></div><div class="card"><div id="groups"></div></div></section>
 </div></div>
 <div class="panel" id="p-con" role="tabpanel" aria-labelledby="t-con" hidden><div id="con" hidden>
-<section><div class="sh"><h2>What adds up to headline inflation</h2><span data-i="parts"></span><button class="dl" data-dl="parts" type="button" title="Download data (Excel)" aria-label="Download contributions data, Excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button><p class="dlm" role="status"></p></div><div id="ctiles" class="g4"></div></section>
+<section><div class="sh"><h2>What adds up to headline inflation</h2><span data-i="parts"></span><button class="dl" data-dl="parts" type="button" title="Download data (Excel)" aria-label="Download headline and major component contributions, Excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button><p class="dlm" role="status"></p></div><div id="ctiles" class="g4"></div></section>
 <section><div class="sh"><h2>Contributions over time</h2><span data-i="trend"></span><div class="key" id="ckey"></div></div><div class="two"><div class="card"><h3>Percentage points, adding up to headline y-o-y inflation</h3><div class="st" id="st1"></div></div><div class="card"><h3>Share of headline inflation, adding up to 100%</h3><div class="st" id="st2"></div></div></div></section>
 <section><div class="sh"><h2>Contributions by division</h2><span data-i="cdiv"></span></div><div class="card" id="cdiv"></div></section>
-<section><div class="sh"><h2>Contributions by group</h2><span data-i="cgrp"></span></div><div class="card"><div id="cgrp" class="cols"></div></div></section>
+<section><div class="sh"><h2>Contributions by group</h2><span data-i="cgrp"></span><button class="dl" data-dl="cgrp" type="button" title="Download data (Excel)" aria-label="Download contributions by division and group, Excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button><p class="dlm" role="status"></p></div><div class="card"><div id="cgrp" class="cols"></div></div></section>
 <p class="soft note">Figures are rounded, so the last digit of a sum can differ slightly.</p>
 </div></div>
 <section id="find" hidden><div class="sh"><h2 id="fh">Find an item</h2><span data-i="find"></span></div><div class="card"><div class="cb"><label for="fq">Item name</label><div class="cbx"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><input id="fq" type="text" role="combobox" aria-expanded="false" aria-controls="fl" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type a name, such as rice or petrol"><button id="fb" type="button" tabindex="-1" aria-label="Show all items"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div><ul id="fl" role="listbox" aria-label="Items" hidden></ul></div><p id="fn" class="soft" role="status"></p>
@@ -318,7 +318,7 @@ const about={
  divs:'Highest to lowest in the present month.',
  trend:'How much each part added to headline y-o-y inflation in each month, for up to 12 months. The first chart is in percentage points, and the second is the share of headline inflation.',
  cdiv:'Largest to smallest in the present month.',
- cgrp:'The first number is the contribution in percentage points, and the second is the share of headline inflation.'};
+ cgrp:'The first number is the contribution in percentage points, and the second is the share of headline inflation. The icon at the right downloads the contributions of every division and group as an Excel file, for every month with real figures.'};
 for(const s of document.querySelectorAll('#p-dash [data-i],#p-con [data-i],#find [data-i]'))s.append(iBtn(s.dataset.l||s.previousElementSibling.textContent.toLowerCase(),()=>about[s.dataset.i]));
 function diffusion(last){
  const ms=last.filter(m=>real(cur,m,12)),one=v=>v.toFixed(1);if(!ms.length)return;
@@ -326,7 +326,7 @@ function diffusion(last){
  for(const[id,f]of[['sd1',()=>true],['sd2',core]]){const t=ms.map(m=>spread(cur,m,f));stack($(id),ms,t,t.map(over4),one,'',BANDS,'above 4%:')}}
 function contributions(ym,pv,last){
  const all=()=>true,H=contrib(cur,ym,all),HP=contrib(cur,pv,all),at=f=>{const v=contrib(cur,ym,f);return{v,s:share(v,H)}},C=at(core);
- about.parts='The four parts add up to '+pct(H)+' in '+name(ym)+', and their shares add up to 100%. Core as a whole is the last two parts: '+n2(C.v)+' points, or '+n1(C.s)+'. The icon at the right downloads the contributions of these parts and of every division and group as an Excel file, for every month with real figures, with an editable chart of what drives headline inflation.';
+ about.parts='The four parts add up to '+pct(H)+' in '+name(ym)+', and their shares add up to 100%. Core as a whole is the last two parts: '+n2(C.v)+' points, or '+n1(C.s)+'. The icon at the right downloads headline and these parts as an Excel file, for every month with real figures, with an editable chart of what drives headline inflation.';
  $('ctiles').replaceChildren(...PARTS.map(([n,f,col])=>{const{v,s}=at(f),b=contrib(cur,pv,f),t=el('article','tile'),h=el('div','eyebrow'),dot=el('i'),mid=el('div'),val=el('div','value',n2(v)),p=el('div','prev'),l=el('div'),r=el('div'),d=b==null?null:r2(r2(v)-r2(b));
   dot.style.background=col;h.append(dot,el('h2','',n));val.append(el('span','unit','pts'));mid.append(val,el('div','period','Contribution, '+name(ym)));l.append(el('span','','Share of headline'),el('b','',n1(s)));p.append(l);
   if(d!=null){r.append(el('span','','Previous, '+name(pv)),el('b','',n2(b)+' pts'));p.append(r)}
@@ -718,12 +718,19 @@ const BOOKS={
   const ms=usable(cur),sheetOf=(title,f)=>{const t=ms.map(m=>spread(cur,m,f));return{title,rows:[['Item inflation, y-o-y'],...BANDS.map(([n],k)=>[n.replace('-',' to '),...t.map(x=>x&&x[k])]),['Above 4% (sum of the last two)',...t.map(x=>x&&over4(x))]]}};
   return{ms,lead:1,wide:[32],file:'CPI-diffusion-yoy',tables:[sheetOf('Headline %',()=>true),sheetOf('Core %',core)],
    about:[['Measure','Items sorted by their year-on-year inflation and added up by weight, %'],['Brackets','Exactly 2% and 4% count in the higher bracket, and exactly 6% in 4 to 6%'],['Headline','Share of the CPI basket'],['Core','Share of the basket excluding food and beverages, and fuel'],...bookNotes().slice(2)]}},
+ // headline and major components, with the chart
  parts(){
-  const ms=usable(cur),all=()=>true,hs=ms.map(m=>contrib(cur,m,all)),list=[['Headline','','All items',all],...PARTS.map(([n,f])=>['Component','',n,f]),['Subtotal','','Core (core ex precious metals plus gold and silver)',core]];
-  for(const d of keys(1)){list.push(['Division',d,cur.names[d]||d,under(d)]);for(const g of keys(2))if(g.startsWith(d+'.'))list.push(['Group',g,cur.names[g]||g,under(g)])}
-  const sheetOf=(title,fn)=>({title,rows:[['Level','Code','Series','Weight (% of CPI)'],...list.map(([l,k,n,f])=>[l,k,n,weight(cur,f),...ms.map((m,i)=>fn(contrib(cur,m,f),hs[i]))])]});
-  return{ms,lead:3,wide:[11,7,62,17],chart:partsChart($('month').value),file:'CPI-contributions-yoy',tables:[sheetOf('Percentage points',v=>v),sheetOf('Share of headline %',share)],
-   about:[['Percentage points','How much each part adds to headline year-on-year inflation. The four components add up to headline, and so do the divisions'],['Share of headline','Contribution divided by headline inflation, %. Blank when headline inflation is very close to zero'],...bookNotes().slice(2)]}}};
+  const list=[['Headline','All items',()=>true],...PARTS.map(([n,f])=>['Component',n,f]),['Subtotal','Core (core ex precious metals plus gold and silver)',core]];
+  return{...contribBook(['Level','Series'],list,'The four components add up to headline'),wide:[11,52,17],chart:partsChart($('month').value),file:'CPI-contributions-yoy-major-components'}},
+ // divisions and their groups, with headline as the total
+ cgrp(){
+  const list=[['Headline','','All items',()=>true]],row=(l,k)=>[l,k,cur.names[k]||k,under(k)];
+  for(const d of keys(1))list.push(row('Division',d),...keys(2).filter(g=>g.startsWith(d+'.')).map(g=>row('Group',g)));
+  return{...contribBook(['Level','Code','Series'],list,'The divisions add up to headline, and the groups in a division add up to that division'),wide:[11,7,62,17],file:'CPI-contributions-yoy-by-division-and-group'}}};
+function contribBook(heads,list,sums){
+ const ms=usable(cur),hs=ms.map(m=>contrib(cur,m,()=>true)),sheetOf=(title,fn)=>({title,rows:[[...heads,'Weight (% of CPI)'],...list.map(r=>{const f=r[r.length-1];return[...r.slice(0,-1),weight(cur,f),...ms.map((m,i)=>fn(contrib(cur,m,f),hs[i]))]})]});
+ return{ms,lead:heads.length,tables:[sheetOf('Percentage points',v=>v),sheetOf('Share of headline %',share)],
+  about:[['Percentage points','How much each part adds to headline year-on-year inflation. '+sums],['Share of headline','Contribution divided by headline inflation, %. Blank when headline inflation is very close to zero'],...bookNotes().slice(2)]}}
 for(const b of document.querySelectorAll('[data-dl]'))b.onclick=()=>{
  if(!cur)return;const t=BOOKS[b.dataset.dl](),a=t.ms[0],z=t.ms[t.ms.length-1];
  t.file+='-'+a+'-to-'+z+'.xlsx';t.about.unshift(['Months',name(a)+' to '+name(z)]);saveBook(t,b,b.nextElementSibling)};
