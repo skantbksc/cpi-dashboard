@@ -60,7 +60,7 @@ Two of these files open on a sheet named "Chart", with an editable Excel chart a
 - Major components, on the inflation tab only (`compsChart`): bars for the month picked at the top and the month before. January 2026 has one bar each, because December 2025 is not a real figure.
 - Contributions (`partsChart`): stacked columns for food, fuel and core, with a line for headline. It runs from April, when the financial year starts, to the month picked, and covers at least six months where there are that many. The owner's picture had April to November 2026.
 - SheetJS cannot write charts. `chartXml` writes the chart and `addChart` puts it into the finished file. The chart's figures are not rounded first, so a label can differ by 0.1 from rounding the two-decimal figure on the page: 4.148 is 4.1 on the chart and 4.15 on the page.
-- The pictures use a font that could not be identified. The charts use Constantia, with Cambria for the subtitle. Both come with Microsoft Office.
+- All text in both charts is in Arial, as the owner asked (27 December 2026).
 
 ## The retail prices tab
 
