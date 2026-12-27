@@ -399,7 +399,7 @@ function picker(host,what,start,use,{spans=SPANS,all=true,join=' to '}={}){
  host.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){open(false);cal.focus()}});
  return{draw,range:()=>[a,b],months:()=>ms.filter(m=>m>=a&&m<=b)}}
 const perMsg=id=>()=>{$(id).parentNode.querySelector('.dlm').textContent=''};
-const divPer=picker($('dcper'),'download by division',{all:true},perMsg('dcper')),grpPer=picker($('gcper'),'download by group',{all:true},perMsg('gcper')),itemPer=picker($('fper'),'item chart',{n:12},()=>drawItem()),
+const divPer=picker($('dcper'),'download by division',{n:12},perMsg('dcper')),grpPer=picker($('gcper'),'download by group',{n:12},perMsg('gcper')),itemPer=picker($('fper'),'item chart',{n:12},()=>drawItem()),
  // on the inflation and momentum tabs the period sets both the charts of a section and its Excel file
  compPer=picker($('cmper'),'major components',{n:12},()=>tiles()),diffPer=picker($('dfper'),'diffusion',{n:12},()=>tiles()),groupPer=picker($('gtper'),'group trends',{n:12},()=>tiles()),
  pairPer=picker($('dvper'),'divisions',{n:2},()=>tiles(),{spans:[[2,'Previous month']],all:false,join:' vs '});

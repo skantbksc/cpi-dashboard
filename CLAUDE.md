@@ -51,7 +51,7 @@ The first three tabs end with **Find an item**: a search box with a dropdown of 
 
 Each section on the first three tabs has an "i" button beside its heading that holds its explanation, as on the retail prices tab. The owner asked for this (26 December 2026), so do not put explanations back under the headings. The texts are in `about`; those that name a month or a figure are written when the tab is drawn.
 
-There is also a month picker and a "Download CPI review" button on the first three tabs, a dark/white theme switch (dark by default, remembered per browser), "Choose Excel file…" at the top right, and "Saved versions" under the title. The owner had the "Download data" button beside the month picker removed (27 December 2026), because Group trends has its own download. Instead, the same subtle icon as on Group trends sits at the right of five headings and saves an Excel file in one tap (`BOOKS`, written by `saveBook`). The first two files cover the section's period, and the third every month with real figures. The last two cover the months in the section's own period picker, at first all, and the two pickers are independent. They set only the file: the figures on the page stay on the month picked at the top.
+There is also a month picker and a "Download CPI review" button on the first three tabs, a dark/white theme switch (dark by default, remembered per browser), "Choose Excel file…" at the top right, and "Saved versions" under the title. The owner had the "Download data" button beside the month picker removed (27 December 2026), because Group trends has its own download. Instead, the same subtle icon as on Group trends sits at the right of five headings and saves an Excel file in one tap (`BOOKS`, written by `saveBook`). The first two files cover the section's period, and the third every month with real figures. The last two cover the months in the section's own period picker, at first 1Y, and the two pickers are independent. They set only the file: the figures on the page stay on the month picked at the top.
 
 - Major components: headline and the four components, with weights and indices, for the open tab's measure.
 - Diffusion: the four brackets and the share above 4%, for headline and core.
@@ -315,6 +315,7 @@ service cloud.firestore {
 
 ## Design decisions to keep
 
+- By default, nothing over time on the CPI tabs shows more than one year, ending at the latest month (the owner, 27 December 2026). A reader can still choose longer periods. The retail prices tab is left out: the owner asked to keep it untouched, so its monthly history opens at 3 years.
 - Rising inflation is red and falling inflation is green. The owner asked for this.
 - Dark panels with a blue accent, Inter and IBM Plex Mono fonts, plus a white theme. Check every change in both themes.
 - No data table tab and no "Update data" tab. The owner had both removed in favour of downloads and the upload button at the top right. The upload preview, messages and saved versions open in a pop-up panel.
