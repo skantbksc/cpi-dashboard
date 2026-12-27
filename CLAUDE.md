@@ -315,7 +315,7 @@ service cloud.firestore {
 
 ## Design decisions to keep
 
-- By default, nothing over time shows more than one year, ending at the latest month (the owner, 27 December 2026). This covers every tab, so monthly history on the retail prices tab opens at 1 year instead of 3. A reader can still choose longer periods. Tables that compare years are the exception: they are there to show several years.
+- By default, nothing over time on the CPI tabs shows more than one year, ending at the latest month (the owner, 27 December 2026). A reader can still choose longer periods. The retail prices tab is left out: the owner asked to keep it untouched, so its monthly history opens at 3 years.
 - Rising inflation is red and falling inflation is green. The owner asked for this.
 - Dark panels with a blue accent, Inter and IBM Plex Mono fonts, plus a white theme. Check every change in both themes.
 - No data table tab and no "Update data" tab. The owner had both removed in favour of downloads and the upload button at the top right. The upload preview, messages and saved versions open in a pop-up panel.
