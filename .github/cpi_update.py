@@ -1,6 +1,6 @@
 """Brings the dashboard's saved CPI data up to date with MoSPI's data portal.
 
-Usage: python3 .github/cpi_update.py [--check] [--from YYYY-MM] [--wait MINUTES] [--manual]
+Usage: python3 .github/cpi_update.py [--check] [--from YYYY-MM] [--wait MINUTES] [--manual] [--times FOLDER]
 
 It reads the new month and the month before it (or every month from --from) for all items, checks them against
 MoSPI's own headline and division indices, and saves a new version in the same way as an upload on the page.
@@ -8,6 +8,7 @@ MoSPI's own headline and division indices, and saves a new version in the same w
 --wait keeps looking for that many minutes when the new month is due but not published yet.
 If someone has already uploaded the new month on the page, a scheduled run does nothing.
 --manual is for runs started by a person: it may replace a version that someone uploaded or chose on the page.
+--times keeps a table in that folder of when the portal was first seen with each month.
 The login comes from CPI_EMAIL and CPI_PASSWORD. No AI is used. See "The automatic update" in CLAUDE.md.
 """
 import argparse
@@ -139,6 +140,46 @@ def checked(ym, found, saved):
     return [values[c] for c in codes]
 
 
+# ---- when the portal had each month ----
+class Times:
+    """MoSPI gives no publication time, so this notes the last look without a month and the first look with it."""
+    def __init__(self, folder):
+        self.folder, self.seen = folder, {}
+        if folder and os.path.exists(os.path.join(folder, 'times.json')):
+            with open(os.path.join(folder, 'times.json'), encoding='utf-8') as f:
+                self.seen = json.load(f)
+
+    def wanted(self, ym):
+        return bool(self.folder) and 'found' not in self.seen.get(ym, {})
+
+    def note(self, ym, there, manual):
+        # A run by hand long after a release says nothing about when the month appeared.
+        if not self.wanted(ym) or (there and manual and ym not in self.seen):
+            return
+        now = datetime.datetime.now(IST)
+        self.seen.setdefault(ym, {})['found' if there else 'missing'] = now.isoformat(timespec='minutes')
+        if there:
+            say(f'{name(ym)} was first seen on MoSPI’s portal at {self.show(ym, "found")}. '
+                f'Last look without it: {self.show(ym, "missing")}.')
+        with open(os.path.join(self.folder, 'times.json'), 'w', encoding='utf-8') as f:
+            json.dump(self.seen, f, indent=1, sort_keys=True)
+        lines = ['# When MoSPI’s portal had each CPI month', '',
+                 'Written by the "CPI data" job. Times are India time. MoSPI does not publish them, so the month appeared '
+                 'at some time between the two looks. The job looks about every five minutes on release day.', '',
+                 '| CPI month | Last look without it | First look with it |', '|---|---|---|']
+        lines += [f'| {name(m)} | {self.show(m, "missing")} | {self.show(m, "found")} |'
+                  for m in sorted(self.seen, reverse=True)]
+        with open(os.path.join(self.folder, 'README.md'), 'w', encoding='utf-8') as f:
+            f.write('\n'.join(lines) + '\n')
+
+    def show(self, ym, key):
+        at = self.seen[ym].get(key)
+        if not at:
+            return 'none, it was already there' if key == 'missing' else 'not yet'
+        at = datetime.datetime.fromisoformat(at)
+        return f'{at.day} {at:%b %Y}, {at.hour % 12 or 12}:{at:%M %p} IST'
+
+
 # ---- the database ----
 def ask(url, body=None, token=None):
     headers = {'Content-Type': 'application/json'}
@@ -212,16 +253,14 @@ def save(data, file, stamp):
 
 # ---- the update ----
 def left_alone(target, cid, saved):
-    """True if a person has already dealt with this month on the page. Then MoSPI is not even asked."""
+    """Why this month needs no update, if a person has already dealt with it on the page."""
     now = next((v for v in saved if v['id'] == cid), None)
     if now and now['last'] >= target and not now['file'].startswith(MARK):
-        say(f'{name(target)} was already uploaded on the page ({now["file"]}), so there is nothing to do.')
-        return True
+        return f'{name(target)} was already uploaded on the page ({now["file"]}), so the figures were left alone.'
     auto = [v['id'] for v in saved if v['file'].startswith(MARK) and v['last'] == target]
     if auto and auto[-1] != cid:
-        say(f'Someone replaced the automatic update for {name(target)} on the page, so it was left alone.')
-        return True
-    return False
+        return f'Someone replaced the automatic update for {name(target)} on the page, so it was left alone.'
+    return ''
 
 
 def main():
@@ -230,7 +269,9 @@ def main():
     ap.add_argument('--manual', action='store_true')
     ap.add_argument('--from', dest='start', default='')
     ap.add_argument('--wait', type=float, default=0)
+    ap.add_argument('--times', default='')
     args = ap.parse_args()
+    times = Times(args.times)
     if args.start and not re.fullmatch(r'20\d\d-(0[1-9]|1[0-2])', args.start):
         raise Stop('Write the first month as year-month, such as 2025-01.')
 
@@ -242,18 +283,23 @@ def main():
         # Read the dashboard first, each time round: someone may upload the workbook while this waits.
         current = get('cpi/current')
         stamp, cid = current['updateTime'], fields(current)['version']
-        saved = versions()
-        if not args.manual and not args.check and left_alone(target, cid, saved):
+        alone = '' if args.manual or args.check else left_alone(target, cid, versions())
+        if alone and not times.wanted(target):
+            say(alone)
             return
         problem = None
         try:
             latest = month(target)
+            times.note(target, bool(latest), args.manual)
         except Stop as e:  # the portal is unreachable, or the month is only partly there
             latest, problem = None, e
         if latest or today.day < RELEASE_DAY or time.monotonic() >= stop_at:
             break
-        say(f'{name(target)} is not ready on MoSPI’s portal yet. Looking again in five minutes.')
+        print(f'{name(target)} is not ready on MoSPI’s portal yet. Looking again in five minutes.', flush=True)
         time.sleep(300)
+    if alone:  # only the time was wanted
+        say(alone)
+        return
     if problem:
         raise problem
     if not latest:
