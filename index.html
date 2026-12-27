@@ -57,6 +57,13 @@ section{margin-top:36px}.sh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items
 /* period picker: a calendar button that opens a start and an end month, then quick choices */
 .per{position:relative;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cal{gap:8px;padding:8px 12px}.cal svg{flex:none}.cal[aria-expanded=true]{border-color:var(--accent);color:var(--accent)}
 .calp{position:absolute;z-index:45;left:0;top:calc(100% + 6px);width:300px;max-width:calc(100vw - 64px);padding:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;background:var(--tip);border:1px solid var(--tipl);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.35)}.calp label{color:var(--lab)}.calp select{width:100%;height:42px;padding-inline:8px}.calp .main{grid-column:1/-1;justify-content:center}.calp .main:hover{color:#fff}
+/* momentum by division: a heatmap. --hr and --hf are the ends of the colour scale, chosen so that the text stays readable on them */
+:root{--hr:#b3332d;--hf:#17734a}:root[data-look=light]{--hr:#e2736c;--hf:#55b487}
+.hm{display:grid;grid-template-columns:minmax(0,25%) minmax(0,1fr);gap:4px 16px;align-items:center;width:100%;padding:3px 0;font-size:14px;line-height:1.3;font-weight:600}.hm .c{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;touch-action:pan-y}.hm.many .c{gap:0}
+.hm .c>i{height:34px;display:flex;align-items:center;justify-content:center;font:400 12.5px var(--mono);border-radius:4px;color:var(--ink);white-space:nowrap}.hm.many .c>i{border-radius:0}.hm .c>i.on{box-shadow:0 0 0 2px var(--ink);z-index:1}.hm.s .c>i{font-size:10px}.hm.xs .c>i{font-size:9.5px}
+.hm.top{padding-bottom:10px;margin-bottom:6px;border-bottom:1px solid var(--line)}.hm.hd{align-items:end;color:var(--ink-dim)}.hm.hd .c>i{position:relative;height:32px;align-items:flex-start;font:400 12px/16px var(--sans);color:var(--ink-dim);text-align:center}.hm.hd.s .c>i{font-size:11px}.hm.hd .c>i:last-child{color:var(--ink);font-weight:700}
+#mkey{gap:8px;align-items:center;color:var(--ink-dim)}#mkey i{width:120px;height:12px;border-radius:4px;background:linear-gradient(90deg in oklab,var(--hf),var(--panel-hi),var(--hr))}
+@media(max-width:560px){.hm{grid-template-columns:minmax(0,1fr);padding:5px 0}.hm.hd>span{display:none}.hm .c{gap:1px}.hm .c>i{height:28px;border-radius:3px}#mkey{order:1}}
 #dkey{order:1;flex-basis:100%;margin-left:0}.sh .key+.dl{margin-left:auto}.sh:has(#dkey) .dlm{order:2}
 @media(max-width:560px){.sh>.per{flex-basis:100%;order:1}.sh:has(>.per) .dlm{order:2}}
 .gr{display:grid;grid-template-columns:minmax(0,1fr) 78px 54px 10px;gap:8px;align-items:center;min-height:38px;padding:3px 0;font-size:13px;line-height:1.3}.gr svg{width:78px;height:26px;overflow:visible;display:block;touch-action:pan-y}.gr b{font:700 13px var(--mono);text-align:right}.gr em{font:normal 10px/1 var(--sans);color:var(--ink-dim)}.gr em.up{color:var(--down)}.gr em.down{color:var(--up)}
@@ -129,7 +136,7 @@ button.db:hover{background:var(--hov);color:var(--ink);border-color:var(--line)}
 <div id="head"></div>
 <section><div class="sh"><h2>Major components</h2><span data-i="comps"></span><div class="per" id="cmper"></div><button class="dl" data-dl="comps" type="button" title="Download data (Excel)" aria-label="Download major components data, Excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button><p class="dlm" role="status"></p></div><div id="tiles"></div></section>
 <section id="diffu" hidden><div class="sh"><h2>Diffusion of price increases</h2><span data-i="diffu"></span><div class="per" id="dfper"></div><div class="key" id="dkey"></div><button class="dl" data-dl="diffu" type="button" title="Download data (Excel)" aria-label="Download diffusion data, Excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button><p class="dlm" role="status"></p></div><div class="two"><div class="card"><h3>Headline: share of the CPI basket, %</h3><div class="st lb" id="sd1"></div></div><div class="card"><h3>Core: share of the basket excluding food and fuel, %</h3><div class="st lb" id="sd2"></div></div></div></section>
-<section><div class="sh"><h2 id="hdiv">Inflation by division</h2><span data-i="divs" data-l="divisions"></span><div class="per" id="dvper"></div><div class="key"><span><i></i><b id="k1"></b></span><span class="was"><i></i><b id="k2"></b></span></div></div><div class="card" id="divs"></div></section>
+<section><div class="sh"><h2 id="hdiv">Inflation by division</h2><span data-i="divs" data-l="divisions"></span><div class="per" id="dvper"></div><div class="per" id="mhper" hidden></div><div class="key"><span><i></i><b id="k1"></b></span><span class="was"><i></i><b id="k2"></b></span></div><div class="key" id="mkey" hidden><span>−1% or less</span><i></i><span>+1% or more</span></div></div><div class="card" id="divs"></div></section>
 <section><div class="sh"><h2>Group trends</h2><span data-i="groups"></span><div class="per" id="gtper"></div><div id="gdl"><button id="gsave" class="dl" type="button" title="Download data (Excel)" aria-label="Download group trends data, Excel" aria-expanded="false" aria-controls="glv"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button><div id="glv" role="group" aria-label="Level of the data" hidden></div></div><p id="gsmsg" class="dlm" role="status"></p></div><div class="card"><div id="groups"></div></div></section>
 </div></div>
 <div class="panel" id="p-con" role="tabpanel" aria-labelledby="t-con" hidden><div id="con" hidden>
@@ -322,7 +329,6 @@ document.addEventListener('click',()=>noInfo());addEventListener('scroll',()=>no
 const DLNOTE=x=>'The icon at the right downloads the contributions of every '+x+' as an Excel file. The calendar and the choices beside it set the months in that file; the figures below stay on the month picked at the top.';
 const about={
  diffu:'Items grouped by their y-o-y inflation and added up by weight. The figure above each bar is the share above 4%. The calendar sets the months of both charts and of the Excel file from the icon at the right.',
- divs:'Highest to lowest in the later month, in orange. The grey dots are the earlier month. The calendar sets which two months are compared, and “Previous month” goes back to the month picked at the top and the one before.',
  trend:'How much each part added to headline y-o-y inflation in each month, for up to 12 months. The first chart is in percentage points, and the second is the share of headline inflation.',
  cdiv:'Largest to smallest in the present month. '+DLNOTE('division'),
  cgrp:'The first number is the contribution in percentage points, and the second is the share of headline inflation. '+DLNOTE('group')};
@@ -402,6 +408,7 @@ const perMsg=id=>()=>{$(id).parentNode.querySelector('.dlm').textContent=''};
 const divPer=picker($('dcper'),'download by division',{n:12},perMsg('dcper')),grpPer=picker($('gcper'),'download by group',{n:12},perMsg('gcper')),itemPer=picker($('fper'),'item chart',{n:12},()=>drawItem()),
  // on the inflation and momentum tabs the period sets both the charts of a section and its Excel file
  compPer=picker($('cmper'),'major components',{n:12},()=>tiles()),diffPer=picker($('dfper'),'diffusion',{n:12},()=>tiles()),groupPer=picker($('gtper'),'group trends',{n:12},()=>tiles()),
+ heatPer=picker($('mhper'),'momentum by division',{n:12},()=>tiles()),
  pairPer=picker($('dvper'),'divisions',{n:2},()=>tiles(),{spans:[[2,'Previous month']],all:false,join:' vs '});
 // The chosen item's bar chart, for the months in its period picker.
 let bars=null;
@@ -534,13 +541,31 @@ async function getNews(){
   const got=pickNews((await r.json()).items);if(JSON.stringify(got)===JSON.stringify(news))return;
   news=got;drawNews();try{localStorage.setItem('cpi-news',JSON.stringify(got))}catch(e){}}
  catch(e){newsAt=Date.now()-15e5}}
+// Momentum by division: a row for each division and a column for each month. The colour stops at 1%, so that one large move does not wash out the rest.
+const HEAT_CAP=1;
+let heat=null;
+function drawHeat(){
+ const box=$('divs');if(!heat||!box.clientWidth)return;
+ const{rows,ms}=heat,css=getComputedStyle(box),inner=box.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight),phone=innerWidth<=560,n=ms.length,w=(phone?inner:inner*.75-16)/n,dec=w>=44?2:w>=23?1:-1,cls='hm'+(w<44?' s':'')+(w<25?' xs':'')+(w<12?' many':'');
+ const step=[1,2,3,6,12,24,60].find(q=>q*w>=(phone?23:30))||120,tip=$('tip'),short=v=>{const t=Math.abs(v).toFixed(dec);return(v<0&&+t?'−':'')+t};
+ const hd=el('div',cls+' hd'),hc=el('div','c');let named=false;
+ ms.forEach((m,i)=>{const y=+m.slice(0,4),k=+m.slice(5)-1,x=el('i');if(step===1||!((y*12+k)%step)){x.append(MON[k]);if(k===0||!named&&!ms.slice(i+1,i+1+Math.ceil(34/w)).some(q=>q.endsWith('-01'))){x.append(el('br'),String(y));named=true}}hc.append(x)});hd.append(el('span','','Division'),hc);
+ box.replaceChildren(hd,...rows.map((r,q)=>{const e=el('div',cls+(q?'':' top')),c=el('div','c');c.setAttribute('role','img');c.setAttribute('aria-label',r.n+': '+ms.map((m,i)=>name(m)+' '+pct(r.v[i])).join(', '));
+  c.append(...r.v.map(v=>{const x=el('i','',dec<0?'':short(v));x.style.background='color-mix(in oklab,var(--'+(v<0?'hf':'hr')+') '+(Math.min(1,Math.abs(v)/HEAT_CAP)*100).toFixed(1)+'%,var(--panel-hi))';return x}));
+  let on=null;const off=()=>{on?.classList.remove('on');on=null;tip.hidden=true};
+  c.onpointermove=c.onpointerdown=ev=>{const b=c.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.floor((ev.clientX-b.left)/b.width*n)));heatOff();on=c.children[i];on.classList.add('on');heatOff=off;tip.textContent=r.n+'\n'+name(ms[i])+': '+pct(r.v[i]);tip.hidden=false;tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,ev.clientX-tip.offsetWidth/2))+'px';tip.style.top=Math.max(8,b.top-tip.offsetHeight-8)+'px'};
+  // after a tap the figure stays until the next tap or scroll
+  c.onpointerleave=ev=>{if(ev.pointerType==='mouse')off()};c.onpointercancel=off;e.append(el('span','',r.n),c);return e}))}
+let heatOff=()=>{},heatW=0;
+document.addEventListener('pointerdown',e=>{if(!e.target.closest?.('.hm .c'))heatOff()});addEventListener('scroll',()=>heatOff(),{passive:true});
+new ResizeObserver(()=>{const w=$('divs').clientWidth;if(w!==heatW){heatW=w;if(mode==='mom')drawHeat()}}).observe($('divs'));
 function tiles(){
  const mom=mode==='mom',K=mom?1:12,ms=usable(cur,K),sel=$('month');if(!ms.includes(wanted))wanted=null;
  const ym=wanted||ms[ms.length-1],pv=back(ym,1);
  sel.replaceChildren(...ms.slice().reverse().map(m=>{const o=el('option','',name(m));o.value=m;return o}));sel.value=ym;$('pickm').hidden=docaOn;
  const last=ms.slice(0,ms.indexOf(ym)+1).slice(-12);
  $('h1').textContent=mom?'Consumer price momentum':'Consumer price inflation';$('lead').textContent=(mom?'Month-on-month change in price indices, not seasonally adjusted.':'Year-on-year change in price indices.')+' All India, rural plus urban.';$('hdiv').textContent=(mom?'Momentum':'Inflation')+' by division';
- for(const q of[compPer,diffPer,pairPer,groupPer])q.draw(ms,ym);
+ for(const q of[compPer,diffPer,heatPer,pairPer,groupPer])q.draw(ms,ym);
  // t: the months of the line, a: the figure for the month at, b: the figure for the month before, or another month
  const row=(k,f,t,at,was)=>({n:cur.names[k]||k,k,v:t.map(m=>infl(cur,m,f,K)),a:infl(cur,at,f,K),b:was?infl(cur,was,f,K):null});
  const cms=compPer.months(),[p0,p1]=pairPer.range(),gms=groupPer.months(),gz=groupPer.range()[1];
@@ -564,9 +589,13 @@ function tiles(){
   if(d.b!=null){const u=at('u','',Math.min(d.a,d.b));u.style.width=Math.abs(d.a-d.b)/(hi-lo)*100+'%';p.append(u,at('i','was',d.b),at('b',d.b<=d.a?'was l':'was',d.b,pct(d.b)))}
   p.append(at('i','',d.a),at('b',d.b!=null&&d.a<d.b?'l':'',d.a,pct(d.a)));r.append(el('span','',d.n),p);return r};
  const ax=el('div','lr ax'),axp=el('div','pl');axp.append(...ticks.map(q=>at('em','',q,(q<0?'−':'')+(st<1?Math.abs(q).toFixed(1):Math.abs(q))+'%')));ax.append(el('span'),axp);
- $('divs').replaceChildren(...divs.slice().sort((x,y)=>y.a-x.a).map(dumb),ax);
+ $('k1').closest('.key').hidden=mom;$('mkey').hidden=!mom;
+ if(mom){const hs=heatPer.months(),z=hs.length-1,line=(n,f)=>({n,v:hs.map(m=>infl(cur,m,f,1))});heat={ms:hs,rows:[line('Headline',()=>true),...keys(1).map(k=>line(cur.names[k]||k,under(k))).sort((x,y)=>y.v[z]-x.v[z])]};drawHeat()}
+ else $('divs').replaceChildren(...divs.slice().sort((x,y)=>y.a-x.a).map(dumb),ax);
+ $('dvper').hidden=mom;$('mhper').hidden=!mom;
  // groups: one small line each, on its own scale
  about.comps='The figures are for '+name(ym)+', the month picked at the top, with the month before below. The calendar sets the months of the lines, here and beside the headline figure, and of the Excel file from the icon at the right.'+(mom?'':' The file also has an editable chart that compares the last month of the period with the month before.');
+ about.divs=mom?'The change in prices on the previous month, for each division and month. Red is a rise and green is a fall, and a stronger colour is a larger change. The colour stops at 1%, so larger moves look alike and the figure tells them apart. Headline is on top, and the divisions run from the highest to the lowest in '+name(heatPer.range()[1])+'. The figures are not seasonally adjusted. The calendar sets the months. Tap or point at a cell for its exact figure.':'Highest to lowest in the later month, in orange. The grey dots are the earlier month. The calendar sets which two months are compared, and “Previous month” goes back to the month picked at the top and the one before.';
  about.groups='Each line has its own scale'+(mom?', and a dotted line marks zero':'')+'. The number is for '+name(gz)+', the last month of the period, and the arrow is the change from the month before. The calendar sets the months of both the lines and the download. Months without real figures are left out. The icon at the right downloads all divisions as an Excel file, by division, group or class.';
  for(const m of document.querySelectorAll('.dlm'))m.textContent='';$('groups').replaceChildren(...divs.map(d=>{const g=el('div','gb');g.append(el('h3','',d.n),...groups.filter(x=>x.k.startsWith(d.k+'.')).map(x=>{const r=el('div','gr'),q=x.b==null?0:r2(x.a-x.b),e=el('em',q>0?'up':q<0?'down':'',q>0?'▲':q<0?'▼':'');e.setAttribute('aria-label',q>0?'up':q<0?'down':'');r.append(el('span','',x.n),mini(gms,x.v,x.n),el('b','',pct(x.a)),e);return r}));return g}));
  if(mode==='con'){$('h1').textContent='Contributions to inflation';$('lead').textContent='How much each part of the basket adds to headline y-o-y inflation. All India, rural plus urban.';contributions(ym,pv,last)}
