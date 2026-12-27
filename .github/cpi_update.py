@@ -30,8 +30,9 @@ PAGE = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'inde
 PROJECT, KEY = re.search(r'FIREBASE_PROJECT="([^"]+)",FIREBASE_KEY="([^"]+)"', PAGE).groups()
 DOCS = f'projects/{PROJECT}/databases/(default)/documents'
 
-RELEASE_DAY = 12       # MoSPI releases CPI on the 12th, or a day or two later when that is a holiday
-LATE_DAY = 16          # from this day a month that is still missing makes the run fail, so that GitHub sends an email
+RELEASE_DAY = 11       # MoSPI releases CPI between the 11th and the 15th
+LOOK_FROM = datetime.time(15, 55)  # always at 4 PM India time, so waiting runs look from just before that
+LATE = (15, 20)        # from 8 PM on the 15th, a month that is still missing makes the run fail, so that GitHub can email
 CLOSE = 0.05           # largest allowed gap between an index worked out from the items and MoSPI's own
 JUMP = 25              # month-on-month changes above this, in %, are listed for a person to look at
 MARK = 'MoSPI portal, '  # how the file names of automatic versions start
@@ -252,6 +253,13 @@ def save(data, file, stamp):
 
 
 # ---- the update ----
+def pause(now, left):
+    """Seconds until the next look: five minutes, or until just before 4 PM. None if that is after the wait ends."""
+    first = datetime.datetime.combine(now.date(), LOOK_FROM, IST)
+    seconds = max(300, (first - now).total_seconds())
+    return seconds if seconds <= left else None
+
+
 def left_alone(target, cid, saved):
     """Why this month needs no update, if a person has already dealt with it on the page."""
     now = next((v for v in saved if v['id'] == cid), None)
@@ -293,17 +301,19 @@ def main():
             times.note(target, bool(latest), args.manual)
         except Stop as e:  # the portal is unreachable, or the month is only partly there
             latest, problem = None, e
-        if latest or today.day < RELEASE_DAY or time.monotonic() >= stop_at:
+        rest = pause(datetime.datetime.now(IST), stop_at - time.monotonic())
+        if latest or today.day < RELEASE_DAY or rest is None:
             break
-        print(f'{name(target)} is not ready on MoSPI’s portal yet. Looking again in five minutes.', flush=True)
-        time.sleep(300)
+        print(f'{name(target)} is not ready on MoSPI’s portal yet. Looking again in {rest / 60:.0f} minutes.', flush=True)
+        time.sleep(rest)
     if alone:  # only the time was wanted
         say(alone)
         return
     if problem:
         raise problem
     if not latest:
-        if today.day >= LATE_DAY:
+        now = datetime.datetime.now(IST)
+        if (today.day if os.environ.get('CPI_TODAY') else now.day, now.hour) >= LATE:
             raise Stop(f'{name(target)} is still not on MoSPI’s portal. Look there, or upload the workbook on the page.')
         say(f'{name(target)} is not on MoSPI’s portal yet. Nothing was changed.')
         if not (args.manual or args.check):

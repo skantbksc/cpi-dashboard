@@ -1,14 +1,14 @@
 name: CPI data
 
 # Brings the dashboard's CPI data up to date from MoSPI's data portal. See "The automatic update" in CLAUDE.md.
-# MoSPI releases CPI at 4 PM India time (10:30 UTC) on the 12th, or a day or two later when that is a holiday.
-# GitHub often skips or delays scheduled runs, so many are asked for, from before the release, and each keeps looking
-# for almost three hours. Once the month is saved, later runs only pick up revisions. If someone uploads the month
-# first, the figures are left alone. The time the portal first had the month goes to the branch "release-times".
+# MoSPI releases CPI at 4 PM India time (10:30 UTC), between the 11th and the 15th, so nothing is scheduled later.
+# GitHub often skips or delays scheduled runs, so many are asked for, from 1:41 PM India time. A run that starts early
+# looks once, waits until 3:55 PM, then looks every five minutes, for almost three hours in all.
+# Once the month is saved, later runs only pick up revisions. If someone uploads the month first, the figures are left
+# alone. The time the portal first had the month goes to the branch "release-times".
 on:
   schedule:
-    - cron: '11,41 8-16 12-15 * *'
-    - cron: '23 3,15 12-28 * *'
+    - cron: '11,41 8-16 11-15 * *'
   workflow_dispatch:
     inputs:
       save:
