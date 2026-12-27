@@ -49,11 +49,20 @@ The first three tabs end with **Find an item**: a search box with a dropdown of 
 
 Each section on the first three tabs has an "i" button beside its heading that holds its explanation, as on the retail prices tab. The owner asked for this (26 December 2026), so do not put explanations back under the headings. The texts are in `about`; those that name a month or a figure are written when the tab is drawn.
 
-There is also a month picker and a "Download CPI review" button on the first three tabs, a dark/white theme switch (dark by default, remembered per browser), "Choose Excel file…" at the top right, and "Saved versions" under the title. The owner had the "Download data" button beside the month picker removed (27 December 2026), because Group trends has its own download. Instead, the same subtle icon as on Group trends sits at the right of three headings and saves an Excel file in one tap, for every month with real figures (`BOOKS`, written by `saveBook`):
+There is also a month picker and a "Download CPI review" button on the first three tabs, a dark/white theme switch (dark by default, remembered per browser), "Choose Excel file…" at the top right, and "Saved versions" under the title. The owner had the "Download data" button beside the month picker removed (27 December 2026), because Group trends has its own download. Instead, the same subtle icon as on Group trends sits at the right of four headings and saves an Excel file in one tap, for every month with real figures (`BOOKS`, written by `saveBook`):
 
 - Major components: headline and the four components, with weights and indices, for the open tab's measure.
 - Diffusion: the four brackets and the share above 4%, for headline and core.
-- "What adds up to headline inflation": contributions in points and shares for the components, divisions and groups. This one icon covers the whole contributions tab.
+- "What adds up to headline inflation": contributions in points and shares for headline and the major components only.
+- "Contributions by group": the same for every division and group, with headline as the total. The owner had these moved out of the file above (27 December 2026).
+
+Two of these files open on a sheet named "Chart", with an editable Excel chart and the cells it follows (27 December 2026). The owner gave a picture of each and asked for that format strictly, so keep the titles (with "a." and "b."), names, order, colours and layout.
+
+- Major components, on the inflation tab only (`compsChart`): bars for the month picked at the top and the month before. January 2026 has one bar each, because December 2025 is not a real figure.
+- Contributions (`partsChart`): stacked columns for food, fuel and core, with a line for headline. It covers the six months ending in the month picked, or fewer where there are not that many real figures. The owner's picture had April to November 2026, and the owner then asked for the latest six (27 December 2026).
+- SheetJS cannot write charts. `chartXml` writes the chart and `addChart` puts it into the finished file. The chart's figures are not rounded first, so a label can differ by 0.1 from rounding the two-decimal figure on the page: 4.148 is 4.1 on the chart and 4.15 on the page.
+- All text in both charts is in Arial, as the owner asked (27 December 2026).
+- Do not set right alignment on the category axis (`algn` or `lblAlgn`). With it, Excel on the owner's Mac drew every name about half a category below its bars, which LibreOffice did not show. The shorter lines of each name start with fixed spaces instead, so that they end level at the axis. LibreOffice ignores those spaces. The owner confirmed in Excel that the names now line up (27 December 2026).
 
 ## The retail prices tab
 
@@ -311,4 +320,4 @@ A save and a restore have both worked on the live database (23 December 2026). I
 - If you change the shape of the stored data, old versions must still open, and the rules may need the same change.
 - Work on a branch and open a pull request, because `main` is the live site (see Hosting). New versions go to `skant` for the owner to check, then to `main`.
 
-Useful places in the script: `doca` (everything for the retail prices tab: `readPrices`, `mergePrices`, `savePrices`, `history`, `compare`), `flat` and `real` (placeholder months), `food`, `fuel`, `metal`, `core` and `BASKETS` (definitions), `parse` and `merge` (workbook), `infl` and `contrib` (calculations), `tiles` and `contributions` (drawing), `matches` (item search), `drawBars`, `barShapes` and `paintBars` (item bar chart), `iBtn` and `about` ("i" buttons, shared with the retail prices tab), `getNews`, `pickNews`, `drawNews` and `stepNews` (news strip), `save`, `restore` and `commit` (storage), `refresh` (loading), `levelBook`, `BOOKS` and `saveBook` (section downloads), `reviewFacts`, `reviewText`, `reviewDeck`, `writeDraft`, `savedReview` and `askGemini` (PowerPoint).
+Useful places in the script: `doca` (everything for the retail prices tab: `readPrices`, `mergePrices`, `savePrices`, `history`, `compare`), `flat` and `real` (placeholder months), `food`, `fuel`, `metal`, `core` and `BASKETS` (definitions), `parse` and `merge` (workbook), `infl` and `contrib` (calculations), `tiles` and `contributions` (drawing), `matches` (item search), `drawBars`, `barShapes` and `paintBars` (item bar chart), `iBtn` and `about` ("i" buttons, shared with the retail prices tab), `getNews`, `pickNews`, `drawNews` and `stepNews` (news strip), `save`, `restore` and `commit` (storage), `refresh` (loading), `levelBook`, `BOOKS` and `saveBook` (section downloads), `compsChart`, `partsChart`, `chartXml` and `addChart` (Excel charts), `reviewFacts`, `reviewText`, `reviewDeck`, `writeDraft`, `savedReview` and `askGemini` (PowerPoint).
