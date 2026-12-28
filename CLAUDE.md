@@ -9,7 +9,7 @@ This repository is public. Never add passwords, email addresses, Firebase User U
 A one-page dashboard of India's consumer price inflation. Anyone with the link can view it. A GitHub job adds the new month from MoSPI's data portal on release day (see "The automatic update"). Approved people can also upload an Excel workbook on the page itself. Every viewer then sees the new figures.
 
 - Site: https://skantbksc.github.io/cpi-dashboard/
-- Hosting: GitHub Pages, from the root of the branch chosen in Settings > Pages. A push to that branch goes live after a few minutes. The owner wants this to be `main` (25 December 2026). It was `skant` on 24 December, so check the setting before relying on it. The news workflow always runs from `main`.
+- Hosting: GitHub Pages, from the root of the branch chosen in Settings > Pages. A push to that branch goes live after a few minutes. This is `main` since 25 December 2026. The news workflow also runs from `main`.
 - Data: Google Firestore (Firebase project `cpi-dashboard-9e65f`), on the free Spark plan.
 
 **This GitHub version is the one to work on.** Two earlier copies exist outside this repository: one hosted on Claude and one standalone HTML file that keeps uploads in a single browser. They do not share data or code changes with this one. Bring nothing over from them without comparing first.
@@ -107,7 +107,7 @@ The owner asked for clickable price and inflation news from major dailies (24 De
 - Papers: Economic Times, Business Standard, Mint, BusinessLine and Financial Express, from their own RSS feeds on the economy, commodities, farming, markets and industry. To add one, change `PAPERS` in `news.py` and `NEWS_SITES` in `index.html`. Google News is not used, because its terms bar public display.
 - Only the headline, link, paper, time and subject are kept. Do not add article text or pictures.
 - `subject` in `news.py` sorts headlines by their words into `inflation`, `crude`, `edible`, `metal` (gold and silver) and `other` (farm goods, fuel, fertiliser, metals, monsoon, a sharply weaker rupee), or drops them. Other countries' inflation, share tips and trading advice are dropped. It can miss a story or let an odd one in. No AI is used, and nobody reviews the choice. The log lists the headlines it passed over, for improving the word lists.
-- The page shows the newest of each subject, up to the numbers in `NEWS_MIX` (12 in all). When at least six of them are from the last three days, older ones are left out, as the owner asked (25 December 2026). Otherwise it goes back up to five days, so that the strip is not nearly empty in a quiet week. It accepts only `https` links on the listed papers' domains.
+- The page shows the newest of each subject, up to the numbers in `NEWS_MIX` (12 in all). When at least six of them are from the last three days, older ones are left out, as the owner asked (25 December 2026). Otherwise it goes back up to four days from publication, and never further, as the owner asked (28 December 2026). The page applies this limit itself, also while it stays open, because the collector often runs late. The collector uses the same limit (`DAYS` in `news.py`, `NEWS_DAYS` in `index.html`). It accepts only `https` links on the listed papers' domains.
 - The page never waits for headlines. It first draws the last ones this browser saw (localStorage `cpi-news`). With none to show, the strip is hidden.
 
 ## The CPI review PowerPoint
@@ -330,7 +330,7 @@ service cloud.firestore {
 2. **Beverages differ from the official release.** For Nov 2026 the dashboard gives 1.28% y-o-y for the Beverages group and MoSPI gives 1.18%. The Nov 2026 index is the same in both (104.79), so the workbook's Nov 2025 beverage values are the likely cause. The owner has been told and has not decided what to do.
 3. **Safari has not been tested.** Tests used Chrome.
 4. **No retail prices have been saved on the live database yet** (24 December 2026). Its rules now let the page read the `doca` documents. Saving, a conflict, a refused account and restoring were tested only on Firebase's local emulator.
-5. **Financial Express refuses the news workflow.** Up to 25 December 2026 it answered every run with an error or a faulty page. Do not work around this. The owner has been told it could be replaced with another paper. The other four papers' feeds all worked on 25 December 2026. The log under **Actions > News headlines** has a line for each feed, starting `ok` or `FAILED`.
+5. **Financial Express refuses the news workflow.** Up to 25 December 2026 it answered every run with an error or a faulty page. Do not work around this. The owner looked at replacements (Moneycontrol, The Hindu, Google News, GDELT) and chose to leave the sources as they are (26 December 2026). The other four papers' feeds all worked on 25 December 2026. The log under **Actions > News headlines** has a line for each feed, starting `ok` or `FAILED`.
 
 A save and a restore have both worked on the live database (23 December 2026). It then held two versions, with the one up to Nov 2026 in use.
 
