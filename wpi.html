@@ -107,20 +107,23 @@ dialog .card{padding:16px 0;margin:0;border:0;border-top:1px solid var(--line);b
 .kinds{margin:0;padding-left:20px;color:var(--ink-dim);font-size:14px}#preview .warn{padding:10px 12px;border-radius:8px;background:var(--downs)}
 #rform{justify-items:stretch}#rtext{display:grid;gap:14px}#rtext label{display:block;margin-bottom:6px}#rtext textarea{width:100%;padding:10px 12px;font:15px/1.5 var(--sans);color:var(--ink);background:var(--panel-hi);border:1px solid var(--line);border-radius:10px;resize:vertical}
 .fctl .dl{margin:0 0 0 auto}.sh .dl{margin-bottom:0;display:inline-flex}.sh>.key+.dl{margin-left:0}
-@media(max-width:560px){#toppick{display:none}#pickm{grid-template-columns:auto auto}}
+@media(max-width:560px){#pickm{grid-template-columns:auto auto}}
 @media(max-width:760px){.brand span{display:none}.topbar .brand b{white-space:nowrap}}
 .topbar button{flex:none}
-/* the switch between the price indices: a row of its own under the top bar, with room for more pages */
-.sw{max-width:1180px;margin:18px auto 0;padding:0 24px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
-.sw a{display:flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:8px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel-hi);color:var(--ink-dim);text-decoration:none}
-.sw b{font-size:20px;letter-spacing:.02em;color:var(--ink)}.sw [aria-current] b{color:inherit}.sw span{font-size:14px;font-weight:600}
-.sw a:hover{color:var(--accent);border-color:var(--accent)}.sw a[aria-current]{background:#3d6cd0;border-color:#3d6cd0;color:#fff;box-shadow:0 6px 20px rgba(61,108,208,.35)}
-@media(max-width:720px){.brand span{display:none}.brand b,.topbar button{white-space:nowrap}}@media(max-width:620px){.topbar .brand b{display:none}}
-@media(max-width:560px){.sw{margin-top:12px;padding:0 16px;gap:8px}.sw a{flex-direction:column;gap:0;min-height:54px;padding:7px 4px;line-height:1.3}.sw b{font-size:17px}.sw span{font-size:12px}}
+/* the switch between the price indices, in the centre of the top bar. The styles are the same in index.html and wpi.html */
+.topbar>div{position:relative}.brand b,.topbar button{white-space:nowrap}
+.sw{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;padding:4px;border-radius:99px;background:var(--panel-hi);border:1px solid var(--line)}
+.sw a{display:grid;place-items:center;min-width:92px;height:38px;border-radius:99px;font-size:16px;font-weight:800;letter-spacing:.03em;color:var(--ink-dim);text-decoration:none}.sw a:hover{color:var(--ink)}.sw a[aria-current]{background:#3d6cd0;color:#fff}
+.up svg{display:none}
+/* the upload button is an icon where its words would reach the switch */
+@media(max-width:1130px){.topbar .up{padding:8px 11px}.up span{display:none}.up svg{display:block}}
+@media(max-width:860px){.brand span,#newsb span,#look span{display:none}#newsb,#look{padding:8px 11px}.sw a{min-width:76px}}
+@media(max-width:640px){.topbar .brand b{display:none}}
+@media(max-width:480px){.sw{position:static;transform:none;margin:0 auto}.brand{margin-right:0}.topbar>div{gap:6px}.sw a{min-width:56px;height:34px;font-size:15px}}
 </style><script>try{const v=localStorage.getItem('cpi-look');if(v==='light'||v==='dark')document.documentElement.dataset.look=v}catch(e){}</script></head><body>
 <header class="topbar"><div><div class="brand"><div class="mark">WPI</div><div><b>WPI Dashboard</b><span>Wholesale price inflation, India</span></div></div>
-<button id="toppick" type="button">Choose Excel file…</button><button id="look"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span></span></button></div></header>
-<nav class="sw" aria-label="Price index"><a href="index.html"><b>CPI</b><span>Consumer prices</span></a><a href="wpi.html" aria-current="page"><b>WPI</b><span>Wholesale prices</span></a></nav>
+<nav class="sw" aria-label="Price index"><a href="index.html">CPI</a><a href="wpi.html" aria-current="page">WPI</a></nav>
+<button class="up" id="toppick" type="button" aria-label="Choose Excel file…" title="Choose Excel file…"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg><span>Choose Excel file…</span></button><button id="look"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span></span></button></div></header>
 <main><div class="hero"><div><h1>Wholesale price inflation</h1><p>Year-on-year change in wholesale prices. All India.</p><div class="row"><div class="stamp">Base 2022-23 = 100</div><button class="stamp" id="src" type="button" aria-haspopup="dialog" hidden><span class="dot"></span><span id="srct"></span><u>Update or restore</u></button><div class="stamp prov" id="prov" hidden><span class="dot"></span><span></span></div></div></div>
 <div id="pickm" hidden><div><label for="month">Present month</label><select id="month"></select></div><button id="getrev" type="button" aria-haspopup="dialog">WPI review</button></div></div>
 <p id="state" role="status">Loading the data…</p>
