@@ -51,12 +51,12 @@ section{margin-top:36px}.sh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items
 .pl b{position:absolute;top:4px;font:700 13px/20px var(--mono);white-space:nowrap;margin-left:13px}.pl b.l{transform:translateX(-100%);margin-left:-13px}.pl b.was{font-weight:400;font-size:12px;color:var(--ink-dim)}
 .lr.ax{padding:4px 0 2px}.lr.ax .pl{height:18px}.ax em{position:absolute;transform:translateX(-50%);font:normal 12px/18px var(--mono);color:var(--ink-dim)}
 #groups,.cols{columns:3;column-gap:36px;width:100%}.gb{break-inside:avoid;padding-bottom:18px}.gb h3{font-size:13px;line-height:1.35;font-weight:700;color:var(--tint);margin:0 0 2px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-.sh:has(.dl){align-items:center}.sh>.dl,.fdl{margin-left:auto}.fdl{position:relative}.fdl .calp{left:auto;right:0}.fdl .calp>p,.fdl .calp>.seg{grid-column:1/-1}.fdl .calp>p{color:var(--lab);font-size:13px}.fdl .calp>p b{display:block;color:var(--ink);font-size:15px}.fdl .seg button{flex:1;justify-content:center}.shm{font-size:15px;font-weight:600;color:var(--ink-dim)}.key+.dl{margin-left:0}#gdl{position:relative;margin-left:auto;align-self:center}.dl{width:40px;padding:0;justify-content:center;border-color:transparent;background:transparent;color:var(--ink-dim)}.dl:hover,.dl[aria-expanded=true]{color:var(--accent);background:var(--hov)}
+.sh:has(.dl){align-items:center}.sh>.dl,.fdl{margin-left:auto}.fdl{position:relative}.fdl .calp{left:auto;right:0}.fdl .calp>p,.fdl .calp>.seg{grid-column:1/-1}.fdl .calp>p{color:var(--lab);font-size:13px}.fdl .calp>p b{display:block;color:var(--ink);font-size:15px}.fdl .seg button{flex:1;justify-content:center;padding-inline:4px}.shm{font-size:15px;font-weight:600;color:var(--ink-dim)}.key+.dl{margin-left:0}#gdl{position:relative;margin-left:auto;align-self:center}.dl{width:40px;padding:0;justify-content:center;border-color:transparent;background:transparent;color:var(--ink-dim)}.dl:hover,.dl[aria-expanded=true]{color:var(--accent);background:var(--hov)}
 #glv{position:absolute;z-index:45;right:0;top:calc(100% + 6px);width:210px;padding:10px;background:var(--tip);border:1px solid var(--tipl);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.35)}#glv p{padding:2px 8px 4px;font-size:13px;color:var(--lab)}#glv button{width:100%;justify-content:space-between;gap:12px;padding:8px;border-color:transparent;background:transparent}#glv button:hover{background:var(--accent-soft)}#glv small{font-size:12px;font-weight:400;color:var(--lab)}
 .sh .dlm{flex-basis:100%;max-width:none;text-align:right;font-size:13px;overflow-wrap:anywhere}.sh .dlm:empty{display:none}.sh .dlm.err{color:var(--down)}@media(max-width:560px){.sh .dlm{text-align:left;order:2}.key:has(+.dl){order:1;margin-left:0}.key+.dl{margin-left:auto}.sh:has(.dl){column-gap:8px}.sh .dl{width:32px}}
 /* period picker: a calendar button that opens a start and an end month, then quick choices */
 .per{position:relative;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cal{gap:8px;padding:8px 12px}.cal svg{flex:none}.cal[aria-expanded=true]{border-color:var(--accent);color:var(--accent)}
-.calp{position:absolute;z-index:45;left:0;top:calc(100% + 6px);width:300px;max-width:calc(100vw - 64px);padding:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;background:var(--tip);border:1px solid var(--tipl);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.35)}.calp label{color:var(--lab)}.calp select{width:100%;height:42px;padding-inline:8px}.calp .main{grid-column:1/-1;justify-content:center}.calp .main:hover{color:#fff}
+.calp{position:absolute;z-index:45;left:0;top:calc(100% + 6px);width:300px;max-width:calc(100vw - 64px);padding:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;background:var(--tip);border:1px solid var(--tipl);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.35)}.calp{scroll-margin:80px 0 12px}.mg{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}.mg button{justify-content:center;padding:0;min-height:36px;border-radius:8px}.mg .mgt{display:grid;justify-items:start;justify-content:start;gap:2px;padding:8px 10px;text-align:left}.mgt small{font-size:12px;font-weight:400;color:var(--lab)}.mgt b{font-size:15px}.mg .mgt[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}.mgy,.mgm{grid-column:1/-1;display:grid;gap:4px}.mgy{grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:12px;border-bottom:1px solid var(--tipl)}.mgm{grid-template-columns:repeat(4,minmax(0,1fr))}.mgy button,.mgm button{border-color:transparent;background:transparent;font-size:14px}.mg button:not([aria-pressed=true]):hover:enabled{background:var(--hov)}.mgm .in{background:var(--accent-soft)}.mgy button[aria-pressed=true],.mgm button[aria-pressed=true]{background:#3d6cd0;color:#fff}.mgm :disabled{opacity:.35;cursor:default}.calp .main{grid-column:1/-1;justify-content:center}.calp .main:hover{color:#fff}
 /* momentum by division: a heatmap. --hr and --hf are the ends of the colour scale, chosen so that the text stays readable on them */
 :root{--hr:#b3332d;--hf:#17734a}:root[data-look=light]{--hr:#e2736c;--hf:#55b487}
 .hm{display:grid;grid-template-columns:minmax(0,25%) minmax(0,1fr);gap:4px 16px;align-items:center;width:100%;padding:3px 0;font-size:14px;line-height:1.3;font-weight:600}.hm .c{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;touch-action:pan-y}.hm.many .c{gap:0}
@@ -377,19 +377,34 @@ function quick(ms,ym,spans,all){
  const end=ms[ms.length-1],total=onward(ms[0],end).length;
  return[...spans.filter(([n])=>n<=12||n<total).map(([n,t])=>[t,{n},clipTo(ms,back(ym,n-1)),ym]),...(all?[['All',{all:true},ms[0],end]]:[])]}
 const spanName=q=>q.all?'All months':q.n<12?q.n+' months':q.n/12+(q.n>12?' years':' year');
-// fills a list with the months, newest first, under their years
-function monthList(x,ms,val){
- const g=new Map;for(const m of ms.slice().reverse()){const y=m.slice(0,4);if(!g.has(y)){const o=el('optgroup');o.label=y;g.set(y,o)}const o=el('option','',name(m));o.value=m;g.get(y).append(o)}x.replaceChildren(...g.values());x.value=val}
+// Chooses a start and an end month by year and then month. Every year is in view at once, so a long series needs no scrolling.
+// After the start month it moves on to the end month. The two can be in either order: get() sorts them.
+function monthGrid(id,changed=()=>{},done=()=>{}){
+ let ms=[],v=['',''],on=0,year='';
+ const box=el('div','mg'),tabs=[0,1].map(i=>{const x=el('button','mgt');x.type='button';x.id=id+(i?'-to':'-from');x.append(el('small','',i?'End month':'Start month'),el('b'));x.onclick=()=>{go(i)};return x}),yrs=el('div','mgy'),mon=el('div','mgm');
+ yrs.setAttribute('role','group');yrs.setAttribute('aria-label','Year');mon.setAttribute('role','group');box.append(...tabs,yrs,mon);
+ const go=i=>{on=i;year=v[i].slice(0,4);paint()},focus=x=>x?.focus({preventScroll:true}),btn=(text,hit,f)=>{const x=el('button','',text);x.type='button';x.setAttribute('aria-pressed',hit);x.onclick=f;return x};
+ function paint(){
+  tabs.forEach((x,i)=>{x.lastChild.textContent=name(v[i]);x.setAttribute('aria-pressed',i===on)});
+  const[a,b]=v.slice().sort(),which=on?'End month':'Start month';mon.setAttribute('aria-label',which+' in '+year);
+  yrs.replaceChildren(...[...new Set(ms.map(m=>m.slice(0,4)))].map(y=>btn(y,y===year,()=>{year=y;paint();focus(yrs.querySelector('[aria-pressed=true]'))})));
+  mon.replaceChildren(...MON.map((t,k)=>{const m=year+'-'+String(k+1).padStart(2,'0'),x=btn(t,m===v[on],()=>{v[on]=m;changed();if(on){paint();done()}else{go(1);focus(mon.querySelector('[aria-pressed=true]:enabled')||tabs[1])}});
+   x.setAttribute('aria-label',name(m));x.disabled=!ms.includes(m);if(m>=a&&m<=b)x.classList.add('in');return x}))}
+ // the arrow keys move within the years and within the months
+ box.addEventListener('keydown',e=>{const g=e.target.parentNode,step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-(g===yrs?5:4),ArrowDown:g===yrs?5:4}[e.key];if(!step||g!==yrs&&g!==mon)return;
+  e.preventDefault();const all=[...g.children];let i=all.indexOf(e.target)+step;while(all[i]?.disabled)i+=step;focus(all[i])});
+ return{box,tabs,set(list,a,b,i=on){ms=list;v=[a,b];go(i)},get:()=>v.slice().sort()}}
+// opens a panel of months, and moves the page only if part of the panel would be out of view
+const showPanel=(pop,b,v)=>{pop.hidden=!v;b.setAttribute('aria-expanded',v);if(v)pop.scrollIntoView({block:'nearest'})};
 function picker(host,what,start,use,{spans=SPANS,all=true,join=' to '}={}){
  let s=start,ms=[],ym='',a='',b='';
- const cal=el('button','cal'),lab=el('span'),pop=el('div','calp'),seg=el('div','seg'),ok=el('button','main','Apply'),from=el('select'),to=el('select');
+ const cal=el('button','cal'),lab=el('span'),pop=el('div','calp'),seg=el('div','seg'),ok=el('button','main','Apply'),grid=monthGrid(host.id,()=>{},()=>ok.focus({preventScroll:true}));
  const ic=sv('svg',{width:18,height:18,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':1.8,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'});ic.append(sv('path',{d:'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3 10h18M8 2.5V7M16 2.5V7'}));
  cal.type=ok.type='button';cal.title='Choose the start and end month';cal.setAttribute('aria-expanded','false');cal.append(ic,lab);
  pop.id=host.id+'-pop';pop.hidden=true;pop.setAttribute('role','group');pop.setAttribute('aria-label','Start and end month, '+what);cal.setAttribute('aria-controls',pop.id);
  seg.setAttribute('role','group');seg.setAttribute('aria-label','Quick periods, '+what);
- for(const[x,t]of[[from,'Start month'],[to,'End month']]){const d=el('div'),l=el('label','',t);x.id=host.id+(x===from?'-from':'-to');l.htmlFor=x.id;d.append(l,x);pop.append(d)}
- pop.append(ok);host.append(cal,pop,seg);
- const clip=m=>clipTo(ms,m),open=v=>{pop.hidden=!v;cal.setAttribute('aria-expanded',v)},set=q=>{s=q;draw(ms,ym);use()};
+ pop.append(grid.box,ok);host.append(cal,pop,seg);
+ const clip=m=>clipTo(ms,m),open=v=>showPanel(pop,cal,v),set=q=>{s=q;draw(ms,ym);use()};
  function draw(list,month){
   ms=list;ym=month;const first=ms[0],end=ms[ms.length-1];a=clip(back(ym,(start.n||12)-1));b=ym;
   if(s.all){a=first;b=end}else if(s.n)a=clip(back(ym,s.n-1));else if(s.to>=first&&s.from<=end){a=clip(s.from);b=s.to>end?end:s.to}
@@ -401,9 +416,8 @@ function picker(host,what,start,use,{spans=SPANS,all=true,join=' to '}={}){
   lab.textContent=a===b?name(a):name(a)+join+name(b);cal.setAttribute('aria-label','Choose the start and end month, '+what+'. Now '+lab.textContent)}
  cal.onclick=()=>{
   if(!pop.hidden||!ms.length)return open(false);
-  monthList(from,ms,a);monthList(to,ms,b);
-  open(true)};
- ok.onclick=()=>{const[x,y]=[from.value,to.value].sort();open(false);cal.focus();set({from:x,to:y})};
+  grid.set(ms,a,b,0);open(true)};
+ ok.onclick=()=>{const[x,y]=grid.get();open(false);cal.focus();set({from:x,to:y})};
  document.addEventListener('pointerdown',e=>{if(!pop.contains(e.target)&&!cal.contains(e.target))open(false)});
  host.addEventListener('focusout',e=>{if(e.relatedTarget&&!pop.contains(e.relatedTarget)&&e.relatedTarget!==cal)open(false)});
  host.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){open(false);cal.focus()}});
@@ -411,23 +425,22 @@ function picker(host,what,start,use,{spans=SPANS,all=true,join=' to '}={}){
 // ---- the months of an Excel file, for a section whose figures show only the month picked at the top. They are asked for in a panel that the download icon opens, so that they do not look like a setting of the figures ----
 function filePicker(btn,what,save){
  let s={n:12},ms=[],ym='';
- const pop=el('div','calp'),seg=el('div','seg'),from=el('select'),to=el('select'),ok=el('button','main','Download Excel'),head=el('p'),sel=[[from,'Start month','-from'],[to,'End month','-to']];
+ const pop=el('div','calp'),seg=el('div','seg'),ok=el('button','main','Download Excel'),head=el('p'),grid=monthGrid(btn.id,()=>{const[from,to]=grid.get();s={from,to};marks()},()=>ok.focus({preventScroll:true}));
  pop.id=btn.id+'-pop';pop.hidden=true;pop.setAttribute('role','group');pop.setAttribute('aria-label','Months in the Excel file, '+what);seg.setAttribute('role','group');seg.setAttribute('aria-label','Quick periods');ok.type='button';
  head.append(el('b','','Months in the Excel file'),'This does not change the figures on the page.');pop.append(head,seg);
- for(const[x,t,id]of sel){const d=el('div'),l=el('label','',t);x.id=btn.id+id;l.htmlFor=x.id;x.onchange=()=>{s={from:from.value,to:to.value};marks()};d.append(l,x);pop.append(d)}
- pop.append(ok);btn.after(pop);
- const open=v=>{pop.hidden=!v;btn.setAttribute('aria-expanded',v)},marks=()=>[...seg.children].forEach((x,i)=>x.setAttribute('aria-pressed',s.all?i===seg.children.length-1:!!s.n&&x.textContent===(SPANS.find(q=>q[0]===s.n)||[])[1]));
+ pop.append(grid.box,ok);btn.after(pop);
+ const open=v=>showPanel(pop,btn,v),marks=()=>[...seg.children].forEach((x,i)=>x.setAttribute('aria-pressed',s.all?i===seg.children.length-1:!!s.n&&x.textContent===(SPANS.find(q=>q[0]===s.n)||[])[1]));
  function fill(){
   const all=quick(ms,ym,SPANS,true);if(s.n&&!all.some(([,q])=>q.n===s.n))s={n:12}; // a longer choice is gone if shorter data was restored
   const now=all.find(([,q])=>s.all?q.all:s.n&&q.n===s.n),end=ms[ms.length-1],keep=m=>m>end?end:clipTo(ms,m);
-  monthList(from,ms,now?now[2]:keep(s.from));monthList(to,ms,now?now[3]:keep(s.to));
-  seg.replaceChildren(...all.map(([t,q,a,b])=>{const x=el('button','',t);x.type='button';x.setAttribute('aria-label',spanName(q));x.onclick=()=>{s=q;from.value=a;to.value=b;marks()};return x}));marks()}
+  grid.set(ms,now?now[2]:keep(s.from),now?now[3]:keep(s.to),0);
+  seg.replaceChildren(...all.map(([t,q,a,b])=>{const x=el('button','',t);x.type='button';x.setAttribute('aria-label',spanName(q));x.onclick=()=>{s=q;grid.set(ms,a,b,0);marks()};return x}));marks()}
  btn.onclick=()=>{if(!pop.hidden||!ms.length)return open(false);btn.closest('.sh').querySelector('.dlm').textContent='';open(true)};
  ok.onclick=()=>{open(false);btn.focus();save()};
  document.addEventListener('pointerdown',e=>{if(!btn.parentNode.contains(e.target))open(false)});
  btn.parentNode.addEventListener('focusout',e=>{if(e.relatedTarget&&!btn.parentNode.contains(e.relatedTarget))open(false)});
  btn.parentNode.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){open(false);btn.focus()}});
- return{draw(list,month){ms=list;ym=month;fill()},range:()=>[from.value,to.value].sort()}}
+ return{draw(list,month){ms=list;ym=month;fill()},range:grid.get}}
 const divPer=filePicker($('cdivx'),'contributions by division',()=>getBook('cdiv',$('cdivx'))),grpPer=filePicker($('cgrpx'),'contributions by group',()=>getBook('cgrp',$('cgrpx'))),itemPer=picker($('fper'),'item chart',{n:12},()=>drawItem()),
  // on the inflation and momentum tabs the period sets both the charts of a section and its Excel file
  compPer=picker($('cmper'),'major components',{n:12},()=>tiles()),diffPer=picker($('dfper'),'diffusion',{n:12},()=>tiles()),groupPer=picker($('gtper'),'group trends',{n:12},()=>tiles()),
