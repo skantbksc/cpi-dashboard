@@ -336,6 +336,7 @@ service cloud.firestore {
 - Rising inflation is red and falling inflation is green. The owner asked for this.
 - Dark panels with a blue accent, Inter and IBM Plex Mono fonts, plus a white theme. Check every change in both themes.
 - No data table tab and no "Update data" tab. The owner had both removed in favour of downloads and the upload button at the top right. The upload preview, messages and saved versions open in a pop-up panel.
+- Every calendar and Excel panel on the CPI tabs chooses a year and then a month from two small grids (`monthGrid`), because the owner did not want long lists to scroll when the series grows (28 December 2026). After the start month it moves on to the end month.
 - The layout must work at phone width (about 380px) without sideways scrolling.
 - Firestore was chosen over Supabase because the data changes only once a month and free Supabase projects pause when idle.
 - Text from workbooks or the database is always added with `textContent`, never as HTML. Keep it that way.
