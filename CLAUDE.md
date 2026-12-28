@@ -144,7 +144,7 @@ The owner asked for clickable price and inflation news from major dailies (24 De
 
 ## The WPI page
 
-The owner asked for a page on wholesale price inflation (28 December 2026) and accepted the layout the same day. The CPI and WPI switch in the top bar of both pages links them. On phones it takes the place of the logo on the CPI page, to leave room for the other buttons.
+The owner asked for a page on wholesale price inflation (28 December 2026) and accepted the layout the same day. The CPI and WPI switch (`.sw`) links the two pages. It is in the centre of the top bar on both pages, where the owner asked for it (28 December 2026). The owner did not like a full-width row under the top bar, and preferred this to using the page heading as the switch. On narrow screens the upload button is an icon, to make room, and on phones the switch sits between the logo and the buttons. Its styles are in both files, so change both.
 
 - `wpi.html` is one page of its own, so the CPI page is untouched. Its styles and small charts are copied from `index.html`. It shows the headline, three major groups and the food index, contributions, momentum, group trends and an item search. Five download icons save each section as Excel, as on the CPI page.
 - `wpi.json` holds the published indices (2022-23 = 100) from April 2023, from `https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23` (100 rows a page at most). It is the data that comes with the page. **There is no automatic update, because the owner said not to do one for now** (28 December 2026). DPIIT revises the last two months, so an upload should include them.
@@ -153,7 +153,7 @@ The owner asked for a page on wholesale price inflation (28 December 2026) and a
 
 ### Uploading WPI data
 
-"Choose Excel file…" at the top right, or "Update or restore" beside the data month (the only one on phones), opens the panel. `parse` reads three layouts: the page's own data file ("Download the data file") with a column added, a WPI download from the eSankhyiki portal, and a table with one row for each commodity and one column for each month, as DPIIT gives. The third was tested on a file made to look like DPIIT's, not on a real one.
+"Choose Excel file…" at the top right, or "Update or restore" beside the data month, opens the panel. `parse` reads three layouts: the page's own data file ("Download the data file") with a column added, a WPI download from the eSankhyiki portal, and a table with one row for each commodity and one column for each month, as DPIIT gives. The third was tested on a file made to look like DPIIT's, not on a real one.
 
 - `finish` refuses text in place of an index, a missing group, and groups that do not add up to the major groups and headline within 0.15. `merge` refuses a gap between months, a headline index more than 5% from the saved one, and a headline move above 15% in a month. Up to 10% of the items may be missing. Large changes are listed before saving.
 - Saving, conflicts, versions and restoring work as on the CPI page, with `wpi/current`, `wpiVersions/{id}` and `wpiData/{id}`. They need the `wpi` parts of the rules below, which the owner published on 28 December 2026. Saving was tested on Firebase's local emulator only; no one has saved WPI data on the live database yet.
