@@ -122,11 +122,12 @@ dl{margin:0;width:100%}dl div{display:grid;grid-template-columns:minmax(0,1fr) a
 #hcalt,#htab{width:100%}#htab table{width:max-content;min-width:100%}#htab td{min-width:68px;white-space:nowrap}#htab th{white-space:nowrap}.dscroll th:first-child{white-space:normal!important}.dscroll tr.g th,.dscroll tr.g td{font-weight:700}.dscroll th small{color:var(--ink-dim);font-weight:400;margin-left:5px}#hcalt th:first-child{width:52px;min-width:52px}.dscroll td.w{background:none;color:var(--ink-dim)}.dtools .soft{font-size:13px}#hline text.v{font-weight:700;fill:var(--ink)}#hcalt th.pick{color:var(--ink)}#hcalt td.pick{outline:2px solid var(--accent);outline-offset:-1px}#hstat:empty{display:none}
 @media(max-width:560px){.ct .bar{display:none}#dgmore{white-space:normal;text-align:left}.dscroll.ct th:first-child{width:112px;min-width:112px}.dctl select{font-size:15px;padding-inline:8px}.dset select{max-width:100%}.dscroll th:first-child{width:108px;min-width:108px}.dview span{display:none}#hcalt th:first-child{width:44px;min-width:44px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#wkform,#wktext{display:grid;grid-template-columns:minmax(0,1fr);justify-items:stretch;gap:14px}#wkform details{min-width:0}#wkform p{margin:0}#wktext label{display:block;margin-bottom:6px}#wktext textarea{width:100%;padding:10px 12px;font:15px/1.5 var(--sans);color:var(--ink);background:var(--panel-hi);border:1px solid var(--line);border-radius:10px;resize:vertical}#wkday{height:42px;padding:0 10px;font:600 16px var(--sans);color:var(--ink);background:var(--panel-hi);border:1px solid var(--line);border-radius:10px}#wkform summary{cursor:pointer;font-weight:600;min-height:32px}.wkscroll{overflow-x:auto}#wktab{width:100%;border-collapse:collapse;font-size:13px}#wktab th,#wktab td{padding:6px 8px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}#wktab th:first-child{text-align:left}#wktab td{font-family:var(--mono)}
 </style><script>try{const v=localStorage.getItem('cpi-look');if(v==='light'||v==='dark')document.documentElement.dataset.look=v}catch(e){}</script></head><body>
 <header class="topbar"><div><div class="brand"><div class="mark">CPI</div><div><b>CPI Dashboard</b><span>Consumer price inflation, India</span></div></div>
 <button id="toppick">Choose Excel file…</button><button id="dup" hidden>Upload prices file…</button><button id="look"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span></span></button></div></header>
 <main><div class="hero"><div><h1 id="h1">Consumer price inflation</h1><p id="lead">Year-on-year change in price indices. All India, rural plus urban.</p><div class="row"><div class="stamp">Base 2024 = 100</div><button class="stamp" id="src" aria-haspopup="dialog" hidden><span class="dot"></span><span id="srct"></span><u>Saved versions</u></button></div></div>
-<div id="pickm" hidden><div><label for="month">Present month</label><select id="month"></select></div><button id="getrev" aria-haspopup="dialog">Download CPI review</button></div></div>
+<div id="pickm" hidden><div><label for="month">Present month</label><select id="month"></select></div><button id="getrev" aria-haspopup="dialog">Download CPI review</button></div><div id="wkm" hidden><button id="getwk" type="button" aria-haspopup="dialog">Weekly review</button></div></div>
 <div id="news" role="region" aria-label="News on inflation and prices" hidden><b id="nwm">News</b><div id="nwt"></div><button id="nwp" aria-label="Pause the news" title="Pause"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pa" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="pl2" d="M7 4l13 8-13 8z"/></svg></button></div>
 <div class="tabs" role="tablist" aria-label="Sections"><button role="tab" id="t-dash" aria-controls="p-dash" aria-selected="true">Inflation, y-o-y</button><button role="tab" id="t-mom" aria-controls="p-dash" aria-selected="false">Momentum, m-o-m</button><button role="tab" id="t-con" aria-controls="p-con" aria-selected="false">Contributions, %</button><button role="tab" id="t-def" aria-controls="p-def" aria-selected="false">Definitions</button><button role="tab" id="t-doca" aria-controls="p-doca" aria-selected="false">Retail prices (DOCA)</button></div>
 <p id="state" role="status">Loading the saved data…</p>
@@ -166,6 +167,14 @@ dl{margin:0;width:100%}dl div{display:grid;grid-template-columns:minmax(0,1fr) a
 <div id="rtext" hidden></div>
 <div class="row"><button type="button" id="rsave">Save for everyone</button></div><p id="smsg" role="status" hidden></p></div>
 <div class="row"><button class="main" id="rgo">Download PowerPoint</button></div><p id="rmsg" role="status" hidden></p></form></dialog>
+<dialog id="wkdlg" aria-labelledby="wkh"><div class="dh"><h2 id="wkh">Weekly review</h2><button id="wkx" type="button">Close</button></div>
+<form class="card" id="wkform"><p>Makes an editable Word file in the weekly review format: the blue box, Table 1, the text and the four Annex charts.</p>
+<div class="dset"><label for="wkday">As on</label><input type="date" id="wkday"></div>
+<p class="soft" id="wknote" hidden></p>
+<details><summary>Check the figures in Table 1</summary><div class="wkscroll"><table id="wktab"></table></div></details>
+<p class="soft">The text below comes from the change over last month: <span id="wklim"></span> It cannot know reasons, such as dairies raising milk prices. Add those here before you download.</p>
+<div id="wktext"></div>
+<div class="row"><button class="main" id="wkgo">Download Word file</button><button type="button" id="wkreset" hidden>Undo my edits</button></div><p id="wkmsg" role="status" hidden></p></form></dialog>
 <div class="panel" id="p-doca" role="tabpanel" aria-labelledby="t-doca" hidden>
 <p class="soft" id="dload" role="status">Loading prices…</p>
 <div class="card" id="dempty" hidden><h2>No prices yet</h2><p>Upload the Retail Food Items workbook to fill this tab.</p><button class="main" id="dfirst" type="button">Upload prices file…</button></div>
@@ -1567,7 +1576,7 @@ const keepCopy=(m,texts)=>{cache={version:m,texts};try{localStorage.setItem('doc
 async function fetchVersion(m){const ids=[...partList(m.parts).values()],have=cache?.texts||{},got=await Promise.all(ids.map(async id=>have[id]||fields(await get('docaData/'+id)).json));return Object.fromEntries(ids.map((id,i)=>[id,got[i]]))}
 function useVersion(m,texts){inUse=m;parts=partList(m.parts);stored=fromParts(Object.values(texts));localFile='';display(stored)}
 function display(data){
- daily=data;memo.clear();const any=daily.size>0;last=any?[...daily.keys()].pop():'';$('dempty').hidden=any;$('dbody').hidden=!any;if(docaOn)head();if(!any)return;
+ daily=data;memo.clear();const any=daily.size>0;last=any?[...daily.keys()].pop():'';$('dempty').hidden=any;$('dbody').hidden=!any;weekly.ready();if(docaOn)head();if(!any)return;
  hmo=0;hRange('m');const a=keys(kind);to=a[a.length-1];const m=lastMarch();from=m&&m<to?m:a[a.length-2];if(docaOn)setView(view)}
 function head(){$('h1').textContent='Retail food prices';$('lead').textContent='Average retail prices of '+items.length+' food items from the Department of Consumer Affairs'+(last?', to '+D8(last):'')+'.'}
 const note=(t,err)=>{$('dload').textContent=t||'';$('dload').hidden=!t;$('dload').className=err?'err':'soft'};
@@ -1642,10 +1651,150 @@ $('hmo').onchange=e=>{const was=hmo;hmo=+e.target.value;page=0;if(hmo)hv='g';if(
 $('hadd').onchange=e=>{const q=more.indexOf(null);if(e.target.value===''||q<0)return;more[q]=+e.target.value;history()};
 let wide=0;const chartRO=new ResizeObserver(()=>{const w=$('dbody').clientWidth;if(!daily.size||!w||w===wide)return;wide=w;if(view==='h')history()});chartRO.observe($('dbody'));
 makeSeries(WEIGHTS);hi=idx('Rice');chosen=new Set(MAIN.map(idx));buildPick('hpick');buildPick('ypick');pickLabel();
-return{open,check,head}})();
+// ---- the weekly review: an editable Word file in the team's format, made from the daily prices ----
+// The year-ago price is the one on the same calendar date, even at a weekend, as Shubham chose (28 December 2026). The Annex charts use the last weekday, as in the DCA Commodities workbook.
+const weekly=(()=>{
+ const LIMIT=.5; // a monthly change above this is "firmed up", below minus this is "corrected", and anything between is "rangebound"
+ // group, its CPI weight, start of its sentence, and its items: name in the prices, name in the table, weight shown, name in a sentence, name under the chart
+ const GROUPS=[
+  ['Cereals','5.9','Among cereals',[['Rice','Rice','2.0','rice','Rice'],['Wheat','Wheat','0.8','wheat','Wheat']],'C1E4F5',1],
+  ['Sugar','1.4','',[['Sugar','Sugar','0.5','sugar','Sugar']],'C0E6F5'],
+  ['Milk','6.8','',[['Milk','Milk','5.3','milk','Milk']]],
+  ['Pulses','1.6','Within pulses',[['Gram dal','Gram dal','0.1','gram dal','Gram Dal'],['Tur (arhar) dal','Tur/Arhar dal','0.5','tur dal','Tur/Arhar Dal'],['Urad dal','Urad dal','0.2','urad dal','Urad Dal'],['Moong dal','Moong dal','0.2','moong dal','Moong Dal']],'CAEDFB'],
+  ['Edible Oils','2.7','Among edible oils',[['Groundnut oil','Groundnut oil','0.1','groundnut oil','Groundnut Oil','C1E4F5'],['Mustard oil','Mustard oil','1.0','mustard oil','Mustard Oil','C1E4F5'],['Soya oil','Soyabean oil*','','soyabean oil','Soya Oil'],['Sunflower oil','Sunflower oil*','','sunflower oil','Sunflower Oil']]],
+  ['Vegetables','5.2','Among vegetables',[['Potato','Potato','0.8','potato','Potato'],['Onion','Onion','0.7','onion','Onion'],['Tomato','Tomato','0.5','tomato','Tomato']]]];
+ const CHARTS=[['a. Cereals, Sugar & Milk',['Cereals','Sugar','Milk']],['b. Pulses',['Pulses']],['c. Edible Oils',['Edible Oils']],['d. Vegetables',['Vegetables']]];
+ const one=v=>{const t=v.toFixed(1);return t==='-0.0'?'0.0':t},num=v=>v==null?'n/a':one(v),two=n=>String(n).padStart(2,'0');
+ const dots=k=>k.split('-').reverse().join('.'),day=k=>LONG[+k.slice(5,7)-1]+' '+ +k.slice(8)+', '+k.slice(0,4),list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1],cap=t=>t[0].toUpperCase()+t.slice(1);
+ const less=(k,n)=>iso(utc(k)-n*864e5),shift=(k,y,m)=>{const Y=+k.slice(0,4)-y,M=+k.slice(5,7)-1-m,end=new Date(Date.UTC(Y,M+1,0)).getUTCDate();return iso(Date.UTC(Y,M,Math.min(end,+k.slice(8))))};
+ const near=k=>{const b=before('d',k);return b&&utc(k)-utc(b)<=5*864e5?b:null};
+
+ // ---- figures ----
+ function facts(k){
+  const mAgo=shift(k,0,1),wAgo=less(k,7),yAgo=shift(k,1,0),fy=+k.slice(0,4)-(+k.slice(5,7)<4),off=+k.slice(0,4)-fy;
+  const price=(s,d)=>{const r=daily.get(d);return r?s.at(r):null};
+  const groups=GROUPS.map(([g,w,lead,its,fill,plain])=>({g,w,lead,fill,plain,items:its.map(([id,label,iw,say,short,own])=>{const s=S[idx(id)],p=price(s,k);
+   return{id,label:label+(iw?' ('+iw+')':''),say,short,fill:own||fill,s,p,m:price(s,mAgo),dw:chg(price(s,wAgo),p),dm:chg(price(s,mAgo),p),dy:chg(price(s,yAgo),p)}}).sort((a,b)=>(b.dm??-1e9)-(a.dm??-1e9))}));
+  const all=groups.flatMap(g=>g.items);
+  // change since 31 March, for this year, last year, and the two comparison years in the format
+  const years=[...new Set([2015,2023,fy-1,fy])].sort(),ends=years.map(y=>[near(y+'-03-31'),near(shift(k,fy-y,0))]);
+  const rise=x=>ends.map(([a,b])=>a&&b?chg(price(x.s,a),price(x.s,b)):null);
+  const build=new Map(all.map(x=>[x.id,rise(x)])),order=g=>GROUPS.find(x=>x[0]===g)[3].map(i=>all.find(x=>x.id===i[0]));
+  const charts=CHARTS.map(([title,gs])=>{const its=gs.flatMap(order);return{title,labels:its.map(x=>x.short),series:years.map((y,i)=>({name:String(y),i,values:its.map(x=>build.get(x.id)[i])})).filter(s=>s.values.some(v=>v!=null))}});
+  const lost=[['the review date',k],['a week earlier',wAgo],['a month earlier',mAgo],['a year earlier',yAgo]].filter(([,d])=>all.some(x=>price(x.s,d)==null)).map(([n,d])=>n+' ('+D8(d)+')');
+  return{k,mAgo,yAgo,fy,off,groups,all,charts,years,now:years.length-1,build,lost,gone:years.filter((y,i)=>all.every(x=>build.get(x.id)[i]==null)),span:fy+'-'+two((fy+1)%100)}}
+
+ // ---- standard text, from the figures as printed in the table ----
+ const kind=x=>x.dm==null?'none':+one(x.dm)>LIMIT?'up':+one(x.dm)<-LIMIT?'down':'flat',VERB={up:'firmed up',down:'corrected',flat:'remained rangebound'};
+ function sentence(g,figs){
+  const parts=['up','down','flat'].map(q=>[q,g.items.filter(x=>kind(x)===q).sort((a,b)=>Math.abs(b.dm)-Math.abs(a.dm))]).filter(p=>p[1].length);if(!parts.length)return'';
+  const fig=x=>figs?' ('+one(x.dm)+'%)':'',bits=parts.map(([q,xs],i)=>{const solo=xs.length===1,end=' prices '+VERB[q]+(i?'':' over last month');return solo?xs[0].say+end+fig(xs[0]):list(xs.map(x=>x.say+fig(x)))+end});
+  const t=bits.length<2?bits[0]:bits.length===2?bits[0]+', while '+bits[1]:bits[0]+', '+bits[1]+', and '+bits[2];
+  return(figs&&g.lead?g.lead+', '+t:cap(t))+'.'}
+ function words(F){
+  const G=n=>F.groups.find(x=>x.g===n),of=q=>F.all.filter(x=>kind(x)===q).map(x=>x.say),up=of('up'),down=of('down'),n=F.all.length;
+  const mood=up.length>n/2?'Food price pressures are broad-based':down.length>n/2?'Food price pressures are easing across most items':!up.length&&!down.length?'Food prices are steady':'Food price momentum is mixed across items';
+  const what=[up.length?'firmed up for '+list(up):'',down.length?'corrected for '+list(down):''].filter(Boolean).join(', and ');
+  const b=F.all.map(x=>F.build.get(x.id)[F.now]).filter(v=>v!=null),rose=b.filter(v=>+one(v)>0).length,sofar=F.span+' so far',range='(April 01 to '+day(F.k)+'). Details are provided in Annex Chart A1.';
+  return{head:mood+(what?'. Over last month, prices '+what:'')+'.',
+   key:['Milk','Sugar','Cereals','Vegetables'].map(g=>sentence(G(g))).filter(Boolean),
+   title:rose>=b.length*.75?'Food price pressures remain significant across a wide range of items in '+sofar+'.':rose>b.length/2?'Food prices have risen for most items in '+sofar+'.':'Food price movements are mixed in '+sofar+'.',
+   first:['Prices of '+(rose===b.length?'all '+rose:rose+' of the '+b.length)+' select food items increased during '+sofar+' '+range,sentence(G('Milk'),1).replace(/\)\.$/,', Table 1).')].filter(Boolean),
+   rest:['Sugar','Cereals','Pulses','Vegetables','Edible Oils'].map(g=>sentence(G(g),1)).filter(Boolean)}}
+
+ // ---- the Word file. A .docx is a zip of XML files, and the Excel library's zip writer makes it. ----
+ const esc=s=>String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'),HEAD='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+ const OFF='http://schemas.openxmlformats.org/officeDocument/2006/relationships',REL='http://schemas.openxmlformats.org/package/2006/relationships',WNS='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="'+OFF+'"',DML='http://schemas.openxmlformats.org/drawingml/2006/';
+ // size is in half points; o: b bold, sup superscript
+ const run=(t,o={})=>'<w:r><w:rPr>'+(o.b?'<w:b/><w:bCs/>':'')+(o.size?'<w:sz w:val="'+o.size+'"/><w:szCs w:val="'+o.size+'"/>':'')+(o.sup?'<w:vertAlign w:val="superscript"/>':'')+'</w:rPr>'+String(t).split('\n').map((x,i)=>(i?'<w:br/>':'')+'<w:t xml:space="preserve">'+esc(x)+'</w:t>').join('')+'</w:r>';
+ const para=(runs,{jc='both',before=0,after=0,line=276,left,hang,num,top='',next}={})=>'<w:p><w:pPr>'+(next?'<w:keepNext/>':'')+(num==null?'':'<w:keepLines/>')+top+(num==null?'':'<w:numPr><w:ilvl w:val="'+num+'"/><w:numId w:val="1"/></w:numPr>')+'<w:spacing w:before="'+before+'" w:after="'+after+'" w:line="'+line+'" w:lineRule="auto"/>'+(left==null?'':'<w:ind w:left="'+left+'"'+(hang?' w:hanging="'+hang+'"':'')+'/>')+'<w:jc w:val="'+jc+'"/></w:pPr>'+runs+'</w:p>';
+ const W=[1514,1883,1318,1449,1120,1120,1122],sum=a=>a.reduce((s,x)=>s+x,0);
+ function cellX(body,i,{span=1,fill,merge}={}){return'<w:tc><w:tcPr><w:tcW w:w="'+sum(W.slice(i,i+span))+'" w:type="dxa"/>'+(span>1?'<w:gridSpan w:val="'+span+'"/>':'')+(merge?'<w:vMerge'+(merge===1?' w:val="restart"':'')+'/>':'')+(fill?'<w:shd w:val="clear" w:color="auto" w:fill="'+fill+'"/>':'')+'<w:vAlign w:val="center"/></w:tcPr>'+body+'</w:tc>'}
+ const line=(t,jc,b,extra='')=>para((t===''?'':run(t,{size:22,b}))+extra,{jc,line:240}),rowX=(cells,h=304,head)=>'<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val="'+h+'"/>'+(head?'<w:tblHeader/>':'')+'</w:trPr>'+cells+'</w:tr>';
+ const EDGE=['top','left','bottom','right','insideH','insideV'].map(e=>'<w:'+e+' w:val="single" w:sz="4" w:space="0" w:color="auto"/>').join('');
+ const tableX=(widths,rows,pad='')=>'<w:tbl><w:tblPr><w:tblW w:w="'+sum(widths)+'" w:type="dxa"/><w:tblBorders>'+EDGE+'</w:tblBorders><w:tblLayout w:type="fixed"/>'+pad+'</w:tblPr><w:tblGrid>'+widths.map(w=>'<w:gridCol w:w="'+w+'"/>').join('')+'</w:tblGrid>'+rows+'</w:tbl>';
+ function priceTable(F){
+  const h=(t,i,x)=>cellX(line(t,'center',1,x),i);
+  return tableX(W,rowX(cellX(line('Commodities','center',1)+line('(weights in CPI 2024=100, per cent)','center'),0,{span:2,merge:1})+h('Prices as on\n'+dots(F.k),2)+h('1 Month ago\n'+dots(F.mAgo),3)+h('Change over Last\nWeek',4)+h('Change over Last Month',5,run('#',{size:22,b:1,sup:1}))+h('Change over\nYear\nago',6),883,1)
+   +rowX(cellX(line('','center'),0,{span:2,merge:2})+cellX(line('₹ per Kg','center',1),2,{span:2})+cellX(line('Per cent','center',1),4,{span:3}),304,1)
+   +rowX(W.map((_,i)=>cellX(line(String(i+1),'right',1),i)).join(''),304,1)
+   +F.groups.flatMap(g=>g.items.map((x,i)=>rowX(cellX(line(i?'':g.g+' ('+g.w+')','left',1),0,{merge:g.items.length>1?i?2:1:0,fill:g.plain?'':g.fill})+cellX(line(x.label,'left'),1,{fill:x.fill})+[x.p,x.m,x.dw,x.dm,x.dy].map((v,c)=>cellX(line(num(v),'right'),c+2,{fill:x.fill})).join('')))).join(''))}
+ const picture=(i,title,cx,cy)=>'<w:r><w:drawing><wp:inline xmlns:wp="'+DML+'wordprocessingDrawing" distT="0" distB="0" distL="0" distR="0"><wp:extent cx="'+cx+'" cy="'+cy+'"/><wp:docPr id="'+i+'" name="Chart '+i+'" descr="'+esc(title)+', change since 31 March"/><wp:cNvGraphicFramePr/><a:graphic xmlns:a="'+DML+'main"><a:graphicData uri="'+DML+'chart"><c:chart xmlns:c="'+DML+'chart" r:id="rIdC'+i+'"/></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>';
+ const th=n=>n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th';
+ function documentX(F,T){
+  const end=LONG[+F.k.slice(5,7)-1],d=+F.k.slice(8),small={size:18},bullets=(a,left=284)=>a.map(t=>para(run(t),{num:0,left,hang:284})).join('');
+  const box=tableX([9526],'<w:tr><w:tc><w:tcPr><w:tcW w:w="9526" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="C1E4F5"/></w:tcPr>'+para(run(T.head,{b:1}),{num:0,left:284,hang:284,line:278})+T.key.map(t=>para(run(t),{num:1,left:1080,hang:360,line:278})).join('')+'</w:tc></w:tr>','<w:tblCellMar><w:top w:w="72" w:type="dxa"/><w:left w:w="144" w:type="dxa"/><w:bottom w:w="72" w:type="dxa"/><w:right w:w="144" w:type="dxa"/></w:tblCellMar>');
+  const pics=F.charts.map((c,i)=>'<w:tc><w:tcPr><w:tcW w:w="'+[4617,4557][i%2]+'" w:type="dxa"/></w:tcPr>'+para(picture(i+1,c.title,2783840,2860000),{line:240})+'</w:tc>');
+  return HEAD+'<w:document '+WNS+'><w:body>'
+   +para(run('Update on Monsoon, Mandi Arrivals and Rabi Sowing',{b:1,size:28}),{jc:'center'})
+   +para(run('(As on '+day(F.k)+')'),{jc:'center',top:'<w:pBdr><w:bottom w:val="single" w:sz="12" w:space="1" w:color="auto"/></w:pBdr>'})
+   +para('',{line:120})+box
+   +para(run(T.title,{b:1,size:23}),{before:240,line:360})+bullets(T.first)
+   +para(run('Table 1. Retail Price Changes for Select Commodities',{b:1}),{before:240,left:360,next:1})+priceTable(F)
+   +para(run('Note: ',{b:1,size:20})+run('* Soybean and Sunflower oils are part of refined oil, which has a weight of 1.0 per cent in the CPI (2024=100).',{size:20}),{left:360,line:240})
+   +para(run('#',{size:20,sup:1})+run('Table is sorted by column 6 (change over last month) within each subcomponent.',{size:20}),{left:360,line:240})
+   +para(run('Source:',{b:1,size:20})+run(' Department of Consumer Affairs.',{size:20}),{left:360,before:60,after:200,line:240})
+   +bullets(T.rest)
+   +para('<w:r><w:br w:type="page"/></w:r>'+run('Annex',{b:1}),{jc:'center',after:160})
+   +tableX([4617,4557],'<w:tr><w:tc><w:tcPr><w:tcW w:w="9174" w:type="dxa"/><w:gridSpan w:val="2"/></w:tcPr>'+para(run('Chart A1: Price Build-up across Food Commodities in FY'+two(F.fy%100)+'-'+two((F.fy+1)%100)+' (Apr 01–'+MON[+F.k.slice(5,7)-1]+' '+two(d)+')',{b:1,size:23}),{line:360,jc:'left'})+'</w:tc></w:tr><w:tr>'+pics.slice(0,2).join('')+'</w:tr><w:tr>'+pics.slice(2).join('')+'</w:tr>')
+   +para(run('Note: ',{...small,b:1})+run('Cumulative momentum is worked out as the percentage change in prices as on '+end+' '+d,small)+run(th(d),{...small,sup:1})+run(' over March 31',small)+run('st',{...small,sup:1})+run(' for respective years'+(F.off?', with '+end+' in the following calendar year':'')+'.',small),{after:160})
+   +para(run('Source:',{...small,b:1})+run(' Department of Consumer Affairs.',small))
+   +'<w:sectPr><w:footerReference w:type="default" r:id="rIdF"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="990" w:right="1361" w:bottom="993" w:left="1361" w:header="709" w:footer="709" w:gutter="0"/><w:titlePg/></w:sectPr></w:body></w:document>'}
+ const INK=['65B38C','A02B93','7F7F7F','C00000'];
+ function chartX(c){
+  const n=c.labels.length,fill=k=>'<a:solidFill><a:srgbClr val="'+k+'"/></a:solidFill>',none='<a:ln><a:noFill/></a:ln>',face='<a:latin typeface="Arial"/><a:cs typeface="Arial"/>';
+  const text=(size,k)=>'<c:txPr><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr sz="'+size+'" b="0">'+fill(k)+face+'</a:defRPr></a:pPr><a:endParaRPr lang="en-IN"/></a:p></c:txPr>';
+  const strs=(ref,v)=>'<c:strRef><c:f>'+ref+'</c:f><c:strCache><c:ptCount val="'+v.length+'"/>'+v.map((x,i)=>'<c:pt idx="'+i+'"><c:v>'+esc(x)+'</c:v></c:pt>').join('')+'</c:strCache></c:strRef>',tp=(t,o)=>'<a:p><a:pPr algn="ctr"/><a:r><a:rPr lang="en-IN" sz="1200" '+o+'>'+fill('000000')+face+'</a:rPr><a:t>'+esc(t)+'</a:t></a:r></a:p>';
+  const ser=(s,q)=>{const col='BCDE'[q],k=INK[s.i];return'<c:ser><c:idx val="'+q+'"/><c:order val="'+q+'"/><c:tx>'+strs('Chart!$'+col+'$1',[s.name])+'</c:tx><c:spPr>'+fill(k)+none+'</c:spPr><c:invertIfNegative val="0"/><c:dLbls><c:numFmt formatCode="0.0" sourceLinked="0"/><c:spPr><a:noFill/>'+none+'</c:spPr>'+text(800,k)+'<c:dLblPos val="outEnd"/><c:showLegendKey val="0"/><c:showVal val="1"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="0"/><c:showBubbleSize val="0"/></c:dLbls><c:cat>'+strs('Chart!$A$2:$A$'+(n+1),c.labels)+'</c:cat><c:val><c:numRef><c:f>Chart!$'+col+'$2:$'+col+'$'+(n+1)+'</c:f><c:numCache><c:formatCode>0.0</c:formatCode><c:ptCount val="'+n+'"/>'+s.values.map((v,i)=>v==null?'':'<c:pt idx="'+i+'"><c:v>'+v+'</c:v></c:pt>').join('')+'</c:numCache></c:numRef></c:val></c:ser>'};
+  const axis='<c:spPr><a:noFill/><a:ln w="9525">'+fill('000000')+'</a:ln></c:spPr>';
+  return HEAD+'<c:chartSpace xmlns:c="'+DML+'chart" xmlns:a="'+DML+'main" xmlns:r="'+OFF+'"><c:roundedCorners val="0"/><c:chart><c:title><c:tx><c:rich><a:bodyPr/><a:lstStyle/>'+tp(c.title,'b="1"')+tp('(Cumulative, per cent)','b="0" i="1"')+'</c:rich></c:tx><c:overlay val="0"/></c:title><c:autoTitleDeleted val="0"/><c:plotArea><c:layout/><c:barChart><c:barDir val="col"/><c:grouping val="clustered"/><c:varyColors val="0"/>'+c.series.map(ser).join('')+'<c:gapWidth val="219"/><c:overlap val="-27"/><c:axId val="111"/><c:axId val="222"/></c:barChart>'
+   +'<c:catAx><c:axId val="111"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="0"/><c:axPos val="b"/><c:numFmt formatCode="General" sourceLinked="0"/><c:majorTickMark val="out"/><c:minorTickMark val="none"/><c:tickLblPos val="low"/>'+axis+text(900,'000000')+'<c:crossAx val="222"/><c:crosses val="autoZero"/><c:auto val="1"/><c:lblAlgn val="ctr"/><c:lblOffset val="100"/><c:noMultiLvlLbl val="0"/></c:catAx>'
+   +'<c:valAx><c:axId val="222"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="0"/><c:axPos val="l"/><c:numFmt formatCode="0" sourceLinked="0"/><c:majorTickMark val="out"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/>'+axis+text(900,'000000')+'<c:crossAx val="111"/><c:crosses val="autoZero"/><c:crossBetween val="between"/></c:valAx><c:spPr><a:noFill/></c:spPr></c:plotArea><c:legend><c:legendPos val="b"/><c:overlay val="0"/>'+text(900,'000000')+'</c:legend><c:plotVisOnly val="1"/><c:dispBlanksAs val="gap"/></c:chart><c:spPr>'+fill('FFFFFF')+'<a:ln w="9525">'+fill('D9D9D9')+'</a:ln></c:spPr><c:externalData r:id="rId1"><c:autoUpdate val="0"/></c:externalData></c:chartSpace>'}
+ const STYLES=HEAD+'<w:styles '+WNS+'><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="en-IN"/></w:rPr></w:rPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style><w:style w:type="table" w:default="1" w:styleId="TableNormal"><w:name w:val="Normal Table"/><w:tblPr><w:tblInd w:w="0" w:type="dxa"/><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="108" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="108" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style></w:styles>';
+ const level=(i,t,font,left)=>'<w:lvl w:ilvl="'+i+'"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="'+t+'"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="'+left+'" w:hanging="360"/></w:pPr><w:rPr><w:rFonts w:ascii="'+font+'" w:hAnsi="'+font+'" w:cs="'+font+'" w:hint="default"/><w:b w:val="0"/></w:rPr></w:lvl>';
+ const NUMBERS=HEAD+'<w:numbering '+WNS+'><w:abstractNum w:abstractNumId="0"><w:multiLevelType w:val="hybridMultilevel"/>'+level(0,'\uf0b7','Symbol',360)+level(1,'o','Courier New',1080)+'</w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>';
+ const FOOT=HEAD+'<w:ftr '+WNS+'><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>2</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p></w:ftr>';
+ async function file(F,T){
+  await sheetjs();const C=XLSX.CFB,zip=C.utils.cfb_new(),enc=new TextEncoder,put=(p,s)=>C.utils.cfb_add(zip,'/'+p,typeof s==='string'?enc.encode(s):s),rels=a=>HEAD+'<Relationships xmlns="'+REL+'">'+a.map(([id,t,to])=>'<Relationship Id="'+id+'" Type="'+OFF+'/'+t+'" Target="'+to+'"/>').join('')+'</Relationships>',WM='application/vnd.openxmlformats-officedocument.wordprocessingml.';
+  put('[Content_Types].xml',HEAD+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="xlsx" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"/>'+[['document','document.main'],['styles','styles'],['numbering','numbering'],['footer1','footer']].map(([p,t])=>'<Override PartName="/word/'+p+'.xml" ContentType="'+WM+t+'+xml"/>').join('')+F.charts.map((_,i)=>'<Override PartName="/word/charts/chart'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.drawingml.chart+xml"/>').join('')+'</Types>');
+  put('_rels/.rels',rels([['rId1','officeDocument','word/document.xml']]));
+  put('word/document.xml',documentX(F,T));put('word/styles.xml',STYLES);put('word/numbering.xml',NUMBERS);put('word/footer1.xml',FOOT);
+  put('word/_rels/document.xml.rels',rels([['rIdS','styles','styles.xml'],['rIdN','numbering','numbering.xml'],['rIdF','footer','footer1.xml'],...F.charts.map((_,i)=>['rIdC'+(i+1),'chart','charts/chart'+(i+1)+'.xml'])]));
+  // each chart carries its own small workbook, so "Edit Data" works in Word
+  F.charts.forEach((c,i)=>{const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet([['Change since 31 March, %',...c.series.map(s=>s.name)],...c.labels.map((l,r)=>[l,...c.series.map(s=>s.values[r]==null?null:{t:'n',v:s.values[r],z:'0.0'})])]);ws['!cols']=[{wch:26}];XLSX.utils.book_append_sheet(wb,ws,'Chart');
+   put('word/charts/chart'+(i+1)+'.xml',chartX(c));put('word/charts/_rels/chart'+(i+1)+'.xml.rels',rels([['rId1','package','../embeddings/chart'+(i+1)+'.xlsx']]));put('word/embeddings/chart'+(i+1)+'.xlsx',new Uint8Array(XLSX.write(wb,{type:'array',bookType:'xlsx'})))});
+  return new Blob([C.write(zip,{type:'array',fileType:'zip',compression:true})],{type:WM+'document'})}
+
+ // ---- the window. Edited text is kept for each date until the page is closed or its figures change. ----
+ const FIELDS=[['head','Main message, in bold in the blue box',3],['key','Points in the blue box, one on each line',5],['title','Heading above Table 1',2],['first','Points above Table 1, one on each line',4],['rest','Points below Table 1, one on each line',7]],LISTED=['key','first','rest'];
+ let F=null,std=null;const kept=new Map,wsay=(t,err)=>{const m=$('wkmsg');m.textContent=t;m.hidden=!t;m.className=err?'err':'soft'};
+ const typed=()=>Object.fromEntries(FIELDS.map(([k])=>[k,$('wk-'+k).value])),sig=()=>JSON.stringify(F.all.map(x=>[x.id,x.p,x.dw,x.dm,x.dy]));
+ const plain=T=>Object.fromEntries(FIELDS.map(([k])=>[k,LISTED.includes(k)?T[k].join('\n'):T[k]]));
+ function fillText(T){for(const[k]of FIELDS)$('wk-'+k).value=T[k];edited()}
+ function edited(){const T=typed(),same=FIELDS.every(([k])=>T[k]===std[k]);$('wkreset').hidden=same;same?kept.delete(F.k):kept.set(F.k,{sig:sig(),T})}
+ function load(k){
+  F=facts(k);$('wkday').value=k;std=plain(words(F));const old=kept.get(k);
+  $('wknote').textContent=[F.lost.length?'Some prices are missing for '+list(F.lost)+', so those cells show n/a.':'',F.gone.length?'The saved prices do not include '+list(F.gone.map(String))+', so the charts leave '+(F.gone.length>1?'them':'it')+' out.'+(F.gone.includes(2015)?' Uploading the DCA Commodities workbook adds 2015.':''):''].filter(Boolean).join(' ');$('wknote').hidden=!$('wknote').textContent;
+  const t=$('wktab'),tr=(cells,tag)=>{const r=el('tr');cells.forEach((c,i)=>{const x=el(i?tag:'th','',c);if(!i||tag==='th')x.scope=tag==='th'?'col':'row';r.append(x)});return r};
+  const h=el('thead'),b=el('tbody');h.append(tr(['Item',D8(F.k),D8(F.mAgo),'Week, %','Month, %','Year, %'],'th'));b.append(...F.all.map(x=>tr([x.label,...[x.p,x.m,x.dw,x.dm,x.dy].map(num)],'td')));t.replaceChildren(h,b);
+  fillText(old&&old.sig===sig()?old.T:std);wsay(old&&old.sig!==sig()?'The prices for this date have changed, so the text was written again.':'')}
+ $('wktext').replaceChildren(...FIELDS.map(([k,l,rows])=>{const d=el('div'),h=el('label','',l),a=el('textarea');h.htmlFor=a.id='wk-'+k;a.rows=rows;a.oninput=edited;d.append(h,a);return d}));
+ $('wklim').textContent='“firmed up” is above +'+LIMIT+'%, “corrected” is below −'+LIMIT+'%, and anything between is “rangebound”.';
+ $('getwk').onclick=()=>{if(!daily.size)return;closePick();noInfo();
+  const a=keys('d'),end=a[a.length-1];let k=end;for(let i=a.length-1;i>=0&&i>a.length-8;i--)if(new Date(utc(a[i])).getUTCDay()===1){k=a[i];break}
+  $('wkday').min=a[0];$('wkday').max=end;load(F&&daily.has(F.k)?F.k:k);$('wkdlg').showModal()};
+ $('wkday').onchange=e=>{const v=e.target.value;if(daily.has(v))load(v);else{e.target.value=F.k;wsay(v?'There are no saved prices for '+D8(v)+'. Choose another date.':'Choose a date.',true)}};
+ $('wkreset').onclick=()=>{fillText(std);wsay('')};$('wkx').onclick=()=>$('wkdlg').close();$('wkdlg').onclick=e=>{if(e.target===$('wkdlg'))$('wkdlg').close()};
+ $('wkform').onsubmit=async e=>{e.preventDefault();if($('wkgo').disabled)return;const T=typed();for(const k in T)T[k]=LISTED.includes(k)?T[k].split('\n').map(x=>x.trim()).filter(Boolean):T[k].trim();
+  $('wkgo').disabled=true;wsay('Making the Word file…');
+  try{const name='Weekly review - '+day(F.k)+'.docx';await saver.save({filename:name,data:await file(F,T)});wsay('Saved '+name+'.')}
+  catch(x){wsay(x?.code==='declined'?'':'The Word file could not be made. Check your connection and try again.',x?.code!=='declined')}
+  $('wkgo').disabled=false};
+ return{ready:()=>{$('wkm').hidden=!docaOn||!daily.size},facts,words,file}})();
+return{open,check,head,weekly}})();
 const tabs=[...document.querySelectorAll('.tabs [role=tab]')],setMode=m=>{if(m===mode)return;mode=m;if(cur)tiles()},show=t=>{for(const b of tabs){const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1}
  const id=t.getAttribute('aria-controls');for(const p of document.querySelectorAll('.panel'))p.hidden=p.id!==id;$(id).setAttribute('aria-labelledby',t.id);const data=id==='p-dash'||id==='p-con';$('getrev').hidden=!data;$('tip').hidden=true;if(t.id==='t-con')setMode('con');if(t.id==='t-dash')setMode('yoy');if(t.id==='t-mom')setMode('mom');
- const was=docaOn;docaOn=id==='p-doca';$('toppick').hidden=docaOn;$('dup').hidden=!docaOn;document.querySelector('.hero .row').hidden=docaOn;document.body.classList.toggle('doca',docaOn);if(docaOn){$('pickm').hidden=true;doca.open()}else if(was&&cur)tiles()};
+ const was=docaOn;docaOn=id==='p-doca';$('toppick').hidden=docaOn;$('dup').hidden=!docaOn;document.querySelector('.hero .row').hidden=docaOn;document.body.classList.toggle('doca',docaOn);doca.weekly.ready();if(docaOn){$('pickm').hidden=true;doca.open()}else if(was&&cur)tiles()};
 tabs.forEach((b,i)=>{b.onclick=()=>show(b);b.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=tabs[(i+d+tabs.length)%tabs.length];show(n);n.focus()}}});show(tabs[0]);
 let ready=false,stamp=null,listed=false,asking=false,tries=0,timer;
 // The page draws at once from the last data this browser saw, or the data built into the page, then asks the database for anything newer.
