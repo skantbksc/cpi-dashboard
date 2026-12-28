@@ -1,6 +1,6 @@
 name: News headlines
 
-# Refreshes the headlines in the dashboard's news strip. GitHub runs this only from the default branch, and often
+# Refreshes the headlines in the dashboard's News panel. GitHub runs this only from the default branch, and often
 # skips or delays scheduled runs, so it is asked for twice an hour to get a few a day.
 # The file goes to its own branch, "news", which always holds one commit, so main is never touched.
 on:

@@ -79,11 +79,12 @@ section{margin-top:36px}.sh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items
 #fl{position:absolute;z-index:40;left:0;right:0;top:calc(100% + 6px);max-height:320px;overflow:auto;overscroll-behavior:contain;list-style:none;margin:0;padding:5px;background:var(--tip);border:1px solid var(--tipl);border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.3)}#fl.up{top:auto;bottom:52px}
 #fl li{padding:8px 10px;border-radius:7px;cursor:pointer;font-size:14px;line-height:1.35;overflow-wrap:anywhere}#fl li small{display:block;font-size:12px;color:var(--lab)}#fl li.on{background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}#fl li[aria-selected=true]{font-weight:700}#fl li.no{cursor:default;color:var(--lab)}
 #fbars{display:grid;gap:18px;border-top:1px solid var(--line);padding-top:20px}#fbars h3{font-size:18px;line-height:1.35;margin:0;overflow-wrap:anywhere}#fbm{font-size:14px}#fbw,#fsplit{font-size:13px}#fsplit{max-width:none;overflow-wrap:anywhere}#fbar{display:block;width:100%;touch-action:pan-y}#fbar text{font-family:var(--mono)}#fbt{display:flex;align-items:flex-start;gap:2px}#fbt>div{flex:1;margin-right:12px}#fbt button{flex:none;width:40px;padding:0;justify-content:center;border-color:transparent;background:transparent;color:var(--ink-dim)}#fbt button:hover{color:var(--accent);background:var(--hov)}#fmsg{font-size:13px;overflow-wrap:anywhere}#fmsg:empty{display:none}#fmsg.err{color:var(--down)}
-#news{--nh:40px;--nv:4;display:flex;align-items:stretch;margin-bottom:20px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}#nwm{flex:none;display:flex;align-items:center;padding:0 16px;font-size:13px;color:#fff;background:#3d6cd0;white-space:nowrap}
-#nwt{position:relative;flex:1;max-height:calc(var(--nh)*var(--nv));overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--mut) transparent}#nwt ul{list-style:none;margin:0;padding:0}#nwt li{height:var(--nh)}#nwt li+li,#nwt ul+ul li{box-shadow:inset 0 1px var(--line)}
-#nwt a{display:grid;grid-template-columns:128px minmax(0,1fr) auto;gap:14px;align-items:center;height:100%;padding:0 16px;font-size:14px;color:var(--ink);text-decoration:none}#nwt a:hover span{color:var(--accent);text-decoration:underline}#nwt a:focus-visible{outline-offset:-3px}#nwt a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#nwt a b{justify-self:start;font:600 11px var(--sans);color:var(--tint);background:var(--accent-soft);padding:3px 8px;border-radius:6px;white-space:nowrap}#nwt a time{font-size:12px;color:var(--ink-dim);white-space:nowrap}
-#nwp{flex:none;min-height:0;padding:0 14px;border:0;border-left:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink-dim)}#nwp:focus-visible{outline-offset:-2px}#nwp:hover{color:var(--accent)}#news.off .pa,#news:not(.off) .pl2,#news.all #nwp{display:none}
-@media(max-width:760px){#news{--nh:78px;--nv:3;flex-wrap:wrap}#nwm{flex:1;min-height:36px}#nwp{background:#3d6cd0;color:#fff;border:0}#nwp:hover{color:#fff}#nwt{order:1;flex:1 0 100%}#nwt a{grid-template-columns:auto 1fr;grid-template-rows:auto auto;align-content:center;gap:4px 10px;padding:0 14px}#nwt a span{grid-row:2;grid-column:1/-1;line-height:1.35;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}}
+#newsb{gap:7px;position:relative}#newsb svg{flex:none}#newsb i{position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:var(--now)}
+#ndlg{width:min(420px,100%);height:100dvh;max-height:none;margin:0 0 0 auto;padding:0 20px 20px;border-width:0 0 0 1px;border-radius:0;overscroll-behavior:contain}#ndlg[open]{animation:nin .2s ease-out}@keyframes nin{from{transform:translateX(100%)}}
+#nwt{list-style:none;margin:0;padding:0}#nwt li{border-top:1px solid var(--line)}#nwt a{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;padding:14px 0;color:var(--ink);text-decoration:none}#nwt span{grid-row:1;grid-column:1/-1;font-size:15px;line-height:1.4;overflow-wrap:anywhere}#nwt a:hover span{color:var(--accent);text-decoration:underline}#nwt a:focus-visible{outline-offset:-2px}#nwt b{font:600 11px var(--sans);color:var(--tint);background:var(--accent-soft);padding:3px 8px;border-radius:6px}#nwt time{font-size:12px;color:var(--ink-dim)}
+@media(max-width:560px){#newsb span{display:none}#newsb{padding:8px 11px}#ndlg{width:100%;max-width:none;height:auto;max-height:80dvh;margin:auto 0 0;padding-inline:16px;border-width:1px 0 0;border-radius:18px 18px 0 0}@keyframes nin{from{transform:translateY(100%)}}}
+@media(max-width:460px){.topbar .brand b{display:none}.topbar button{flex:none}}
+@media(prefers-reduced-motion:reduce){#ndlg[open]{animation:none}}
 #redb{display:grid;gap:14px}#redb[hidden],#redit[hidden]{display:none}#rtext{display:grid;gap:14px}#rtext[hidden],#raib[hidden]{display:none}#rtext textarea{width:100%;padding:10px 12px;font:15px/1.5 var(--sans);color:var(--ink);background:var(--panel-hi);border:1px solid var(--line);border-radius:10px;resize:vertical}
 #rform{justify-items:stretch}#rform label{display:block;margin-bottom:6px}#rform input{width:100%;height:44px;padding:0 12px;font:16px var(--sans);color:var(--ink);background:var(--panel-hi);border:1px solid var(--line);border-radius:10px}#rform input::placeholder{color:var(--ink-dim);opacity:1}.r2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;align-items:end}
 .eyebrow{display:flex;align-items:center;gap:8px}.eyebrow h2{font-size:15px;font-weight:600;color:var(--lab);margin:0}.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
@@ -125,10 +126,9 @@ dl{margin:0;width:100%}dl div{display:grid;grid-template-columns:minmax(0,1fr) a
 #wkform,#wktext{display:grid;grid-template-columns:minmax(0,1fr);justify-items:stretch;gap:14px}#wkform details{min-width:0}#wkform p{margin:0}#wktext label{display:block;margin-bottom:6px}#wktext textarea{width:100%;padding:10px 12px;font:15px/1.5 var(--sans);color:var(--ink);background:var(--panel-hi);border:1px solid var(--line);border-radius:10px;resize:vertical}#wkday{height:42px;padding:0 10px;font:600 16px var(--sans);color:var(--ink);background:var(--panel-hi);border:1px solid var(--line);border-radius:10px}#wkform summary{cursor:pointer;font-weight:600;min-height:32px}.wkscroll{overflow-x:auto}#wktab{width:100%;border-collapse:collapse;font-size:13px}#wktab th,#wktab td{padding:6px 8px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}#wktab th:first-child{text-align:left}#wktab td{font-family:var(--mono)}
 </style><script>try{const v=localStorage.getItem('cpi-look');if(v==='light'||v==='dark')document.documentElement.dataset.look=v}catch(e){}</script></head><body>
 <header class="topbar"><div><div class="brand"><div class="mark">CPI</div><div><b>CPI Dashboard</b><span>Consumer price inflation, India</span></div></div>
-<button id="toppick">Choose Excel file…</button><button id="dup" hidden>Upload prices file…</button><button id="look"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span></span></button></div></header>
+<button id="toppick">Choose Excel file…</button><button id="dup" hidden>Upload prices file…</button><button id="newsb" type="button" aria-haspopup="dialog" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13v16H6a2 2 0 0 1-2-2zM17 9h3v9a2 2 0 0 1-2 2h-1M8 8h5M8 12h5M8 16h5"/></svg><span>News</span><i hidden></i></button><button id="look"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span></span></button></div></header>
 <main><div class="hero"><div><h1 id="h1">Consumer price inflation</h1><p id="lead">Year-on-year change in price indices. All India, rural plus urban.</p><div class="row"><div class="stamp">Base 2024 = 100</div><button class="stamp" id="src" aria-haspopup="dialog" hidden><span class="dot"></span><span id="srct"></span><u>Saved versions</u></button></div></div>
 <div id="pickm" hidden><div><label for="month">Present month</label><select id="month"></select></div><button id="getrev" aria-haspopup="dialog">Download CPI review</button></div><div id="wkm" hidden><button id="getwk" type="button" aria-haspopup="dialog">Weekly review</button></div></div>
-<div id="news" role="region" aria-label="News on inflation and prices" hidden><b id="nwm">News</b><div id="nwt"></div><button id="nwp" aria-label="Pause the news" title="Pause"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pa" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="pl2" d="M7 4l13 8-13 8z"/></svg></button></div>
 <div class="tabs" role="tablist" aria-label="Sections"><button role="tab" id="t-dash" aria-controls="p-dash" aria-selected="true">Inflation, y-o-y</button><button role="tab" id="t-mom" aria-controls="p-dash" aria-selected="false">Momentum, m-o-m</button><button role="tab" id="t-con" aria-controls="p-con" aria-selected="false">Contributions, %</button><button role="tab" id="t-def" aria-controls="p-def" aria-selected="false">Definitions</button><button role="tab" id="t-doca" aria-controls="p-doca" aria-selected="false">Retail prices (DOCA)</button></div>
 <p id="state" role="status">Loading the saved data…</p>
 <div class="panel" id="p-dash" role="tabpanel" aria-labelledby="t-dash"><div id="dash" hidden>
@@ -150,6 +150,7 @@ dl{margin:0;width:100%}dl div{display:grid;grid-template-columns:minmax(0,1fr) a
 <div id="tip" hidden></div>
 <div id="dinfo" role="tooltip" hidden></div>
 <input type="file" id="file" accept=".xlsx,.xls" hidden>
+<dialog id="ndlg" aria-labelledby="ndh"><div class="dh"><h2 id="ndh">News</h2><button id="ndx" type="button">Close</button></div><ul id="nwt"></ul></dialog>
 <dialog id="dlg" aria-labelledby="dlgh"><div class="dh"><h2 id="dlgh">Update data</h2><button id="dlgx">Close</button></div>
 <form class="card" id="pwc"><div class="pwr"><div><label for="em">Email</label><input type="email" id="em" autocomplete="username"></div><div><label for="pw">Password</label><input type="password" id="pw" autocomplete="current-password"></div></div><p class="soft">Sign-in is needed only to save an update or restore a version.</p></form>
 <div class="card" id="upc"><p id="msg" role="status" hidden></p><div id="preview" hidden></div><div id="again" hidden><p class="soft">Use the same layout: one row per item, one column per month. Months in the file are added or replaced. Saved months that are not in the file are kept.</p><button id="repick">Choose another file</button></div></div>
@@ -608,7 +609,7 @@ $('fq').onkeydown=e=>{const shut=$('fl').hidden,n=hits.length;
  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(shut)openList('');else if(n)mark(e.key==='ArrowDown'?(on+1)%n:(on<=0?n:on)-1)}
  else if(e.key==='Enter'&&!shut){e.preventDefault();if(hits[on])choose(hits[on])}
  else if(e.key==='Escape'&&!shut){e.preventDefault();closeList()}};
-// ---- news strip: .github/news.py collects headlines a few times a day into the repository's "news" branch ----
+// ---- news panel: .github/news.py collects headlines a few times a day into the repository's "news" branch ----
 const NEWS_URL='https://raw.githubusercontent.com/skantbksc/cpi-dashboard/news/news.json',NEWS_DAYS=5,NEWS_FRESH=3,NEWS_ENOUGH=6,
  // How many headlines of each subject to show, so that daily oil and gold reports do not push out the rest.
  NEWS_MIX={inflation:4,crude:2,edible:2,metal:1,other:3},
@@ -622,27 +623,19 @@ function pickNews(items){const n={},out=[];
   const site=Object.hasOwn(NEWS_SITES,x.s)&&NEWS_SITES[x.s],age=Date.now()-Date.parse(x.d),k=Object.hasOwn(NEWS_MIX,x.k)?x.k:'inflation';
   if(!site||u.protocol!=='https:'||!(u.hostname===site||u.hostname.endsWith('.'+site))||typeof x.t!=='string'||!x.t||!(age<NEWS_DAYS*864e5)||(n[k]||0)>=NEWS_MIX[k])continue;
   n[k]=(n[k]||0)+1;out.push({t:x.t.slice(0,220),u:u.href,s:x.s,d:x.d,k})}
- // With enough news from the last three days, older news is left out. In a quiet week it stays, so the strip is not empty.
+ // With enough news from the last three days, older news is left out. In a quiet week it stays, so the panel is not nearly empty.
  const fresh=out.filter(x=>Date.now()-Date.parse(x.d)<NEWS_FRESH*864e5);return fresh.length>=NEWS_ENOUGH?fresh:out}
-// Four headlines show at once (three on a phone) and the list moves up by one every few seconds. It can also be scrolled by hand.
-const NEWS_STEP=4000,still=matchMedia('(prefers-reduced-motion:reduce)');
-let newsHold=0;
-$('nwp').onclick=()=>{const off=$('news').classList.toggle('off'),t=off?'Play':'Pause';$('nwp').title=t;$('nwp').setAttribute('aria-label',t+' the news')};
+// The headlines sit in a panel behind the News button. The button has a dot while some of them have not been opened to view in this browser.
+let newsSeen=[];try{newsSeen=[].concat(JSON.parse(localStorage.getItem('cpi-news-seen'))||[])}catch(e){}
+function newsDot(){const n=news.some(x=>!newsSeen.includes(x.u));$('newsb').lastElementChild.hidden=!n;$('newsb').setAttribute('aria-label',n?'News, new headlines':'News')}
+function sawNews(){newsSeen=news.map(x=>x.u);try{localStorage.setItem('cpi-news-seen',JSON.stringify(newsSeen))}catch(e){}newsDot()}
 function drawNews(){
- $('news').hidden=!news.length;if(!news.length)return;
- const run=twin=>{const u=el('ul');u.append(...news.map(x=>{const li=el('li'),a=el('a'),h=el('span','',x.t),t=el('time','',newsDay(x.d));a.href=x.u;a.target='_blank';a.rel='noopener noreferrer';h.title=x.t;t.dateTime=x.d;if(twin)a.tabIndex=-1;a.append(el('b','',x.s),h,t);li.append(a);return li}));if(twin)u.setAttribute('aria-hidden','true');return u};
- $('nwt').replaceChildren(run(false));$('nwt').scrollTop=0;fitNews(run)}
-// A second run follows the first, so the loop has no gap. Screen readers and the Tab key get one. It is left out when nothing has to move.
-function fitNews(run){const box=$('nwt'),one=box.firstChild,all=one.offsetHeight<=box.clientHeight+1;$('news').classList.toggle('all',all||still.matches);if(!all&&!still.matches)box.append(run(true))}
-function stepNews(){
- const box=$('nwt'),two=box.children[1];
- if(!two||document.hidden||$('news').classList.contains('off')||Date.now()<newsHold||(matchMedia('(hover:hover)').matches&&box.matches(':hover'))||box.querySelector(':focus-visible'))return;
- const h=box.querySelector('li').offsetHeight,end=two.offsetTop;if(box.scrollTop>=end-1)box.scrollTop-=end;
- box.scrollTo({top:(Math.floor(box.scrollTop/h+.05)+1)*h,behavior:'smooth'})}
-setInterval(stepNews,NEWS_STEP);
-// After someone scrolls it by hand, it waits before moving again.
-for(const t of['wheel','touchstart','touchmove','pointerdown'])$('nwt').addEventListener(t,()=>{newsHold=Date.now()+8000},{passive:true});
-for(const q of[still,matchMedia('(max-width:760px)')])q.addEventListener('change',()=>drawNews());
+ $('newsb').hidden=!news.length;
+ $('nwt').replaceChildren(...news.map(x=>{const li=el('li'),a=el('a'),t=el('time','',newsDay(x.d));a.href=x.u;a.target='_blank';a.rel='noopener noreferrer';t.dateTime=x.d;a.append(el('span','',x.t),el('b','',x.s),t);li.append(a);return li}));
+ if($('ndlg').open)sawNews();else newsDot()}
+$('newsb').onclick=()=>{$('ndlg').showModal();$('ndlg').scrollTop=0;sawNews()};
+$('ndx').onclick=()=>$('ndlg').close();
+$('ndlg').onclick=e=>{if(e.target===$('ndlg')){const b=$('ndlg').getBoundingClientRect();if(e.clientX<b.left||e.clientY<b.top)$('ndlg').close()}};
 // The last headlines seen in this browser are drawn at once. The dashboard never waits for newer ones.
 try{news=pickNews(JSON.parse(localStorage.getItem('cpi-news')))}catch(e){}
 drawNews();
