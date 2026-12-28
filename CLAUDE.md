@@ -144,7 +144,7 @@ The owner asked for clickable price and inflation news from major dailies (24 De
 
 ## The WPI page
 
-The owner asked for a page on wholesale price inflation (28 December 2026) and accepted the layout the same day. The CPI and WPI switch in the top bar of both pages links them. On phones it takes the place of the logo on the CPI page, to leave room for the other buttons.
+The owner asked for a page on wholesale price inflation (28 December 2026) and accepted the layout the same day. The CPI and WPI switch (`.sw`) links the two pages. It is a full-width row under the top bar, in the same place on both, because the owner asked for it to be more prominent than in the top bar (28 December 2026). It has room for more parts, such as PPI. Its styles are in both files, so change both.
 
 - `wpi.html` is one page of its own, so the CPI page is untouched. Its styles and small charts are copied from `index.html`. It shows the headline, three major groups and the food index, contributions, momentum, group trends and an item search. Five download icons save each section as Excel, as on the CPI page.
 - `wpi.json` holds the published indices (2022-23 = 100) from April 2023, from `https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23` (100 rows a page at most). It is the data that comes with the page. **There is no automatic update, because the owner said not to do one for now** (28 December 2026). DPIIT revises the last two months, so an upload should include them.
