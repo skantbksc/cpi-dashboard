@@ -145,12 +145,29 @@ The owner asked for clickable price and inflation news from major dailies (24 De
 
 ## The WPI preview
 
-The owner asked for a preview of a page on wholesale price inflation (28 December 2026). It is on a branch and nothing on the CPI page links to it. The layout has not been approved yet.
+The owner asked for a page on wholesale price inflation (28 December 2026) and accepted the layout the same day. It is on a branch, nothing on the CPI page links to it, and it is not live yet.
 
-- `wpi.html` is one page of its own, so the CPI page is untouched. Its styles and small charts are copied from `index.html`. It shows the headline, three major groups and the food index, contributions, momentum, group trends and an item search. A CPI and WPI switch is in its top bar.
-- `wpi.json` holds the published indices (2022-23 = 100) from April 2023, from `https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23` (100 rows a page at most). It is a fixed copy: there is no automatic update yet. DPIIT revises the last two months, so an update must read them again.
+- `wpi.html` is one page of its own, so the CPI page is untouched. Its styles and small charts are copied from `index.html`. It shows the headline, three major groups and the food index, contributions, momentum, group trends and an item search. A CPI and WPI switch is in its top bar. Five download icons save each section as Excel, as on the CPI page.
+- `wpi.json` holds the published indices (2022-23 = 100) from April 2023, from `https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23` (100 rows a page at most). It is the data that comes with the page. **There is no automatic update, because the owner said not to do one for now** (28 December 2026). DPIIT revises the last two months, so an upload should include them.
 - The portal gives no weights. Group weights are from DPIIT's November 2026 release, and they rebuild every published major group and headline index within 0.05. Item weights are not in the file, so items have no contributions.
 - The 2-6% colours belong to CPI and are not used here.
+
+### Uploading WPI data
+
+"Choose Excel file…" at the top right, or "Update or restore" beside the data month (the only one on phones), opens the panel. `parse` reads three layouts: the page's own data file ("Download the data file") with a column added, a WPI download from the eSankhyiki portal, and a table with one row for each commodity and one column for each month, as DPIIT gives. The third was tested on a file made to look like DPIIT's, not on a real one.
+
+- `finish` refuses text in place of an index, a missing group, and groups that do not add up to the major groups and headline within 0.15. `merge` refuses a gap between months, a headline index more than 5% from the saved one, and a headline move above 15% in a month. Up to 10% of the items may be missing. Large changes are listed before saving.
+- Saving, conflicts, versions and restoring work as on the CPI page, with `wpi/current`, `wpiVersions/{id}` and `wpiData/{id}`. They need the `wpi` parts of the rules below. Until those are published, the page says that saving has not been switched on, and shows the figures that came with it. Tested on Firebase's local emulator only.
+
+### The WPI review
+
+"WPI review" makes an editable Word file for the chosen month, in the format of the owner's own review and **without the name of a department or division** (28 December 2026). Never add those, or the owner's file, to this repository. The code is `review`: `facts`, `words`, `chartsOf` and `file`.
+
+- It has the text, two charts and five annexes. Each chart holds its own small workbook, so "Edit Data" works. The text can be changed in the window before the download. It follows fixed rules and cannot explain causes.
+- **Base effect here is the month-on-month change of the same month a year earlier, with the sign turned**, as in the owner's review. In the CPI review it is what is left after momentum. So here the two do not add up exactly to the change in inflation.
+- Non-food manufactured products are manufactured products without manufactured food products, by weight.
+- Checked against the owner's November 2026 review: the text is the same word for word, and 351 of the 353 figures in the tables match. The two others are the food group's monthly changes in June and July 2026, which differ by 0.1. It was tested in LibreOffice, not in Microsoft Word.
+- The earliest month is May 2024.
 
 ## The CPI review PowerPoint
 
@@ -240,6 +257,7 @@ The page calls the Firestore and Firebase sign-in web addresses with `fetch`. It
 | `cpiReviews/{month}-{code}` | `text`: the reviewed review text as JSON, `savedAt` |
 | `cpiData/{id}` | `json`: a text copy of `{items: [{c, n, w}], names, months: {"YYYY-MM": [index per item, in item order]}}` |
 | `doca/current` | the same as `cpi/current`, for the retail prices tab |
+| `wpi/current`, `wpiVersions/{id}`, `wpiData/{id}` | the same three for the WPI page. `json` is `{months, rows}`, as in `wpi.json` |
 | `docaVersions/{id}` | `file`, `first`, `last`, `savedAt`, and `parts`: `2015=id,2016=id,...`, the document that holds each year |
 | `docaData/{id}` | `json`: a text copy of one year, `{items: [workbook heading], days: [[date, price per item]]}` |
 
@@ -264,7 +282,7 @@ To add someone who only uploads the monthly file (they need neither GitHub nor C
 1. Add them under **Authentication > Users** and copy their User UID.
 2. Add the UID to the list in **Firestore > Rules**, in quotes and separated by a comma, then publish.
 
-The parts for `doca` belong to the retail prices tab. Without them, that tab cannot read or save, and says so.
+The parts for `doca` belong to the retail prices tab, and the parts for `wpi` to the WPI page. Without them, that tab or page cannot read or save, and says so.
 
 The rules, with the UID list left out. **Do not publish this text as it is:** it would lock out everyone who can upload now. Copy the live UID list from the console first.
 
@@ -339,6 +357,34 @@ service cloud.firestore {
       allow create, update: if isUploader()
         && request.resource.data.keys().hasOnly(['version'])
         && existsAfter(/databases/$(database)/documents/docaVersions/$(request.resource.data.version));
+    }
+
+    // WPI page. The same three parts as for CPI: entries, figures, and the one in use.
+    match /wpiVersions/{id} {
+      allow read: if true;
+      allow create: if isUploader()
+        && request.resource.data.keys().hasOnly(['file', 'first', 'last', 'savedAt'])
+        && request.resource.data.keys().hasAll(['file', 'first', 'last', 'savedAt'])
+        && request.resource.data.file is string && request.resource.data.file.size() <= 120
+        && request.resource.data.first.matches('^[0-9]{4}-[0-9]{2}$')
+        && request.resource.data.last.matches('^[0-9]{4}-[0-9]{2}$')
+        && request.resource.data.savedAt == request.time
+        && existsAfter(/databases/$(database)/documents/wpiData/$(id));
+    }
+
+    match /wpiData/{id} {
+      allow get: if true;
+      allow create: if isUploader()
+        && request.resource.data.keys().hasOnly(['json'])
+        && request.resource.data.json is string
+        && request.resource.data.json.size() < 1000000;
+    }
+
+    match /wpi/current {
+      allow get: if true;
+      allow create, update: if isUploader()
+        && request.resource.data.keys().hasOnly(['version'])
+        && existsAfter(/databases/$(database)/documents/wpiVersions/$(request.resource.data.version));
     }
 
     // Reviewed text for the CPI review download, one entry per month and set of figures.

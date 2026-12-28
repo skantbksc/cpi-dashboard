@@ -94,28 +94,48 @@ dl{margin:0;width:100%}dl div{display:grid;grid-template-columns:minmax(0,1fr) a
 .inf{min-height:0;width:22px;height:22px;padding:0;border-radius:50%;justify-content:center;font:italic 700 13px/1 Georgia,serif;color:var(--tint);background:var(--accent-soft);border:1px solid var(--line);flex:none;position:relative}.inf::after{content:"";position:absolute;inset:-9px}.inf[aria-expanded=true]{background:#3d6cd0;border-color:#3d6cd0;color:#fff}.sh>[data-i]{align-self:center;display:inline-flex}
 #dinfo{position:fixed;z-index:70;width:min(360px,calc(100vw - 24px));padding:12px 14px;background:var(--tip);border:1px solid var(--tipl);border-radius:10px;font-size:14px;line-height:1.5;white-space:pre-line;box-shadow:0 12px 34px rgba(0,0,0,.35)}
 .sh{align-items:center}.sh>.per{margin-left:4px}#heat,#cbars{margin:0;gap:0;padding-block:12px}#cbars{width:100%;padding:0}.two .card{grid-template-rows:auto 1fr}.two .st{height:auto;min-height:250px;align-self:stretch}#groups{columns:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 36px}#groups>.gb .gl{columns:2;column-gap:36px}.gr{break-inside:avoid}.gb h3 small{font-size:12px;font-weight:400;color:var(--ink-dim)}
-#pickm{grid-template-columns:auto}.fctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}#src2{margin-top:44px;font-size:13px}.stamp.prov{color:var(--ink-dim);background:transparent;border-color:var(--line)}.stamp.prov .dot{background:var(--now);box-shadow:none}
+#pickm{grid-template-columns:auto auto}.fctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}#src2{margin-top:44px;font-size:13px}.stamp.prov{color:var(--ink-dim);background:transparent;border-color:var(--line)}.stamp.prov .dot{background:var(--now);box-shadow:none}
 .cr .bar i.n{background:var(--mut)}#flist{display:grid;gap:14px}
 @media(max-width:1000px){#groups{grid-template-columns:repeat(2,minmax(0,1fr))}#groups>.gb .gl{columns:1}}
 @media(max-width:760px){#groups{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.sh>.per{margin-left:0}.sw a{padding:0 13px}#ckey{order:0}}
+dialog{width:min(700px,calc(100% - 32px));max-height:86vh;overflow:auto;padding:0 24px 20px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 24px 70px rgba(0,0,0,.4)}dialog::backdrop{background:rgba(5,8,12,.62)}
+.dh{position:sticky;top:0;z-index:1;background:var(--panel);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0 12px}.dh h2{font-size:20px;font-weight:800;margin:0}
+dialog .card{padding:16px 0;margin:0;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none!important}#pwc{display:grid;gap:8px}#pwc p{margin:0}.pwr{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.pwr label{display:block;margin-bottom:6px}.pwr input{font:inherit;color:var(--ink);background:var(--panel-hi);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:42px;width:100%}
+#preview{background:var(--panel-hi);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:12px;width:100%}#preview ul{margin:0;padding-left:20px}
+#hist{list-style:none;margin:0;padding:0;width:100%}#hist li{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}#hist li div{flex:1 1 220px}
+.kinds{margin:0;padding-left:20px;color:var(--ink-dim);font-size:14px}#preview .warn{padding:10px 12px;border-radius:8px;background:var(--downs)}
+#rform{justify-items:stretch}#rtext{display:grid;gap:14px}#rtext label{display:block;margin-bottom:6px}#rtext textarea{width:100%;padding:10px 12px;font:15px/1.5 var(--sans);color:var(--ink);background:var(--panel-hi);border:1px solid var(--line);border-radius:10px;resize:vertical}
+.fctl .dl{margin:0 0 0 auto}.sh .dl{margin-bottom:0;display:inline-flex}.sh>.key+.dl{margin-left:0}
+@media(max-width:560px){#toppick{display:none}#pickm{grid-template-columns:auto auto}}
 </style><script>try{const v=localStorage.getItem('cpi-look');if(v==='light'||v==='dark')document.documentElement.dataset.look=v}catch(e){}</script></head><body>
 <header class="topbar"><div><div class="brand"><div class="mark">WPI</div><div><b>WPI Dashboard</b><span>Wholesale price inflation, India</span></div></div>
 <nav class="sw" aria-label="Price index"><a href="index.html">CPI</a><a href="wpi.html" aria-current="page">WPI</a></nav>
-<button id="look"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span></span></button></div></header>
-<main><div class="hero"><div><h1>Wholesale price inflation</h1><p>Year-on-year change in wholesale prices. All India.</p><div class="row"><div class="stamp">Base 2022-23 = 100</div><div class="stamp prov" id="prov" hidden><span class="dot"></span><span></span></div></div></div>
-<div id="pickm" hidden><div><label for="month">Present month</label><select id="month"></select></div></div></div>
+<button id="toppick" type="button">Choose Excel file…</button><button id="look"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span></span></button></div></header>
+<main><div class="hero"><div><h1>Wholesale price inflation</h1><p>Year-on-year change in wholesale prices. All India.</p><div class="row"><div class="stamp">Base 2022-23 = 100</div><button class="stamp" id="src" type="button" aria-haspopup="dialog" hidden><span class="dot"></span><span id="srct"></span><u>Update or restore</u></button><div class="stamp prov" id="prov" hidden><span class="dot"></span><span></span></div></div></div>
+<div id="pickm" hidden><div><label for="month">Present month</label><select id="month"></select></div><button id="getrev" type="button" aria-haspopup="dialog">WPI review</button></div></div>
 <p id="state" role="status">Loading the data…</p>
 <div id="page" hidden>
 <div id="head"></div>
-<section><div class="sh"><h2>Major groups</h2><span data-i="comps"></span><div class="per" id="cmper"></div></div><div id="tiles"></div></section>
-<section><div class="sh"><h2>What adds up to WPI inflation</h2><span data-i="trend"></span><div class="per" id="coper"></div><div class="key" id="ckey"></div></div><div class="two"><div class="card"><h3>Percentage points, adding up to headline inflation</h3><div class="st" id="st1"></div></div><div class="card"><h3 id="cbh"></h3><div id="cbars"></div></div></div></section>
-<section><div class="sh"><h2>Momentum, m-o-m</h2><span data-i="heat"></span><div class="per" id="mhper"></div><div class="key" id="mkey"><span></span><i></i><span></span></div></div><div class="card" id="heat"></div></section>
-<section><div class="sh"><h2>Group trends, y-o-y</h2><span data-i="groups"></span><div class="per" id="gtper"></div></div><div class="card"><div id="groups"></div></div></section>
+<section><div class="sh"><h2>Major groups</h2><span data-i="comps"></span><div class="per" id="cmper"></div><button class="dl" data-dl="comps" type="button" title="Download data (Excel)" aria-label="Download major groups data, Excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button><p class="dlm" role="status"></p></div><div id="tiles"></div></section>
+<section><div class="sh"><h2>What adds up to WPI inflation</h2><span data-i="trend"></span><div class="per" id="coper"></div><div class="key" id="ckey"></div><button class="dl" data-dl="trend" type="button" title="Download data (Excel)" aria-label="Download contributions data, Excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button><p class="dlm" role="status"></p></div><div class="two"><div class="card"><h3>Percentage points, adding up to headline inflation</h3><div class="st" id="st1"></div></div><div class="card"><h3 id="cbh"></h3><div id="cbars"></div></div></div></section>
+<section><div class="sh"><h2>Momentum, m-o-m</h2><span data-i="heat"></span><div class="per" id="mhper"></div><div class="key" id="mkey"><span></span><i></i><span></span></div><button class="dl" data-dl="heat" type="button" title="Download data (Excel)" aria-label="Download momentum data, Excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button><p class="dlm" role="status"></p></div><div class="card" id="heat"></div></section>
+<section><div class="sh"><h2>Group trends, y-o-y</h2><span data-i="groups"></span><div class="per" id="gtper"></div><button class="dl" data-dl="groups" type="button" title="Download data (Excel)" aria-label="Download group trends data, Excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button><p class="dlm" role="status"></p></div><div class="card"><div id="groups"></div></div></section>
 <section id="find"><div class="sh"><h2>Find an item</h2><span data-i="find"></span></div><div class="card"><div class="cb"><label for="fq">Item name</label><div class="cbx"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="fq" type="text" role="combobox" aria-expanded="false" aria-controls="fl" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type a name, such as onion or steel"><button id="fb" type="button" tabindex="-1" aria-label="Show all items"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul id="fl" role="listbox" aria-label="Items" hidden></ul></div></div>
-<div id="fbars"><div><h3 id="fbh"></h3><p id="fbw" class="soft"></p></div><div class="fctl"><div class="seg" id="fms" role="group" aria-label="Measure"></div><div class="per" id="fper"></div></div><svg id="fbar" role="img"></svg></div></div></section>
+<div id="fbars"><div><h3 id="fbh"></h3><p id="fbw" class="soft"></p></div><div class="fctl"><div class="seg" id="fms" role="group" aria-label="Measure"></div><div class="per" id="fper"></div><button class="dl" data-dl="find" type="button" title="Download data (Excel)" aria-label="Download item data, Excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button></div><p class="dlm soft" role="status" hidden></p><svg id="fbar" role="img"></svg></div></div></section>
 <p class="soft" id="src2"></p>
 </div></main>
+<input type="file" id="file" accept=".xlsx,.xls,.csv" hidden>
+<dialog id="dlg" aria-labelledby="dlgh"><div class="dh"><h2 id="dlgh">Update WPI data</h2><button id="dlgx" type="button">Close</button></div>
+<div class="card"><p>Choose an Excel or CSV file with the new month. The page shows what will change before anything is saved. It reads:</p><ul class="kinds"><li>the data file below, with a column added for the new month</li><li>a WPI (2022-23) download from MoSPI’s eSankhyiki portal</li><li>a table with one row for each commodity and one column for each month, as on the Economic Adviser’s site</li></ul><div class="row"><button class="main" id="repick" type="button">Choose Excel file…</button><button id="getall" type="button">Download the data file</button></div><p id="allm" class="soft" role="status" hidden></p></div>
+<form class="card" id="pwc"><div class="pwr"><div><label for="em">Email</label><input type="email" id="em" autocomplete="username"></div><div><label for="pw">Password</label><input type="password" id="pw" autocomplete="current-password"></div></div><p class="soft">Only needed to save or restore. Viewing is open to everyone.</p></form>
+<div class="card" id="upc" hidden><p id="msg" role="status" hidden></p><div id="preview" hidden></div></div>
+<div class="card" id="hisc" hidden><h2>Saved versions</h2><p class="soft">Every update is kept. Restoring one changes the page for everyone and deletes nothing.</p><ul id="hist"></ul></div></dialog>
+<dialog id="rdlg" aria-labelledby="rh"><div class="dh"><h2 id="rh">WPI review</h2><button id="rx" type="button">Close</button></div>
+<form class="card" id="rform"><p>Makes an editable Word file for <b id="rmon"></b>: the text, two charts and five annexes. The tables, charts and text can all be changed in Word.</p>
+<p class="soft">The text below is written by fixed rules from the figures. It cannot explain causes, such as weather or world prices, so add those here or in Word.</p>
+<div id="rtext"></div>
+<div class="row"><button class="main" id="rgo">Download Word file</button><button type="button" id="rreset" hidden>Undo my edits</button></div><p id="rmsg" role="status" hidden></p></form></dialog>
 <div id="tip" hidden></div><div id="dinfo" role="tooltip" hidden></div>
 <script>
 const $=i=>document.getElementById(i), el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -327,11 +347,330 @@ $('fq').onkeydown=e=>{const shut=$('fl').hidden,n=hits.length;
  else if(e.key==='Escape'&&!shut){e.preventDefault();closeList()}};
 document.addEventListener('pointerdown',e=>{if(!e.target.closest?.('.hm .c'))heatOff();if(!$('fbar').contains(e.target))cellOff()});addEventListener('scroll',()=>{heatOff();cellOff()},{passive:true});
 let wide=0;new ResizeObserver(()=>{const w=$('heat').clientWidth;if(D&&w&&w!==wide){wide=w;heat();paint()}}).observe($('heat'));
-fetch('wpi.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{
- const R=d.rows;D={...d,head:R.find(r=>r.l==='head'),food:R.find(r=>r.k==='X'),major:R.filter(r=>r.l==='major'&&r.k!=='X')};at=new Map(d.months.map((m,i)=>[m,i]));groups=R.filter(r=>r.l==='group');items=R.filter(r=>r.l==='item');
- picked=items.find(r=>r.n===d.start)||items[0];const ms=have(12);ym=ms[ms.length-1];
- $('month').replaceChildren(...ms.slice().reverse().map(m=>{const o=el('option','',name(m)+(d.prov.includes(m)?' (provisional)':''));o.value=m;return o}));$('month').onchange=e=>{ym=e.target.value;draw()};
- $('prov').lastChild.textContent=d.prov.map(m=>name(m)).join(' and ')+' provisional';$('prov').hidden=!d.prov.length;
- $('src2').textContent=d.source;$('pickm').hidden=false;$('page').hidden=false;$('state').hidden=true;draw();
-}).catch(()=>{$('state').textContent='The WPI figures could not be loaded. Reload the page to try again.';$('state').className='err'});
+// ---- files offered to the reader ----
+let saver={save:async r=>{const u=URL.createObjectURL(r.data),l=el('a');l.href=u;l.download=r.filename;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}};
+let lib;const sheetjs=()=>lib??=new Promise((ok,no)=>{const s=el('script');s.src='xlsx.js';s.onload=ok;s.onerror=()=>{lib=null;no(Error('The Excel reader could not load. Check your connection and try again.'))};document.head.append(s)});
+const note=(m,t,err)=>{m.textContent=t;m.hidden=!t;m.classList.toggle('err',!!err)};
+const dateCell=m=>({t:'n',v:Date.UTC(+m.slice(0,4),+m.slice(5)-1,1)/864e5+25569,z:'mmm-yy'}),cellOf=(v,z)=>v==null?null:{t:'n',v,z};
+const LV={head:'Headline',major:'Major group',group:'Group',item:'Item'},levelOf=r=>r.k==='X'?'Food index':LV[r.l],full=r=>r.f||r.n;
+// tables: [sheet name, headings, rows, number format]; each row is its labels and then its figures for the months
+async function saveBook(file,ms,wide,tables,about,b,m){
+ b.disabled=true;note(m,'');
+ try{await sheetjs();const wb=XLSX.utils.book_new(),add=(rows,w,t)=>{const s=XLSX.utils.aoa_to_sheet(rows);s['!cols']=w.map(wch=>({wch}));XLSX.utils.book_append_sheet(wb,s,t)};
+  for(const[t,heads,rows,z]of tables)add([[...heads,...ms.map(dateCell)],...rows.map(([l,v])=>[...l,...v.map(x=>cellOf(x,z))])],[...wide,...ms.map(()=>8)],t);
+  add([...about,['Coverage','All India'],['Provisional',D.prov.map(name).join(' and ')],['Source','Office of the Economic Adviser, DPIIT. Changes are worked out from the published indices (2022-23 = 100)']],[18,100],'About');
+  await saver.save({filename:file,data:new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})])});note(m,'Saved '+file+'.')}
+ catch(e){note(m,e?.code==='declined'?'':'The file could not be saved. Try again, or open the page in a browser on a computer.',e?.code!=='declined')}
+ b.disabled=false}
+const YOY=['Measure','Inflation: year-on-year change in the index, %'],MOM=['Measure','Momentum: month-on-month change in the index, %, not seasonally adjusted'];
+const BOOKS={
+ comps(){const ms=compPer.months(),R=[D.head,...D.major,D.food],t=(n,f,z)=>[n,['Series','Weight, %'],R.map(r=>[[r.n,r.w],ms.map(m=>f(r,m))]),z];
+  return['WPI-inflation-yoy-major-groups',ms,[26,10],[t('Inflation y-o-y %',chg,'0.00'),t('Index 2022-23=100',ix,'0.0')],[YOY,['Food index','Food articles plus manufactured food products. It overlaps with two of the major groups']]]},
+ trend(){const ms=conPer.months(),R=[D.head,...D.major,...groups],t=(n,f)=>[n,['Level','Series','Weight, %'],R.map(r=>[[levelOf(r),full(r),r.w],ms.map(m=>r===D.head&&n[0]==='P'?chg(r,m):f(r,m))]),'0.00'];
+  return['WPI-contributions-yoy',ms,[13,58,10],[t('Percentage points',contrib),t('Share of headline %',(r,m)=>{const h=chg(D.head,m);return h==null||Math.abs(h)<1?null:share(r===D.head?h:contrib(r,m),h)})],[['Percentage points','How much each part adds to headline y-o-y inflation. The indices have one decimal, so sums can differ slightly from headline'],['Share','Blank when headline inflation is between -1% and 1%']]]},
+ heat(){const ms=heatPer.months();return['WPI-momentum-mom-major-groups',ms,[26,10],[['Momentum m-o-m %',['Series','Weight, %'],[D.head,...D.major,D.food].map(r=>[[r.n,r.w],ms.map(m=>chg(r,m,1))]),'0.00'],['Index 2022-23=100',['Series','Weight, %'],[D.head,...D.major,D.food].map(r=>[[r.n,r.w],ms.map(m=>ix(r,m))]),'0.0']],[MOM]]},
+ groups(){const ms=grpPer.months(),R=[...D.major.flatMap(M=>[M,...groups.filter(g=>g.k===M.k)])],t=(n,f,z)=>[n,['Level','Series','Weight, %'],R.map(r=>[[levelOf(r),full(r),r.w],ms.map(m=>f(r,m))]),z];
+  return['WPI-by-group',ms,[13,58,10],[t('Inflation y-o-y %',chg,'0.00'),t('Momentum m-o-m %',(r,m)=>chg(r,m,1),'0.00'),t('Index 2022-23=100',ix,'0.0')],[YOY,MOM]]},
+ find(){const ms=onward(...itemPer.range()),r=picked;return['WPI-'+r.n.replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50),ms,[40],[['Data',['Series'],[[[r.n+', '+(measure===12?'inflation, y-o-y, %':'momentum, m-o-m, %')],ms.map(m=>chg(r,m,measure))],[[r.n+', index'],ms.map(m=>ix(r,m))]],'0.00']],[['Item',r.n],['Part of',place(r)],measure===12?YOY:MOM]]}};
+for(const b of document.querySelectorAll('[data-dl]'))b.onclick=()=>{const[f,ms,w,t,a]=BOOKS[b.dataset.dl]();saveBook(f+'-'+ms[0]+'-to-'+ms[ms.length-1]+'.xlsx',ms,w,t,a,b,b.closest('section').querySelector('.dlm'))};
+// every index, in the layout that the upload reads
+$('getall').onclick=()=>saveBook('WPI-data-'+D.months[0]+'-to-'+D.months[D.months.length-1]+'.xlsx',D.months,[13,24,30,46,10],[['WPI data',['Level','Group','Subgroup','Commodity','Weight, %'],D.rows.map(r=>[[levelOf(r),r.l==='item'?r.g:'',r.s||'',full(r),r.w??null],r.v]),'0.0']],[['To add a month','Add a column at the right with a date heading, such as 01-12-2026, and fill in the index of every row. Leave a cell blank only where an item has no price that month'],['To revise a month','Change the figures in its column'],['Do not change','The names and levels, which are how the page finds each row']],$('getall'),$('allm'));
+// ---- reading an upload ----
+const norm=x=>String(x??'').toLowerCase().replace(/[^a-z0-9]/g,'');
+// a commodity's name without its numbering, such as "(A).", and without "Manufacture of"
+const nameKey=x=>norm(String(x??'').trim().replace(/&/g,' and ').replace(/^\(?(?:[a-z]{1,2}|[ivx]+|\d{1,2})\)?[.)]+\s*/i,'').replace(/^(?:I{1,3})\s+(?=[A-Z])/,'').replace(/^manufacture\s+of\s+/i,''));
+const ALIAS={H:['All commodities','Wholesale price index','WPI','WPI all commodities'],F:['Fuel & power','Fuel and power','Fuel group'],X:['Food index','WPI food index','Total food'],P:['Primary articles'],M:['Manufactured products']};
+// a name can also begin with what looks like numbering ("T.V. Set"), so tables are matched by the name as it is too
+const plainKey=x=>norm(String(x??'').replace(/&/g,' and '));
+const keysOf=r=>[...new Set([r.f,r.n,...(r.l==='head'||r.l==='major'?ALIAS[r.k]:[])].filter(Boolean).flatMap(x=>[nameKey(x),plainKey(x)]))];
+const FULLM=['january','february','march','april','may','june','july','august','september','october','november','december'];
+function monthOf(h,d1904){
+ const ok=(y,m)=>m>=1&&m<=12&&y>=2022&&y<2100?y+'-'+String(m).padStart(2,'0'):null;
+ if(typeof h==='number'){if(h<36526||h>73050)return null;const d=new Date(Date.UTC(1899,11,30)+(h+(d1904?1462:0))*864e5);return ok(d.getUTCFullYear(),d.getUTCMonth()+1)}
+ const s=String(h??'').trim();let m=s.match(/^(20\d\d)[-\/](\d{1,2})(?:[-\/]\d{1,2})?(?:[ T].*)?$/);if(m)return ok(+m[1],+m[2]);
+ m=s.match(/^INDX(\d\d)(20\d\d)$/i);if(m)return ok(+m[2],+m[1]);
+ m=s.match(/^\d{1,2}[-\/.](\d{1,2})[-\/.](20\d\d)$/);if(m)return ok(+m[2],+m[1]);
+ m=s.match(/^(?:\d{1,2}[-\s\/])?([A-Za-z]{3,9})[-\s\/',]*(\d{4}|\d{2})$/);
+ if(m){const k=FULLM.findIndex(x=>x.startsWith(m[1].toLowerCase())||m[1].toLowerCase()==='sept'&&x[0]==='s');if(k>=0)return ok(+(m[2].length===2?'20'+m[2]:m[2]),k+1)}
+ return null}
+const FOODS=()=>groups.filter(g=>g.n==='Food articles'||g.n==='Food products');
+const few=(a,n=4)=>a.slice(0,n).join(', ')+(a.length>n?' and '+(a.length-n)+' more':'');
+const BLANK=x=>x==null||/^(?:|-|–|na|n\.?a\.?|null|\.\.+)$/i.test(String(x).trim());
+// gives {months: {month: index per row, in the order of D.rows}, lost: rows not in the file}
+function parse(buf){
+ const wb=XLSX.read(buf,{type:'array'}),d1904=!!wb.Workbook?.WBProps?.date1904,find=(H,...n)=>H.findIndex(h=>n.includes(norm(h)));
+ for(const s of wb.SheetNames){
+  const rows=XLSX.utils.sheet_to_json(wb.Sheets[s],{header:1,raw:true,defval:null});
+  for(let hr=0;hr<Math.min(15,rows.length);hr++){
+   const H=rows[hr],body=rows.slice(hr+1),yr=find(H,'year'),mo=find(H,'month'),iv=find(H,'indexvalue','index'),mg=find(H,'majorgroup');
+   if(yr>=0&&mo>=0&&iv>=0&&mg>=0)return fromPortal(H,body,{yr,mo,iv,mg},find);
+   const nm=find(H,'commodity','commodities','commname','commodityname','itemname','name'),mc=[];
+   if(nm<0)continue;
+   H.forEach((h,k)=>{const m=k===nm?null:monthOf(h,d1904);if(m){if(mc.some(q=>q[0]===m))throw Error(name(m)+' appears in two columns.');mc.push([m,k])}});
+   if(mc.length)return fromTable(body,nm,find(H,'level'),mc)}}
+ throw Error('This layout was not recognised. The file needs a column named Commodity and one column for each month, with date headings such as 01-12-2026. “Download the data file” gives the right layout.')}
+function value(x,where,bad){if(BLANK(x))return null;const v=typeof x==='number'?x:Number(String(x).replace(/,/g,''));if(!(v>0)){bad.push(where+' has “'+String(x).slice(0,20)+'” in place of an index');return null}return+v.toFixed(4)}
+function fromTable(body,nm,lv,mc){
+ const by=new Map,bad=[],months=Object.fromEntries(mc.map(([m])=>[m,Array(D.rows.length).fill(null)])),lost=[];
+ body.forEach((r,q)=>{if(BLANK(r[nm]))return;const h={r,l:lv>=0?norm(r[lv]):''};for(const k of new Set([nameKey(r[nm]),plainKey(r[nm])]))(by.get(k)||by.set(k,[]).get(k)).push(h)});
+ const used=new Set;
+ D.rows.forEach((r,i)=>{let hits=[...new Set(keysOf(r).flatMap(k=>by.get(k)||[]))];
+  if(lv>=0){hits=hits.filter(h=>h.l===norm(levelOf(r)));if(hits.length>1)throw Error('“'+full(r)+'” appears in more than one row.')}
+  // without levels, a group (these come first in D.rows) takes the first row of its name and an item what is left
+  const h=hits.find(x=>!used.has(x));if(!h){lost.push(r);return}used.add(h);
+  for(const[m,c]of mc)months[m][i]=value(h.r[c],full(r)+', '+name(m),bad)});
+ return finish(months,lost,bad)}
+function fromPortal(H,body,c,find){
+ const base=find(H,'baseyear'),g=find(H,'group'),s=find(H,'subgroup'),ss=find(H,'subsubgroup'),it=find(H,'item'),months={},bad=[],spot=new Map,seen=new Set,found=new Set;
+ if(g<0||it<0)throw Error('The columns “group” and “item” are missing.');
+ D.rows.forEach((r,i)=>{for(const k of keysOf(r))spot.set(r.l+':'+k,i)});
+ for(const r of body){if(BLANK(r[c.yr]))continue;
+  if(base>=0&&!/^2022-?(?:20)?23$/.test(String(r[base]).trim()))throw Error('The file has base year '+r[base]+'. This page uses the 2022-23 series.');
+  const t=String(r[c.mo]).trim().toLowerCase(),mi=/^\d+$/.test(t)?+t:FULLM.findIndex(x=>t.length>2&&x.startsWith(t))+1,m=mi>=1&&mi<=12?r[c.yr]+'-'+String(mi).padStart(2,'0'):null;if(!m){bad.push('“'+r[c.mo]+'” is not a month');continue}
+  const item=!BLANK(r[it]),group=!BLANK(r[g]),mk=nameKey(r[c.mg]);if(!item&&group&&(s>=0&&!BLANK(r[s])||ss>=0&&!BLANK(r[ss])))continue; // subgroups are not used
+  const i=item?spot.get('item:'+nameKey(r[it])):group?spot.get('group:'+nameKey(r[g])):spot.get('head:'+mk)??spot.get('major:'+mk);if(i==null)continue;
+  if(seen.has(m+i))throw Error('“'+full(D.rows[i])+'” appears twice for '+name(m)+'.');seen.add(m+i);found.add(i);
+  (months[m]??=Array(D.rows.length).fill(null))[i]=value(r[c.iv],full(D.rows[i])+', '+name(m),bad)}
+ return finish(months,D.rows.filter((r,i)=>!found.has(i)),bad)}
+function finish(months,lost,bad){
+ if(bad.length)throw Error(bad.length+(bad.length>1?' problems':' problem')+' in the file: '+few(bad,3)+'.');
+ for(const m in months)if(months[m].every(v=>v==null))delete months[m]; // a column with only a heading
+ const ms=Object.keys(months).sort();if(!ms.length)throw Error('No month with figures was found.');
+ // some official tables leave out the food index, which is food articles plus manufactured food products
+ const X=D.rows.indexOf(D.food),made=lost.includes(D.food),fp=FOODS().map(r=>[r.w,D.rows.indexOf(r)]);
+ if(made){lost=lost.filter(r=>r!==D.food);for(const m of ms)if(fp.every(([,i])=>months[m][i]!=null))months[m][X]=+(fp.reduce((s,[w,i])=>s+w*months[m][i],0)/fp.reduce((s,[w])=>s+w,0)).toFixed(1)}
+ const top=lost.filter(r=>r.l!=='item');if(top.length)throw Error('These rows were not found: '+few(top.map(full))+'. The headline, the major groups, the food index and all groups are needed.');
+ if(lost.length>items.length*.1)throw Error(lost.length+' of the '+items.length+' items were not found, such as '+few(lost.map(r=>r.n),3)+'.');
+ const at0=l=>D.rows.findIndex(l),h=at0(r=>r.l==='head');
+ for(const m of ms){const v=months[m],gap=D.rows.filter((r,i)=>r.l!=='item'&&v[i]==null);if(gap.length)throw Error(name(m)+' has no index for '+few(gap.map(full))+'.');
+  // the published groups must add up to the published major groups and headline
+  const sum=t=>t.reduce((s,r)=>s+r.w*v[D.rows.indexOf(r)],0)/t.reduce((s,r)=>s+r.w,0);
+  for(const[r,t]of[[D.head,D.major],...D.major.map(M=>[M,groups.filter(g=>g.k===M.k)])]){const e=sum(t)-v[D.rows.indexOf(r)];if(Math.abs(e)>.15)throw Error('In '+name(m)+' the parts of “'+r.n+'” give an index of '+sum(t).toFixed(1)+', but the file has '+v[D.rows.indexOf(r)]+'. Check that the figures are in the right rows.')}}
+ return{months,lost,made}}
+function merge(up){
+ const old=D.months,add=Object.keys(up.months).filter(m=>!at.has(m)).sort(),all=[...old,...add].sort(),res={added:add,changed:0,lost:up.lost,made:up.made,odd:[]};
+ for(let i=1;i<all.length;i++)if(back(all[i],1)!==all[i-1])throw Error('The file would leave a gap: '+name(back(all[i],1))+' is missing.');
+ // months that are already final should hardly change; a large difference means another series
+ for(const m of old)if(up.months[m]){const a=ix(D.head,m),b=up.months[m][D.rows.indexOf(D.head)];if(Math.abs(b/a-1)>.05)throw Error('The headline index for '+name(m)+' is '+b+' in the file and '+a+' on this page. The file may hold another series.')}
+ const rows=D.rows.map((r,i)=>({...r,v:all.map(m=>{const o=at.has(m)?ix(r,m):null,u=up.months[m];if(!u)return o;const v=up.lost.includes(r)?o:u[i];if(at.has(m)&&(v==null?o!=null:o==null||Math.abs(v-o)>1e-9))res.changed++;return v})}));
+ for(const m of add){const j=all.indexOf(m);for(const r of rows){const a=r.v[j],b=r.v[j-1];if(a!=null&&b!=null&&Math.abs(a/b-1)>(r.l==='item'?.5:.25))res.odd.push(full(r)+' '+(a>b?'+':'−')+Math.abs((a/b-1)*100).toFixed(0)+'% in '+name(m))}
+  const h=rows.find(r=>r.l==='head');if(Math.abs(h.v[j]/h.v[j-1]-1)>.15)throw Error('The headline index would move from '+h.v[j-1]+' to '+h.v[j]+' in '+name(m)+'. The file may hold another series.');
+  const none=rows.filter((r,i)=>r.l==='item'&&!up.lost.includes(D.rows[i])&&r.v[j]==null).length;if(none)(res.blank??=[]).push(none+' items have no index in '+name(m))}
+ res.data={months:all,rows};return res}
+// ---- storage: the same database as the CPI page. Each upload is a new version, and wpi/current names the one in use ----
+const FIREBASE_PROJECT='cpi-dashboard-9e65f',FIREBASE_KEY='AIzaSyB79eyg8bQjTRcTwU6Y_6Pt5gPFPUqRREY'; // public on purpose: the database rules decide who can save
+const STORE='https://firestore.googleapis.com/v1/',LOGIN='https://identitytoolkit.googleapis.com/v1/',DOCS='projects/'+FIREBASE_PROJECT+'/databases/(default)/documents';
+async function api(url,body,token){
+ const r=await fetch(url,{method:body?'POST':'GET',headers:{...(body&&{'Content-Type':'application/json'}),...(token&&{Authorization:'Bearer '+token})},body:body&&JSON.stringify(body),signal:AbortSignal.timeout(body?60000:12000)});
+ if(r.ok)return r.json();
+ const e=(await r.json().catch(()=>null))?.error;throw Object.assign(Error('HTTP '+r.status),{status:r.status,why:e?.status||'',text:e?.message||''})}
+const get=p=>api(STORE+DOCS+'/'+p+(p.includes('?')?'&':'?')+'key='+encodeURIComponent(FIREBASE_KEY));
+const fields=d=>Object.fromEntries(Object.entries(d.fields||{}).map(([k,v])=>[k,v.stringValue??v.timestampValue]));
+const meta=d=>({id:d.name.split('/').pop(),...fields(d)});
+async function signIn(em=$('em'),pw=$('pw')){
+ try{return(await api(LOGIN+'accounts:signInWithPassword?key='+encodeURIComponent(FIREBASE_KEY),{email:em.value.trim(),password:pw.value,returnSecureToken:true})).idToken}
+ catch(e){if(!e.text)throw e;const t=e.text;throw Object.assign(Error(),{login:true,own:
+  /^(INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD|EMAIL_NOT_FOUND|INVALID_EMAIL)/.test(t)?'That email or password is not right. Nothing was changed.':
+  /^TOO_MANY_ATTEMPTS/.test(t)?'Too many wrong attempts. Wait a few minutes, then try again. Nothing was changed.':
+  /^USER_DISABLED/.test(t)?'This account has been turned off. Nothing was changed.':'Sign-in did not work ('+t.slice(0,80)+'). Nothing was changed.'})}}
+const text=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,{stringValue:v}]));
+async function commit(writes,token){
+ try{return await api(STORE+DOCS+':commit',{writes},token)}
+ catch(e){if(e.why==='PERMISSION_DENIED')e.own='This account is not on the list of people who can update the dashboard. Nothing was changed.';
+  else if(['FAILED_PRECONDITION','ALREADY_EXISTS','NOT_FOUND','ABORTED'].includes(e.why)){e.conflict=true;e.own='The saved data has changed since you chose this file, so nothing was saved just now. Choose the file again to see what is still new.'}
+  else if(e.why==='RESOURCE_EXHAUSTED')e.own='The free daily limit of the database has been reached. Nothing was changed. Try again tomorrow.';
+  else if(e.why==='INVALID_ARGUMENT')e.own='The database did not accept this file. The earlier data is unchanged.';throw e}}
+const getVersion=async id=>{const[m,d]=await Promise.all([get('wpiVersions/'+id),get('wpiData/'+id)]);return{...meta(m),data:JSON.parse(fields(d).json)}};
+const remember=v=>{try{v?localStorage.setItem('wpi-data',JSON.stringify(v)):localStorage.removeItem('wpi-data')}catch(e){}};
+const versionWrites=(id,file,d)=>[
+ {update:{name:DOCS+'/wpiData/'+id,fields:text({json:JSON.stringify({months:d.months,rows:d.rows})})},currentDocument:{exists:false}},
+ {update:{name:DOCS+'/wpiVersions/'+id,fields:text({file,first:d.months[0],last:d.months[d.months.length-1]})},updateTransforms:[{fieldPath:'savedAt',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:false}}];
+const pointTo=(version,cond)=>({update:{name:DOCS+'/wpi/current',fields:text({version})},...(cond&&{currentDocument:cond})});
+let base=null,curId='built-in',stamp=null,vers=[],ready=false,off='',pending=null,busy=false,tries=0,timer;
+const say=(t,err)=>{note($('msg'),t,err);$('upc').hidden=!t&&!pending};
+function history(){$('hisc').hidden=!vers.length;$('hist').replaceChildren(...vers.map(v=>{const li=el('li'),d=el('div');d.append(el('b','',v.file),el('div','soft','Saved '+new Date(v.savedAt).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})+'. Data to '+name(v.last)+'.'));li.append(d);
+ if(v.id===curId)li.append(el('b','','In use'));else{const b=el('button','','Restore');b.type='button';b.disabled=busy;b.onclick=()=>restore(v.id);li.append(b)}return li}));
+ const v=vers.find(q=>q.id===curId);$('srct').textContent=v?'Data saved '+new Date(v.savedAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'Data to '+name(D.months[D.months.length-1])}
+function showPreview(){
+ const p=$('preview');$('upc').hidden=!pending&&$('msg').hidden;if(!pending){p.hidden=true;p.replaceChildren();return}
+ const{res,file}=pending,ul=el('ul'),add=t=>ul.append(el('li','',t)),ms=res.data.months,z=ms.length-1,yoy=r=>pct(r2((r.v[z]/r.v[z-12]-1)*100));
+ add(res.added.length?(res.added.length>1?'New months: ':'New month: ')+res.added.map(name).join(', '):'No new months');if(res.changed)add(res.changed===1?'1 saved index value will be revised':res.changed+' saved index values will be revised');
+ for(const r of res.data.rows.filter(r=>r.l==='head'||r.l==='major'))add(r.n+', '+name(ms[z])+': '+yoy(r));
+ const warn=[res.made?'The food index is not in the file, so it was worked out from food articles and food products.':'',res.lost.length?res.lost.length+' items are not in the file and will have no new figures: '+few(res.lost.map(r=>r.n),6)+'.':'',res.blank?res.blank.join('; ')+'. This is normal for seasonal items.':'',res.odd.length?'Large changes on the month before, worth a check: '+few(res.odd,6)+'.':''].filter(Boolean).map(t=>el('p','warn',t));
+ const r=el('div','row'),s=el('button','main','Save update'),c=el('button','','Cancel');s.type=c.type='button';s.disabled=c.disabled=busy;s.onclick=save;c.onclick=()=>{pending=null;showPreview();say('')};r.append(s,c);
+ p.replaceChildren(el('b','','Check before saving: '+file),ul,...warn,r);p.hidden=false}
+function needLogin(){const x=!$('em').value.trim()?$('em'):!$('pw').value?$('pw'):null;if(!x)return false;say('Enter your email and password first.',true);x.focus();return true}
+const failed=(e,t)=>say(e.own||t,true);
+async function save(){
+ if(busy||!pending||needLogin())return;busy=true;showPreview();history();say('Saving…');
+ try{const{res,file,stamp:was}=pending,token=await signIn(),id='v'+Date.now()+Math.random().toString(36).slice(2,6),w=versionWrites(id,file,res.data);
+  // the first save also stores the figures that came with the page, so that they can be restored
+  if(!was)w.unshift(...versionWrites('v0-original','Figures that came with the page',base));
+  await commit([...w,pointTo(id,was?{updateTime:was}:{exists:false})],token);
+  pending=null;ym=null;const v={id,file,savedAt:new Date().toISOString(),data:res.data};remember(v);use(v);say('Saved. Everyone who opens this page now sees '+file+'.')
+ }catch(e){if(e.conflict)pending=null;failed(e,'The save could not be confirmed. Check your connection, reopen the page and see whether the update is there before trying again.')}
+ busy=false;showPreview();history();if(!pending)refresh()}
+async function restore(id){
+ if(busy||needLogin())return;busy=true;history();say('Restoring…');
+ try{const v=await getVersion(id);await commit([pointTo(id)],await signIn());ym=null;pending=null;showPreview();remember(v);use(v);say('Restored. Everyone who opens this page now sees the version you chose.')}
+ catch(e){failed(e,'The restore could not be confirmed. Check your connection and reopen the page.')}
+ busy=false;history();refresh()}
+async function refresh(){
+ if(busy||pending)return;clearTimeout(timer);
+ try{const now=await get('wpi/current').catch(e=>{if(e.status===404&&/Document .* not found/.test(e.text))return null;throw e}),id=now?fields(now).version:null;
+  const got=id&&id!==curId?await getVersion(id):null,all=now?(await get('wpiVersions?pageSize=50&orderBy='+encodeURIComponent('savedAt desc,__name__ desc'))).documents||[]:[];
+  if(!busy&&!pending){stamp=now?.updateTime||null;vers=all.map(meta);if(got){remember(got);use(got)}else if(!now&&curId!=='built-in'){remember(null);use({id:'built-in',data:base})}history()}
+  ready=true;off='';tries=0;note($('state'),'')}
+ catch(e){ready=false;off=e.why==='PERMISSION_DENIED'?'Saving WPI data has not been switched on yet. The owner needs to publish the new database rules first.':'The database can’t be reached right now, so nothing can be saved. Try again in a few minutes.';
+  if(e.why!=='PERMISSION_DENIED'){note($('state'),'The database is not answering, so newer data may be missing. These figures go to '+name(D.months[D.months.length-1])+'.',true);if(++tries<6)timer=setTimeout(refresh,Math.min(60000,4000*2**tries))}}}
+$('pwc').onsubmit=e=>e.preventDefault();$('repick').onclick=()=>$('file').click();
+$('toppick').onclick=$('src').onclick=()=>{if(!pending)say(off,!!off);$('dlg').showModal();$('dlg').scrollTop=0};
+$('dlgx').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};$('dlg').onclose=()=>{if(!busy){pending=null;showPreview();say('')}};
+$('file').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f||busy)return;pending=null;showPreview();say('Reading '+f.name+'…');
+ try{await sheetjs();const res=merge(parse(await f.arrayBuffer()));
+  if(!res.added.length&&!res.changed){say('This file matches the saved data. There is nothing to update.');return}
+  pending={res,file:f.name.slice(0,120),stamp};say(off,!!off);showPreview();$('preview').querySelector('.main').disabled=!ready;$('preview').scrollIntoView({block:'nearest'})}
+ catch(x){say(x.message||'The file could not be read.',true)}};
+// ---- WPI review: an editable Word file with text, tables and charts, written by fixed rules from the published indices ----
+const review=(()=>{
+ const one=v=>{const t=v.toFixed(1);return t==='-0.0'?'0.0':t},say1=v=>one(v)+' per cent',bps=v=>Math.round(Math.abs(v)*100);
+ const LONGM=['January','February','March','April','May','June','July','August','September','October','November','December'],mon=m=>LONGM[+m.slice(5)-1],long=m=>mon(m)+' '+m.slice(0,4),tiny=m=>name(m).slice(0,3)+'-'+m.slice(2,4);
+ // changes that are not rounded, so that the printed figure is rounded once
+ const raw=(r,m,k=12)=>{const a=ix(r,m),b=ix(r,back(m,k));return a==null||!b?null:(a/b-1)*100};
+ const fyOf=m=>+m.slice(0,4)-(+m.slice(5)<4),fyName=y=>y+'-'+String((y+1)%100).padStart(2,'0');
+ // manufactured products without food products, from the published indices and weights
+ function nonFood(){const M=D.major.find(r=>r.k==='M'),f=groups.find(r=>r.n==='Food products'),w=M.w-f.w;return{n:'Non-Food Manufactured Products',w,v:M.v.map((x,i)=>(M.w*x-f.w*f.v[i])/w)}}
+ const months=()=>have(12).filter(m=>have(12).includes(back(m,1)));
+ function facts(m){
+  const p=back(m,1),y=back(m,12),NF=nonFood(),[P,F,M]=D.major,line=(r,k=12)=>q=>raw(r,q,k);
+  const row=(label,r,b)=>({label,b,w:r.w,v:[raw(r,m,1),raw(r,m),raw(r,y,1),raw(r,y)]}),sub=k=>groups.filter(g=>g.k===k).map((g,i)=>row('('+String.fromCharCode(65+i)+'). '+full(g),g));
+  const four=[['All Commodities',D.head],['Food',D.food],['Fuel Group',F],['Manufactured Non-food Products',NF]],fy=fyOf(m),year=k=>[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>{const mm=(i+3)%12+1;return{m:LONGM[mm-1],v:four.flatMap(([,r])=>[fy,fy-1].map(Y=>{const q=(mm<4?Y+1:Y)+'-'+String(mm).padStart(2,'0');return q<=m?raw(r,q,k):null}))}});
+  const ms=onward(back(m,24),m).filter(q=>raw(D.head,q)!=null),ms2=ms.filter(q=>raw(D.head,back(q,1))!=null);
+  return{m,p,y,NF,fy,four,H:D.head,ann:[row('All Commodities',D.head,1),row('Primary Articles',P,1),...sub('P'),row('Fuel Group',F,1),...sub('F'),row('Manufactured Products',M,1),...sub('M'),row('Non-Food Manufactured Products',NF),row('Total Food (Primary+ Manufactured)',D.food)],
+   yoy:year(12),mom:year(1),ms,ms2,
+   c1:[['All Commodities',D.head,'000000'],['Food',D.food,'00B050'],['Fuel',F,'FF0000'],['Non-food Manufactured Products',NF,'5B9BD5']].map(([n,r,c])=>({n,c,v:ms.map(line(r))})),
+   c2:[['M-o-m change','FF0000',ms2.map(q=>raw(D.head,q,1))],['Base effect','00B050',ms2.map(q=>-raw(D.head,back(q,12),1))],['Monthly change in y-o-y inflation','000000',ms2.map(q=>raw(D.head,q)-raw(D.head,back(q,1)))]].map(([n,c,v])=>({n,c,v})),
+   bars:k=>groups.map(g=>[full(g),raw(g,m,k)]).filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1])}}
+ // ---- the text ----
+ // compares the figures as printed: a change of up to 0.2 points is marginal
+ function moved(a,b,{up='increased',down='moderated'}={}){const x=+one(a),q=+one(b),d=+(x-q).toFixed(1);
+  if(!d)return'was unchanged at '+say1(a);
+  if(x<0&&q>=0)return'turned negative at '+say1(a);if(x>0&&q<0)return'turned positive at '+say1(a);
+  if(x<0||q<0)return(d<0?'fell further to ':'rose to ')+say1(a);
+  return(Math.abs(d)<=.2?(d<0?'eased marginally':'edged up'):d<0?down:up)+' to '+say1(a)}
+ const from=(a,b,p,end='')=>one(a)===one(b)?'':' from '+say1(b)+' in '+p+end;
+ function driver(F){
+  const mo=raw(F.H,F.m,1),by=raw(F.H,back(F.m,12),1),a=raw(F.H,F.m),b=raw(F.H,F.p),d=a-b;if(by==null)return'';
+  const M=bps(mo),B=bps(by),ms=mo<0?-1:1,bs=by>0?-1:1; // a rise in prices a year earlier lowers inflation now
+  const mt='a '+(ms>0?'positive':'negative')+' momentum',gloss=' (month-on-month change in prices)',bt=(bs<0?'a favourable':'an adverse')+' base effect',one_='basis points (bps)';
+  const base=(u)=>bt+' of '+B+' '+u,mom=(u)=>mt+gloss+' of '+M+' '+u,flat=one(a)===one(b),noun=d<0?'decline':'increase',lead=flat?'Inflation was steady, with ':'The '+noun+' in inflation was driven by ';
+  if(!M&&!B)return'There was no momentum (month-on-month change in prices) and no base effect during the month (Chart 2).';
+  if(!M)return(flat?'Inflation reflected ':lead)+base(one_)+', as momentum (month-on-month change in prices) was nil (Chart 2).';
+  if(!B)return(flat?'Inflation reflected ':lead)+mom(one_)+', as the base effect was nil (Chart 2).';
+  if(ms===bs)return(flat?'Inflation reflected both ':lead+'both ')+(ms>0?mom(one_)+' and '+base('bps'):base(one_)+' and '+mom('bps'))+' (Chart 2).';
+  const big=B>M?bs:ms;
+  if(flat||big!==Math.sign(d))return(flat?'Inflation was steady, as ':'Inflation changed little, as ')+base(one_)+' and '+mom('bps')+' broadly offset each other (Chart 2).';
+  return lead+(B>M?base(one_)+', which more than offset '+mom('bps'):mom(one_)+', which more than offset '+base('bps'))+' (Chart 2).'}
+ function words(F){
+  const v=(r,m)=>raw(r,m),a=v(F.H,F.m),b=v(F.H,F.p),fuel=D.major.find(r=>r.k==='F'),oil=groups.find(g=>g.n==='Mineral oils'),pm=mon(F.p)+(F.p.slice(0,4)!==F.m.slice(0,4)?' '+F.p.slice(0,4):''),P=mon(F.m);
+  const s=(lead,r,o)=>lead+' '+moved(v(r,F.m),v(r,F.p),o)+' in '+P+from(v(r,F.m),v(r,F.p),pm)+'.';
+  const x=+one(v(oil,F.m)),q=+one(v(oil,F.p)),oils=x>=10?(q>=10?'continued to record':'recorded')+' high inflation of '+say1(x):x<0?(q<0?'continued to record':'recorded')+' a fall in prices, with inflation at '+say1(x):'recorded inflation of '+say1(x);
+  return{lead:'WPI inflation '+moved(a,b).replace(' per cent',' per cent (y-o-y)')+' in '+long(F.m)+from(a,b,long(F.p)),
+   drive:driver(F),
+   groups:'Within the major groups, '+s('y-o-y inflation in WPI food group',D.food)+' '+s('Y-o-y inflation in WPI fuel',fuel)+' Within fuel, mineral oils component (consisting of petrol, diesel, kerosene, LPG) '+oils+' (y-o-y). '+s('Inflation in WPI non-food manufactured products',F.NF,{down:'decreased'})}}
+ // ---- the Word file: a zip of XML files, made with the Excel library's zip writer ----
+ const esc=s=>String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'),HEAD='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+ const OFF='http://schemas.openxmlformats.org/officeDocument/2006/relationships',REL='http://schemas.openxmlformats.org/package/2006/relationships',WNS='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="'+OFF+'"',DML='http://schemas.openxmlformats.org/drawingml/2006/';
+ const run=(t,{b,size,color,font}={})=>'<w:r><w:rPr>'+(font?'<w:rFonts w:ascii="'+font+'" w:hAnsi="'+font+'" w:cs="'+font+'"/>':'')+(b?'<w:b/><w:bCs/>':'')+(color?'<w:color w:val="'+color+'"/>':'')+(size?'<w:sz w:val="'+size+'"/><w:szCs w:val="'+size+'"/>':'')+'</w:rPr><w:t xml:space="preserve">'+esc(t)+'</w:t></w:r>';
+ const para=(runs,{jc='left',before=0,after=0,line=240,next,page,size}={})=>'<w:p><w:pPr>'+(next?'<w:keepNext/>':'')+(page?'<w:pageBreakBefore/>':'')+'<w:spacing w:before="'+before+'" w:after="'+after+'" w:line="'+line+'" w:lineRule="auto"/><w:jc w:val="'+jc+'"/>'+(size?'<w:rPr><w:sz w:val="'+size+'"/><w:szCs w:val="'+size+'"/></w:rPr>':'')+'</w:pPr>'+runs+'</w:p>';
+ const NOEDGE='<w:tcBorders>'+['top','left','bottom','right'].map(e=>'<w:'+e+' w:val="nil"/>').join('')+'</w:tcBorders>';
+ const cell=(t,w,{span=1,merge,fill,jc='center',bare,side,...o}={})=>'<w:tc><w:tcPr><w:tcW w:w="'+w+'" w:type="dxa"/>'+(span>1?'<w:gridSpan w:val="'+span+'"/>':'')+(merge?'<w:vMerge'+(merge===1?' w:val="restart"':'')+'/>':'')+(bare?NOEDGE:'')+(fill?'<w:shd w:val="clear" w:color="auto" w:fill="'+fill+'"/>':'')+'<w:vAlign w:val="center"/></w:tcPr>'+para(t===''?'':run(t,o),{jc,size:o.size||18})+'</w:tc>';
+ const tr=(cells,h,head)=>'<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val="'+h+'"/>'+(head?'<w:tblHeader/>':'')+'</w:trPr>'+cells+'</w:tr>',sum=a=>a.reduce((s,x)=>s+x,0);
+ const EDGE=['top','left','bottom','right','insideH','insideV'].map(e=>'<w:'+e+' w:val="single" w:sz="4" w:space="0" w:color="auto"/>').join('');
+ const table=(W,rows,pad=70)=>'<w:tbl><w:tblPr><w:tblW w:w="'+sum(W)+'" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>'+EDGE+'</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="'+pad+'" w:type="dxa"/><w:right w:w="'+pad+'" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>'+W.map(w=>'<w:gridCol w:w="'+w+'"/>').join('')+'</w:tblGrid>'+rows+'</w:tbl>';
+ const dash=v=>v==null?'–':one(v);
+ function annex1(F){
+  const W=[4486,860,920,920,920,920],s=18,hd={fill:'9BC2E6',b:1,size:s},H=F.ann[0].v[1];
+  const tone=(v,k)=>v==null?{}:k?(v>H?{fill:'FFC7CE',color:'9C0006'}:{fill:'C6EFCE',color:'006100'}):+one(v)<0?{fill:'DCE6F1'}:{fill:'FFEB9C',color:'9C5700'};
+  const two=(a,b)=>cell('',W[0],{bare:1})+cell('',W[1],{bare:1})+cell(a,W[2],{b:1,size:s,...(a[0]==='>'?{fill:'FFEB9C',color:'9C5700'}:{fill:'DCE6F1'})})+cell(b,W[3],{b:1,size:s,...(b[0]==='>'?{fill:'FFC7CE',color:'9C0006'}:{fill:'C6EFCE',color:'006100'})})+cell('',W[4],{bare:1})+cell('',W[5],{bare:1});
+  return table(W,tr(cell('Annex 1: WPI Inflation and key sub-groups variation: '+long(F.m)+' (per cent)',sum(W),{span:6,b:1,size:20}),283,1)
+   +tr(cell('',W[0],{merge:1})+cell('Weight in WPI',W[1],{...hd,merge:1})+cell(tiny(F.m),W[2]+W[3],{...hd,span:2,size:20})+cell(tiny(F.y),W[4]+W[5],{...hd,span:2,size:20}),257,1)
+   +tr(cell('',W[0],{merge:2})+cell('',W[1],{merge:2,fill:'9BC2E6'})+['Monthly Variation','Y-o-Y Inflation','Monthly Variation','Y-o-Y Inflation'].map((t,i)=>cell(t,W[i+2],hd)).join(''),257,1)
+   +F.ann.map((r,i)=>tr(cell(r.label,W[0],{jc:'left',b:r.b,size:s})+cell(one(r.w),W[1],{size:s,b:r.b||!/^\(/.test(r.label)})+r.v.map((v,k)=>cell(!i&&k<2&&v!=null?v.toFixed(2):dash(v),W[k+2],{size:s,...(i&&k<2?tone(v,k):{})})).join(''),257)).join('')
+   +tr(W.map(w=>cell('',w,{bare:1})).join(''),200)+tr(two('>=0','>'+H.toFixed(2)),257)+tr(two('<0','<='+H.toFixed(2)),257))}
+ function trend(F,rows,unit){
+  const W=[1240,...Array(8).fill(1000)],s=20,av=i=>{const a=rows.map(r=>r.v[i]).filter(v=>v!=null);return a.length?sum(a)/a.length:null};
+  return table(W,tr(cell('Trends in Wholesale Price Index (WPI) ('+unit+', per cent)',sum(W),{span:9,b:1,size:s,fill:'95B3D7'}),238,1)
+   +tr(cell('Month',W[0],{merge:1,b:1,size:s,fill:'DCE6F1'})+F.four.map(([n])=>cell(n,2000,{span:2,b:1,size:s,fill:'DCE6F1'})).join(''),600,1)
+   +tr(cell('',W[0],{merge:2,fill:'DCE6F1'})+F.four.map(()=>[F.fy,F.fy-1].map(y=>cell(fyName(y),1000,{b:1,size:s,fill:'DCE6F1'})).join('')).join(''),420,1)
+   +rows.map(r=>tr(cell(r.m,W[0],{jc:'left',size:s})+r.v.map(v=>cell(v==null?'':one(v),1000,{jc:'right',size:s})).join(''),238)).join('')
+   +tr(cell('Average',W[0],{jc:'left',b:1,size:s,color:'FF0000'})+W.slice(1).map((w,i)=>{const v=av(i);return cell(v==null?'':one(v),w,{jc:'right',b:1,size:s,color:'FF0000'})}).join(''),238))}
+ const picture=(i,title,cx,cy)=>'<w:r><w:drawing><wp:inline xmlns:wp="'+DML+'wordprocessingDrawing" distT="0" distB="0" distL="0" distR="0"><wp:extent cx="'+cx+'" cy="'+cy+'"/><wp:docPr id="'+i+'" name="Chart '+i+'" descr="'+esc(title)+'"/><wp:cNvGraphicFramePr/><a:graphic xmlns:a="'+DML+'main"><a:graphicData uri="'+DML+'chart"><c:chart xmlns:c="'+DML+'chart" r:id="rIdC'+i+'"/></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>';
+ const source=para(run('Source:',{b:1,size:20})+run(' Office of the Economic Adviser.',{size:20}),{before:40}),TITLE=F=>'Review of WPI Inflation – '+long(F.m);
+ function documentX(F,T,C){
+  const body=(runs)=>para(runs,{jc:'both',line:360,after:160}),head=(t,o)=>para(run(t,{b:1,size:22}),{jc:'center',after:160,next:1,...o});
+  return HEAD+'<w:document '+WNS+'><w:body>'+para(run('Review of Wholesale Price Index (WPI) – '+long(F.m),{b:1,size:24}),{jc:'center',after:300})
+   +body(run(T.lead,{b:1})+run(' (Chart 1). '+T.drive))+T.groups.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>body(run(x))).join('')
+   +table([4877,4877],'<w:tr>'+[0,1].map(i=>'<w:tc><w:tcPr><w:tcW w:w="4877" w:type="dxa"/></w:tcPr>'+para(picture(i+1,C[i].title,2990000,3580000),{jc:'center'})+'</w:tc>').join('')+'</w:tr>',40)+source
+   +para('',{page:1,line:20})+annex1(F)
+   +head('Annex 2: Wholesale Price Index (WPI) Inflation (Year-over-Year)',{page:1})+trend(F,F.yoy,'y-o-y')
+   +head('Annex 3: Wholesale Price Index (WPI) Momentum (Month-over-Month)',{before:480})+trend(F,F.mom,'m-o-m')
+   +[2,3].map(i=>para(picture(i+1,C[i].title,5731510,8050000),{page:1})+source).join('')
+   +'<w:sectPr><w:headerReference w:type="default" r:id="rIdH"/><w:footerReference w:type="default" r:id="rIdF"/><w:footerReference w:type="first" r:id="rIdF"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1200" w:right="1440" w:bottom="1000" w:left="1440" w:header="708" w:footer="500" w:gutter="0"/><w:titlePg/></w:sectPr></w:body></w:document>'}
+ // a chart: t is line, combo (bars with the last series as a line) or bar (lying bars)
+ function chartsOf(F){
+  const cat=ms=>ms.map(tiny),of=(n,no,t,k,c)=>{const b=F.bars(k);return{t:'bar',title:'Annex '+no+': '+t+' ('+long(F.m)+')',cats:b.map(x=>x[0]),series:[{n,c,v:b.map(x=>x[1])}]}};
+  return[{t:'line',title:'Chart 1: WPI Inflation',sub:'(yoy, per cent)',cats:cat(F.ms),series:F.c1},{t:'combo',title:'Chart 2: WPI Inflation - Momentum and Base Effects',sub:'(percentage points)',cats:cat(F.ms2),series:F.c2},
+   of('M-o-m change, %',4,'Monthly Price Changes in Major Groups',1,'0070C0'),of('Y-o-y inflation, %',5,'Annual Inflation in Major Groups',12,'FF0000')]}
+ function chartX(c){
+  const n=c.cats.length,fill=k=>'<a:solidFill><a:srgbClr val="'+k+'"/></a:solidFill>',none='<a:ln><a:noFill/></a:ln>',face='<a:latin typeface="Arial"/><a:cs typeface="Arial"/>',lying=c.t==='bar';
+  const text=(size,k,b=0,rot='')=>'<c:txPr><a:bodyPr'+rot+'/><a:lstStyle/><a:p><a:pPr><a:defRPr sz="'+size+'" b="'+b+'">'+fill(k)+face+'</a:defRPr></a:pPr><a:endParaRPr lang="en-IN"/></a:p></c:txPr>',tp=(t,o)=>'<a:p><a:pPr algn="ctr"/><a:r><a:rPr lang="en-IN" sz="'+(lying?1000:1100)+'" '+o+'>'+fill('000000')+face+'</a:rPr><a:t>'+esc(t)+'</a:t></a:r></a:p>';
+  const strs=(ref,v)=>'<c:strRef><c:f>'+ref+'</c:f><c:strCache><c:ptCount val="'+v.length+'"/>'+v.map((x,i)=>'<c:pt idx="'+i+'"><c:v>'+esc(x)+'</c:v></c:pt>').join('')+'</c:strCache></c:strRef>',show=x=>'<c:showLegendKey val="0"/><c:showVal val="'+x+'"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="0"/><c:showBubbleSize val="0"/>',nf='<c:numFmt formatCode="0.0" sourceLinked="0"/><c:spPr><a:noFill/>'+none+'</c:spPr>';
+  // the last figures of the lines: the highest go above their points and the lowest below, so that they stay apart
+  const rank=c.t==='line'?c.series.map((s,i)=>[s.v[n-1],i]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]):[],spot=q=>c.t==='line'?['t','t','r','b'][rank.indexOf(q)]:q===2?'r':'outEnd';
+  const ser=(s,q)=>{const col='BCDEF'[q],isLine=c.t==='line'||c.t==='combo'&&q===c.series.length-1,labels=lying?'<c:dLbls>'+nf+text(900,'000000')+'<c:dLblPos val="outEnd"/>'+show(1)+'</c:dLbls>':'<c:dLbls><c:dLbl><c:idx val="'+(n-1)+'"/>'+nf+text(900,s.c,1)+'<c:dLblPos val="'+spot(q)+'"/>'+show(1)+'</c:dLbl>'+show(0)+'</c:dLbls>';
+   return'<c:ser><c:idx val="'+q+'"/><c:order val="'+q+'"/><c:tx>'+strs('Chart!$'+col+'$1',[s.n])+'</c:tx><c:spPr>'+(isLine?'<a:ln w="19050" cap="rnd">'+fill(s.c)+'<a:round/></a:ln>':fill(s.c)+none)+'</c:spPr>'+(isLine?'<c:marker><c:symbol val="none"/></c:marker>':'<c:invertIfNegative val="0"/>')+labels+'<c:cat>'+strs('Chart!$A$2:$A$'+(n+1),c.cats)+'</c:cat><c:val><c:numRef><c:f>Chart!$'+col+'$2:$'+col+'$'+(n+1)+'</c:f><c:numCache><c:formatCode>0.0</c:formatCode><c:ptCount val="'+n+'"/>'+s.v.map((v,i)=>v==null?'':'<c:pt idx="'+i+'"><c:v>'+v+'</c:v></c:pt>').join('')+'</c:numCache></c:numRef></c:val>'+(isLine?'<c:smooth val="0"/>':'')+'</c:ser>'};
+  const ids='<c:axId val="111"/><c:axId val="222"/>',bars=a=>'<c:barChart><c:barDir val="'+(lying?'bar':'col')+'"/><c:grouping val="clustered"/><c:varyColors val="0"/>'+a+'<c:gapWidth val="'+(lying?100:60)+'"/>'+ids+'</c:barChart>',lines=a=>'<c:lineChart><c:grouping val="standard"/><c:varyColors val="0"/>'+a+'<c:marker val="1"/>'+ids+'</c:lineChart>';
+  const all=c.series.map(ser),plot=c.t==='line'?lines(all.join('')):c.t==='combo'?bars(all.slice(0,-1).join(''))+lines(all[all.length-1]):bars(all.join('')),axis='<c:spPr><a:noFill/><a:ln w="9525">'+fill('000000')+'</a:ln></c:spPr>',box=(x,y,w,h)=>'<c:layout><c:manualLayout><c:layoutTarget val="inner"/><c:xMode val="edge"/><c:yMode val="edge"/><c:x val="'+x+'"/><c:y val="'+y+'"/><c:w val="'+w+'"/><c:h val="'+h+'"/></c:manualLayout></c:layout>';
+  return HEAD+'<c:chartSpace xmlns:c="'+DML+'chart" xmlns:a="'+DML+'main" xmlns:r="'+OFF+'"><c:roundedCorners val="0"/><c:chart><c:title><c:tx><c:rich><a:bodyPr/><a:lstStyle/>'+tp(c.title,'b="1"')+(c.sub?tp(c.sub,'b="0" i="1"'):'')+'</c:rich></c:tx><c:overlay val="0"/></c:title><c:autoTitleDeleted val="0"/><c:plotArea>'+(lying?box(.5,.075,.44,.87):box(.1,.2,.8,.48))+plot
+   +'<c:catAx><c:axId val="111"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="0"/><c:axPos val="'+(lying?'l':'b')+'"/><c:numFmt formatCode="General" sourceLinked="0"/><c:majorTickMark val="out"/><c:minorTickMark val="none"/><c:tickLblPos val="low"/>'+axis+text(900,'000000',0,lying?'':' rot="-5400000" vert="horz"')+'<c:crossAx val="222"/><c:crosses val="autoZero"/><c:auto val="0"/><c:lblAlgn val="ctr"/><c:lblOffset val="100"/>'+(lying?'<c:tickLblSkip val="1"/>':'<c:tickLblSkip val="'+(n>12?2:1)+'"/>')+'<c:noMultiLvlLbl val="0"/></c:catAx>'
+   +'<c:valAx><c:axId val="222"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="0"/><c:axPos val="'+(lying?'b':'l')+'"/><c:numFmt formatCode="General" sourceLinked="0"/><c:majorTickMark val="out"/><c:minorTickMark val="none"/><c:tickLblPos val="'+(lying?'low':'nextTo')+'"/>'+axis+text(900,'000000')+'<c:crossAx val="111"/><c:crosses val="autoZero"/><c:crossBetween val="between"/></c:valAx><c:spPr><a:noFill/></c:spPr></c:plotArea>'+(lying?'':'<c:legend><c:legendPos val="b"/><c:overlay val="0"/>'+text(900,'000000')+'</c:legend>')+'<c:plotVisOnly val="1"/><c:dispBlanksAs val="gap"/></c:chart><c:spPr>'+fill('FFFFFF')+(lying?'<a:ln w="9525">'+fill('000000')+'</a:ln>':none)+'</c:spPr><c:externalData r:id="rId1"><c:autoUpdate val="0"/></c:externalData></c:chartSpace>'}
+ const STYLES=HEAD+'<w:styles '+WNS+'><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="en-IN"/></w:rPr></w:rPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style><w:style w:type="table" w:default="1" w:styleId="TableNormal"><w:name w:val="Normal Table"/><w:tblPr><w:tblInd w:w="0" w:type="dxa"/><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="108" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="108" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style></w:styles>';
+ const FOOT=HEAD+'<w:ftr '+WNS+'><w:p><w:pPr><w:jc w:val="right"/></w:pPr>'+['<w:fldChar w:fldCharType="begin"/>','<w:instrText xml:space="preserve"> PAGE </w:instrText>','<w:fldChar w:fldCharType="separate"/>','<w:t>1</w:t>','<w:fldChar w:fldCharType="end"/>'].map(x=>'<w:r><w:rPr><w:sz w:val="20"/></w:rPr>'+x+'</w:r>').join('')+'</w:p></w:ftr>';
+ async function file(F,T){
+  await sheetjs();const Z=XLSX.CFB,zip=Z.utils.cfb_new(),enc=new TextEncoder,put=(p,s)=>Z.utils.cfb_add(zip,'/'+p,typeof s==='string'?enc.encode(s):s),rels=a=>HEAD+'<Relationships xmlns="'+REL+'">'+a.map(([id,t,to])=>'<Relationship Id="'+id+'" Type="'+OFF+'/'+t+'" Target="'+to+'"/>').join('')+'</Relationships>',WM='application/vnd.openxmlformats-officedocument.wordprocessingml.',C=chartsOf(F);
+  put('[Content_Types].xml',HEAD+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="xlsx" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"/>'+[['document','document.main'],['styles','styles'],['header1','header'],['footer1','footer']].map(([p,t])=>'<Override PartName="/word/'+p+'.xml" ContentType="'+WM+t+'+xml"/>').join('')+C.map((_,i)=>'<Override PartName="/word/charts/chart'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.drawingml.chart+xml"/>').join('')+'</Types>');
+  put('_rels/.rels',rels([['rId1','officeDocument','word/document.xml']]));put('word/document.xml',documentX(F,T,C));put('word/styles.xml',STYLES);put('word/footer1.xml',FOOT);
+  put('word/header1.xml',HEAD+'<w:hdr '+WNS+'>'+para(run(TITLE(F),{size:16,font:'Times New Roman'}),{jc:'right'})+'</w:hdr>');
+  put('word/_rels/document.xml.rels',rels([['rIdS','styles','styles.xml'],['rIdH','header','header1.xml'],['rIdF','footer','footer1.xml'],...C.map((_,i)=>['rIdC'+(i+1),'chart','charts/chart'+(i+1)+'.xml'])]));
+  // each chart carries its own small workbook, so "Edit Data" works in Word
+  C.forEach((c,i)=>{const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet([['',...c.series.map(s=>s.n)],...c.cats.map((l,r)=>[l,...c.series.map(s=>cellOf(s.v[r],'0.0'))])]);ws['!cols']=[{wch:c.t==='bar'?60:10},...c.series.map(()=>({wch:18}))];XLSX.utils.book_append_sheet(wb,ws,'Chart');
+   put('word/charts/chart'+(i+1)+'.xml',chartX(c));put('word/charts/_rels/chart'+(i+1)+'.xml.rels',rels([['rId1','package','../embeddings/chart'+(i+1)+'.xlsx']]));put('word/embeddings/chart'+(i+1)+'.xlsx',new Uint8Array(XLSX.write(wb,{type:'array',bookType:'xlsx'})))});
+  return new Blob([Z.write(zip,{type:'array',fileType:'zip',compression:true})],{type:WM+'document'})}
+ // ---- the window: edits are kept for each month until the page is closed or its figures change ----
+ const FIELDS=[['lead','Opening sentence, in bold',2],['drive','Momentum and base effect',4],['groups','Major groups',8]];let F=null,std=null;const kept=new Map,typed=()=>Object.fromEntries(FIELDS.map(([k])=>[k,$('rt-'+k).value.trim()]));
+ const edited=()=>{const T=typed(),same=FIELDS.every(([k])=>T[k]===std[k]);$('rreset').hidden=same;same?kept.delete(F.m):kept.set(F.m,{std,T})},put=T=>{for(const[k]of FIELDS)$('rt-'+k).value=T[k];edited()};
+ $('rtext').replaceChildren(...FIELDS.map(([k,l,rows])=>{const d=el('div'),h=el('label','',l),a=el('textarea');h.htmlFor=a.id='rt-'+k;a.rows=rows;a.oninput=edited;d.append(h,a);return d}));
+ $('getrev').onclick=()=>{noInfo();F=facts(ym);std=words(F);$('rmon').textContent=long(ym);const o=kept.get(ym);put(o&&JSON.stringify(o.std)===JSON.stringify(std)?o.T:std);note($('rmsg'),'');$('rdlg').showModal();$('rdlg').scrollTop=0};
+ $('rreset').onclick=()=>put(std);$('rx').onclick=()=>$('rdlg').close();$('rdlg').onclick=e=>{if(e.target===$('rdlg'))$('rdlg').close()};
+ $('rform').onsubmit=async e=>{e.preventDefault();if($('rgo').disabled)return;$('rgo').disabled=true;note($('rmsg'),'Making the Word file…');
+  try{const n='WPI Inflation Review - '+long(F.m)+'.docx';await saver.save({filename:n,data:await file(F,typed())});note($('rmsg'),'Saved '+n+'.')}
+  catch(x){note($('rmsg'),x?.code==='declined'?'':'The Word file could not be made. Check your connection and try again.',x?.code!=='declined')}
+  $('rgo').disabled=false};
+ return{months,facts,words,file,chartsOf}})();
+// ---- the data in use. The page draws at once from the last data this browser saw or from wpi.json, then asks the database for anything newer ----
+function use(v){
+ const R=v.data.rows;D={months:v.data.months,rows:R,prov:v.data.months.slice(-2),head:R.find(r=>r.l==='head'),food:R.find(r=>r.k==='X'),major:R.filter(r=>r.l==='major'&&r.k!=='X')};curId=v.id;
+ at=new Map(D.months.map((m,i)=>[m,i]));groups=R.filter(r=>r.l==='group');items=R.filter(r=>r.l==='item');picked=items.find(r=>r.n===(picked?.n||'Onion'))||items[0];
+ const ms=have(12);if(!ms.includes(ym))ym=ms[ms.length-1];
+ $('month').replaceChildren(...ms.slice().reverse().map(m=>{const o=el('option','',name(m)+(D.prov.includes(m)?' (provisional)':''));o.value=m;return o}));$('month').value=ym;
+ $('prov').lastChild.textContent=D.prov.map(m=>name(m)).join(' and ')+' provisional';$('prov').hidden=$('src').hidden=$('pickm').hidden=$('page').hidden=false;note($('state'),'');history();draw();canReview()}
+const canReview=()=>{$('getrev').disabled=!review.months().includes(ym);$('getrev').title=$('getrev').disabled?'The review needs inflation for the month before as well':''};
+$('month').onchange=e=>{ym=e.target.value;draw();canReview()};
+{let last=null;try{last=JSON.parse(localStorage.getItem('wpi-data'))}catch(e){}
+ if(last?.id&&last.data?.rows)try{use(last)}catch(e){remember(null)}
+ fetch('wpi.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{base={months:d.months,rows:d.rows};$('src2').textContent=d.source;if(!D)use({id:'built-in',data:base});return refresh()})
+ .catch(()=>{if(!D)note($('state'),'The WPI figures could not be loaded. Reload the page to try again.',true)})}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&base&&!$('dlg').open)refresh()});
 </script></body></html>
