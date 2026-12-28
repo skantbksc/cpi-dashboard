@@ -21,8 +21,8 @@ MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'Augus
           'December']
 
 # 2024-base item code | name of the same item in the 2012-base series. MoSPI publishes no such list, so it was made by
-# hand from the two lists of names. Left out: items that were split, merged or clearly widened, and "Other ..." items,
-# because what falls in those depends on the rest of the list.
+# hand from the two lists of names. Left out: items that were clearly widened, and "Other ..." items,
+# because what falls in those depends on the rest of the list. Items that were split or merged are in JOINED and WHOLE.
 SAME = """
 01.1.1.1.1.01|Rice – Other Sources
 01.1.1.1.1.03|Jowar & its Products
@@ -231,6 +231,33 @@ SAME = """
 # index.html too.
 WHOLE = {'03.2': ('3.1.02', 'Footwear')}
 
+# Items that were split or merged, put together on the 2012 side. Key | 2012-base items, each with its weight in % of CPI.
+# The weights are from Annexure III of MoSPI's "CPI: Changes in the Revised Series" and matter only when there are two.
+# A key that is an item code is one 2024-base item. The others are entries of WHOLE in index.html, which lists their items.
+JOINED = """
+01.1.7.9.1.01|Besan=0.15725|Gram Products=0.02327
+03.1.2.1.1.04|Dhoti (no.)=0.07465|Lungi (no.)=0.11463
+03.1.2.4.1.01|School/college Uniform: Boys=0.16970|School/college Uniform: Girls=0.13530
+03.1.1.0.1.01|Cloth for Shirt, Pyjama, Kurta, Salwar, etc. (metre)=0.67661|Cloth for Coat, Trousers, Suit, etc. (metre)=0.42346
+wheat|Wheat/ Atta – PDS=0.17389|Wheat/ Atta – Other Sources=2.56052
+biscuits|Biscuits, Chocolates, etc.=0.88308
+noodles|Sewai, Noodles=0.03381
+sweets|Prepared Sweets, Cake, Pastry=0.55402
+sauces|Sauce, Jam, Jelly (gm)=0.02341
+colddrinks|Cold Beverages: Bottled/canned (litre)=0.08850
+cocoa|Other Beverages: Cocoa, Chocolate, etc.=0.08627
+bedding|Pillow, Quilt, Mattress (no.)=0.04733|Bedding: Others=0.00055
+cooling|Air Conditioner, Air Cooler=0.05368
+bulbs|Electric Bulb, Tubelight=0.18174
+plastics|Bucket, Water Bottle/ Feeding Bottle & Other Plastic Goods=0.06602
+bus|Bus/tram Fare=1.36717|School Bus, Van, etc.=0.24583
+taxi|Taxi, Auto-rickshaw Fare=0.56825
+tuition|Tuition and Other Fees (school, College, Etc.)=2.89814
+creams|Powder, Snow, Cream, Lotion and Perfume=0.39324
+hair|Hair Oil, Shampoo, Hair Cream=0.45016
+stationery|Stationery, Photocopying Charges=0.38800
+"""
+
 
 def read(url):
     for left in (3, 2, 1, 0):
@@ -261,8 +288,13 @@ def whole(code, name):
 
 def main():
     same = dict(line.split('|') for line in SAME.strip().splitlines())
-    if len(set(same.values())) != len(same):
-        raise SystemExit('A 2012-base item is used twice')
+    joined = {}
+    for line in JOINED.strip().splitlines():
+        key, *parts = line.split('|')
+        joined[key] = [(name, float(weight)) for name, weight in (p.rsplit('=', 1) for p in parts)]
+    used = list(same.values()) + [name for parts in joined.values() for name, _ in parts]
+    if len(set(used)) != len(used) or set(same) & set(joined):
+        raise SystemExit('An item is used twice')
     first = page(1)
     rows = list(first['data'])
     with concurrent.futures.ThreadPoolExecutor(6) as pool:
@@ -276,18 +308,26 @@ def main():
         found[r['item'], int(r['year']), MONTHS.index(r['month'])] = index or None
     if len(found) != len(rows):
         raise SystemExit('Repeated rows')
-    lost = set(same.values()) - {k[0] for k in found}
+    lost = set(used) - {k[0] for k in found}
     if lost:
         raise SystemExit(f'Not in the 2012-base series: {sorted(lost)}')
     wholes = {code: (name, whole(old, name)) for code, (old, name) in WHOLE.items()}
     years = range(min(k[0] for _, v in wholes.values() for k in v), max(k[1] for k in found) + 1)
     # A month without a row is null too: item indices were not published for March to May 2020.
     items = {code: {'n': name, 'v': [found.get((name, y, m)) for y in years for m in range(12)]} for code, name in same.items()}
+    for key, parts in joined.items():
+        total = sum(w for _, w in parts)
+        v = []
+        for y in years:
+            for m in range(12):
+                got = [found.get((name, y, m)) for name, _ in parts]
+                v.append(None if None in got else round(sum(w * x for (_, w), x in zip(parts, got)) / total, 3))
+        items[key] = {'n': [name for name, _ in parts] if len(parts) > 1 else parts[0][0], 'v': v}
     for code, (name, v) in wholes.items():
         items[code] = {'n': name, 'v': [v.get((y, m)) for y in years for m in range(12)]}
     with open(OUT, 'w', encoding='utf-8') as f:
         json.dump({'first': f'{years[0]}-01', 'items': items}, f, ensure_ascii=False, separators=(',', ':'))
-    print(f'{len(same)} items and {len(wholes)} subgroups, {years[0]} to {years[-1]}')
+    print(f'{len(same)} items, {len(joined)} split or merged and {len(wholes)} subgroups, {years[0]} to {years[-1]}')
 
 
 if __name__ == '__main__':
