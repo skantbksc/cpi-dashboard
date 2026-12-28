@@ -32,7 +32,7 @@ PAPERS = [
     ('Financial Express', 'financialexpress.com', [
         'https://www.financialexpress.com/policy/economy/feed/']),
 ]
-DAYS = 4         # older headlines are dropped, as in NEWS_DAYS in index.html
+DAYS = 10        # older headlines are dropped, as in NEWS_OLDEST in index.html
 KEEP = 150       # headlines kept in the file, so a quiet hour does not empty the ticker
 IST = timezone(timedelta(hours=5, minutes=30))
 

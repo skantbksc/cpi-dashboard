@@ -500,7 +500,7 @@ $('fq').onkeydown=e=>{const shut=$('fl').hidden,n=hits.length;
  else if(e.key==='Enter'&&!shut){e.preventDefault();if(hits[on])choose(hits[on])}
  else if(e.key==='Escape'&&!shut){e.preventDefault();closeList()}};
 // ---- news strip: .github/news.py collects headlines a few times a day into the repository's "news" branch ----
-const NEWS_URL='https://raw.githubusercontent.com/skantbksc/cpi-dashboard/news/news.json',NEWS_DAYS=4,NEWS_FRESH=3,NEWS_ENOUGH=6,
+const NEWS_URL='https://raw.githubusercontent.com/skantbksc/cpi-dashboard/news/news.json',NEWS_DAYS=4,NEWS_OLDEST=10,NEWS_FRESH=3,NEWS_ENOUGH=6,
  // How many headlines of each subject to show, so that daily oil and gold reports do not push out the rest.
  NEWS_MIX={inflation:4,crude:2,edible:2,metal:1,other:3},
  NEWS_SITES={'Economic Times':'economictimes.indiatimes.com','Business Standard':'business-standard.com','Mint':'livemint.com','BusinessLine':'thehindubusinessline.com','Financial Express':'financialexpress.com'};
@@ -511,10 +511,11 @@ const newsDay=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'sh
 function pickNews(items){const n={},out=[];
  for(const x of Array.isArray(items)?items:[]){let u;try{u=new URL(x.u)}catch(e){continue}
   const site=Object.hasOwn(NEWS_SITES,x.s)&&NEWS_SITES[x.s],age=Date.now()-Date.parse(x.d),k=Object.hasOwn(NEWS_MIX,x.k)?x.k:'inflation';
-  if(!site||u.protocol!=='https:'||!(u.hostname===site||u.hostname.endsWith('.'+site))||typeof x.t!=='string'||!x.t||!(age<NEWS_DAYS*864e5)||(n[k]||0)>=NEWS_MIX[k])continue;
+  if(!site||u.protocol!=='https:'||!(u.hostname===site||u.hostname.endsWith('.'+site))||typeof x.t!=='string'||!x.t||!(age<NEWS_OLDEST*864e5)||(n[k]||0)>=NEWS_MIX[k])continue;
   n[k]=(n[k]||0)+1;out.push({t:x.t.slice(0,220),u:u.href,s:x.s,d:x.d,k})}
- // With enough news from the last three days, older news is left out. Nothing older than NEWS_DAYS is ever shown.
- const fresh=out.filter(x=>Date.now()-Date.parse(x.d)<NEWS_FRESH*864e5);return fresh.length>=NEWS_ENOUGH?fresh:out}
+ // News from the last three days if there is enough of it, else from the last four. Only when that is too little do older headlines fill the gap, newest first.
+ const since=d=>out.filter(x=>Date.now()-Date.parse(x.d)<d*864e5),fresh=since(NEWS_FRESH),recent=since(NEWS_DAYS);
+ return fresh.length>=NEWS_ENOUGH?fresh:recent.length>=NEWS_ENOUGH?recent:out.slice(0,NEWS_ENOUGH)}
 // Four headlines show at once (three on a phone) and the list moves up by one every few seconds. It can also be scrolled by hand.
 const NEWS_STEP=4000,still=matchMedia('(prefers-reduced-motion:reduce)');
 let newsHold=0;
