@@ -1,4 +1,5 @@
 """Builds cpi2012.json: the 2012-base indices of the items that the 2012 and 2024 CPI baskets have in common.
+It also holds whole subgroups for items that the two series divide differently (WHOLE).
 
 Usage: python3 .github/old_series.py
 
@@ -13,6 +14,8 @@ import time
 import urllib.request
 
 URL = 'https://api.mospi.gov.in/api/cpi/getItemIndex?base_year=2012&limit=100&page='
+# All India, rural and urban combined
+WHOLE_URL = 'https://api.mospi.gov.in/api/cpi/getCPIIndex?base_year=2012&series=Current&state_code=99&sector_code=3&limit=100'
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'cpi2012.json')
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November',
           'December']
@@ -223,16 +226,37 @@ SAME = """
 13.2.9.1.1.03|Umbrella, Raincoat
 """
 
+# 2024-base group code: the 2012-base subgroup that covers the same goods, as MoSPI's code and name. Footwear was divided
+# by material and is now divided by who wears it, so only the whole can be compared. Each needs an entry in WHOLE in
+# index.html too.
+WHOLE = {'03.2': ('3.1.02', 'Footwear')}
 
-def page(number):
+
+def read(url):
     for left in (3, 2, 1, 0):
         try:
-            with urllib.request.urlopen(urllib.request.Request(URL + str(number), headers={'User-Agent': 'cpi-dashboard'}), timeout=60) as reply:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'cpi-dashboard'}), timeout=60) as reply:
                 return json.load(reply)
         except OSError:
             if not left:
                 raise
             time.sleep(5)
+
+
+def page(number):
+    return read(URL + str(number))
+
+
+def whole(code, name):
+    """{(year, month): index} of a subgroup. It starts in 2013, a year before the items."""
+    body = read(f'{WHOLE_URL}&subgroup_code={code}')
+    rows = body['data']
+    for number in range(2, body['meta_data']['totalPages'] + 1):
+        rows += read(f'{WHOLE_URL}&subgroup_code={code}&page={number}')['data']
+    out = {(int(r['year']), MONTHS.index(r['month'])): float(r['index']) for r in rows}
+    if len(out) != len(rows) or {(r['subgroup'], r['state'], r['sector']) for r in rows} != {(name, 'All India', 'Combined')}:
+        raise SystemExit(f'Unexpected rows for {name}')
+    return out
 
 
 def main():
@@ -255,12 +279,15 @@ def main():
     lost = set(same.values()) - {k[0] for k in found}
     if lost:
         raise SystemExit(f'Not in the 2012-base series: {sorted(lost)}')
-    years = range(min(k[1] for k in found), max(k[1] for k in found) + 1)
+    wholes = {code: (name, whole(old, name)) for code, (old, name) in WHOLE.items()}
+    years = range(min(k[0] for _, v in wholes.values() for k in v), max(k[1] for k in found) + 1)
     # A month without a row is null too: item indices were not published for March to May 2020.
     items = {code: {'n': name, 'v': [found.get((name, y, m)) for y in years for m in range(12)]} for code, name in same.items()}
+    for code, (name, v) in wholes.items():
+        items[code] = {'n': name, 'v': [v.get((y, m)) for y in years for m in range(12)]}
     with open(OUT, 'w', encoding='utf-8') as f:
         json.dump({'first': f'{years[0]}-01', 'items': items}, f, ensure_ascii=False, separators=(',', ':'))
-    print(f'{len(items)} items, {years[0]} to {years[-1]}')
+    print(f'{len(same)} items and {len(wholes)} subgroups, {years[0]} to {years[-1]}')
 
 
 if __name__ == '__main__':

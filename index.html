@@ -366,6 +366,12 @@ function mini(ms,vs,title){
  s.onpointerleave=()=>{at(vs.length-1);tip.hidden=true};return s}
 // ---- find one item: a search box with a dropdown, the last section on every tab with figures ----
 let picked=null,findNote='',drawItem=()=>{},hits=[],on=-1;
+// Goods that the 2012 and 2024 series divide differently can only be followed as a whole. Each entry is a group code, its name in the list, and what the note says about it.
+const WHOLE=[['03.2','Footwear (all)','All footwear: for men, for women, and for infants and children, added up by weight. It is one entry because the two series divide footwear differently. The earlier one went by material, such as leather or rubber.']];
+const within=c=>x=>x===c||x.startsWith(c+'.');
+// the items of the data in use, with each whole just before its first item
+let choicesOf=null,choiceList=[];
+const choices=()=>{if(choicesOf!==cur){choicesOf=cur;choiceList=cur.items.slice();for(const[c,n]of WHOLE){const k=choiceList.findIndex(i=>within(c)(i.c));if(k>=0)choiceList.splice(k,0,{c,n,w:weight(cur,within(c))})}}return choiceList};
 const place=i=>{const q=i.c.split('.');return[cur.names[q[0]+'.'+q[1]],cur.names[q[0]]].filter((x,k,a)=>x&&a.indexOf(x)===k)};
 const p3=v=>{const t=Math.abs(v).toFixed(3);return(v<0&&+t?'−':'')+t};
 // ---- period picker, for the charts and downloads of a section ----
@@ -455,17 +461,17 @@ const loadOld=()=>oldLoad||=fetch('cpi2012.json').then(r=>{if(!r.ok)throw Error(
 const oldIndex=(c,m)=>old?.items[c]?.v[old.at.get(m)]??null;
 const oldInfl=(c,m,k)=>{const a=oldIndex(c,m),b=oldIndex(c,back(m,k));return a==null||b==null?null:r2((a/b-1)*100)};
 function itemNote(c,K){
- const x=old?.items[c];if(!old)return'';if(!x)return' This item starts in '+name(usable(cur,K)[0])+' because MoSPI’s earlier series (2012 = 100) had no item that matches it closely enough.';
- return' Figures before '+name(usable(cur,K)[0])+' come from MoSPI’s earlier series (2012 = 100), where this item was “'+x.n+'”. The dotted line marks the change. Each figure compares two months of the same series, but the level can shift at the line, because the two series collect prices differently. MoSPI published no item indices for March to May 2020, so figures that need them are blank, as are months when a seasonal item was not priced.'}
+ const x=old?.items[c],all=WHOLE.find(q=>q[0]===c);if(!old)return'';if(!x)return' This item starts in '+name(usable(cur,K)[0])+' because MoSPI’s earlier series (2012 = 100) had no item that matches it closely enough.'+WHOLE.filter(q=>within(q[0])(c)).map(q=>' Choose “'+q[1]+'” for a longer history.').join('');
+ return' Figures before '+name(usable(cur,K)[0])+' come from MoSPI’s earlier series (2012 = 100), where '+(all?'it was the subgroup':'this item was')+' “'+x.n+'”. The dotted line marks the change. Each figure compares two months of the same series, but the level can shift at the line, because the two series collect prices differently. '+(all?'MoSPI estimated the indices for April and May 2020, during the lockdown.':'MoSPI published no item indices for March to May 2020, so figures that need them are blank, as are months when a seasonal item was not priced.')}
 // The chosen item's bar chart, for the months in its period picker.
 let bars=null;
 const onward=(a,b)=>{const t=[];for(let m=b;m>=a;m=back(m,1))t.unshift(m);return t};
 function drawBars(it,ym){
- const con=mode==='con',K=mode==='mom'?1:12,now=usable(cur,K),past=con||!old?[]:[...old.at.keys()].filter(m=>!real(cur,m,K)&&oldInfl(it.c,m,K)!=null),ms=[...past,...now].sort(),only=c=>c===it.c;
+ const con=mode==='con',K=mode==='mom'?1:12,now=usable(cur,K),past=con||!old?[]:[...old.at.keys()].filter(m=>!real(cur,m,K)&&oldInfl(it.c,m,K)!=null),ms=[...past,...now].sort(),only=within(it.c);
  if(!con)loadOld();
  itemPer.draw(ms,ym);const[a,b]=itemPer.range();
  const list=onward(a,b),v=list.map(m=>real(cur,m,K)?con?contrib(cur,m,only):infl(cur,m,only,K):con?null:oldInfl(it.c,m,K)),was=list.map(m=>past.length>0&&!real(cur,m,K));
- about.find=findNote+(con?'':itemNote(it.c,K));
+ about.find=findNote+(WHOLE.some(q=>q[0]===it.c)?' '+WHOLE.find(q=>q[0]===it.c)[2]:'')+(con?'':itemNote(it.c,K));
  bars={it,con,list,v,was,fmt:con?p3:n2,unit:con?'':'%',what:con?'Contribution to headline y-o-y inflation, percentage points':mode==='mom'?'Momentum, m-o-m, %':'Inflation, y-o-y, %',file:mode==='mom'?'momentum-mom':con?'contribution-yoy':'inflation-yoy'};
  $('fbh').textContent=it.n;$('fbm').textContent=bars.what;$('fbw').textContent=place(it).join(', ')+'. Weight: '+(it.w<.005?'less than 0.01':it.w.toFixed(2))+'% of CPI.';
  $('fmsg').textContent='';$('fbars').hidden=false;paintBars()}
@@ -505,11 +511,11 @@ async function barsSave(btn,ext,make){
  catch(e){m.className='err';m.textContent='The file could not be saved. Try again, or open the page in a browser on a computer.'}
  btn.disabled=false}
 $('fdata').onclick=()=>barsSave($('fdata'),'.xlsx',async({it,con,list,v,was,what})=>{
- const d=cur,k=d.items.indexOf(it),long=was.includes(true);await sheetjs();
- const num=(x,z)=>x==null?'':{t:'n',v:x,z},wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet([['Month',what,...(con?['Share of headline inflation, %']:[]),'Item index (2024 = 100)',...(long?['Item index (2012 = 100)','Series used']:[])],
-  ...list.map((m,i)=>[num(Date.UTC(+m.slice(0,4),+m.slice(5)-1,1)/864e5+25569,'mmm-yy'),num(v[i],con?'0.000':'0.00'),...(con?[num(share(v[i],contrib(d,m,()=>true)),'0.00')]:[]),num(d.months[m]&&!flat(d,m)?d.months[m][k]:null,'0.00'),...(long?[num(oldIndex(it.c,m),'0.0'),v[i]==null?'':was[i]?'2012 = 100':'2024 = 100']:[])])]);
+ const d=cur,all=WHOLE.some(q=>q[0]===it.c),I=all?'Index':'Item index',long=was.includes(true);await sheetjs();
+ const num=(x,z)=>x==null?'':{t:'n',v:x,z},wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet([['Month',what,...(con?['Share of headline inflation, %']:[]),I+' (2024 = 100)',...(long?[I+' (2012 = 100)','Series used']:[])],
+  ...list.map((m,i)=>[num(Date.UTC(+m.slice(0,4),+m.slice(5)-1,1)/864e5+25569,'mmm-yy'),num(v[i],con?'0.000':'0.00'),...(con?[num(share(v[i],contrib(d,m,()=>true)),'0.00')]:[]),num(d.months[m]&&!flat(d,m)?index(d,m,within(it.c)):null,'0.00'),...(long?[num(oldIndex(it.c,m),'0.0'),v[i]==null?'':was[i]?'2012 = 100':'2024 = 100']:[])])]);
  ws['!cols']=[{wch:10},{wch:con?56:22},...(con?[{wch:30}]:[]),{wch:24},...(long?[{wch:24},{wch:12}]:[])];XLSX.utils.book_append_sheet(wb,ws,'Data');
- const about=XLSX.utils.aoa_to_sheet([['Item',it.n],['Item code',it.c],['Part of',place(it).join(', ')],['Weight, % of CPI',num(it.w,'0.0000')],['Measure',what],['Coverage','All India, rural plus urban'],...(long?[['Item in the 2012 series',old.items[it.c].n],['Two series','Each figure compares two months of the same series. The indices of the two series are not joined and cannot be compared with each other.']]:[]),['Source','India CPI inflation dashboard, calculated from item indices ('+baseOf(was)+')']]);
+ const about=XLSX.utils.aoa_to_sheet([['Item',it.n],[all?'Group code':'Item code',it.c],['Part of',place(it).join(', ')],['Weight, % of CPI',num(it.w,'0.0000')],['Measure',what],['Coverage','All India, rural plus urban'],...(long?[[all?'In the 2012 series':'Item in the 2012 series',old.items[it.c].n],['Two series','Each figure compares two months of the same series. The indices of the two series are not joined and cannot be compared with each other.']]:[]),['Source','India CPI inflation dashboard, calculated from item indices ('+baseOf(was)+')']]);
  about['!cols']=[{wch:22},{wch:70}];XLSX.utils.book_append_sheet(wb,about,'About');
  return new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})])});
 // The picture is always on white, so that it fits a report or slide whatever theme is in use.
@@ -527,8 +533,8 @@ $('fpng').onclick=()=>barsSave($('fpng'),'.png',async b=>{
  g.restore();
  return new Promise((ok,no)=>c.toBlob(x=>x?ok(x):no(Error('no picture')),'image/png'))});
 function matches(q){
- const w=q.toLowerCase().split(/\s+/).filter(Boolean);if(!w.length)return cur.items;
- return cur.items.map((i,k)=>{const n=i.n.toLowerCase(),g=place(i).join(' ').toLowerCase();
+ const w=q.toLowerCase().split(/\s+/).filter(Boolean);if(!w.length)return choices();
+ return choices().map((i,k)=>{const n=i.n.toLowerCase(),g=place(i).join(' ').toLowerCase();
   return{i,k,r:n.startsWith(w[0])&&w.every(x=>n.includes(x))?0:w.every(x=>(' '+n.replace(/[^a-z0-9]+/g,' ')).includes(' '+x))?1:w.every(x=>n.includes(x))?2:w.every(x=>(n+' '+g).includes(x))?3:9}})
   .filter(x=>x.r<9).sort((a,b)=>a.r-b.r||a.k-b.k).map(x=>x.i)}
 function mark(k){on=k;[...$('fl').children].forEach((li,j)=>li.classList.toggle('on',j===k));const li=$('fl').children[k];if(k>=0&&li){$('fq').setAttribute('aria-activedescendant',li.id);const L=$('fl');if(li.offsetTop<L.scrollTop)L.scrollTop=li.offsetTop-5;else if(li.offsetTop+li.offsetHeight>L.scrollTop+L.clientHeight)L.scrollTop=li.offsetTop+li.offsetHeight-L.clientHeight+5}else $('fq').removeAttribute('aria-activedescendant')}
@@ -542,7 +548,7 @@ function choose(i){picked=i.c;$('fq').value=i.n;closeList();drawItem()}
 $('fq').oninput=e=>openList(e.target.value);
 $('fq').onfocus=e=>e.target.select();
 $('fq').onclick=()=>{if($('fl').hidden)openList('')};
-$('fq').onblur=()=>{closeList();const i=cur?.items.find(i=>i.c===picked);$('fq').value=i?i.n:''};
+$('fq').onblur=()=>{closeList();const i=cur&&choices().find(i=>i.c===picked);$('fq').value=i?i.n:''};
 $('fb').onpointerdown=e=>e.preventDefault();
 $('fb').onclick=()=>{if($('fl').hidden){$('fq').focus();openList('')}else closeList()};
 $('fq').onkeydown=e=>{const shut=$('fl').hidden,n=hits.length;
@@ -653,7 +659,7 @@ function tiles(){
  if(mode==='con'){$('h1').textContent='Contributions to inflation';$('lead').textContent='How much each part of the basket adds to headline y-o-y inflation. All India, rural plus urban.';contributions(ym,pv,last)}
  if(docaOn)doca.head();
  drawItem=()=>{
-  const it=cur.items.find(i=>i.c===picked);if(!it)picked=null;if(document.activeElement!==$('fq')||it)$('fq').value=it?it.n:'';
+  const it=choices().find(i=>i.c===picked);if(!it)picked=null;if(document.activeElement!==$('fq')||it)$('fq').value=it?it.n:'';
   $('fn').hidden=!!it;$('fn').textContent='Choose one of the '+cur.items.length+' items to see its figures.';if(it)drawBars(it,ym);else{bars=null;$('fbars').hidden=true}};
  findNote=mode==='con'?'See how much one item adds to headline inflation.':'See the '+(mom?'month-on-month momentum':'year-on-year inflation')+' of one item.';findNote+=' The bars show one figure a month. Choose a time span, or use the calendar to set the start and end month. The two icons above the chart download its data as an Excel file and the chart as a picture.';about.find=findNote;
  (mode==='con'?$('con'):$('dash')).append($('find'));$('find').hidden=false;closeList();drawItem();
