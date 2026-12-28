@@ -6,7 +6,7 @@ This repository is public. Never add passwords, email addresses, Firebase User U
 
 ## What this is
 
-A one-page dashboard of India's consumer price inflation. Anyone with the link can view it. A GitHub job adds the new month from MoSPI's data portal on release day (see "The automatic update"). Approved people can also upload an Excel workbook on the page itself. Every viewer then sees the new figures.
+A one-page dashboard of India's consumer price inflation. Anyone with the link can view it. Approved people update it about once a month by uploading an Excel workbook on the page itself, and every viewer then sees the new figures.
 
 - Site: https://skantbksc.github.io/cpi-dashboard/
 - Hosting: GitHub Pages, from the root of the branch chosen in Settings > Pages. A push to that branch goes live after a few minutes. The owner wants this to be `main` (25 December 2026). It was `skant` on 24 December, so check the setting before relying on it. The news workflow always runs from `main`.
@@ -22,7 +22,6 @@ A one-page dashboard of India's consumer price inflation. Anyone with the link c
 | `xlsx.js` | SheetJS 0.18.5 (the `xlsx.full.min.js` build), unmodified. It loads only when someone uploads or downloads an Excel file. Keep the name and location. |
 | `pptxgen.js` | PptxGenJS 4.0.1 (the `pptxgen.bundle.js` build), unmodified. It loads only when someone downloads a CPI review. Keep the name and location. |
 | `.github/news.py`, `.github/workflows/news.yml` | Collect the headlines for the News panel. See "The News panel". |
-| `.github/cpi_update.py`, `.github/workflows/cpi.yml` | Add the new CPI month from MoSPI's portal. See "The automatic update". |
 | `cpi2012.json`, `.github/old_series.py` | 2012-base indices of the items both baskets have, and the script that made the file. See "The long history of items". |
 | `wpi.html`, `wpi.json` | Preview of a WPI page. See "The WPI preview". |
 | `CLAUDE.md` | This file. |
@@ -229,22 +228,7 @@ The page refuses a file with missing or repeated item codes, missing weights, mi
 
 Months in the file are added or replaced. Saved months that are not in the file are kept, but only if the list of items is the same; otherwise the file must contain every month. Before saving, the page shows what will change. A file that changes nothing is not saved.
 
-## The automatic update
-
-The owner asked for the dashboard to pull the latest two months for all 358 items on release day (27 December 2026), without using Claude tokens. So it is plain Python run by a GitHub Actions workflow, "CPI data", with no AI.
-
-- **Source:** `https://api.mospi.gov.in/api/cpi/getCPIData`, the address behind MoSPI's eSankhyiki portal. It needs no login. It is not in MoSPI's API manual, so it could change without notice; the run then fails and changes nothing. Item codes equal the workbook's. Match by code, never by row order. It has real indices from January 2025 only. It gives no weights, so the saved weights are kept.
-- **When:** MoSPI releases CPI at 4 PM India time, between the 11th and the 15th (the owner, 27 December 2026). No time is published for the portal. The owner wants it to try only until 5 PM and uploads the workbook otherwise (27 December 2026). GitHub starts only a few of the scheduled runs: the news job, asked for every half hour, started 11 times in its first 58 hours, up to 9 hours apart. So on those days runs are asked for every half hour from 5:41 AM to 4:11 PM, and one is enough. It looks once, waits until 3:55 PM (`LOOK_FROM`), then looks every five minutes until 5 PM (`LOOK_TO`). One job can last six hours at most, so an early run first waits in the job `hold` until 11:15 AM. A run that GitHub starts after 5 PM does nothing. A month that appears after 5 PM is picked up by the next day's runs, unless someone has uploaded it. Nothing is scheduled after the 15th, because the owner says there is never a release then (27 December 2026). If one is late, start the job by hand.
-- **Release times:** the owner wants to know when the portal gets the data (27 December 2026). MoSPI's answers carry no time, so the job notes the last look without the month and the first look with it, in a table on the branch `release-times`. Past times cannot be recovered.
-- **What:** the new month and the month before it, because MoSPI revises. Any month missing in between is added too.
-- **If someone has already uploaded that month on the page, scheduled runs leave the figures alone** (the owner's instruction, 27 December 2026). They ask MoSPI only until the release time is noted. They also leave the data alone if someone restored another version after an automatic update. The next release still reads the month before again.
-- **Checks before saving:** all item codes present, every index valid, and the indices worked out from the items within 0.05 of MoSPI's own headline and division indices. Month-on-month changes above 25% are listed in the run's summary but do not stop it. If a check fails, nothing is saved.
-- **Saving:** the same three writes as an upload, in one commit, so it is listed under "Saved versions" as "MoSPI portal, Dec 2026" and can be undone there.
-- **Login:** its own Firebase account, whose User UID is in the Firestore rules, with the email and password in the repository secrets `CPI_EMAIL` and `CPI_PASSWORD`. Never write them anywhere else.
-- **By hand:** **Actions > CPI data > Run workflow**. Untick "Save the update" to only see what would change. "First month to read again" re-reads from that month; `2025-01` replaces every real month with MoSPI's figures. A run by hand may replace uploaded data.
-- **Failures:** the run is marked failed, and GitHub can email about it. A month still missing at 5 PM on the 15th also counts as a failure. A pull request that changes these files runs the check without saving.
-- Tests can point the script at local servers with `MOSPI_URL`, `STORE_URL`, `LOGIN_URL` and `CPI_NOW`.
-- If the repository becomes private, the job still works, but waiting uses the account's monthly Actions minutes. Start the schedule later in the day then.
+**No automatic update.** A GitHub job that pulled the new month from MoSPI's portal was added on 27 December 2026 and dropped the next day, at the owner's request, before any release. It never saved any figures. CPI data comes in only through the upload, so do not bring the job back without asking. The code is in the history (pull requests 22 and 25).
 
 ## How data is stored
 
