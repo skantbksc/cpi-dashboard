@@ -33,7 +33,7 @@ label{font-size:13px;font-weight:600;color:var(--ink-dim)}
 .tabs{display:flex;gap:4px;background:var(--panel-hi);padding:4px;border-radius:10px;width:fit-content;max-width:100%;overflow-x:auto;margin-bottom:20px}
 .tabs button{flex:none;border:0;background:transparent;color:var(--ink-dim);border-radius:8px;padding:8px 16px}.tabs button[aria-selected=true]{background:#3d6cd0;color:#fff}.tabs button:focus-visible{outline-offset:-2px}
 section{margin-top:36px}.sh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:14px}.sh h2{font-size:20px;font-weight:800;margin:0}.sh p{font-size:14px;color:var(--ink-dim)}
-#tiles,.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#tiles,.g4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .tile,.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
 .tile{display:grid;grid-template-rows:auto 1fr auto;gap:14px;transition:.18s}.tile:hover{border-color:rgba(91,141,239,.45)}
 .hl{grid-template:"e e e" auto "v p s" auto/auto auto minmax(0,1fr);gap:12px 40px;align-items:end;padding:24px 28px;background:linear-gradient(120deg,var(--h1),var(--h2) 45%,transparent 75%),var(--panel)}
@@ -81,7 +81,7 @@ section{margin-top:36px}.sh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items
 .card{margin-top:14px;display:grid;gap:14px;justify-items:start}.panel:not(#p-dash)>.card:first-child{margin-top:0}.card>h2{font-size:18px;font-weight:800;margin:0}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 dl{margin:0;width:100%}dl div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:12px 0;border-bottom:1px solid var(--line)}dt{font-weight:700}dd{margin:0;font-family:var(--mono);font-size:13px}dd.d{grid-column:1/-1;color:var(--ink-dim);font:14px/1.5 var(--sans)}
-@media(max-width:1000px){#tiles,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.value{font-size:52px}#groups,.cols{columns:2}}
+@media(max-width:700px){#tiles{grid-template-columns:minmax(0,1fr)}}@media(max-width:1000px){.value{font-size:52px}#groups,.cols{columns:2}}
 @media(max-width:760px){.hl{grid-template:"e e" auto "v p" auto "s s" auto/auto minmax(0,1fr);gap:16px 24px;padding:20px 22px}.hl .prev{padding-left:22px}#groups,.cols{columns:1}.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){#pickm{grid-template-columns:auto auto;justify-content:start}#getrev{grid-column:1/-1;justify-self:start}.topbar>div{padding:12px 16px}main{padding-inline:16px}.brand span,#look span{display:none}#look{padding:8px 11px}.topbar .brand b{font-size:14px}.topbar>div{gap:8px}#tiles,.g4{grid-template-columns:minmax(0,1fr)}.cr{grid-template-columns:minmax(0,1fr) 62px 62px!important}.cr>span:first-child{grid-column:1/-1}.st .t,.st .alt{display:none}.st .c:last-child .t{display:block}.key{margin-left:0;width:100%}.lr{grid-template-columns:minmax(0,1fr);gap:4px}.pl{margin-inline:54px}.pl i,.pl i.was{top:9px;width:10px;height:10px;margin-left:-5px;box-shadow:0 0 0 1px var(--panel)}.hl .value{font-size:54px}.hl{gap:14px 16px}.hl .prev{padding-left:16px}.tabs button{padding:8px 11px}.card{padding:18px 16px}}
 .seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--panel-hi);border:1px solid var(--line);border-radius:10px;padding:3px}.seg button{border:0;background:transparent;color:var(--ink-dim);min-height:34px;padding:6px 12px;border-radius:7px}.seg button[aria-pressed=true],.dg button[aria-pressed=true]{background:#3d6cd0;color:#fff}
@@ -118,6 +118,8 @@ dialog .card{padding:16px 0;margin:0;border:0;border-top:1px solid var(--line);b
 .up svg{display:none}
 /* on a small screen the buttons are icons, so that the name fits beside them */
 @media(max-width:640px){.topbar>div{padding-bottom:0}.brand span,.topbar button span{display:none}.up svg{display:block}.topbar .up,#newsb,#look{padding:8px 11px}.topbar .brand b{display:block;font-size:15px}}
+/* the key goes on a row of its own when it does not fit, and the download icon stays at the right */
+.sh>#ckey{order:1;margin-left:0}.sh>#ckey+.dl{margin-left:auto}
 </style><script>try{const v=localStorage.getItem('cpi-look');if(v==='light'||v==='dark')document.documentElement.dataset.look=v}catch(e){}</script></head><body>
 <div class="swrow"><nav class="sw" aria-label="Price index"><a href="index.html">CPI</a><a href="wpi.html" aria-current="page">WPI</a></nav></div>
 <header class="topbar"><div><div class="brand"><div class="mark">WPI</div><div><b>WPI Dashboard</b><span>Wholesale price inflation, India</span></div></div>
@@ -280,7 +282,7 @@ const have=k=>D.months.filter(m=>at.has(back(m,k)));
 // weight x change in index / headline index a year earlier
 const contrib=(r,m)=>{const a=ix(r,m),b=ix(r,back(m,12)),t=ix(D.head,back(m,12));return a==null||b==null||!t?null:r.w/100*(a-b)/t*100};
 const about={
- comps:()=>'Inflation in the three major groups that make up WPI, and in the food index. The food index combines food articles, which are part of primary articles, with manufactured food products, so it overlaps with two of the groups and is not a fourth part. Weights are shares of WPI. The calendar sets the months of the lines, here and beside the headline figure.',
+ comps:()=>'Inflation in the three major groups that make up WPI. Food is under Group trends: food articles are part of primary articles, and food products are part of manufactured products. Weights are shares of WPI. The calendar sets the months of the lines, here and beside the headline figure.',
  trend:()=>'How much each major group added to headline y-o-y inflation. On the left the three groups add up to the headline figure above each bar. On the right are the ten groups with the largest contributions in '+name(ym)+', the month picked at the top. The published indices have one decimal, so sums can differ slightly from the headline. Shares are left out when headline inflation is between −1% and 1%, because they are then very large and mean little.',
  heat:()=>'The change in prices on the previous month, not seasonally adjusted. Red is a rise and green is a fall. The strongest colours stand for the figures at the ends of the scale, so larger moves look alike. Tap or point at a cell for its exact figure.',
  groups:()=>'Each line has its own scale. The number is y-o-y inflation in '+name(grpPer.range()[1])+', the last month of the period, and the arrow is the change from the month before.',
@@ -304,7 +306,7 @@ function bars(){
 let heatNow=()=>{},heatOff=()=>{};
 function heat(){
  const box=$('heat');if(!box.clientWidth)return;
- const ms=heatPer.months(),rows=[D.head,...D.major,D.food].map(r=>({n:r===D.head?'All commodities':r.n,v:ms.map(m=>chg(r,m,1))})),cap=capOf([D.head,...D.major,D.food].flatMap(r=>have(1).map(m=>chg(r,m,1)))),css=getComputedStyle(box),inner=box.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight),phone=innerWidth<=560,n=ms.length,w=(phone?inner:inner*.75-16)/n,dec=w>=44?2:w>=23?1:-1,cls='hm'+(w<44?' s':'')+(w<25?' xs':'')+(w<12?' many':''),step=[1,2,3,6,12,24,60].find(q=>q*w>=(phone?23:30))||120,tip=$('tip'),hd=el('div',cls+' hd'),hc=el('div','c');
+ const ms=heatPer.months(),rows=[D.head,...D.major].map(r=>({n:r===D.head?'All commodities':r.n,v:ms.map(m=>chg(r,m,1))})),cap=capOf([D.head,...D.major].flatMap(r=>have(1).map(m=>chg(r,m,1)))),css=getComputedStyle(box),inner=box.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight),phone=innerWidth<=560,n=ms.length,w=(phone?inner:inner*.75-16)/n,dec=w>=44?2:w>=23?1:-1,cls='hm'+(w<44?' s':'')+(w<25?' xs':'')+(w<12?' many':''),step=[1,2,3,6,12,24,60].find(q=>q*w>=(phone?23:30))||120,tip=$('tip'),hd=el('div',cls+' hd'),hc=el('div','c');
  const[k1,,k2]=$('mkey').children;k1.textContent='−'+cap+'% or less';k2.textContent='+'+cap+'% or more';
  let named=false;ms.forEach((m,i)=>{const y=+m.slice(0,4),k=+m.slice(5)-1,x=el('i');if(step===1||!((y*12+k)%step)){x.append(MON[k]);if(k===0||!named&&!ms.slice(i+1,i+1+Math.ceil(34/w)).some(q=>q.endsWith('-01'))){x.append(el('br'),String(y));named=true}}hc.append(x)});hd.append(el('span','','Major group'),hc);
  box.replaceChildren(hd,...rows.map((r,q)=>{const e=el('div',cls+(q?'':' top')),c=el('div','c');c.setAttribute('role','img');c.setAttribute('aria-label',r.n+': '+ms.map((m,i)=>name(m)+' '+pct(r.v[i])).join(', '));
@@ -318,7 +320,7 @@ function trends(){
 function draw(){
  const ms=have(12);for(const p of[compPer,conPer,grpPer])p.draw(ms,ym);heatPer.draw(have(1),ym);
  const line=compPer.months(),top=tile(D.head,'All commodities (headline)',line);top.classList.add('hl');$('head').replaceChildren(top);
- $('tiles').replaceChildren(...[...D.major,D.food].map(r=>tile(r,r.n,line)));
+ $('tiles').replaceChildren(...D.major.map(r=>tile(r,r.n,line)));
  const cm=conPer.months();$('ckey').replaceChildren(...PARTS.map(([n,,c])=>{const k=el('span'),i=el('i');i.style.background=c;k.append(i,el('b','',n));return k}));
  stack($('st1'),cm,cm.map(m=>D.major.map(r=>contrib(r,m))),cm.map(m=>chg(D.head,m)),n2,'');
  bars();heat();trends();drawItem()}
@@ -374,13 +376,13 @@ async function saveBook(file,ms,wide,tables,about,b,m){
  b.disabled=false}
 const YOY=['Measure','Inflation: year-on-year change in the index, %'],MOM=['Measure','Momentum: month-on-month change in the index, %, not seasonally adjusted'];
 const BOOKS={
- comps(){const ms=compPer.months(),R=[D.head,...D.major,D.food],t=(n,f,z)=>[n,['Series','Weight, %'],R.map(r=>[[r.n,r.w],ms.map(m=>f(r,m))]),z];
-  return['WPI-inflation-yoy-major-groups',ms,[26,10],[t('Inflation y-o-y %',chg,'0.00'),t('Index 2022-23=100',ix,'0.0')],[YOY,['Food index','Food articles plus manufactured food products. It overlaps with two of the major groups']]]},
+ comps(){const ms=compPer.months(),R=[D.head,...D.major],t=(n,f,z)=>[n,['Series','Weight, %'],R.map(r=>[[r.n,r.w],ms.map(m=>f(r,m))]),z];
+  return['WPI-inflation-yoy-major-groups',ms,[26,10],[t('Inflation y-o-y %',chg,'0.00'),t('Index 2022-23=100',ix,'0.0')],[YOY]]},
  trend(){const ms=conPer.months(),R=[D.head,...D.major,...groups],t=(n,f)=>[n,['Level','Series','Weight, %'],R.map(r=>[[levelOf(r),full(r),r.w],ms.map(m=>r===D.head&&n[0]==='P'?chg(r,m):f(r,m))]),'0.00'];
   return['WPI-contributions-yoy',ms,[13,58,10],[t('Percentage points',contrib),t('Share of headline %',(r,m)=>{const h=chg(D.head,m);return h==null||Math.abs(h)<1?null:share(r===D.head?h:contrib(r,m),h)})],[['Percentage points','How much each part adds to headline y-o-y inflation. The indices have one decimal, so sums can differ slightly from headline'],['Share','Blank when headline inflation is between -1% and 1%']]]},
- heat(){const ms=heatPer.months();return['WPI-momentum-mom-major-groups',ms,[26,10],[['Momentum m-o-m %',['Series','Weight, %'],[D.head,...D.major,D.food].map(r=>[[r.n,r.w],ms.map(m=>chg(r,m,1))]),'0.00'],['Index 2022-23=100',['Series','Weight, %'],[D.head,...D.major,D.food].map(r=>[[r.n,r.w],ms.map(m=>ix(r,m))]),'0.0']],[MOM]]},
- groups(){const ms=grpPer.months(),R=[...D.major.flatMap(M=>[M,...groups.filter(g=>g.k===M.k)])],t=(n,f,z)=>[n,['Level','Series','Weight, %'],R.map(r=>[[levelOf(r),full(r),r.w],ms.map(m=>f(r,m))]),z];
-  return['WPI-by-group',ms,[13,58,10],[t('Inflation y-o-y %',chg,'0.00'),t('Momentum m-o-m %',(r,m)=>chg(r,m,1),'0.00'),t('Index 2022-23=100',ix,'0.0')],[YOY,MOM]]},
+ heat(){const ms=heatPer.months();return['WPI-momentum-mom-major-groups',ms,[26,10],[['Momentum m-o-m %',['Series','Weight, %'],[D.head,...D.major].map(r=>[[r.n,r.w],ms.map(m=>chg(r,m,1))]),'0.00'],['Index 2022-23=100',['Series','Weight, %'],[D.head,...D.major].map(r=>[[r.n,r.w],ms.map(m=>ix(r,m))]),'0.0']],[MOM]]},
+ groups(){const ms=grpPer.months(),R=D.major.flatMap(M=>groups.filter(g=>g.k===M.k).map(g=>[M,g])),t=(n,f,z)=>[n,['Major group','Group','Weight, %'],R.map(([M,r])=>[[M.n,full(r),r.w],ms.map(m=>f(r,m))]),z];
+  return['WPI-by-group',ms,[24,58,10],[t('Inflation y-o-y %',chg,'0.00'),t('Momentum m-o-m %',(r,m)=>chg(r,m,1),'0.00'),t('Index 2022-23=100',ix,'0.0')],[YOY,MOM]]},
  find(){const ms=onward(...itemPer.range()),r=picked;return['WPI-'+r.n.replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50),ms,[40],[['Data',['Series'],[[[r.n+', '+(measure===12?'inflation, y-o-y, %':'momentum, m-o-m, %')],ms.map(m=>chg(r,m,measure))],[[r.n+', index'],ms.map(m=>ix(r,m))]],'0.00']],[['Item',r.n],['Part of',place(r)],measure===12?YOY:MOM]]}};
 for(const b of document.querySelectorAll('[data-dl]'))b.onclick=()=>{const[f,ms,w,t,a]=BOOKS[b.dataset.dl]();saveBook(f+'-'+ms[0]+'-to-'+ms[ms.length-1]+'.xlsx',ms,w,t,a,b,b.closest('section').querySelector('.dlm'))};
 // every index, in the layout that the upload reads
