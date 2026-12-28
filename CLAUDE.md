@@ -74,10 +74,12 @@ Added on the `shubham` branch on 24 December 2026, at the request of Shubham, wh
 
 It covers 41 items and has two views:
 
-- **History:** any item or group, by day, week or month, between any dates, or for one calendar month over the years. It shows momentum, change on a year earlier, or price, with a year-by-month table and a table of all items.
-- **Compare two dates:** price changes by group and item, a price trend, and the same period in earlier years.
+- **History:** how prices moved over time. One chart of any item or group, by day, week or month, between any dates, or for one calendar month over the years. It shows momentum, change on a year earlier, price, or the total change since the start date. Up to four items can be compared. With one item, the monthly chart can switch to a year-by-month table. Below it, a table of the chosen items and groups for the same dates.
+- **Compare two dates:** what rose and fell most, and whether that is usual. The overall figure, a table of groups and a table of items, each with the change, both prices, and the change over the same dates in earlier years. It opens on months since March with the ten largest changes. Selecting a name opens its history.
 
-Every section has an "i" button (`NOTE`) that explains it. Keep these texts true when a section changes. The two "All items and groups" tables open with a short list (`MAIN`) and a selector, because 52 rows were too many.
+**Nothing on this tab should repeat something else on it** (Shubham, 24 December 2026). That is why Compare has no trend chart and no separate earlier-years chart, the year-by-month table is a switch and not a section, and there is no "Latest" figure under the History chart. The one overlap kept on purpose is the charted item's own row in the History table, for comparing and copying. Shubham asked for this version on 28 December 2026.
+
+Every section has an "i" button (`NOTE`) that explains it. Keep these texts true when a section changes. The tables open with a short list (`MAIN` in History, the largest changes in Compare) and a selector, because 52 rows were too many.
 
 **Workbooks**
 
@@ -316,7 +318,7 @@ service cloud.firestore {
 
 ## Design decisions to keep
 
-- By default, nothing over time on the CPI tabs shows more than one year, ending at the latest month (the owner, 27 December 2026). A reader can still choose longer periods. The retail prices tab is left out: the owner asked to keep it untouched, so its monthly history opens at 3 years.
+- By default, nothing over time on the CPI tabs shows more than one year, ending at the latest month (the owner, 27 December 2026). A reader can still choose longer periods. The retail prices tab is left out: the owner asked to keep it untouched, so its monthly history opens at 3 years. Shubham decides what changes on that tab.
 - Rising inflation is red and falling inflation is green. The owner asked for this.
 - Dark panels with a blue accent, Inter and IBM Plex Mono fonts, plus a white theme. Check every change in both themes.
 - No data table tab and no "Update data" tab. The owner had both removed in favour of downloads and the upload button at the top right. The upload preview, messages and saved versions open in a pop-up panel.
@@ -329,7 +331,7 @@ service cloud.firestore {
 1. **2024 holds placeholders, not real indices.** In the first data every item is exactly 100 in all 12 months of 2024. Anything compared with such a month is not a real figure: before this was hidden, the dashboard gave 4.10% y-o-y for Dec 2025, and the official figure was 1.33%. The owner chose to hide these figures (24 December 2026). So y-o-y, contributions and the CPI review start from January 2026, and momentum starts from February 2025, on screen and in downloads. `flat` finds the placeholder months and `real` blocks the comparisons. If a workbook with real 2024 indices is uploaded, the hidden months appear without a code change.
 2. **Beverages differ from the official release.** For Nov 2026 the dashboard gives 1.28% y-o-y for the Beverages group and MoSPI gives 1.18%. The Nov 2026 index is the same in both (104.79), so the workbook's Nov 2025 beverage values are the likely cause. The owner has been told and has not decided what to do.
 3. **Safari has not been tested.** Tests used Chrome.
-4. **No retail prices have been saved on the live database yet** (24 December 2026). Its rules now let the page read the `doca` documents. Saving, a conflict, a refused account and restoring were tested only on Firebase's local emulator.
+4. **On the live database, two retail prices uploads have worked** (24 December 2026). A conflict, a refused account and restoring were tested only on Firebase's local emulator.
 5. **Financial Express refuses the news workflow.** Up to 25 December 2026 it answered every run with an error or a faulty page. Do not work around this. The owner has been told it could be replaced with another paper. The other four papers' feeds all worked on 25 December 2026. The log under **Actions > News headlines** has a line for each feed, starting `ok` or `FAILED`.
 
 A save and a restore have both worked on the live database (23 December 2026). It then held two versions, with the one up to Nov 2026 in use.
@@ -342,4 +344,4 @@ A save and a restore have both worked on the live database (23 December 2026). I
 - If you change the shape of the stored data, old versions must still open, and the rules may need the same change.
 - Work on a branch and open a pull request, because `main` is the live site (see Hosting). New versions go to `skant` for the owner to check, then to `main`.
 
-Useful places in the script: `doca` (everything for the retail prices tab: `readPrices`, `mergePrices`, `savePrices`, `history`, `compare`), `flat` and `real` (placeholder months), `food`, `fuel`, `metal`, `core` and `BASKETS` (definitions), `parse` and `merge` (workbook), `infl` and `contrib` (calculations), `tiles` and `contributions` (drawing), `matches` (item search), `picker` (calendar and quick periods), `drawBars`, `barShapes` and `paintBars` (item bar chart), `iBtn` and `about` ("i" buttons, shared with the retail prices tab), `getNews`, `pickNews`, `drawNews` and `stepNews` (news strip), `save`, `restore` and `commit` (storage), `refresh` (loading), `levelBook`, `BOOKS` and `saveBook` (section downloads), `shade` (coloured cells), `compsChart`, `partsChart`, `chartXml` and `addChart` (Excel charts), `reviewFacts`, `reviewText`, `reviewDeck`, `writeDraft`, `savedReview` and `askGemini` (PowerPoint).
+Useful places in the script: `doca` (everything for the retail prices tab: `readPrices`, `mergePrices`, `savePrices`, `history`, `compare`, `chart`, `changes`), `flat` and `real` (placeholder months), `food`, `fuel`, `metal`, `core` and `BASKETS` (definitions), `parse` and `merge` (workbook), `infl` and `contrib` (calculations), `tiles` and `contributions` (drawing), `matches` (item search), `picker` (calendar and quick periods), `drawBars`, `barShapes` and `paintBars` (item bar chart), `iBtn` and `about` ("i" buttons, shared with the retail prices tab), `getNews`, `pickNews`, `drawNews` and `stepNews` (news strip), `save`, `restore` and `commit` (storage), `refresh` (loading), `levelBook`, `BOOKS` and `saveBook` (section downloads), `shade` (coloured cells), `compsChart`, `partsChart`, `chartXml` and `addChart` (Excel charts), `reviewFacts`, `reviewText`, `reviewDeck`, `writeDraft`, `savedReview` and `askGemini` (PowerPoint).

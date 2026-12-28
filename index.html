@@ -107,13 +107,11 @@ dl{margin:0;width:100%}dl div{display:grid;grid-template-columns:minmax(0,1fr) a
 /* retail prices tab */
 .dctl{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:end;position:relative}.dctl #dcap{flex-basis:100%;max-width:none}.dset label,.dl{display:block;font-size:13px;font-weight:600;color:var(--ink-dim);margin-bottom:4px}.dset select{margin:0;height:42px;max-width:100%}
 .seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--panel-hi);border:1px solid var(--line);border-radius:10px;padding:3px}.seg button{border:0;background:transparent;color:var(--ink-dim);min-height:34px;padding:6px 12px;border-radius:7px}.seg button[aria-pressed=true],.dg button[aria-pressed=true]{background:#3d6cd0;color:#fff}
-#dhead{margin-bottom:14px}.dfull,#dbars,#dheat,#dline{width:100%}#dbars{gap:0;padding-block:10px}
-.db{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr) 78px 78px 84px;gap:6px 16px;align-items:center;width:100%;min-height:40px;padding:5px 8px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;text-align:left;font:14px/1.3 var(--sans);color:var(--ink)}
-button.db:hover{background:var(--hov);color:var(--ink);border-color:var(--line)}.db[aria-pressed=true]{background:var(--accent-soft)}.db.hd{min-height:0;font-size:12px;font-weight:600;color:var(--ink-dim)}.db b{font:700 13px var(--mono);text-align:right}.db b.o{font-weight:400;color:var(--ink-dim)}.db.hd span:nth-child(n+3){text-align:right}.db small{color:var(--ink-dim);font-size:12px;margin-left:6px}.db .k{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+#dhead{margin-bottom:14px}#ditab,#dgtab{width:100%}
 .dv{position:relative;height:14px}.dv s{position:absolute;top:-8px;bottom:-8px;width:1px;background:var(--mut)}.dv i{position:absolute;top:0;bottom:0;min-width:2px}.rise{color:var(--down)}.fall{color:var(--up)}.dv i.rise{background:var(--down);border-radius:0 4px 4px 0}.dv i.fall{background:var(--up);border-radius:4px 0 0 4px}
-.dtools{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end}#dchips button{min-height:34px;padding:5px 11px}#dchips i{width:10px;height:10px;border-radius:50%}#dline{height:320px;display:block;touch-action:pan-y}#dline text{font:12px var(--mono);fill:var(--ink-dim)}#dline text.e{font:600 12px var(--sans);fill:var(--ink)}
+.dtools{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end}#hchips[hidden]{display:none}#hchips>span,#hchips button{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:5px 11px;font-size:14px;font-weight:600}#hchips>span{border:1px solid transparent}#hchips i{width:10px;height:10px;border-radius:50%;flex:none}#hline text.e{font:600 12px var(--sans);fill:var(--ink)}.ct th button{border:0;background:none;min-height:30px;padding:0;font:inherit;color:var(--tint);text-align:left;white-space:normal;justify-content:flex-start}.ct th button:hover{text-decoration:underline}.dscroll.ct th:first-child{width:190px;min-width:140px}.ct td.bar{background:none;width:30%;min-width:130px;padding:0 6px}.ct .dv{height:14px}.dscroll.ct td.n{background:none;white-space:nowrap;text-align:right;padding-inline:8px}.dscroll.ct td.n.o{color:var(--ink-dim)}.dscroll.ct td.n.c{font-weight:700}.ct td.rise{color:var(--down)}.ct td.fall{color:var(--up)}.ct th.n{text-align:right;white-space:nowrap}.ct th.yr{border-bottom:1px solid var(--line)}.ct td.y{min-width:62px}.dyrs{display:grid;gap:2px;align-content:start}.dyrs p{margin:0 0 4px;font-size:13px;color:var(--ink-dim)}.dyrs .dv{height:12px}
 .dscroll{overflow-x:auto}.dscroll table{border-collapse:separate;border-spacing:2px;width:100%;min-width:680px;font-size:13px}.dscroll th{font-weight:600;color:var(--ink-dim);font-size:12px;padding:4px 6px;text-align:center}.dscroll th:first-child{position:sticky;left:0;background:var(--panel);text-align:left;width:150px;z-index:1}.dscroll tbody th{color:var(--ink);font-size:13px;font-weight:400}.dscroll td{font:13px var(--mono);text-align:center;padding:6px 4px;border-radius:4px;background:var(--panel-hi)}
-.dy{display:grid;grid-template-columns:44px minmax(0,1fr) 78px;gap:14px;align-items:center;min-height:34px;font-size:14px}.dy.on span{font-weight:700}.dy b{font:700 13px var(--mono);text-align:right}
+.dy{display:grid;grid-template-columns:44px minmax(0,1fr) 78px;gap:14px;align-items:center;min-height:23px;font-size:13px}.dset .dl{width:auto}.dy .dv s.now{background:var(--accent);width:2px;top:-6px;bottom:-6px}.dy b{font:700 13px var(--mono);text-align:right}
 #p-doca .card>*,.dset{max-width:100%}.inf{min-height:0;width:22px;height:22px;padding:0;border-radius:50%;justify-content:center;font:italic 700 13px/1 Georgia,serif;color:var(--tint);background:var(--accent-soft);border:1px solid var(--line);flex:none;position:relative}.inf::after{content:"";position:absolute;inset:-9px}.inf[aria-expanded=true]{background:#3d6cd0;border-color:#3d6cd0;color:#fff}.sh>[data-i],.dh3>[data-i]{align-self:center;display:inline-flex}.dh3{display:flex;gap:10px;align-items:center}.dh3 h3{margin:0;font-size:15px}.dctl>[data-i]{position:absolute;top:14px;right:14px}.dctl{padding-right:52px}.tile .eyebrow [data-i]{display:inline-flex;margin-left:auto}.tile .eyebrow{align-items:center}.dstat div>span{display:flex;align-items:center;gap:7px}
 #dinfo{position:fixed;z-index:70;width:min(360px,calc(100vw - 24px));padding:12px 14px;background:var(--tip);border:1px solid var(--tipl);border-radius:10px;font-size:14px;line-height:1.5;white-space:pre-line;box-shadow:0 12px 34px rgba(0,0,0,.35)}
 .ipick{position:relative;max-width:100%}.ipop{position:absolute;z-index:45;left:0;top:calc(100% + 6px);width:min(420px,calc(100vw - 66px));background:var(--tip);border:1px solid var(--tipl);border-radius:12px;padding:12px;box-shadow:0 14px 40px rgba(0,0,0,.4)}.ipop input[type=search]{width:100%;height:42px;padding:0 12px;font:16px var(--sans);color:var(--ink);background:var(--panel-hi);border:1px solid var(--line);border-radius:9px}.ipop .row{margin:10px 0;gap:6px}.ipop .row button{min-height:34px;padding:5px 11px}.ilist{max-height:300px;overflow:auto;overscroll-behavior:contain}.ilist label{display:flex;gap:10px;align-items:center;min-height:36px;padding:2px 6px;border-radius:6px;font-size:14px;font-weight:400;color:var(--ink);cursor:pointer;margin:0}.ilist label:hover{background:var(--hov)}.ilist label.t{font-weight:700;color:var(--tint);margin-top:6px}.ilist input{width:17px;height:17px;accent-color:#3d6cd0;flex:none;margin:0}.ilist small{color:var(--ink-dim)}
@@ -121,8 +119,8 @@ button.db:hover{background:var(--hov);color:var(--ink);border-color:var(--line)}
 #dload{margin-bottom:16px}.dview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}.dview button{display:grid;gap:3px;justify-items:start;text-align:left;padding:14px 18px;background:var(--panel);white-space:normal}.dview b{font-size:16px}.dview span{font-size:13px;font-weight:400;color:var(--ink-dim)}.dview button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
 .dctl input[type=date]{height:42px;padding:0 10px;font:600 15px var(--sans);color:var(--ink);background:var(--panel-hi);border:1px solid var(--line);border-radius:10px;max-width:100%}.card .dset select{max-width:100%}
 #hline{width:100%;height:300px;display:block;touch-action:pan-y}#hline text{font:12px var(--mono);fill:var(--ink-dim)}.dstat{display:flex;flex-wrap:wrap;gap:10px 36px}.dstat div{font-size:13px;color:var(--ink-dim)}.dstat b{display:block;font-size:19px;color:var(--ink);font-variant-numeric:tabular-nums}
-#hcalt,#htab,#dytab{width:100%}#htab table{width:max-content;min-width:100%}#htab td{min-width:68px;white-space:nowrap}#htab th{white-space:nowrap}.dscroll th:first-child{white-space:normal!important}.dscroll tr.g th,.dscroll tr.g td{font-weight:700}.dscroll th small{color:var(--ink-dim);font-weight:400;margin-left:5px}#hcalt th:first-child{width:52px;min-width:52px}.dscroll td.w{background:none;color:var(--ink-dim)}.dtools .soft{font-size:13px}#hline text.v{font-weight:700;fill:var(--ink)}#hcalt th.pick{color:var(--ink)}#hcalt td.pick{outline:2px solid var(--accent);outline-offset:-1px}#hstat:empty{display:none}
-@media(max-width:560px){.db small{display:block;margin:0}.db{grid-template-columns:minmax(0,1fr) 62px 62px 70px;gap:5px 8px;padding-inline:0}.db .dv{grid-column:1/-1;grid-row:2}.db.hd .dv{display:none}.dctl select{font-size:15px;padding-inline:8px}.dset select{max-width:100%}.dscroll th:first-child{width:108px;min-width:108px}.dview span{display:none}#hcalt th:first-child{width:44px;min-width:44px}}
+#hcalt,#htab{width:100%}#htab table{width:max-content;min-width:100%}#htab td{min-width:68px;white-space:nowrap}#htab th{white-space:nowrap}.dscroll th:first-child{white-space:normal!important}.dscroll tr.g th,.dscroll tr.g td{font-weight:700}.dscroll th small{color:var(--ink-dim);font-weight:400;margin-left:5px}#hcalt th:first-child{width:52px;min-width:52px}.dscroll td.w{background:none;color:var(--ink-dim)}.dtools .soft{font-size:13px}#hline text.v{font-weight:700;fill:var(--ink)}#hcalt th.pick{color:var(--ink)}#hcalt td.pick{outline:2px solid var(--accent);outline-offset:-1px}#hstat:empty{display:none}
+@media(max-width:560px){.ct .bar{display:none}#dgmore{white-space:normal;text-align:left}.dscroll.ct th:first-child{width:112px;min-width:112px}.dctl select{font-size:15px;padding-inline:8px}.dset select{max-width:100%}.dscroll th:first-child{width:108px;min-width:108px}.dview span{display:none}#hcalt th:first-child{width:44px;min-width:44px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style><script>try{const v=localStorage.getItem('cpi-look');if(v==='light'||v==='dark')document.documentElement.dataset.look=v}catch(e){}</script></head><body>
 <header class="topbar"><div><div class="brand"><div class="mark">CPI</div><div><b>CPI Dashboard</b><span>Consumer price inflation, India</span></div></div>
@@ -178,7 +176,7 @@ button.db:hover{background:var(--hov);color:var(--ink);border-color:var(--line)}
 <div class="card" id="dupc" hidden><p id="dmsg" role="status"></p><div id="dprev" class="dprev" hidden></div></div>
 <div class="card"><h2>Saved versions</h2><p class="soft">Every update is kept, and any one can be restored. Restoring changes this tab for everyone and deletes nothing.</p><ul id="dvers"></ul></div></dialog>
 <div id="dbody" hidden>
-<div class="dview" role="group" aria-label="View"><button id="dv-h" aria-pressed="true"><b>History</b><span>Every day, week or month, for any dates</span></button><button id="dv-c" aria-pressed="false"><b>Compare two dates</b><span>What rose and fell between them</span></button></div>
+<div class="dview" role="group" aria-label="View"><button id="dv-h" aria-pressed="true"><b>History</b><span>How prices moved over time</span></button><button id="dv-c" aria-pressed="false"><b>Compare two dates</b><span>What rose and fell most, and whether that is usual</span></button></div>
 <div id="dhist">
 <div class="card dctl"><span data-i="hctl"></span>
 <div class="dset"><span class="dl" id="hfl">Data for each</span><div class="seg" role="group" aria-labelledby="hfl" id="hf"></div></div>
@@ -188,8 +186,7 @@ button.db:hover{background:var(--hov);color:var(--ink);border-color:var(--line)}
 <div class="dset"><span class="dl" id="hml">Show</span><div class="seg" role="group" aria-labelledby="hml" id="hm"></div></div>
 <div class="dset" id="hbw"><span class="dl" id="hbl">Days averaged</span><div class="seg" role="group" aria-labelledby="hbl" id="hb"></div></div>
 </div>
-<section><div class="sh"><h2 id="hh"></h2><span data-i="hline"></span><p id="hsub"></p></div><div class="card"><div class="dset"><label for="hi">Item or group</label><select id="hi"></select></div><svg id="hline" role="img" aria-labelledby="hh"></svg><div class="dstat" id="hstat"></div></div></section>
-<section id="hcal"><div class="sh"><h2 id="hch"></h2><span data-i="hcal"></span><p>Every year in the data, whatever dates you chose above.</p></div><div class="card"><div class="dscroll" id="hcalt" tabindex="0" role="region" aria-labelledby="hch"></div></div></section>
+<section><div class="sh"><h2 id="hh"></h2><span data-i="hline"></span><p id="hsub"></p></div><div class="card"><div class="dtools"><div class="dset"><label for="hi">Item or group</label><select id="hi"></select></div><div class="dset"><label for="hadd">Compare with</label><select id="hadd"></select></div><div class="dset" id="hvw"><span class="dl" id="hvl">Show as</span><div class="seg" role="group" aria-labelledby="hvl" id="hv"></div></div></div><div class="row" id="hchips" hidden></div><svg id="hline" role="img" aria-labelledby="hh"></svg><div class="dscroll" id="hcalt" tabindex="0" role="region" aria-labelledby="hh" hidden></div><div class="dstat" id="hstat"></div></div></section>
 <section><div class="sh"><h2>All items and groups</h2><span data-i="htab"></span><p id="htsub"></p></div><div class="card"><div class="dtools"><div class="ipick" id="hpick"></div><button id="hold">← Earlier</button><button id="hnew">Later →</button><button id="hcopy">Copy table</button><span class="soft" id="hmsg" role="status"></span></div><div class="dscroll" id="htab" tabindex="0" role="region" aria-label="All items and groups"></div></div></section>
 </div>
 <div id="dcomp" hidden>
@@ -199,13 +196,9 @@ button.db:hover{background:var(--hov);color:var(--ink);border-color:var(--line)}
 <div class="dset"><span class="dl" id="dql">Quick choice</span><div class="seg" id="dquick" role="group" aria-labelledby="dql"></div></div>
 <div class="dset" id="dbw"><span class="dl" id="dbl">Days averaged</span><div class="seg" role="group" aria-labelledby="dbl" id="db"></div></div>
 <p class="soft" id="dcap" role="status"></p></div>
-<section><div class="sh"><h2>Overall and by group</h2><span data-i="dtiles"></span><p>Weighted average price, using CPI weights.</p></div><div id="dhead"></div><div id="dtiles" class="g4"></div></section>
-<section><div class="sh"><h2>Price change by item</h2><span data-i="dbars"></span><p>Highest to lowest. Select items to add them to the price trend below.</p></div>
-<div class="tabs dg" id="dgroups" role="group" aria-label="Item group"></div><div class="card" id="dbars"></div></section>
-<section><div class="sh"><h2>Price trend</h2><span data-i="dline"></span><p>Up to four items. The shaded part is your chosen period.</p></div>
-<div class="card"><div class="dtools"><div class="dset"><label for="dadd">Add an item</label><select id="dadd"></select></div><div class="dset"><label for="dspan">Show</label><select id="dspan"><option value="0">Chosen period</option><option value="1" selected>Last 1 year</option><option value="3">Last 3 years</option><option value="99">All years</option></select></div><div class="dset"><span class="dl" id="dml">Measure</span><div class="seg" role="group" aria-labelledby="dml"><button id="dm-p" aria-pressed="true">Price, ₹</button><button id="dm-c" aria-pressed="false">% change</button></div></div></div>
-<div class="row" id="dchips"></div><svg id="dline" role="img" aria-label="Price trend of the chosen items"></svg><p class="soft" id="dlnote"></p></div></section>
-<section><div class="sh"><h2 id="dyh">The same period in earlier years</h2><span data-i="dyears"></span><p id="dysub"></p></div><div class="card"><div class="dset"><label for="dyitem">Item or group</label><select id="dyitem"></select></div><div id="dyears" class="dfull"></div></div><div class="card"><div class="dh3"><h3>All items and groups</h3><span data-i="dytab"></span></div><div class="ipick" id="ypick"></div><div class="dscroll" id="dytab" tabindex="0" role="region" aria-label="The same period in earlier years, all items"></div></div></section>
+<section><div class="sh"><h2>Overall and by group</h2><span data-i="dtiles"></span><p>Weighted average prices, using CPI weights.</p></div><div id="dhead"></div><div class="card"><div class="dscroll" id="dgtab" tabindex="0" role="region" aria-label="Price change by group"></div><button id="dgmore" type="button"></button></div></section>
+<section><div class="sh"><h2>By item</h2><span data-i="dbars"></span><p id="disub"></p></div>
+<div class="tabs dg" id="dgroups" role="group" aria-label="Items shown"></div><div class="card"><div class="dtools"><div class="ipick" id="ypick"></div><button id="dyall" type="button"></button></div><div class="dscroll" id="ditab" tabindex="0" role="region" aria-label="Price change by item"></div></div></section>
 </div>
 <p class="soft note">Source: Department of Consumer Affairs (DOCA) retail prices, averaged across centres. Prices are per kg unless shown. Weeks average Monday to Friday. The unfinished month is compared with the same days of other months. Group and overall figures use CPI weights and leave out garlic, ginger and broken rice, except in the rows that say they include them.</p>
 </div></div>
@@ -1203,8 +1196,8 @@ const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','De
 const FREQ=[['d','Day'],['w','Week'],['m','Month']],BASIS=[['a','All days'],['f','Monday to Friday']];
 let daily=new Map,last='',S=[],items,view='h',basis='a';
 let hmo=0; // 0 is every month, 12 is Decembers only
-let hf='m',hs,he,hm='c',hi=0,page=0;                                // history view
-let kind='w',from,to,group='All items',picks=[],measure='p',yItem=0; // compare view
+let hf='m',hs,he,hm='c',hi=0,more=[null,null,null],hv='g',page=0,base=''; // history view: up to three more items, chart or year table, first date shown
+let kind='m',from,to,pick='top',allYears=false,allGroups=false;            // compare view
 
 // ---- averages. A period key is 2026-12-21 for a day, the Friday for a week, 2026-12 for a month ----
 const memo=new Map,utc=k=>Date.UTC(+k.slice(0,4),+k.slice(5,7)-1,+(k.slice(8)||1)),iso=t=>new Date(t).toISOString().slice(0,10);
@@ -1230,7 +1223,7 @@ function past(f,k,n){
  const y=+k.slice(0,4)-n;if(f==='m'){const p=y+k.slice(4);return at(f,p)<0?null:p}
  const t=Date.UTC(y,+k.slice(5,7)-1,+k.slice(8)),b=before(f,iso(t+(f==='w'?3:0)*864e5));return b&&Math.abs(utc(b)-t)<=5*864e5?b:null}
 function change(s,f,k,mode){const p=mode==='y'?past(f,k,1):keys(f)[at(f,k)-1],l=running(f,k);return p?chg(value(s,f,p,l),value(s,f,k,l)):null}
-const cell=(s,f,k,mode)=>mode==='p'?value(s,f,k):change(s,f,k,mode);
+const cell=(s,f,k,mode)=>mode==='p'?value(s,f,k):mode==='s'?chg(value(s,f,base,running(f,k)),value(s,f,k,running(f,k))):change(s,f,k,mode);
 
 // ---- words and numbers ----
 const lab=(f,k,short)=>f==='m'?MON[+k.slice(5)-1]+' '+k.slice(0,4):+k.slice(8)+' '+MON[+k.slice(5,7)-1]+(short?'':' '+k.slice(0,4));
@@ -1270,43 +1263,41 @@ const idx=n=>S.findIndex(x=>x.n===n);
 const freqWord=()=>({d:'day',w:'week (Monday to Friday average)',m:'month ('+(basis==='a'?'average of every day':'Monday to Friday average')+')'});
 const RED='Red is a rise and green is a fall. Stronger colour means a bigger change, and the colour stops deepening at 10%.';
 const PART=()=>'The unfinished month ('+MON[+last.slice(5,7)-1]+' 1 to '+ +last.slice(8)+') is compared with the same days of the other month.';
-const mean=()=>hm==='p'?'the average price in rupees for each '+WORD[hf]:hm==='y'?'how much the price changed from the same '+WORD[hf]+' a year earlier':'how much the price changed from the '+WORD[hf]+' before';
+const mean=()=>hm==='p'?'the average price in rupees for each '+WORD[hf]:hm==='y'?'how much the price changed from the same '+WORD[hf]+' a year earlier':hm==='s'?'how much the price has changed in total since '+lab(hf,base):'how much the price changed from the '+WORD[hf]+' before';
 const NOTE={
- hctl:()=>'Choices for everything in History.\n\nData for each: one figure per day, week or month.\nMonths shown: keep every month, or only one, such as every December.\nStart and End: the first and last dates shown.\nShow: momentum (change from the period before), change on a year earlier, or the price itself.\nDays averaged: whether monthly prices use every day or only Monday to Friday.',
- hline:()=>S[hi].n+': '+mean()+'. Each '+(hm==='p'?'point':'bar')+' is one '+freqWord()[hf]+'.'+(hm==='p'?'':' Red bars are rises and green bars are falls.')+'\n\nPoint at the chart to read exact figures.'+(hf==='m'?' '+PART():''),
- hcal:()=>'The same figures for '+S[hi].n+' set out as a calendar: one row per year and one column per month. Read down a column to compare the same month across years. It shows '+mean()+'.'+(hm==='p'?'':'\n\n'+RED),
+ hctl:()=>'Choices for everything in History.\n\nData for each: one figure per day, week or month.\nMonths shown: keep every month, or only one, such as every December.\nStart and End: the first and last dates shown.\nShow: momentum (change from the period before), change on a year earlier, the price itself, or the total change since your start date.\nDays averaged: whether monthly prices use every day or only Monday to Friday.',
+ hline:()=>(asTable()?S[hi].n+': '+mean()+', for every month in the data, whatever dates you chose above. There is one row per year and one column per month. Read down a column to compare the same month across years.'+(hm==='p'?'':'\n\n'+RED):(more.some(i=>i!=null)?'Up to four items or groups: ':S[hi].n+': ')+mean()+'. Each '+(barsOn()?'bar':'point')+' is one '+freqWord()[hf]+'.'+(barsOn()?' Red bars are rises and green bars are falls.':'')+'\n\nUse “Compare with” to add up to three more items.'+(hf==='m'&&hm!=='s'?' With one item, “Show as” can switch the chart to a table with a row for each year.':'')+' Point at the chart to read exact figures.')+(hf==='m'?' '+PART():''),
  htab:()=>'One row for each commodity or group you select, and one column for each '+WORD[hf]+'. It shows '+mean()+'.\n\nCPI weight is the item’s share of the CPI basket, in %. Bold rows are weighted averages of a group. A blank cell means there is no price for that date.'+(hm==='p'?'':'\n\n'+RED)+'\n\nUse “Commodities shown” to choose rows. Copy table copies those rows for all your dates.',
- latest:()=>'The figure for the last '+WORD[hf]+' shown in the chart.',high:()=>'The largest figure in the dates shown, and when it happened.',low:()=>'The smallest figure in the dates shown, and when it happened.',
+ rose:()=>'In how many of the '+WORD[hf]+'s shown the price was higher than '+(hm==='y'?'a year earlier':'in the '+WORD[hf]+' before')+'.',high:()=>'The largest figure in the dates shown, and when it happened.',low:()=>'The smallest figure in the dates shown, and when it happened.',
  total:()=>'How much the price changed from the first '+WORD[hf]+' shown to the last. '+(hf==='m'?PART():''),
  dctl:()=>'Choose any two dates. Everything below shows how prices changed from the first to the second.\n\nDays, Weeks or Months: compare single days, or weekly or monthly average prices. Weeks run Monday to Friday and are named by their Friday.\nQuick choice: sets From, counting back from your To date.\nDays averaged: whether monthly prices use every day or only Monday to Friday.',
- dtiles:()=>'How much average prices changed between your two dates, for all items and for four main groups. Each average gives more importance to items with a bigger CPI weight.\n\n“n/a” means some items in the group had no price on the first date.',
- dbars:()=>'The change in each item’s price between your two dates, from the biggest rise to the biggest fall, with both prices. Red is a rise and green is a fall.\n\nUse the buttons to see one group. Select a row to add that item to the price trend.',
- dline:()=>(measure==='p'?'The price in rupees of up to four items':'The % change in price of up to four items since your From date')+', by '+WORD[kind]+'. The shaded part is the period between your two dates. Point at the chart to read exact figures.',
- dyears:()=>'The price change of one item over the same dates in each year, so you can see whether this year is unusual. For example, March to December in 2026, 2025, 2024 and so on.',
- dytab:()=>'The same comparison for every commodity or group you select: one row each, and one column per year. Each cell is the % price change over the same dates in that year.\n\n'+RED+' A blank cell means there is no price for that year.\n\nUse “Commodities shown” to choose rows.'};
-const tileNote=n=>'The change in the '+(n===S[0].n?'weighted average price of all items':'weighted average price of '+n.toLowerCase())+' between your two dates, with the price on each date.'+(n===S[0].n?' Garlic, ginger and broken rice are left out. The line shows this average over the latest periods up to your To date.':({Cereals:' Covers rice, wheat, atta, maida, bajra, jowar, ragi and suji.',Pulses:' Covers gram, tur, urad, moong and masoor dal, and besan.',Vegetables:' Covers potato, onion, tomato and brinjal. Garlic is left out.','Edible oils':' Covers groundnut and mustard oil, vanaspati, and refined oil (soya and sunflower). Palm oil has no weight here.'}[n]||''));
-const LABEL={hctl:'choices',hline:'history chart',hcal:'year by year table',htab:'all items and groups',dctl:'choices',dtiles:'overall and by group',dbars:'price change by item',dline:'price trend',dyears:'same period in earlier years',dytab:'all items and groups by year'};
+ dtiles:()=>'How much average prices changed between your two dates, for all items and for each group. Each average gives more importance to items with a bigger CPI weight.\n\nThe columns on the right, and the bars beside the overall figure, show the change over the same dates in earlier years, so you can see whether this change is unusual. '+RED+'\n\n“n/a” or a blank means a price is missing for one of the dates.',
+ dbars:()=>'The change in each item’s price between your two dates, from the biggest rise to the biggest fall, with both prices. The columns on the right show the change over the same dates in earlier years, so you can see whether this one is unusual.\n\n'+RED+' A blank cell means there is no price for that year.\n\nUse the buttons or “Commodities shown” to choose rows. Select an item to open its history.'};
+const tileNote=()=>'The change in the weighted average price of all items between your two dates, with the price on each date. Garlic, ginger and broken rice are left out.\n\nThe bars show the same dates in earlier years. The blue line marks this year’s change.';
+const LABEL={hctl:'choices',hline:'history of the chosen items',htab:'all items and groups',dctl:'choices',dtiles:'overall and by group',dbars:'price change by item'};
 for(const s of document.querySelectorAll('#p-doca [data-i]'))s.append(iBtn(LABEL[s.dataset.i],NOTE[s.dataset.i]));
 
-// ---- which commodities the two tables show; one choice serves both ----
-let chosen=new Set,openPick=null;
+// ---- which commodities each table shows ----
+let chosen=new Set,own=new Set,openPick=null; // rows of the History table, and rows picked by hand in Compare
 const MAIN=['All items, weighted price','Rice','Wheat','Tur (arhar) dal','Potato','Onion','Tomato','Mustard oil','Milk','Sugar'];
 const rowsShown=()=>S.filter((s,i)=>chosen.has(i));
-const redrawTables=()=>view==='h'?grid(hKeys()):years();
-function pickLabel(){for(const id of['hpick','ypick']){const b=$(id).firstChild;if(b)b.textContent='Commodities shown: '+chosen.size+' of '+S.length+' ▾'}}
+const LISTS={hpick:{ids:()=>S.map((_,i)=>i),get:()=>chosen,set:v=>{chosen=v},draw:()=>grid(hKeys())},
+ ypick:{ids:()=>single(),get:()=>own,set:v=>{own=v},start:()=>{own=new Set(itemRows())},draw:()=>{pick='own';byItem()}}};
+const single=()=>S.flatMap((s,i)=>s.group?[]:[i]);
+function pickLabel(){for(const id in LISTS){const b=$(id).firstChild,l=LISTS[id];if(b)b.textContent='Commodities shown: '+(id==='ypick'&&daily.size?itemRows().length:l.get().size)+' of '+l.ids().length+' ▾'}}
 function closePick(){if(!openPick)return;const h=openPick;openPick=null;h.querySelector('.ipop')?.remove();h.firstChild.setAttribute('aria-expanded','false')}
 function buildPick(id){
- const host=$(id),b=el('button','');b.type='button';b.setAttribute('aria-expanded','false');host.replaceChildren(b);
- b.onclick=()=>{if(openPick===host){closePick();return}closePick();openPick=host;b.setAttribute('aria-expanded','true');
+ const me=LISTS[id],host=$(id),b=el('button','');b.type='button';b.setAttribute('aria-expanded','false');host.replaceChildren(b);
+ b.onclick=()=>{if(openPick===host){closePick();return}closePick();me.start?.();openPick=host;b.setAttribute('aria-expanded','true');
   const pop=el('div','ipop'),q=el('input'),r=el('div','row'),L=el('div','ilist');pop.setAttribute('role','group');pop.setAttribute('aria-label','Choose commodities');q.type='search';q.placeholder='Search commodities';q.setAttribute('aria-label','Search commodities');
-  const sets=[['Main items',()=>MAIN.map(idx)],['Groups only',()=>S.flatMap((s,i)=>s.group?[i]:[])],['All',()=>S.map((_,i)=>i)],['Clear',()=>[]]];
-  const apply=()=>{pickLabel();redrawTables()};
-  const list=()=>{const top=L.scrollTop,w=q.value.trim().toLowerCase(),g=new Map;S.forEach((s,i)=>{const n=s.group?'Groups and overall':s.g;if(w&&!(s.n+' '+n).toLowerCase().includes(w))return;if(!g.has(n))g.set(n,[]);g.get(n).push(i)});
-   L.replaceChildren(...[...g].flatMap(([n,ids])=>{const all=ids.every(i=>chosen.has(i)),mk=(cl,t,on,fn,u)=>{const l=el('label',cl),c=el('input');c.type='checkbox';c.checked=on;c.onchange=()=>fn(c.checked);l.append(c,t);if(u)l.append(el('small','',u));return[l,c]};
-    const boxes=[],[hd,hc]=mk('t',n,all,on=>{ids.forEach((i,k)=>{on?chosen.add(i):chosen.delete(i);boxes[k].checked=on});sync();apply()}),sync=()=>{const k=ids.filter(i=>chosen.has(i)).length;hc.checked=k===ids.length;hc.indeterminate=k>0&&k<ids.length};
-    const rs=ids.map(i=>{const[l,c]=mk('',S[i].n,chosen.has(i),on=>{on?chosen.add(i):chosen.delete(i);sync();apply()},S[i].u);boxes.push(c);return l});sync();return[hd,...rs]}));
+  const sets=[['Main items',()=>MAIN.map(idx).filter(i=>me.ids().includes(i))],...(id==='hpick'?[['Groups only',()=>S.flatMap((s,i)=>s.group?[i]:[])]]:[]),['All',me.ids],['Clear',()=>[]]];
+  const apply=()=>{me.draw();pickLabel()};
+  const list=()=>{const top=L.scrollTop,w=q.value.trim().toLowerCase(),g=new Map;me.ids().forEach(i=>{const s=S[i],n=s.group?'Groups and overall':s.g;if(w&&!(s.n+' '+n).toLowerCase().includes(w))return;if(!g.has(n))g.set(n,[]);g.get(n).push(i)});
+   L.replaceChildren(...[...g].flatMap(([n,ids])=>{const all=ids.every(i=>me.get().has(i)),mk=(cl,t,on,fn,u)=>{const l=el('label',cl),c=el('input');c.type='checkbox';c.checked=on;c.onchange=()=>fn(c.checked);l.append(c,t);if(u)l.append(el('small','',u));return[l,c]};
+    const boxes=[],[hd,hc]=mk('t',n,all,on=>{ids.forEach((i,k)=>{on?me.get().add(i):me.get().delete(i);boxes[k].checked=on});sync();apply()}),sync=()=>{const k=ids.filter(i=>me.get().has(i)).length;hc.checked=k===ids.length;hc.indeterminate=k>0&&k<ids.length};
+    const rs=ids.map(i=>{const[l,c]=mk('',S[i].n,me.get().has(i),on=>{on?me.get().add(i):me.get().delete(i);sync();apply()},S[i].u);boxes.push(c);return l});sync();return[hd,...rs]}));
    if(!g.size)L.append(el('p','soft','No commodity matches.'));L.scrollTop=top};
-  r.append(...sets.map(([n,f])=>{const x=el('button','',n);x.type='button';x.onclick=()=>{chosen=new Set(f());list();apply()};return x}));
+  r.append(...sets.map(([n,f])=>{const x=el('button','',n);x.type='button';x.onclick=()=>{me.set(new Set(f()));list();apply()};return x}));
   q.oninput=list;list();pop.append(q,r,L);host.append(pop);if(matchMedia('(hover:hover)').matches)q.focus()}}
 document.addEventListener('pointerdown',e=>{if(openPick&&!openPick.contains(e.target))closePick()});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('dinfo').hidden)noInfo();else if(openPick){const b=openPick.firstChild;closePick();b.focus()}});
@@ -1316,37 +1307,49 @@ function hRange(f){const a=keys(f);he=a[a.length-1];hs=f==='m'?(hmo?a[0]:back(a,
 const back=(a,k,y)=>{const t=(+k.slice(0,4)-y)+k.slice(4);return a.find(x=>x>=t)||a[0]};
 const LONG=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const hKeys=()=>keys(hf).slice(at(hf,hs),at(hf,he)+1).filter(k=>hf!=='m'||!hmo||+k.slice(5)===hmo);
-const what=()=>hm==='p'?'price':hm==='y'?'change on a year earlier':WORD[hf]+'-on-'+WORD[hf]+' change';
+const others=()=>more.some(i=>i!=null),asTable=()=>hv==='t'&&hf==='m'&&hm!=='s'&&!others(),barsOn=()=>(hm==='c'||hm==='y')&&!others();
+const what=()=>hm==='p'?'price':hm==='s'?'change since '+lab(hf,base):hm==='y'?'change on a year earlier':WORD[hf]+'-on-'+WORD[hf]+' change';
 function history(){
- untip();const a=keys(hf),only=hf==='m'&&hmo,ks=hKeys(),s=S[hi];
+ untip();const a=keys(hf),only=hf==='m'&&hmo,ks=hKeys(),s=S[hi];base=ks[0]||hs;
  $('hmow').hidden=hf!=='m';$('hmo').replaceChildren(...['All months',...LONG.map(m=>m+' only')].map((n,i)=>{const o=el('option','',n);o.value=i;return o}));$('hmo').value=hmo;
- seg('hf',FREQ,hf,f=>{hRange(f);history()});seg('hm',[['c',hf==='m'?'Momentum, m-o-m':hf==='w'?'Momentum, w-o-w':'Change on previous day'],['y','Change on a year earlier'],['p','Price, ₹']],hm,m=>{hm=m;history()});
+ seg('hf',FREQ,hf,f=>{hRange(f);history()});seg('hm',[['c',hf==='m'?'Momentum, m-o-m':hf==='w'?'Momentum, w-o-w':'Change on previous day'],['y','Change on a year earlier'],['p','Price, ₹'],['s','Change since start']],hm,m=>{hm=m;history()});
  seg('hb',BASIS,basis,b=>{basis=b;history()});$('hbw').hidden=hf!=='m';
  picker('hsb','hs',hf,a,hs,k=>{hs=k;if(hs>he)he=a[a.length-1];page=0;history()});picker('heb','he',hf,a,he,k=>{he=k;if(he<hs)hs=a[0];page=0;history()});
  const Q=[['1','1 year'],['3','3 years'],['5','5 years'],['all','All']],cur=Q.find(([q])=>(q==='all'?a[0]:back(a,he,+q))===hs);seg('hq',Q,cur&&cur[0],q=>{hs=q==='all'?a[0]:back(a,he,+q);page=0;history()});
- const W=what();$('hh').textContent=s.n+': '+W+(only?', every '+LONG[hmo-1]:'');$('hsub').textContent=(hf==='w'?'Weeks ending ':'')+(ks.length?lab(hf,ks[0])+' to '+lab(hf,ks[ks.length-1]):lab(hf,hs)+' to '+lab(hf,he))+(running(hf,ks[ks.length-1]||'')?' (1 to '+ +last.slice(8)+' '+MON[+he.slice(5)-1]+')':'')+'.';
- choices('hi',hi);chart(s,ks);calendar(s);grid(ks)}
+ const W=what(),T=asTable(),D=[{i:hi,q:0},...more.map((i,q)=>({i,q:q+1}))].filter(x=>x.i!=null);
+ $('hh').textContent=(D.length>1?W[0].toUpperCase()+W.slice(1):s.n+': '+W)+(T?', year by year':only?', every '+LONG[hmo-1]:'');
+ $('hsub').textContent=T?'Every month in the data, whatever dates you chose above.':(hf==='w'?'Weeks ending ':'')+(ks.length?lab(hf,ks[0])+' to '+lab(hf,ks[ks.length-1]):lab(hf,hs)+' to '+lab(hf,he))+(running(hf,ks[ks.length-1]||'')?' (1 to '+ +last.slice(8)+' '+MON[+he.slice(5)-1]+')':'')+'.';
+ choices('hi',hi);choices('hadd',-1);{const o=el('option','',D.length>3?'Four items is the most':'Add an item…');o.value='';$('hadd').prepend(o);$('hadd').value='';$('hadd').disabled=D.length>3;for(const x of $('hadd').options)if(x.value!==''&&D.some(d=>d.i===+x.value))x.disabled=true}
+ $('hchips').hidden=D.length<2;$('hchips').replaceChildren(...D.map(({i,q})=>{const b=el(q?'button':'span'),k=el('i');k.style.background=COL[q];b.append(k,S[i].n+(S[i].u?', '+S[i].u:''));if(q){b.type='button';b.append(el('span','','×'));b.setAttribute('aria-label','Remove '+S[i].n);b.onclick=()=>{more[q-1]=null;history()}}return b}));
+ $('hvw').hidden=hf!=='m'||hm==='s'||D.length>1;seg('hv',[['g','Chart'],['t','Year-by-month table']],hv,v=>{hv=v;history()});
+ $('hline').style.display=T?'none':'';$('hcalt').hidden=!T;if(T){$('hstat').replaceChildren();calendar(s)}else chart(D,ks);grid(ks)}
 const nice=(lo,hi,n=5)=>{const st=[.05,.1,.2,.5,1,2,5,10,20,50,100,200,500].find(q=>(hi-lo)/q<=n)||1000;lo=Math.floor(lo/st+1e-9)*st;hi=Math.ceil(hi/st-1e-9)*st;if(hi<=lo)hi=lo+st;const t=[];for(let v=lo;v<=hi+st/1e3;v+=st)t.push(Math.abs(v)<st/1e3?0:v);return{lo,hi,st,t}};
 const dec=st=>st<.1?2:st<1?1:0,axis=(v,st,p)=>p?'₹'+v.toFixed(dec(st)):(v<0?'−':'')+Math.abs(v).toFixed(dec(st))+'%';
 function ticksX(s,f,ks,X,H,phone){const n=Math.min(ks.length,ks.length<=14&&!phone?Math.floor(X(ks.length-1)/72):phone?3:7);for(let q=0;q<n;q++){const i=n>1?Math.round(q*(ks.length-1)/(n-1)):0;s.append(sv('text',{x:X(i),y:H-8,'text-anchor':n===1||X(0)>=88?'middle':q===0?'start':q===n-1?'end':'middle'},lab(f,ks[i],f!=='m'&&phone&&ks.length<54)))}}
-function chart(s,ks){
- const g=$('hline'),W=g.clientWidth;if(!W)return;const H=300,L=56,R=10,T=12,B=30,vs=ks.map(k=>cell(s,hf,k,hm)),ok=vs.filter(v=>v!=null);g.replaceChildren();g.onpointermove=g.onpointerleave=null;$('hstat').replaceChildren();
- if(!ok.length){g.append(sv('text',{x:8,y:60},'No figures for these dates.'));return}
+// one item's changes are bars; prices, running totals and several items are lines
+function chart(D,ks){
+ const g=$('hline'),W=g.clientWidth;if(!W)return;const s=S[D[0].i],many=D.length>1,bar=barsOn(),phone=W<520,H=300,L=56,R=many&&!phone?136:10,T=12,B=30;g.replaceChildren();g.onpointermove=g.onpointerleave=null;$('hstat').replaceChildren();
+ const Q=D.map(({i,q})=>({n:S[i].n,s:S[i],col:many?COL[q]:'var(--accent)',v:ks.map(k=>cell(S[i],hf,k,hm))})),ok=Q.flatMap(x=>x.v).filter(v=>v!=null),vs=Q[0].v;
+ if(!ok.length){g.append(sv('text',{x:8,y:60},hm==='s'?'No price on the start date. Choose a later start.':'No figures for these dates.'));return}
  const p=hm==='p',r=nice(p?Math.min(...ok):Math.min(0,...ok),p?Math.max(...ok):Math.max(0,...ok)),bw=(W-L-R)/ks.length,X=i=>L+(i+.5)*bw,Y=v=>T+(r.hi-v)/(r.hi-r.lo)*(H-T-B);
  for(const v of r.t)g.append(sv('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),style:'stroke:var('+(!p&&v===0?'--mut':'--line')+')'}),sv('text',{x:L-8,y:Y(v)+4,'text-anchor':'end'},axis(v,r.st,p)));
- if(p){let d='',pen=false;vs.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);pen=true});g.append(sv('path',{d,fill:'none',style:'stroke:var(--accent)','stroke-width':2,'stroke-linejoin':'round'}))}
- else{const w=Math.max(.8,Math.min(26,bw>4?bw-2:bw)),d={up:'',dn:''};vs.forEach((v,i)=>{if(v==null)return;const y=Y(Math.max(0,v)),h=Math.max(.8,Math.abs(Y(v)-Y(0)));d[v>=0?'up':'dn']+='M'+(X(i)-w/2).toFixed(1)+' '+y.toFixed(1)+'h'+w.toFixed(1)+'v'+h.toFixed(1)+'h-'+w.toFixed(1)+'z'});g.append(sv('path',{d:d.up,style:'fill:var(--down)'}),sv('path',{d:d.dn,style:'fill:var(--up)'}))}
- if(ks.length<=14&&bw>(p?52:46))vs.forEach((v,i)=>{if(v!=null)g.append(sv('text',{class:'v',x:X(i),y:p?Math.max(11,Y(v)-9):v>=0?Math.max(11,Y(v)-5):Math.min(H-B-2,Y(v)+15),'text-anchor':'middle'},p?v.toFixed(2):sgn(v)))});
- if(p&&ks.length<=14)vs.forEach((v,i)=>{if(v!=null)g.append(sv('circle',{cx:X(i),cy:Y(v),r:4,style:'fill:var(--accent);stroke:var(--panel)','stroke-width':2}))});
- ticksX(g,hf,ks,X,H,W<520);
- const hair=sv('line',{y1:T,y2:H-B,style:'stroke:var(--mut)',visibility:'hidden'});g.append(hair);const f=hf,m=hm;
- g.onpointermove=e=>{const i=Math.max(0,Math.min(ks.length-1,Math.floor((e.clientX-g.getBoundingClientRect().left-L)/bw)));hair.setAttribute('x1',X(i));hair.setAttribute('x2',X(i));hair.setAttribute('visibility','visible');tip(e,[(f==='w'?'Week ending ':'')+lab(f,ks[i])+(running(f,ks[i])?' (so far)':''),...(m==='p'?[]:[sgn(vs[i],2)+(m==='y'?' on a year earlier':' on the previous '+WORD[f])]),rs(value(s,f,ks[i]))].join('\n'))};
+ if(bar){const w=Math.max(.8,Math.min(26,bw>4?bw-2:bw)),d={up:'',dn:''};vs.forEach((v,i)=>{if(v==null)return;const y=Y(Math.max(0,v)),h=Math.max(.8,Math.abs(Y(v)-Y(0)));d[v>=0?'up':'dn']+='M'+(X(i)-w/2).toFixed(1)+' '+y.toFixed(1)+'h'+w.toFixed(1)+'v'+h.toFixed(1)+'h-'+w.toFixed(1)+'z'});g.append(sv('path',{d:d.up,style:'fill:var(--down)'}),sv('path',{d:d.dn,style:'fill:var(--up)'}))}
+ else{const ends=[],few=ks.length<=14;for(const x of Q){let d='',pen=false;x.v.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);pen=true});g.append(sv('path',{d,fill:'none',style:'stroke:'+x.col,'stroke-width':2,'stroke-linejoin':'round'}));
+   const z=x.v.findLastIndex(v=>v!=null);x.v.forEach((v,i)=>{if(v!=null&&(few||many&&i===z))g.append(sv('circle',{cx:X(i),cy:Y(v),r:4,style:'fill:'+x.col+';stroke:var(--panel)','stroke-width':2}))});if(z>=0)ends.push({y:Y(x.v[z]),n:x.n.length>17?x.n.slice(0,16)+'…':x.n})}
+  if(many&&!phone){ends.sort((a,b)=>a.y-b.y);ends.forEach((x,i)=>{if(i&&x.y<ends[i-1].y+15)x.y=ends[i-1].y+15});const over=ends.length?Math.max(0,ends[ends.length-1].y-(H-B)):0;ends.forEach(x=>g.append(sv('text',{class:'e',x:W-R+10,y:x.y-over+4},x.n)))}}
+ if(!many&&ks.length<=14&&bw>(p?52:46))vs.forEach((v,i)=>{if(v!=null)g.append(sv('text',{class:'v',x:X(i),y:!bar?Math.max(11,Y(v)-9):v>=0?Math.max(11,Y(v)-5):Math.min(H-B-2,Y(v)+15),'text-anchor':'middle'},p?v.toFixed(2):sgn(v)))});
+ ticksX(g,hf,ks,X,H,phone);
+ const hair=sv('line',{y1:T,y2:H-B,style:'stroke:var(--mut)',visibility:'hidden'});g.append(hair);const f=hf,m=hm,since=lab(f,base);
+ g.onpointermove=e=>{const i=Math.max(0,Math.min(ks.length-1,Math.floor((e.clientX-g.getBoundingClientRect().left-L)/bw)));hair.setAttribute('x1',X(i));hair.setAttribute('x2',X(i));hair.setAttribute('visibility','visible');const head=(f==='w'?'Week ending ':'')+lab(f,ks[i])+(running(f,ks[i])?' (so far)':'');
+  tip(e,[head,...(many?Q.map(x=>(p?rs(x.v[i]):sgn(x.v[i])).padStart(8)+'  '+x.n):[...(m==='p'?[]:[sgn(vs[i],2)+(m==='y'?' on a year earlier':m==='s'?' since '+since:' on the previous '+WORD[f])]),rs(value(s,f,ks[i]))])].join('\n'))};
  g.onpointerleave=()=>{hair.setAttribute('visibility','hidden');untip()};
- const hiV=Math.max(...ok),loV=Math.min(...ok),q=(t,v,k,n)=>{const d=el('div'),h=el('span','',t);h.append(iBtn(t.toLowerCase(),NOTE[n]));d.append(h);d.append(el('b','',v),k||'');return d},fm=v=>p?rs(v):sgn(v,2),lastI=vs.findLastIndex(v=>v!=null);
- const l=running(f,ks[ks.length-1]),c0=value(s,f,ks[0],l),c1=value(s,f,ks[ks.length-1],l),c=chg(c0,c1);
- $('hstat').append(q('Latest',fm(vs[lastI]),lab(f,ks[lastI]),'latest'),q('Highest',fm(hiV),lab(f,ks[vs.indexOf(hiV)]),'high'),q('Lowest',fm(loV),lab(f,ks[vs.indexOf(loV)]),'low'),q('Price change, start to end',sgn(c),rs(c0)+' to '+rs(c1)+(l?', same days':''),'total'))}
+ if(many)return;
+ const hiV=Math.max(...ok),loV=Math.min(...ok),q=(t,v,k,n)=>{const d=el('div'),h=el('span','',t);h.append(iBtn(t.toLowerCase(),NOTE[n]));d.append(h);d.append(el('b','',v),k||'');return d},fm=v=>p?rs(v):sgn(v,2);
+ const l=running(f,ks[ks.length-1]),c0=value(s,f,ks[0],l),c1=value(s,f,ks[ks.length-1],l);
+ if(m!=='s')$('hstat').append(q('Price change, start to end',sgn(chg(c0,c1)),rs(c0)+' to '+rs(c1)+(l?', same days':''),'total'));
+ $('hstat').append(q('Highest',fm(hiV),lab(f,ks[vs.indexOf(hiV)]),'high'),q('Lowest',fm(loV),lab(f,ks[vs.indexOf(loV)]),'low'));
+ if(bar)$('hstat').append(q('How often it rose',ok.filter(v=>v>0).length+' of '+ok.length,WORD[f]+'s shown','rose'))}
 function calendar(s){
- $('hcal').hidden=hf!=='m';if(hf!=='m')return;$('hch').textContent=s.n+': '+what()+', year by year';
  const t=el('table'),hd=el('thead'),h=el('tr'),bd=el('tbody');h.append(el('th','','Year'),...MON.map(m=>el('th','',m)));hd.append(h);
  for(let y=+last.slice(0,4);y>=2015;y--){const r=el('tr'),c=el('th','',y),v=MON.map((_,m)=>{const k=y+'-'+String(m+1).padStart(2,'0');return at('m',k)<0?null:cell(s,'m',k,hm)});if(v.every(x=>x==null))continue;c.scope='row';r.append(c,...v.map(x=>{const d=el('td','',show(x,hm));paint(d,x,hm);return d}));if(hmo)r.children[hmo].classList.add('pick');bd.append(r)}
  if(hmo)h.children[hmo].classList.add('pick');t.append(hd,bd);$('hcalt').replaceChildren(t)}
@@ -1355,7 +1358,7 @@ function grid(ks){
  if(!ks.length){$('htsub').textContent='';$('htab').replaceChildren(el('p','soft','No figures for these dates.'));$('hold').hidden=$('hnew').hidden=$('hcopy').hidden=true;return}
  $('hcopy').hidden=false;const n=ks.length,end=n-page*PER,cols=ks.slice(Math.max(0,end-PER),end);
  $('hold').disabled=end-PER<=0;$('hnew').disabled=page<=0;$('hold').hidden=$('hnew').hidden=n<=PER;$('hold').onclick=()=>{page++;grid(ks)};$('hnew').onclick=()=>{page--;grid(ks)};$('hmsg').textContent='';
- $('htsub').textContent=what()[0].toUpperCase()+what().slice(1)+(hm==='p'?' in ₹':'')+', '+(hf==='w'?'weeks ending ':'')+lab(hf,cols[0])+' to '+lab(hf,cols[cols.length-1])+(hf==='m'&&hmo?', '+LONG[hmo-1]+' only':'')+(n>PER?' of your chosen dates.':'.');
+ $('htsub').textContent=what()[0].toUpperCase()+what().slice(1)+(hm==='p'?' in ₹':'')+', '+(hf==='w'?'weeks ending ':'')+lab(hf,cols[0])+' to '+lab(hf,cols[cols.length-1])+(hf==='m'&&hmo?', '+LONG[hmo-1]+' only':'')+(n>PER?' of your chosen dates.':'.')+(hm==='s'?' Rows are blank if there is no price on the start date.':'');
  const t=el('table'),hd=el('thead'),h=el('tr'),bd=el('tbody');h.append(el('th','','Item'),el('th','','CPI weight'),...cols.map(k=>el('th','',lab(hf,k,cols[0].slice(0,4)===cols[cols.length-1].slice(0,4)))));hd.append(h);
  if(!chosen.size){$('htab').replaceChildren(el('p','soft','No commodity is selected. Choose some under “Commodities shown”.'));$('hcopy').hidden=true;return}
  for(const s of rowsShown()){const r=el('tr',s.group?'g':''),c=el('th','',s.n);c.scope='row';if(s.u)c.append(el('small','',s.u));r.append(c,el('td','w',s.w?s.w.toFixed(2):'')); for(const k of cols){const v=cell(s,hf,k,hm),d=el('td','',show(v,hm));paint(d,v,hm);r.append(d)}bd.append(r)}
@@ -1366,60 +1369,47 @@ function grid(ks){
 // ---- compare two dates ----
 const full=k=>kind==='w'?'week ending '+lab('w',k):lab(kind,k)+(running(kind,to)?' (1 to '+ +last.slice(8)+' '+MON[+k.slice(5)-1]+')':'');
 const pair=s=>{const l=running(kind,to),a=value(s,kind,from,l),b=value(s,kind,to,l);return{a,b,c:chg(a,b)}};
-function tile(s,big){
- const{a,b,c}=pair(s),t=el('article','tile'+(big?' hl':'')),h=el('div','eyebrow'),m=el('div','mid'),v=el('div'),val=el('div','value',c==null?'n/a':sgn(c).slice(0,-1)),p=el('div','prev');
- const ib=el('span');ib.dataset.i='';ib.append(iBtn(s.n,()=>tileNote(s.n)));h.append(el('i'),el('h2','',s.n),ib);if(c!=null)val.append(el('span','unit','%'));v.append(val,el('div','period',c==null?'Not all prices exist for this start':'Change over the chosen period'));m.append(v);
+// the same dates in earlier years
+function spans(){const R=[];for(let n=1;+to.slice(0,4)-n>=2015;n++){const a=past(kind,from,n),b=past(kind,to,n);if(a&&b&&a<b)R.push({y:+to.slice(0,4)-n,a,b})}return R}
+const then=(s,x)=>{const l=running(kind,to);return chg(value(s,kind,x.a,l),value(s,kind,x.b,l))};
+const strip=(c,lo,R)=>{const v=el('div','dv'),l=el('s'),z=-lo/R*100;l.style.left=z+'%';v.append(l);if(c!=null){const x=el('i',c>=0?'rise':'fall');x.style.left=(c>=0?z:z+c/R*100)+'%';x.style.width=Math.abs(c)/R*100+'%';v.append(x)}return v};
+function overall(D){
+ const s=S[0],{a,b,c}=pair(s),t=el('article','tile hl'),h=el('div','eyebrow'),m=el('div','mid'),v=el('div'),val=el('div','value',c==null?'n/a':sgn(c).slice(0,-1)),p=el('div','prev'),ib=el('span'),Y=el('div','spark dyrs'),f=kind,l=running(kind,to);
+ ib.dataset.i='';ib.append(iBtn(s.n,tileNote));h.append(el('i'),el('h2','',s.n),ib);if(c!=null)val.append(el('span','unit','%'));v.append(val,el('div','period',c==null?'Not all prices exist for this start':'Change between the two dates'));m.append(v);
  for(const[l,x]of[['From, '+lab(kind,from),a],['To, '+lab(kind,to),b]]){const d=el('div');d.append(el('span','',l),el('b','',rs(x)));p.append(d)}
- t.append(h,m,p);
- if(big){const f=kind,ks=keys(f).slice(0,at(f,to)+1).slice(-26).filter(k=>value(s,f,k)!=null),vs=ks.map(k=>value(s,f,k));if(vs.length>1){const lo=Math.min(...vs),hi=Math.max(...vs),g=sv('svg',{viewBox:'0 0 100 64',preserveAspectRatio:'none',role:'img','aria-label':'Overall average price, '+lab(f,ks[0])+' to '+lab(f,to)}),box=el('div','spark'),cp=el('div','cap'),c1=el('span'),X=i=>i/(vs.length-1)*100;
-  g.append(sv('polyline',{points:vs.map((v,i)=>X(i)+','+(58-(v-lo)/(hi-lo||1)*50)).join(' '),fill:'none',style:'stroke:var(--accent)','stroke-width':2.2,'vector-effect':'non-scaling-stroke','stroke-linejoin':'round'}));
-  const rest=()=>c1.textContent=lab(f,ks[0])+': '+rs(vs[0]);g.onpointermove=e=>{const r=g.getBoundingClientRect(),i=Math.max(0,Math.min(vs.length-1,Math.round((e.clientX-r.left)/r.width*(vs.length-1))));c1.textContent=lab(f,ks[i])+': '+rs(vs[i])};g.onpointerleave=rest;rest();cp.append(c1,el('span','',lab(f,to)));box.append(g,cp);m.append(box)}}
- return t}
-function bars(){
- const L=S.map((s,i)=>({s,i})).filter(({s})=>!s.group&&(group==='All items'||s.g===group)).map(x=>({...x,...pair(x.s)})),ok=L.filter(x=>x.c!=null).sort((x,y)=>y.c-x.c),no=L.filter(x=>x.c==null),lo=Math.min(0,...ok.map(x=>x.c)),hi=Math.max(0,...ok.map(x=>x.c)),R=hi-lo||1,z=-lo/R*100;
- const hd=el('div','db hd');hd.append(el('span','','Item'),el('span','dv'),el('span','',lab(kind,from,1)),el('span','',lab(kind,to,1)),el('span','','Change'));
- $('dbars').replaceChildren(hd,...[...ok,...no].map(({s,i,a,b,c})=>{const r=el('button','db'),n=el('span'),v=el('span','dv'),x=el('i',c==null?'':c>=0?'rise':'fall'),l=el('s'),pi=picks.indexOf(i);
-  if(pi>=0){const k=el('span','k');k.style.background=COL[pi];n.append(k)}n.append(s.n);if(s.u)n.append(el('small','',s.u));
-  l.style.left=z+'%';v.append(l);if(c!=null){x.style.left=(c>=0?z:z+c/R*100)+'%';x.style.width=Math.abs(c)/R*100+'%';v.append(x)}
-  r.setAttribute('aria-pressed',pi>=0);r.append(n,v,el('b','o',rs(a)),el('b','',rs(b)),el('b',cls(c),sgn(c)));r.onclick=()=>toggle(i);return r}))}
-// a picked item keeps its colour until it is removed
-function toggle(i){const p=picks.indexOf(i);if(p>=0){if(picks.filter(x=>x!=null).length>1)picks[p]=null}else{let f=[0,1,2,3].find(q=>picks[q]==null);if(f==null)f=3;picks[f]=i;yItem=i}bars();chips();line();years()}
-function chips(){
- $('dchips').replaceChildren(...picks.flatMap((i,q)=>{if(i==null)return[];const b=el('button'),k=el('i');k.style.background=COL[q];b.append(k,S[i].n+(S[i].u?', '+S[i].u:''),el('span','','×'));b.setAttribute('aria-label','Remove '+S[i].n);b.onclick=()=>toggle(i);b.disabled=picks.filter(x=>x!=null).length<2;return[b]}));
- choices('dadd',-1);const o=el('option','','Choose…');o.value='';$('dadd').prepend(o);$('dadd').value='';for(const x of $('dadd').options)if(x.value!==''&&picks.includes(+x.value))x.disabled=true}
-function line(){
- const s=$('dline'),W=s.clientWidth;if(!W)return;const f=kind,H=320,all=keys(f),e=at(f,to),b=at(f,from),yrs=+$('dspan').value,st=yrs?Math.min(b,at(f,back(all,to,yrs))):b,ks=all.slice(st,e+1),phone=W<520,L=56,Rr=phone?14:130,T=12,B=30,p=measure==='p';
- const D=picks.flatMap((i,q)=>{if(i==null)return[];const base=value(S[i],f,from);return[{q,n:S[i].n,v:ks.map(k=>p?value(S[i],f,k):chg(base,value(S[i],f,k)))}]}),vals=D.flatMap(x=>x.v).filter(v=>v!=null);
- s.replaceChildren();s.onpointermove=s.onpointerleave=null;if(!vals.length){s.append(sv('text',{x:8,y:60},'No prices for this period.'));return}
- const r=nice(p?Math.min(...vals):Math.min(0,...vals),p?Math.max(...vals):Math.max(0,...vals)),X=i=>L+(ks.length>1?i/(ks.length-1):.5)*(W-L-Rr),Y=v=>T+(r.hi-v)/(r.hi-r.lo)*(H-T-B);
- s.append(sv('rect',{x:X(b-st),y:T,width:Math.max(0,X(ks.length-1)-X(b-st)),height:H-T-B,style:'fill:var(--accent-soft)'}));
- for(const v of r.t)s.append(sv('line',{x1:L,x2:W-Rr,y1:Y(v),y2:Y(v),style:'stroke:var('+(!p&&v===0?'--mut':'--line')+')'}),sv('text',{x:L-8,y:Y(v)+4,'text-anchor':'end'},axis(v,r.st,p)));
- ticksX(s,f,ks,X,H,phone);
- const ends=[];for(const x of D){let d='',pen=false;x.v.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);pen=true});s.append(sv('path',{d,fill:'none',stroke:COL[x.q],'stroke-width':2,'stroke-linejoin':'round'}));const v=x.v[ks.length-1];if(v!=null){s.append(sv('circle',{cx:X(ks.length-1),cy:Y(v),r:4,fill:COL[x.q],style:'stroke:var(--panel)','stroke-width':2}));ends.push({y:Y(v),n:x.n.length>17?x.n.slice(0,16)+'…':x.n})}}
- if(!phone){ends.sort((a,b)=>a.y-b.y);ends.forEach((x,i)=>{if(i&&x.y<ends[i-1].y+15)x.y=ends[i-1].y+15});const over=ends.length?Math.max(0,ends[ends.length-1].y-(H-B)):0;ends.forEach(x=>s.append(sv('text',{class:'e',x:W-Rr+10,y:x.y-over+4},x.n)))}
- const hair=sv('line',{y1:T,y2:H-B,style:'stroke:var(--mut)',visibility:'hidden'});s.append(hair);
- s.onpointermove=ev=>{const i=Math.max(0,Math.min(ks.length-1,Math.round((ev.clientX-s.getBoundingClientRect().left-L)/(W-L-Rr)*(ks.length-1))));hair.setAttribute('x1',X(i));hair.setAttribute('x2',X(i));hair.setAttribute('visibility','visible');tip(ev,[(f==='w'?'Week ending ':'')+lab(f,ks[i])+(running(f,ks[i])?' (so far)':''),...D.map(x=>(p?rs(x.v[i]):sgn(x.v[i])).padStart(8)+'  '+x.n)].join('\n'))};s.onpointerleave=()=>{hair.setAttribute('visibility','hidden');untip()};
- $('dlnote').textContent=(p?'':'Change since '+(f==='w'?'the week ending ':'')+lab(f,from)+'. ')+(running(f,to)?lab(f,to)+' is the average so far. Other months are whole-month averages.':'')}
-function spans(){const R=[];for(let n=0;+to.slice(0,4)-n>=2015;n++){const a=n?past(kind,from,n):from,b=n?past(kind,to,n):to;if(a&&b&&a<b)R.push({y:+to.slice(0,4)-n,a,b})}return R}
-function years(){
- const like=running(kind,to),D=spans(),of=(s,x)=>chg(value(s,kind,x.a,like),value(s,kind,x.b,like)),s=S[yItem];choices('dyitem',yItem);
- const cut=k=>kind==='m'?MON[+k.slice(5)-1]:lab(kind,k,1);
- $('dysub').textContent=(kind==='w'?'Nearest weeks to ':kind==='d'?'Last working day on or before ':'')+cut(from)+' to '+cut(to)+(from.slice(0,4)!==to.slice(0,4)?', labelled by the year it ends':'')+'.';
- const R=D.map(x=>({...x,c:of(s,x)})).filter(x=>x.c!=null),lo=Math.min(0,...R.map(x=>x.c)),hi=Math.max(0,...R.map(x=>x.c)),W=hi-lo||1,z=-lo/W*100,f=kind;
- $('dyears').replaceChildren(...(R.length?R.map(x=>{const r=el('div','dy'+(x.y===+to.slice(0,4)?' on':'')),v=el('div','dv'),l=el('s'),i=el('i',x.c>=0?'rise':'fall');l.style.left=z+'%';i.style.left=(x.c>=0?z:z+x.c/W*100)+'%';i.style.width=Math.abs(x.c)/W*100+'%';v.append(l,i);r.append(el('span','',x.y),v,el('b',cls(x.c),sgn(x.c)));r.onpointermove=e=>tip(e,lab(f,x.a)+' to '+lab(f,x.b)+'\n'+rs(value(s,f,x.a,like))+' to '+rs(value(s,f,x.b,like)));r.onpointerleave=untip;return r}):[el('p','soft','No prices for this item over this period.')]));
- const t=el('table'),hd=el('thead'),h=el('tr'),bd=el('tbody');h.append(el('th','','Item'),...D.map(x=>el('th','',x.y)));hd.append(h);
- for(const q of rowsShown()){const r=el('tr',q.group?'g':''),c=el('th','',q.n);c.scope='row';r.append(c,...D.map(x=>{const v=of(q,x),d=el('td','',show(v));paint(d,v);return d}));bd.append(r)}
- t.append(hd,bd);$('dytab').replaceChildren(chosen.size?t:el('p','soft','No commodity is selected. Choose some under “Commodities shown”.'))}
+ const R=D.map(x=>({...x,c:then(s,x)})).filter(x=>x.c!=null);if(R.length){const all=[0,c??0,...R.map(x=>x.c)],lo=Math.min(...all),W=Math.max(...all)-lo||1;Y.append(el('p','','Same dates in earlier years'));
+  for(const x of R){const r=el('div','dy'),g=strip(x.c,lo,W);if(c!=null){const n=el('s','now');n.style.left=(c-lo)/W*100+'%';g.append(n)}r.append(el('span','',x.y),g,el('b',cls(x.c),sgn(x.c)));r.onpointermove=e=>tip(e,lab(f,x.a)+' to '+lab(f,x.b)+'\n'+rs(value(s,f,x.a,l))+' to '+rs(value(s,f,x.b,l)));r.onpointerleave=untip;Y.append(r)}m.append(Y)}
+ t.append(h,m,p);return t}
+// one row for each item or group: the change between the dates, both prices, and earlier years
+function changes(box,ids,D,sort){
+ D=D.filter(x=>ids.some(i=>then(S[i],x)!=null)); // no empty year columns
+ const L=ids.map(i=>({i,s:S[i],...pair(S[i])})),n=x=>x.c==null?-1e9:x.c;if(sort)L.sort((x,y)=>n(y)-n(x));
+ const ok=L.filter(x=>x.c!=null).map(x=>x.c),lo=Math.min(0,...ok),R=Math.max(0,...ok)-lo||1,t=el('table'),hd=el('thead'),h=el('tr'),bd=el('tbody');
+ h.append(el('th','',sort?'Item':'Group'),el('th','bar',''),el('th','n','Change'),el('th','n',lab(kind,from,1)),el('th','n',lab(kind,to,1)),...D.map(x=>el('th','yr',x.y)));hd.append(h);
+ for(const{i,s,a,b,c}of L){const r=el('tr'),th=el('th'),o=el('button','',s.n),d=el('td','bar');th.scope='row';o.type='button';o.title='Open the history of '+s.n;o.onclick=()=>openHistory(i);th.append(o);if(s.u)th.append(el('small','',s.u));d.append(strip(c,lo,R));
+  r.append(th,d,el('td','n c '+cls(c),sgn(c)),el('td','n o',a==null?'n/a':a.toFixed(2)),el('td','n',b==null?'n/a':b.toFixed(2)),...D.map(x=>{const v=then(s,x),d=el('td','y',show(v));paint(d,v);return d}));bd.append(r)}
+ t.append(hd,bd);$(box).classList.add('ct');$(box).replaceChildren(L.length?t:el('p','soft','No commodity is selected. Choose some under “Commodities shown”.'))}
+function openHistory(i){hi=i;more=[null,null,null];hv='g';hmo=0;const f=from,b=hf;if(b!==kind)hRange(kind);if(f<hs)hs=f;page=0;setView('h');$('dhist').scrollIntoView({block:'start'})}
+const GROUPS=['Cereals','Pulses','Vegetables','Edible oils','Fats','Spices'],EXTRA=['Vegetables including garlic','Spices including ginger','Refined oil (soya and sunflower)','Weighted price including both'];
+const yearsShown=()=>{const D=spans();return allYears?D:D.slice(0,5)};
+function byGroup(){const D=yearsShown();changes('dgtab',[...GROUPS,...(allGroups?EXTRA:[])].map(idx),D);$('dgmore').textContent=allGroups?'Hide the extra averages':'Show averages with garlic and ginger, and refined oil';$('dgmore').onclick=()=>{allGroups=!allGroups;byGroup()}}
+function itemRows(){
+ const a=single();if(pick==='own')return[...own];if(pick==='all')return a;if(pick!=='top')return a.filter(i=>S[i].g===pick);
+ const L=a.map(i=>[i,pair(S[i]).c]).filter(x=>x[1]!=null).sort((x,y)=>y[1]-x[1]).map(x=>x[0]);return L.length>10?[...L.slice(0,5),...L.slice(-5)]:L}
+function byItem(){
+ const D=yearsShown(),n=spans().length;changes('ditab',itemRows(),D,true);
+ $('disub').textContent=(pick==='top'?'The five highest and five lowest changes. ':'Highest to lowest. ')+'Prices in ₹. The year columns show the change over the same dates in earlier years.';
+ $('dgroups').replaceChildren(...[['top','Largest changes'],['all','All items'],...[...new Set(items.map(x=>x.g))].map(g=>[g,g])].map(([k,t])=>{const b=el('button','',t);b.type='button';b.setAttribute('aria-pressed',k===pick);b.onclick=()=>{pick=k;closePick();byItem()};return b}));
+ $('dyall').hidden=n<6;$('dyall').textContent=allYears?'Show 5 earlier years':'Show all '+n+' earlier years';$('dyall').onclick=()=>{allYears=!allYears;byGroup();byItem()};pickLabel()}
+const lastMarch=()=>{const y=+to.slice(0,4)-(+to.slice(5,7)<4?1:0);return kind==='m'?keys('m')[at('m',y+'-03')]:kind==='d'?before('d',y+'-03-31'):null};
 function compare(){
  untip();const a=keys(kind);seg('dk',FREQ.map(([k,n])=>[k,n+'s']),kind,k=>{kind=k;const b=keys(k);to=b[b.length-1];from=b[b.length-2];compare()});seg('db',BASIS,basis,b=>{basis=b;compare()});$('dbw').hidden=kind!=='m';
  picker('dfromb','dfrom',kind,a.slice(0,-1),from,k=>{from=k;if(from>=to)to=a[at(kind,from)+1];compare()});picker('dtob','dto',kind,a.slice(1),to,k=>{to=k;if(from>=to)from=a[at(kind,to)-1];compare()});
- const e=at(kind,to),y=+to.slice(0,4)-(+to.slice(5,7)<4?1:0),mar=kind==='m'?a[at('m',y+'-03')]:kind==='d'?before('d',y+'-03-31'):null,yr=past(kind,to,1);
+ const e=at(kind,to),mar=lastMarch(),yr=past(kind,to,1);
  const Q=(kind==='d'?[['1 day',a[e-1]],['7 days',a[e-7]],['Since 31 March',mar],['1 year',yr]]:kind==='w'?[['1 week',a[e-1]],['4 weeks',a[e-4]],['13 weeks',a[e-13]],['1 year',yr]]:[['1 month',a[e-1]],['3 months',a[e-3]],['Since March',mar],['1 year',yr]]);
  seg('dquick',Q.map(([n,k])=>[k,n,!k||k>=to]),from,k=>{from=k;compare()});
- $('dcap').textContent='Comparing '+(kind==='w'?'the ':kind==='m'?'the average for ':'')+full(from)+' with '+(kind==='w'?'the ':'')+full(to)+'.';
- $('dhead').replaceChildren(tile(S[0],true));$('dtiles').replaceChildren(...['Cereals','Pulses','Vegetables','Edible oils'].map(n=>tile(S[idx(n)])));
- $('dgroups').replaceChildren(...['All items',...new Set(items.map(x=>x.g))].map(g=>{const b=el('button','',g);b.setAttribute('aria-pressed',g===group);b.onclick=()=>{group=g;for(const c of $('dgroups').children)c.setAttribute('aria-pressed',c===b);bars()};return b}));
- bars();chips();line();years()}
+ $('dcap').textContent='Comparing '+(kind==='w'?'the ':kind==='m'?'the average for ':'')+full(from)+' with '+(kind==='w'?'the ':'')+full(to)+'.'+(kind==='w'?' Earlier years use the nearest weeks.':kind==='d'?' Earlier years use the last working day on or before each date.':'')+(from.slice(0,4)!==to.slice(0,4)?' Earlier years are named by the year the period ends.':'');
+ $('dhead').replaceChildren(overall(spans()));byGroup();byItem()}
 
 // ---- updating from the Retail Food Items workbook ----
 const norm=x=>String(x??'').toLowerCase().replace(/[^a-z0-9]/g,''),D8=k=>lab('d',k);
@@ -1467,7 +1457,7 @@ async function fetchVersion(m){const ids=[...partList(m.parts).values()],have=ca
 function useVersion(m,texts){inUse=m;parts=partList(m.parts);stored=fromParts(Object.values(texts));localFile='';display(stored)}
 function display(data){
  daily=data;memo.clear();const any=daily.size>0;last=any?[...daily.keys()].pop():'';$('dempty').hidden=any;$('dbody').hidden=!any;if(docaOn)head();if(!any)return;
- hmo=0;hRange('m');const a=keys(kind);to=a[a.length-1];from=a[a.length-2];if(docaOn)setView(view)}
+ hmo=0;hRange('m');const a=keys(kind);to=a[a.length-1];const m=lastMarch();from=m&&m<to?m:a[a.length-2];if(docaOn)setView(view)}
 function head(){$('h1').textContent='Retail food prices';$('lead').textContent='Average retail prices of '+items.length+' food items from the Department of Consumer Affairs'+(last?', to '+D8(last):'')+'.'}
 const note=(t,err)=>{$('dload').textContent=t||'';$('dload').hidden=!t;$('dload').className=err?'err':'soft'};
 const LOCAL=()=>'Showing '+localFile+' on this device only. It is not saved, and it goes when you reload the page.';
@@ -1537,11 +1527,10 @@ $('dfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f|
 const setView=v=>{closePick();noInfo();view=v;$('dhist').hidden=v!=='h';$('dcomp').hidden=v!=='c';$('dv-h').setAttribute('aria-pressed',v==='h');$('dv-c').setAttribute('aria-pressed',v==='c');v==='h'?history():compare()};
 $('dv-h').onclick=()=>setView('h');$('dv-c').onclick=()=>setView('c');
 // one month is most useful across every year, so picking it opens the full range
-$('hmo').onchange=e=>{const was=hmo;hmo=+e.target.value;page=0;if(hmo&&!was)hs=keys('m')[0];if(!hmo)hs=back(keys('m'),he,3);history()};$('hi').onchange=e=>{hi=+e.target.value;history()};$('dadd').onchange=e=>{if(e.target.value!=='')toggle(+e.target.value)};
-$('dspan').onchange=line;$('dyitem').onchange=e=>{yItem=+e.target.value;years()};
-for(const m of['p','c'])$('dm-'+m).onclick=()=>{measure=m;$('dm-p').setAttribute('aria-pressed',m==='p');$('dm-c').setAttribute('aria-pressed',m==='c');line()};
-let wide=0;const chartRO=new ResizeObserver(()=>{const w=$('dbody').clientWidth;if(!daily.size||!w||w===wide)return;wide=w;if(view==='c')line();else chart(S[hi],hKeys())});chartRO.observe($('dbody'));
-makeSeries(WEIGHTS);hi=idx('Rice');picks=['Onion','Tomato','Potato'].map(idx);yItem=idx('Onion');chosen=new Set(MAIN.map(idx));buildPick('hpick');buildPick('ypick');pickLabel();
+$('hmo').onchange=e=>{const was=hmo;hmo=+e.target.value;page=0;if(hmo)hv='g';if(hmo&&!was)hs=keys('m')[0];if(!hmo)hs=back(keys('m'),he,3);history()};$('hi').onchange=e=>{hi=+e.target.value;more=more.map(i=>i===hi?null:i);history()};
+$('hadd').onchange=e=>{const q=more.indexOf(null);if(e.target.value===''||q<0)return;more[q]=+e.target.value;history()};
+let wide=0;const chartRO=new ResizeObserver(()=>{const w=$('dbody').clientWidth;if(!daily.size||!w||w===wide)return;wide=w;if(view==='h')history()});chartRO.observe($('dbody'));
+makeSeries(WEIGHTS);hi=idx('Rice');chosen=new Set(MAIN.map(idx));buildPick('hpick');buildPick('ypick');pickLabel();
 return{open,check,head}})();
 const tabs=[...document.querySelectorAll('.tabs [role=tab]')],setMode=m=>{if(m===mode)return;mode=m;if(cur)tiles()},show=t=>{for(const b of tabs){const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1}
  const id=t.getAttribute('aria-controls');for(const p of document.querySelectorAll('.panel'))p.hidden=p.id!==id;$(id).setAttribute('aria-labelledby',t.id);const data=id==='p-dash'||id==='p-con';$('getrev').hidden=!data;$('tip').hidden=true;if(t.id==='t-con')setMode('con');if(t.id==='t-dash')setMode('yoy');if(t.id==='t-mom')setMode('mom');
