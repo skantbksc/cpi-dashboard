@@ -24,6 +24,7 @@ A one-page dashboard of India's consumer price inflation. Anyone with the link c
 | `.github/news.py`, `.github/workflows/news.yml` | Collect the headlines for the News panel. See "The News panel". |
 | `.github/cpi_update.py`, `.github/workflows/cpi.yml` | Add the new CPI month from MoSPI's portal. See "The automatic update". |
 | `cpi2012.json`, `.github/old_series.py` | 2012-base indices of the items both baskets have, and the script that made the file. See "The long history of items". |
+| `wpi.html`, `wpi.json` | Preview of a WPI page. See "The WPI preview". |
 | `CLAUDE.md` | This file. |
 
 The built-in data is one very long line, `<script type="application/json" id="seed">`. Avoid printing that line in full.
@@ -141,6 +142,15 @@ The owner asked for clickable price and inflation news from major dailies (24 De
 - `subject` in `news.py` sorts headlines by their words into `inflation`, `crude`, `edible`, `metal` (gold and silver) and `other` (farm goods, fuel, fertiliser, metals, monsoon, a sharply weaker rupee), or drops them. Other countries' inflation, share tips and trading advice are dropped. It can miss a story or let an odd one in. No AI is used, and nobody reviews the choice. The log lists the headlines it passed over, for improving the word lists.
 - The page shows the newest of each subject, up to the numbers in `NEWS_MIX` (12 in all). When at least six of them are from the last three days, older ones are left out, as the owner asked (25 December 2026). Otherwise it goes back up to five days, so that the panel is not nearly empty in a quiet week. It accepts only `https` links on the listed papers' domains.
 - The page never waits for headlines. It first draws the last ones this browser saw (localStorage `cpi-news`). With none to show, the button is hidden. The headlines already shown are kept in localStorage `cpi-news-seen`, for the dot.
+
+## The WPI preview
+
+The owner asked for a preview of a page on wholesale price inflation (28 December 2026). It is on a branch and nothing on the CPI page links to it. The layout has not been approved yet.
+
+- `wpi.html` is one page of its own, so the CPI page is untouched. Its styles and small charts are copied from `index.html`. It shows the headline, three major groups and the food index, contributions, momentum, group trends and an item search. A CPI and WPI switch is in its top bar.
+- `wpi.json` holds the published indices (2022-23 = 100) from April 2023, from `https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23` (100 rows a page at most). It is a fixed copy: there is no automatic update yet. DPIIT revises the last two months, so an update must read them again.
+- The portal gives no weights. Group weights are from DPIIT's November 2026 release, and they rebuild every published major group and headline index within 0.05. Item weights are not in the file, so items have no contributions.
+- The 2-6% colours belong to CPI and are not used here.
 
 ## The CPI review PowerPoint
 
