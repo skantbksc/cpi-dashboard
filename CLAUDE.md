@@ -6,7 +6,7 @@ This repository is public. Never add passwords, email addresses, Firebase User U
 
 ## What this is
 
-A dashboard of India's consumer price inflation, with a second page for wholesale prices (WPI). Anyone with the link can view it. Approved people update it about once a month by uploading an Excel workbook on the page itself, and every viewer then sees the new figures.
+A dashboard of India's consumer price inflation, with a second page for wholesale prices (WPI) and a third for producer prices (PPI). Anyone with the link can view it. Approved people update it about once a month by uploading an Excel workbook on the page itself, and every viewer then sees the new figures.
 
 - Site: https://skantbksc.github.io/cpi-dashboard/
 - Hosting: GitHub Pages, from the root of the branch chosen in Settings > Pages. A push to that branch goes live after a few minutes. The owner wants this to be `main` (25 December 2026). It was `skant` on 24 December, so check the setting before relying on it. The news workflow always runs from `main`.
@@ -24,6 +24,7 @@ A dashboard of India's consumer price inflation, with a second page for wholesal
 | `.github/news.py`, `.github/workflows/news.yml` | Collect the headlines for the News panel. See "The News panel". |
 | `cpi2012.json`, `.github/old_series.py` | 2012-base indices of the items both baskets have, and the script that made the file. See "The long history of items". |
 | `wpi.html`, `wpi.json` | The WPI page and the data that comes with it. See "The WPI page". |
+| `ppi.html`, `ppi.json` | The PPI page and the data that comes with it. See "The PPI page". |
 | `CLAUDE.md` | This file. |
 
 The built-in data is one very long line, `<script type="application/json" id="seed">`. Avoid printing that line in full.
@@ -136,16 +137,16 @@ The owner asked for clickable price and inflation news from major dailies (24 De
 - The papers' feeds cannot be read from a visitor's browser, and the page has no server. So a GitHub Actions workflow reads them and saves `news.json` to the branch `news`, which always holds one commit. The page reads that file from `raw.githubusercontent.com`. Do not save it to `main`: a push made by a workflow does not rebuild GitHub Pages, and it would fill the history.
 - The workflow is scheduled twice an hour, but GitHub skips many runs: an hourly schedule ran only twice in the first 13 hours.
 - Scheduled workflows run only from `main`, so changes to the collector take effect after a merge. To run it at once, use **Actions > News headlines > Run workflow**. GitHub can pause schedules in a public repository after 60 days without activity; the same page turns them on again.
-- Papers: Economic Times, Business Standard, Mint, BusinessLine and Financial Express, from their own RSS feeds on the economy, commodities, farming, markets and industry. To add one, change `PAPERS` in `news.py` and `NEWS_SITES` in both `index.html` and `wpi.html`. Google News is not used, because its terms bar public display. Short Reuters and Bloomberg items in the printed BusinessLine, such as on palm oil, are not in its feeds. A feed with them was looked for on 29 December 2026: the terms of Business Recorder, The Star (Malaysia) and Investing.com do not allow it.
+- Papers: Economic Times, Business Standard, Mint, BusinessLine and Financial Express, from their own RSS feeds on the economy, commodities, farming, markets and industry. To add one, change `PAPERS` in `news.py` and `NEWS_SITES` in `index.html`, `wpi.html` and `ppi.html`. Google News is not used, because its terms bar public display. Short Reuters and Bloomberg items in the printed BusinessLine, such as on palm oil, are not in its feeds. A feed with them was looked for on 29 December 2026: the terms of Business Recorder, The Star (Malaysia) and Investing.com do not allow it.
 - Only the headline, link, paper, time and subject are kept. Do not add article text or pictures.
 - `subject` in `news.py` sorts headlines by their words into `inflation`, `crude`, `edible`, `metal` (gold and silver) and `other` (farm goods, fuel, fertiliser, metals, monsoon, a sharply weaker rupee), or drops them. Other countries' inflation, share tips and trading advice are dropped. It can miss a story or let an odd one in. No AI is used, and nobody reviews the choice. The log lists the headlines it passed over, for improving the word lists. "Stocks" drops a headline as share-market news unless it follows or precedes a food or grain word, such as "FCI stocks". On 29 December 2026 the owner asked why such a story was missed.
 - The page shows every collected headline from the last three days, newest first, with no limit on the number and nothing older, even on quiet days (owner, 29 December 2026; the limits by subject and the five-day fallback are gone). The page applies the three days itself (`NEWS_DAYS`), also while it stays open, because the collector often runs late. The collector uses the same limit (`DAYS`). The subjects only decide what is collected. It accepts only `https` links on the listed papers' domains.
 - The page never waits for headlines. It first draws the last ones this browser saw (localStorage `cpi-news`). With none to show, the button is hidden. The headlines already shown are kept in localStorage `cpi-news-seen`, for the dot.
-- The WPI page has the same button and panel (owner, 29 December 2026), with a copy of the same code, so change both files. The two pages share the saved headlines and the dot.
+- The WPI page has the same button and panel (owner, 29 December 2026), with a copy of the same code, and so has the PPI page, so change all three files. The pages share the saved headlines and the dot.
 
 ## The WPI page
 
-The owner asked for a page on wholesale price inflation (28 December 2026) and accepted the layout the same day. The CPI and WPI switch (`.sw`) links the two pages. It is centred in a top row of its own (`.swrow`), and nothing else goes in that row. The logo and name are at the left of the row below, and the upload, News and theme buttons at its right. The owner asked for this (28 December 2026), after turning down a full-width switch, the page heading as the switch, and a switch beside the buttons. Only the switch row stays in view when scrolling. On phones the buttons are icons, so that the name fits. Its styles are in both files, so change both.
+The owner asked for a page on wholesale price inflation (28 December 2026) and accepted the layout the same day. The CPI, WPI and PPI switch (`.sw`) links the three pages. It is centred in a top row of its own (`.swrow`), and nothing else goes in that row. The logo and name are at the left of the row below, and the upload, News and theme buttons at its right. The owner asked for this (28 December 2026), after turning down a full-width switch, the page heading as the switch, and a switch beside the buttons. Only the switch row stays in view when scrolling. On phones the buttons are icons, so that the name fits. Its styles are in all three files, so change them together.
 
 - `wpi.html` is one page of its own, so the CPI page is untouched. Its styles and small charts are copied from `index.html`. It shows the headline and three major groups in one section, contributions, group trends and an item search. Four download icons save each section as Excel, as on the CPI page. On 28 December 2026 the owner had the food index taken out of the major groups, because its two parts are under the groups, and asked for the Group trends file to hold groups only. Group trends and "Headline and major groups" each have a switch between inflation and momentum (`measures`), and their files follow it. In the latter the switch replaced a separate momentum heatmap, at the owner's request (29 December 2026). The momentum file has its figures as a heatmap, on the second sheet (`shade`), which the owner asked for the same day. The owner also had the headline moved into this section and named it, so that the headline follows the switch too. The legend of "What adds up to WPI inflation" has a row of its own above the chart, so that the download icon stays at the right (the same day, both at the owner's request). The food index is still in the data, the data file, the upload checks and the WPI review.
 - Each of the four files opens on a sheet named "Chart", with editable Excel charts and the cells they follow (`chartCells`, `chartXml`, `addCharts`). The owner asked for editable charts (28 December 2026). Major groups has the last two months as bars and the period as lines, for the view chosen. Contributions has the stacked columns with a headline line, and the ten largest groups with "Others", as on the page. Group trends has the 29 groups as bars for the last month, for the view chosen, and Find an item has one line. They were checked in LibreOffice, not in Microsoft Excel. This chart code is simpler than the one in `index.html`, whose formats the owner fixed, so the two are kept apart.
@@ -169,6 +170,22 @@ The owner asked for a page on wholesale price inflation (28 December 2026) and a
 - Non-food manufactured products are manufactured products without manufactured food products, by weight.
 - Checked against the owner's November 2026 review: the text is the same word for word, and 351 of the 353 figures in the tables match. The two others are the food group's monthly changes in June and July 2026, which differ by 0.1. The owner approved the sample (28 December 2026).
 - The earliest month is May 2024.
+
+## The PPI page
+
+The owner asked for it on 29 December 2026, "on similar lines as WPI", with a PPI review of their own as the sample. `ppi.html` began as a copy of `wpi.html` and has the same parts, so a fix in one often belongs in the other. What differs:
+
+- **Two series.** The output PPI covers all commodities from April 2023, in four major groups. The input PPI is a trial series for manufacturing only, from March 2026. It has no y-o-y inflation until March 2027, and the page shows none.
+- **Output and input prices in manufacturing** (`pairs`, `inOut`) compares the two by industry, as the change since the last March or on the month. The input PPI has motor vehicles and other transport equipment as one industry, so the two output groups are combined by weight. "Without coke and refined petroleum" is worked out from indices and weights.
+- **"Since March" is the change in the index between the two months.** The chart in the owner's sample adds up the monthly changes instead, which gives slightly different figures (input prices of coke and refined petroleum: 4.3 against 3.2). The owner was told on 29 December 2026.
+- **Items** are the 125 SUT product categories of the output PPI. The official file also has the items below them, which the page does not use.
+- **Data:** `ppi.json` rests on the Economic Adviser's December 2026 files (`eaindustry.nic.in/indx_download_2223/`, `oppi_monthly_index_` and `trial_ippi_monthly_index_`), which also give every weight. MoSPI's portal (`api.mospi.gov.in/api/oppi/getOppiRecords` and `/api/ippi/getIPPIRecords`) had the same figures up to August 2026, but was late: on 29 December it had no November output PPI and still the first estimate for September. So prefer the files. The file has no index for spices in May 2024, where the portal's 136.0 is used. An index of 0 means no price, as for mangoes out of season. The weights rebuild every published index within 0.05.
+- **Uploads** can hold several files, because the two series are published separately. `parse` gives one part for each series, and `merge` refuses a new month without the output PPI. The page's own data file, portal downloads and the official layout are read. The official layout was tested with files made to look like it, not with the original files.
+- Saving needs the `ppi` parts of the rules below. **On 29 December 2026 the owner had not published them yet.** Until then the page works and says that saving is not switched on. Saving and restoring were tested only against a stand-in for the database.
+
+**The PPI review** has the text, three charts and two tables, in the format of the owner's sample. Never add that file, or the name of a department, to this repository. It follows fixed rules: groups are compared by printed y-o-y inflation, and the industries named are those that did most to move the index (`drivers`), so their order and choice can differ from a person's. Before April 2026 the parts on input prices are left out. All 322 monthly changes in the two tables match the owner's November 2026 review.
+
+**Reference values (November 2026):** output PPI 11.60% y-o-y and 0.18% m-o-m, agriculture 8.79%, mining 16.15%, manufactured products 12.54%, electricity 8.18%, input PPI −0.55% m-o-m.
 
 ## The CPI review PowerPoint
 
@@ -244,6 +261,7 @@ The page calls the Firestore and Firebase sign-in web addresses with `fetch`. It
 | `cpiData/{id}` | `json`: a text copy of `{items: [{c, n, w}], names, months: {"YYYY-MM": [index per item, in item order]}}` |
 | `doca/current` | the same as `cpi/current`, for the retail prices tab |
 | `wpi/current`, `wpiVersions/{id}`, `wpiData/{id}` | the same three for the WPI page. `json` is `{months, rows}`, as in `wpi.json` |
+| `ppi/current`, `ppiVersions/{id}`, `ppiData/{id}` | the same three for the PPI page, as in `ppi.json` |
 | `docaVersions/{id}` | `file`, `first`, `last`, `savedAt`, and `parts`: `2015=id,2016=id,...`, the document that holds each year |
 | `docaData/{id}` | `json`: a text copy of one year, `{items: [workbook heading], days: [[date, price per item]]}` |
 
@@ -268,7 +286,7 @@ To add someone who only uploads the monthly file (they need neither GitHub nor C
 1. Add them under **Authentication > Users** and copy their User UID.
 2. Add the UID to the list in **Firestore > Rules**, in quotes and separated by a comma, then publish.
 
-The parts for `doca` belong to the retail prices tab, and the parts for `wpi` to the WPI page. Without them, that tab or page cannot read or save, and says so.
+The parts for `doca` belong to the retail prices tab, the parts for `wpi` to the WPI page, and the parts for `ppi` to the PPI page. Without them, that tab or page cannot read or save, and says so.
 
 The rules, with the UID list left out. **Do not publish this text as it is:** it would lock out everyone who can upload now. Copy the live UID list from the console first.
 
@@ -371,6 +389,34 @@ service cloud.firestore {
       allow create, update: if isUploader()
         && request.resource.data.keys().hasOnly(['version'])
         && existsAfter(/databases/$(database)/documents/wpiVersions/$(request.resource.data.version));
+    }
+
+    // PPI page. The same three parts as for CPI: entries, figures, and the one in use.
+    match /ppiVersions/{id} {
+      allow read: if true;
+      allow create: if isUploader()
+        && request.resource.data.keys().hasOnly(['file', 'first', 'last', 'savedAt'])
+        && request.resource.data.keys().hasAll(['file', 'first', 'last', 'savedAt'])
+        && request.resource.data.file is string && request.resource.data.file.size() <= 120
+        && request.resource.data.first.matches('^[0-9]{4}-[0-9]{2}$')
+        && request.resource.data.last.matches('^[0-9]{4}-[0-9]{2}$')
+        && request.resource.data.savedAt == request.time
+        && existsAfter(/databases/$(database)/documents/ppiData/$(id));
+    }
+
+    match /ppiData/{id} {
+      allow get: if true;
+      allow create: if isUploader()
+        && request.resource.data.keys().hasOnly(['json'])
+        && request.resource.data.json is string
+        && request.resource.data.json.size() < 1000000;
+    }
+
+    match /ppi/current {
+      allow get: if true;
+      allow create, update: if isUploader()
+        && request.resource.data.keys().hasOnly(['version'])
+        && existsAfter(/databases/$(database)/documents/ppiVersions/$(request.resource.data.version));
     }
 
     // Reviewed text for the CPI review download, one entry per month and set of figures.
