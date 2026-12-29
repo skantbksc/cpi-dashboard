@@ -619,21 +619,18 @@ $('fq').onkeydown=e=>{const shut=$('fl').hidden,n=hits.length;
  else if(e.key==='Enter'&&!shut){e.preventDefault();if(hits[on])choose(hits[on])}
  else if(e.key==='Escape'&&!shut){e.preventDefault();closeList()}};
 // ---- news panel: .github/news.py collects headlines a few times a day into the repository's "news" branch ----
-const NEWS_URL='https://raw.githubusercontent.com/skantbksc/cpi-dashboard/news/news.json',NEWS_DAYS=5,NEWS_FRESH=3,NEWS_ENOUGH=6,
- // How many headlines of each subject to show, so that daily oil and gold reports do not push out the rest.
- NEWS_MIX={inflation:4,crude:2,edible:2,metal:1,other:3},
+const NEWS_URL='https://raw.githubusercontent.com/skantbksc/cpi-dashboard/news/news.json',NEWS_DAYS=3,
  NEWS_SITES={'Economic Times':'economictimes.indiatimes.com','Business Standard':'business-standard.com','Mint':'livemint.com','BusinessLine':'thehindubusinessline.com','Financial Express':'financialexpress.com'};
 let news=[],newsAt=0;
 // The date of publication in India, whatever the reader's own time zone.
 const newsDay=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'});
-// Newest first, up to the number in NEWS_MIX for each subject. Only links to the listed papers are used.
-function pickNews(items){const n={},out=[];
+// Every headline of the last NEWS_DAYS days, newest first. Only links to the listed papers are used.
+function pickNews(items){const out=[];
  for(const x of Array.isArray(items)?items:[]){let u;try{u=new URL(x.u)}catch(e){continue}
-  const site=Object.hasOwn(NEWS_SITES,x.s)&&NEWS_SITES[x.s],age=Date.now()-Date.parse(x.d),k=Object.hasOwn(NEWS_MIX,x.k)?x.k:'inflation';
-  if(!site||u.protocol!=='https:'||!(u.hostname===site||u.hostname.endsWith('.'+site))||typeof x.t!=='string'||!x.t||!(age<NEWS_DAYS*864e5)||(n[k]||0)>=NEWS_MIX[k])continue;
-  n[k]=(n[k]||0)+1;out.push({t:x.t.slice(0,220),u:u.href,s:x.s,d:x.d,k})}
- // With enough news from the last three days, older news is left out. In a quiet week it stays, so the panel is not nearly empty.
- const fresh=out.filter(x=>Date.now()-Date.parse(x.d)<NEWS_FRESH*864e5);return fresh.length>=NEWS_ENOUGH?fresh:out}
+  const site=Object.hasOwn(NEWS_SITES,x.s)&&NEWS_SITES[x.s];
+  if(!site||u.protocol!=='https:'||!(u.hostname===site||u.hostname.endsWith('.'+site))||typeof x.t!=='string'||!x.t||!(Date.now()-Date.parse(x.d)<NEWS_DAYS*864e5))continue;
+  out.push({t:x.t.slice(0,220),u:u.href,s:x.s,d:x.d})}
+ return out.sort((a,b)=>Date.parse(b.d)-Date.parse(a.d))}
 // The headlines sit in a panel behind the News button. The button has a dot while some of them have not been opened to view in this browser.
 let newsSeen=[];try{newsSeen=[].concat(JSON.parse(localStorage.getItem('cpi-news-seen'))||[])}catch(e){}
 function newsDot(){const n=news.some(x=>!newsSeen.includes(x.u));$('newsb').lastElementChild.hidden=!n;$('newsb').setAttribute('aria-label',n?'News, new headlines':'News')}
@@ -649,6 +646,8 @@ $('ndlg').onclick=e=>{if(e.target===$('ndlg')){const b=$('ndlg').getBoundingClie
 try{news=pickNews(JSON.parse(localStorage.getItem('cpi-news')))}catch(e){}
 drawNews();
 async function getNews(){
+ // Headlines that have grown too old go, even if newer ones cannot be fetched.
+ const left=pickNews(news);if(left.length<news.length){news=left;drawNews()}
  if(Date.now()-newsAt<18e5)return;newsAt=Date.now();
  try{const r=await fetch(NEWS_URL,{cache:'no-cache',signal:AbortSignal.timeout(15000)});if(!r.ok)throw 0;
   const got=pickNews((await r.json()).items);if(JSON.stringify(got)===JSON.stringify(news))return;
