@@ -56,11 +56,11 @@ PRICE = rx(r'\b(prices?|pricier|costlier|cheaper|dearer|tariffs? (hike|cut)|MRP)
 MOVE = rx(r'\b(rises?|rose|gains?|jumps?|surges?|soars?|rall(y|ies)|climbs?|spikes?|firms?|rebounds?|recovers?|falls?|fell|drops?|slips?|slides?|slumps?|'
           r'plunges?|tumbles?|sinks?|eases?|dips?|steady|steadies|record (high|low)|\w+-(month|year|week) (high|low)|per barrel|a barrel|surplus|glut|shortage)\b')
 SUPPLY = rx(r'\b(import (duty|duties|tax|curbs?|dependence)|(import|export)s? (ban|curbs?|quota|limits?)|(ban|curbs?|limits?) on \w+ (im|ex)ports?|imports?|exports?|stock limits?|'
-            r'buffer stocks?|stockpiles?|stocks|MSP|support price|sowing|acreage|output|production|harvest|arrivals|procurement|shortage|supply|supplies|crop loss|subsidy)\b')
+            r'buffer stocks?|stockpiles?|stocks|MSP|support price|sowing|acreage|output|production|harvest|arrivals|procure(s|d|ment)?|auctions?|quotas?|open market sales?|shortage|supply|supplies|crop loss|subsidy)\b')
 WEATHER = rx(r'\bmonsoon|\bel ni[nñ]o|\bla ni[nñ]a|\bheatwave|\bdeficient rain|\bunseasonal rain')
 RUPEE = rx(r'\brupee\b.*(record low|all-time low|weakens?|depreciat|slumps?|plunges?|slides?)|imported inflation')
 # Share tips, trading advice, daily rate listings, and the political party called CPI.
-SKIP = rx(r'share price|(?<!buffer )(?<!coal )(?<!food )(?<!foodgrain )(?<!wheat )(?<!rice )(?<!sugar )(?<!crude )\bstocks?\b(?! limit)|\bshares?\b(?! of)|target price|price target|'
+SKIP = rx(r'share price|(?<!buffer )(?<!coal )(?<!food )(?<!foodgrain )(?<!grain )(?<!wheat )(?<!rice )(?<!sugar )(?<!pulses )(?<!crude )(?<!FCI )(?<!central pool )\bstocks?\b(?! limit| of (food|foodgrains?|grain|wheat|rice|pulses|sugar|edible|palm|crude|fertili[sz]ers?|coal)\b)|\bshares?\b(?! of)|target price|price target|'
           r'\bIPO\b|\bNifty\b|\bSensex\b|\bETFs?\b|mutual fund|check (latest )?(rates|prices)|(rates?|prices?) today|live updates|\baccumulate\b|oversold|overbought|'
           r'should you (buy|sell|invest)|(buy|sell) or (buy|sell|hold)|trading (strategy|guide)|\bbitcoin|\bcrypto|\bGI tag|home prices?|house prices?|'
           r'CPI ?\(M|CPI-M|CPIM|CPI (leader|MP|MLA|worker|general)')
