@@ -105,6 +105,11 @@ dialog .card{padding:16px 0;margin:0;border:0;border-top:1px solid var(--line);b
 @media(max-width:560px){#pickm{grid-template-columns:auto auto}}
 @media(max-width:760px){.brand span{display:none}.topbar .brand b{white-space:nowrap}}
 .topbar button{flex:none}
+/* the News button and panel, the same as in index.html */
+#newsb{gap:7px;position:relative}#newsb svg{flex:none}#newsb i{position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:var(--now)}
+#ndlg{width:min(420px,100%);height:100dvh;max-height:none;margin:0 0 0 auto;padding:0 20px 20px;border-width:0 0 0 1px;border-radius:0;overscroll-behavior:contain}#ndlg[open]{animation:nin .2s ease-out}@keyframes nin{from{transform:translateX(100%)}}
+#nwt{list-style:none;margin:0;padding:0}#nwt li{border-top:1px solid var(--line)}#nwt a{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;padding:14px 0;color:var(--ink);text-decoration:none}#nwt span{grid-row:1;grid-column:1/-1;font-size:15px;line-height:1.4;overflow-wrap:anywhere}#nwt a:hover span{color:var(--accent);text-decoration:underline}#nwt a:focus-visible{outline-offset:-2px}#nwt b{font:600 11px var(--sans);color:var(--tint);background:var(--accent-soft);padding:3px 8px;border-radius:6px}#nwt time{font-size:12px;color:var(--ink-dim)}
+@media(max-width:560px){#newsb span{display:none}#newsb{padding:8px 11px}#ndlg{width:100%;max-width:none;height:auto;max-height:80dvh;margin:auto 0 0;padding-inline:16px;border-width:1px 0 0;border-radius:18px 18px 0 0}@keyframes nin{from{transform:translateY(100%)}}}
 /* the switch between the price indices has the top row to itself, and that row stays in view. The styles are the same in index.html and wpi.html */
 .swrow{position:sticky;top:0;z-index:50;background:var(--bar);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;justify-content:center;padding:9px 16px}
 .sw{display:flex;padding:4px;border-radius:99px;background:var(--panel-hi);border:1px solid var(--line)}
@@ -118,7 +123,7 @@ dialog .card{padding:16px 0;margin:0;border:0;border-top:1px solid var(--line);b
 </style><script>try{const v=localStorage.getItem('cpi-look');if(v==='light'||v==='dark')document.documentElement.dataset.look=v}catch(e){}</script></head><body>
 <div class="swrow"><nav class="sw" aria-label="Price index"><a href="index.html">CPI</a><a href="wpi.html" aria-current="page">WPI</a></nav></div>
 <header class="topbar"><div><div class="brand"><div class="mark">WPI</div><div><b>WPI Dashboard</b><span>Wholesale price inflation, India</span></div></div>
-<button class="up" id="toppick" type="button" aria-label="Choose Excel file…" title="Choose Excel file…"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg><span>Choose Excel file…</span></button><button id="look"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span></span></button></div></header>
+<button class="up" id="toppick" type="button" aria-label="Choose Excel file…" title="Choose Excel file…"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg><span>Choose Excel file…</span></button><button id="newsb" type="button" aria-haspopup="dialog" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13v16H6a2 2 0 0 1-2-2zM17 9h3v9a2 2 0 0 1-2 2h-1M8 8h5M8 12h5M8 16h5"/></svg><span>News</span><i hidden></i></button><button id="look"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span></span></button></div></header>
 <main><div class="hero"><div><h1>Wholesale price inflation</h1><p>Changes in wholesale prices. All India.</p><div class="row"><div class="stamp">Base 2022-23 = 100</div><button class="stamp" id="src" type="button" aria-haspopup="dialog" hidden><span class="dot"></span><span id="srct"></span><u>Update or restore</u></button><div class="stamp prov" id="prov" hidden><span class="dot"></span><span></span></div></div></div>
 <div id="pickm" hidden><div><label for="month">Present month</label><select id="month"></select></div><button id="getrev" type="button" aria-haspopup="dialog">WPI review</button></div></div>
 <p id="state" role="status">Loading the data…</p>
@@ -136,6 +141,7 @@ dialog .card{padding:16px 0;margin:0;border:0;border-top:1px solid var(--line);b
 <form class="card" id="pwc"><div class="pwr"><div><label for="em">Email</label><input type="email" id="em" autocomplete="username"></div><div><label for="pw">Password</label><input type="password" id="pw" autocomplete="current-password"></div></div><p class="soft">Only needed to save or restore. Viewing is open to everyone.</p></form>
 <div class="card" id="upc" hidden><p id="msg" role="status" hidden></p><div id="preview" hidden></div></div>
 <div class="card" id="hisc" hidden><h2>Saved versions</h2><p class="soft">Every update is kept. Restoring one changes the page for everyone and deletes nothing.</p><ul id="hist"></ul></div></dialog>
+<dialog id="ndlg" aria-labelledby="ndh"><div class="dh"><h2 id="ndh">News</h2><button id="ndx" type="button">Close</button></div><ul id="nwt"></ul></dialog>
 <dialog id="rdlg" aria-labelledby="rh"><div class="dh"><h2 id="rh">WPI review</h2><button id="rx" type="button">Close</button></div>
 <form class="card" id="rform"><p>Makes an editable Word file for <b id="rmon"></b>: the text, two charts and five annexes. The tables, charts and text can all be changed in Word.</p>
 <p class="soft">The text below is written by fixed rules from the figures. It cannot explain causes, such as weather or world prices, so add those here or in Word.</p>
@@ -718,5 +724,42 @@ $('month').onchange=e=>{ym=e.target.value;draw();canReview()};
  if(last?.id&&last.data?.rows)try{use(last)}catch(e){remember(null)}
  fetch('wpi.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{base={months:d.months,rows:d.rows};$('src2').textContent=d.source;if(!D)use({id:'built-in',data:base});return refresh()})
  .catch(()=>{if(!D)note($('state'),'The WPI figures could not be loaded. Reload the page to try again.',true)})}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&base&&!$('dlg').open)refresh()});
+// ---- news panel, the same as in index.html: .github/news.py collects headlines a few times a day into the repository's "news" branch ----
+const NEWS_URL='https://raw.githubusercontent.com/skantbksc/cpi-dashboard/news/news.json',NEWS_DAYS=3,
+ NEWS_SITES={'Economic Times':'economictimes.indiatimes.com','Business Standard':'business-standard.com','Mint':'livemint.com','BusinessLine':'thehindubusinessline.com','Financial Express':'financialexpress.com'};
+let news=[],newsAt=0;
+// The date of publication in India, whatever the reader's own time zone.
+const newsDay=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'});
+// Every headline of the last NEWS_DAYS days, newest first. Only links to the listed papers are used.
+function pickNews(items){const out=[];
+ for(const x of Array.isArray(items)?items:[]){let u;try{u=new URL(x.u)}catch(e){continue}
+  const site=Object.hasOwn(NEWS_SITES,x.s)&&NEWS_SITES[x.s];
+  if(!site||u.protocol!=='https:'||!(u.hostname===site||u.hostname.endsWith('.'+site))||typeof x.t!=='string'||!x.t||!(Date.now()-Date.parse(x.d)<NEWS_DAYS*864e5))continue;
+  out.push({t:x.t.slice(0,220),u:u.href,s:x.s,d:x.d})}
+ return out.sort((a,b)=>Date.parse(b.d)-Date.parse(a.d))}
+// The headlines sit in a panel behind the News button. The button has a dot while some of them have not been opened to view in this browser.
+let newsSeen=[];try{newsSeen=[].concat(JSON.parse(localStorage.getItem('cpi-news-seen'))||[])}catch(e){}
+function newsDot(){const n=news.some(x=>!newsSeen.includes(x.u));$('newsb').lastElementChild.hidden=!n;$('newsb').setAttribute('aria-label',n?'News, new headlines':'News')}
+function sawNews(){newsSeen=news.map(x=>x.u);try{localStorage.setItem('cpi-news-seen',JSON.stringify(newsSeen))}catch(e){}newsDot()}
+function drawNews(){
+ $('newsb').hidden=!news.length;
+ $('nwt').replaceChildren(...news.map(x=>{const li=el('li'),a=el('a'),t=el('time','',newsDay(x.d));a.href=x.u;a.target='_blank';a.rel='noopener noreferrer';t.dateTime=x.d;a.append(el('span','',x.t),el('b','',x.s),t);li.append(a);return li}));
+ if($('ndlg').open)sawNews();else newsDot()}
+$('newsb').onclick=()=>{$('ndlg').showModal();$('ndlg').scrollTop=0;sawNews()};
+$('ndx').onclick=()=>$('ndlg').close();
+$('ndlg').onclick=e=>{if(e.target===$('ndlg')){const b=$('ndlg').getBoundingClientRect();if(e.clientX<b.left||e.clientY<b.top)$('ndlg').close()}};
+// The last headlines seen in this browser are drawn at once. The dashboard never waits for newer ones.
+try{news=pickNews(JSON.parse(localStorage.getItem('cpi-news')))}catch(e){}
+drawNews();
+async function getNews(){
+ // Headlines that have grown too old go, even if newer ones cannot be fetched.
+ const left=pickNews(news);if(left.length<news.length){news=left;drawNews()}
+ if(Date.now()-newsAt<18e5)return;newsAt=Date.now();
+ try{const r=await fetch(NEWS_URL,{cache:'no-cache',signal:AbortSignal.timeout(15000)});if(!r.ok)throw 0;
+  const got=pickNews((await r.json()).items);if(JSON.stringify(got)===JSON.stringify(news))return;
+  news=got;drawNews();try{localStorage.setItem('cpi-news',JSON.stringify(got))}catch(e){}}
+ catch(e){newsAt=Date.now()-15e5}}
+getNews();
+const newsAgain=()=>{if(!document.hidden)getNews()};addEventListener('online',newsAgain);setInterval(newsAgain,300000);
+document.addEventListener('visibilitychange',()=>{newsAgain();if(!document.hidden&&base&&!$('dlg').open)refresh()});
 </script></body></html>
