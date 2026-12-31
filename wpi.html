@@ -433,9 +433,11 @@ const norm=x=>String(x??'').toLowerCase().replace(/[^a-z0-9]/g,'');
 // a commodity's name without its numbering, such as "(A).", and without "Manufacture of"
 const nameKey=x=>norm(String(x??'').trim().replace(/&/g,' and ').replace(/^\(?(?:[a-z]{1,2}|[ivx]+|\d{1,2})\)?[.)]+\s*/i,'').replace(/^(?:I{1,3})\s+(?=[A-Z])/,'').replace(/^manufacture\s+of\s+/i,''));
 const ALIAS={H:['All commodities','Wholesale price index','WPI','WPI all commodities'],F:['Fuel & power','Fuel and power','Fuel group'],X:['Food index','WPI food index','Total food'],P:['Primary articles'],M:['Manufactured products']};
+// items that the official file writes in another way
+const ALSO={'Intravenous  Fluids':['Intravenous (IV) Fluids']};
 // a name can also begin with what looks like numbering ("T.V. Set"), so tables are matched by the name as it is too
 const plainKey=x=>norm(String(x??'').replace(/&/g,' and '));
-const keysOf=r=>[...new Set([r.f,r.n,...(r.l==='head'||r.l==='major'?ALIAS[r.k]:[])].filter(Boolean).flatMap(x=>[nameKey(x),plainKey(x)]))];
+const keysOf=r=>[...new Set([r.f,r.n,...(r.l==='head'||r.l==='major'?ALIAS[r.k]:[]),...(ALSO[r.n]||[])].filter(Boolean).flatMap(x=>[nameKey(x),plainKey(x)]))];
 const FULLM=['january','february','march','april','may','june','july','august','september','october','november','december'];
 function monthOf(h,d1904){
  const ok=(y,m)=>m>=1&&m<=12&&y>=2022&&y<2100?y+'-'+String(m).padStart(2,'0'):null;
@@ -463,12 +465,14 @@ function parse(buf){
    if(mc.length)return fromTable(body,nm,find(H,'level'),mc)}}
  throw Error('This layout was not recognised. The file needs a column named Commodity and one column for each month, with date headings such as 01-12-2026. “Download the data file” gives the right layout.')}
 function value(x,where,bad){if(BLANK(x))return null;const v=typeof x==='number'?x:Number(String(x).replace(/,/g,''));if(!(v>0)){bad.push(where+' has “'+String(x).slice(0,20)+'” in place of an index');return null}return+v.toFixed(4)}
+// the official file gives the headline the level "ALL" and the food index none, so for these two any level will do that is not one of these
+const LOWER=['majorgroup','group','subgroup','ssgroup','subsubgroup','item'];
 function fromTable(body,nm,lv,mc){
  const by=new Map,bad=[],months=Object.fromEntries(mc.map(([m])=>[m,Array(D.rows.length).fill(null)])),lost=[];
  body.forEach((r,q)=>{if(BLANK(r[nm]))return;const h={r,l:lv>=0?norm(r[lv]):''};for(const k of new Set([nameKey(r[nm]),plainKey(r[nm])]))(by.get(k)||by.set(k,[]).get(k)).push(h)});
  const used=new Set;
  D.rows.forEach((r,i)=>{let hits=[...new Set(keysOf(r).flatMap(k=>by.get(k)||[]))];
-  if(lv>=0){hits=hits.filter(h=>h.l===norm(levelOf(r)));if(hits.length>1)throw Error('“'+full(r)+'” appears in more than one row.')}
+  if(lv>=0){hits=hits.filter(h=>r.l==='head'||r.k==='X'?!LOWER.includes(h.l):h.l===norm(levelOf(r)));if(hits.length>1)throw Error('“'+full(r)+'” appears in more than one row.')}
   // without levels, a group (these come first in D.rows) takes the first row of its name and an item what is left
   const h=hits.find(x=>!used.has(x));if(!h){lost.push(r);return}used.add(h);
   for(const[m,c]of mc)months[m][i]=value(h.r[c],full(r)+', '+name(m),bad)});
