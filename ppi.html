@@ -61,7 +61,7 @@ section{margin-top:36px}.sh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items
 #fq{width:100%;height:46px;padding:0 50px 0 42px;font:16px var(--sans);color:var(--ink);background:var(--panel-hi);border:1px solid var(--line);border-radius:10px;text-overflow:ellipsis}#fq::placeholder{color:var(--ink-dim);opacity:1}#fq:hover{border-color:var(--accent)}#fb{position:absolute;right:3px;top:3px;width:40px;padding:0;justify-content:center;border:0;background:transparent;color:var(--ink-dim)}
 #fl{position:absolute;z-index:40;left:0;right:0;top:calc(100% + 6px);max-height:320px;overflow:auto;overscroll-behavior:contain;list-style:none;margin:0;padding:5px;background:var(--tip);border:1px solid var(--tipl);border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.3)}#fl.up{top:auto;bottom:52px}
 #fl li{padding:8px 10px;border-radius:7px;cursor:pointer;font-size:14px;line-height:1.35;overflow-wrap:anywhere}#fl li small{display:block;font-size:12px;color:var(--lab)}#fl li.on{background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}#fl li[aria-selected=true]{font-weight:700}#fl li.no{cursor:default;color:var(--lab)}
-#fbars{display:grid;gap:18px;border-top:1px solid var(--line);padding-top:20px}#fbars h3{font-size:18px;line-height:1.35;margin:0;overflow-wrap:anywhere}#fbm{font-size:14px}#fbw,#fsplit{font-size:13px}#fsplit{max-width:none;overflow-wrap:anywhere}#fbar{display:block;width:100%;touch-action:pan-y}#fbar text{font-family:var(--mono)}#fbt{display:flex;align-items:flex-start;gap:2px}#fbt>div{flex:1;margin-right:12px}#fbt button{flex:none;width:40px;padding:0;justify-content:center;border-color:transparent;background:transparent;color:var(--ink-dim)}#fbt button:hover{color:var(--accent);background:var(--hov)}#fmsg{font-size:13px;overflow-wrap:anywhere}#fmsg:empty{display:none}#fmsg.err{color:var(--down)}
+#fbars{display:grid;gap:18px;border-top:1px solid var(--line);padding-top:20px}#fbars h3{font-size:18px;line-height:1.35;margin:0;overflow-wrap:anywhere}#fbm{font-size:14px}#fbw,#fsplit{font-size:13px}#fsplit{max-width:none;overflow-wrap:anywhere}#fbar{display:block;width:100%;touch-action:pan-y}#fbar text{font-family:var(--mono)}#fbar .go{cursor:pointer}#fbar .go text,#fbar text.t{font-family:var(--sans)}#fbar .go:hover text{fill:var(--accent)!important;text-decoration:underline}#fbar .go:focus-visible{outline:2px solid var(--accent);outline-offset:2px}#fback{justify-self:start;text-align:left}#fbt{display:flex;align-items:flex-start;gap:2px}#fbt>div{flex:1;margin-right:12px}#fbt button{flex:none;width:40px;padding:0;justify-content:center;border-color:transparent;background:transparent;color:var(--ink-dim)}#fbt button:hover{color:var(--accent);background:var(--hov)}#fmsg{font-size:13px;overflow-wrap:anywhere}#fmsg:empty{display:none}#fmsg.err{color:var(--down)}
 @media(max-width:460px){.topbar .brand b{display:none}.topbar button{flex:none}}
 .eyebrow{display:flex;align-items:center;gap:8px}.eyebrow h2{font-size:15px;font-weight:600;color:var(--lab);margin:0}.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
 .mid{display:grid;gap:12px;align-items:end}
@@ -132,8 +132,8 @@ dialog .card{padding:16px 0;margin:0;border:0;border-top:1px solid var(--line);b
 <section><div class="sh"><h2>What adds up to output PPI inflation</h2><span data-i="trend"></span><div class="per" id="coper"></div><button class="dl" data-dl="trend" type="button" title="Download data (Excel)" aria-label="Download contributions data, Excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button><p class="dlm" role="status"></p></div><div class="key" id="ckey"></div><div class="two"><div class="card"><h3>Percentage points, adding up to headline inflation</h3><div class="st" id="st1"></div></div><div class="card"><h3 id="cbh"></h3><div id="cbars"></div></div></div></section>
 <section><div class="sh"><h2>Output and input prices in manufacturing</h2><span data-i="inout"></span><div class="seg" id="ioms" role="group" aria-label="Measure"></div><button class="dl" data-dl="inout" type="button" title="Download data (Excel)" aria-label="Download output and input prices data, Excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button><p class="dlm" role="status"></p></div><div class="key" id="iokey"></div><div class="card"><h3 id="ioh"></h3><p class="soft" id="ion" hidden></p><div id="io"></div></div></section>
 <section><div class="sh"><h2>Group trends</h2><span data-i="groups"></span><div class="seg" id="gms" role="group" aria-label="Measure"></div><div class="per" id="gtper"></div><button class="dl" data-dl="groups" type="button" title="Download data (Excel)" aria-label="Download group trends data, Excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button><p class="dlm" role="status"></p></div><div class="card"><div id="groups"></div></div></section>
-<section id="find"><div class="sh"><h2>Find an item</h2><span data-i="find"></span></div><div class="card"><div class="cb"><label for="fq">Item name</label><div class="cbx"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="fq" type="text" role="combobox" aria-expanded="false" aria-controls="fl" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type a name, such as onions or cement"><button id="fb" type="button" tabindex="-1" aria-label="Show all items"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul id="fl" role="listbox" aria-label="Items" hidden></ul></div></div>
-<p id="fn" class="soft" role="status"></p><div id="fbars" hidden><div><h3 id="fbh"></h3><p id="fbw" class="soft"></p></div><div class="fctl"><div class="seg" id="fms" role="group" aria-label="Measure"></div><div class="per" id="fper"></div><button class="dl" data-dl="find" type="button" title="Download data (Excel)" aria-label="Download item data, Excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button></div><p class="dlm soft" role="status" hidden></p><svg id="fbar" role="img"></svg></div></div></section>
+<section id="find"><div class="sh"><h2>Find a group</h2><span data-i="find"></span></div><div class="card"><div class="cb"><label for="fq">Group name</label><div class="cbx"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="fq" type="text" role="combobox" aria-expanded="false" aria-controls="fl" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type a group, such as textiles or chemicals"><button id="fb" type="button" tabindex="-1" aria-label="Show all groups"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul id="fl" role="listbox" aria-label="Groups" hidden></ul></div></div>
+<p id="fn" class="soft" role="status"></p><div id="fbars" hidden><button id="fback" type="button" hidden></button><div><h3 id="fbh"></h3><p id="fbw" class="soft"></p></div><div class="fctl"><div class="seg" id="fms" role="group" aria-label="Measure"></div><div class="per" id="fcper"></div><div class="per" id="fper"></div><button class="dl" data-dl="find" type="button" title="Download data (Excel)" aria-label="Download data, Excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button></div><p class="dlm soft" role="status" hidden></p><svg id="fbar" role="img"></svg></div></div></section>
 <p class="soft" id="src2"></p>
 </div></main>
 <input type="file" id="file" accept=".xlsx,.xls,.csv" multiple hidden>
@@ -249,7 +249,8 @@ function picker(host,what,start,use,{spans=SPANS,all=true,join=' to '}={}){
  host.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){open(false);cal.focus()}});
  return{draw,range:()=>[a,b],months:()=>ms.filter(m=>m>=a&&m<=b)}}
 const capOf=v=>{const a=v.filter(x=>x!=null).map(Math.abs).sort((x,y)=>x-y),q=Math.max(a[Math.floor(a.length*.8)]||0,.001),e=10**Math.floor(Math.log10(q));return+(e*[1,2,5,10].find(z=>z*e>=q-1e-12)).toPrecision(1)};
-function heatShapes({list,v,was,con,unit,cap,banded},W){
+function heatShapes(b,W){return b.all?classShapes(b,W):yearShapes(b,W)}
+function yearShapes({list,v,was,con,unit,cap,banded},W){
  const small=W<560,L=small?30:46,T=24,h=small?28:34,gap=small?1:3,w=(W-L)/12,Y1=+list[0].slice(0,4),Y2=+list[list.length-1].slice(0,4),bottom=T+(Y2-Y1+1)*h,S=[],at=new Map;
  const put=(x,dec)=>{const t=Math.abs(x).toFixed(dec);return(x<0&&+t?'−':'')+t},got=v.filter(x=>x!=null);
  // the most decimals that fit in a cell, then the largest text
@@ -263,7 +264,9 @@ function heatShapes({list,v,was,con,unit,cap,banded},W){
  // where the 2012-base figures end and the 2024-base ones start
  const seam=was.lastIndexOf(true)+1,two=seam>0&&seam<list.length;
  if(two){const y=+list[seam].slice(0,4),k=+list[seam].slice(5)-1,a=Y(y)-gap/2,b=a+h,x=X(k)-gap/2;S.push({dash:k?`M${L} ${a}H${x}V${b}H${W}`:`M${L} ${b}H${W}`})}
- // the key to the colours, and what the dotted line means
+ return{S,H:heatKey(S,{con,unit,cap,banded},L,W-gap,small,bottom,two&&'Below the dotted line: 2012 base'),hit:(x,y)=>{const k=Math.floor((x-L)/w),c=k<0||k>11||y<T?null:at.get(Math.floor((y-T)/h)*12+k);return c&&{...c,r:0}}}}
+// the key to the colours, and what the dotted line means. Returns the height of the whole chart
+function heatKey(S,{con,unit,cap,banded},L,R,small,bottom,note){
  const e=String(cap)+(con?' pts':unit),ks=small?10.5:12,cw=ks*.6,lt='−'+e+' or less',n=11,sw=small?8:11;let x=L,ky=bottom+22;
  if(banded){const a=TINTS[0][0],b=TINTS[TINTS.length-1][0],p=small?7:14,lo='−'+-a+'% or less';S.push({text:lo,x,y:ky,a:'start',c:'dim',s:ks});x+=lo.length*cw+8;
   for(let q=0;q<(b-a)*p;q++)S.push({box:[x+q,ky-10,q<(b-a)*p-1?1.5:1,12],fill:css3(tint(a+(q+.5)/p)),flat:true});
@@ -271,11 +274,38 @@ function heatShapes({list,v,was,con,unit,cap,banded},W){
   S.push({text:b+'% or more',x:x+(b-a)*p+8,y:ky,a:'start',c:'dim',s:ks});ky+=small?16:15}
  else{S.push({text:lt,x,y:ky,a:'start',c:'dim',s:ks});x+=lt.length*cw+8;for(let q=0;q<n;q++)S.push({box:[x+q*sw,ky-10,sw+.5,12],heat:(q-(n-1)/2)/((n-1)/2),flat:true});x+=n*sw+8;S.push({text:'+'+e+' or more',x,y:ky,a:'start',c:'dim',s:ks})}
  let H=ky+10;
- if(two){const s='Below the dotted line: 2012 base',row=small?ky+20:banded?ky-15:ky;S.push({text:s,x:small?L:W-gap,y:row,a:small?'start':'end',c:'dim',s:ks});H=Math.max(H,row+10)}
- return{S,H,L,T,w,h,at}}
+ if(note){const row=small?ky+20:banded?ky-15:ky;S.push({text:note,x:small?L:R,y:row,a:small?'start':'end',c:'dim',s:ks});H=Math.max(H,row+10)}
+ return H}
+// Text broken into lines of a given width, in the page's font
+const pen=el('canvas').getContext('2d');
+function wrapTo(t,font,width){pen.font=font;const o=[''];for(const w of t.split(' ')){const x=(o[o.length-1]+' '+w).trim();if(o[o.length-1]&&pen.measureText(x).width>width)o.push(w);else o[o.length-1]=x}return o}
+// The layout for a class, again for both the page and the picture. On a phone each name stands above its cells.
+function classShapes({rows,list,was,con,unit,cap,banded},W){
+ const small=W<560,n=list.length,L=small?0:Math.round(Math.min(270,W*.28)),w=(W-L)/n,gap=w<12?0:small?1:3,h=small?27:31,S=[],bands=[],sans=getComputedStyle(document.documentElement).getPropertyValue('--sans');
+ const put=(x,dec)=>{const t=Math.abs(x).toFixed(dec);return(x<0&&+t?'−':'')+t},fits=(t,s)=>t.length*s*.6<=w-gap-(s>9?4:0),got=rows.flatMap(r=>r.v).filter(x=>x!=null);
+ // the most decimals that fit in a cell, then the largest text. If a few long figures do not fit with one decimal, those alone are shown without it
+ let dec=-1,size=0;for(let q=con?small?2:3:small?1:2;q>=(con?2:1)&&dec<0;q--)for(const s of[12.5,12,11,10,9,8.5,8])if(got.every(x=>fits(put(x,q),s))){dec=q;size=s;break}
+ if(dec<0&&!con&&fits('−9.9',9)){dec=1;size=9}
+ const text=x=>{for(let q=dec;q>=0;q--)if(fits(put(x,q),size))return put(x,q);return''};
+ const X=k=>L+k*w,step=[1,2,3,6,12,24,60].find(q=>q*w>=(small?23:30))||120;let named=false,y=38;
+ list.forEach((m,i)=>{const yr=+m.slice(0,4),k=+m.slice(5)-1;if(step>1&&(yr*12+k)%step)return;
+  const x=X(i)+(step>1?0:(w-gap)/2),a=step>1&&i<n-1?'start':step>1?'end':'middle',xx=a==='end'?W:x;S.push({text:MON[k],x:xx,y:13,a,c:'dim',s:small?10.5:12});
+  if(k===0||!named&&!list.slice(i+1,i+1+Math.ceil(34/w)).some(q=>q.endsWith('-01'))){S.push({text:String(yr),x:xx,y:28,a,c:'dim',s:small?10.5:12});named=true}});
+ rows.forEach((r,q)=>{
+  const fs=small?13:13.5,lines=wrapTo(r.n+(r.c?' ›':''),'600 '+fs+'px '+sans,(small?W:L-18)),tall=small?lines.length*17+3+h:Math.max(h,lines.length*17+4),cy=small?y+lines.length*17+3:y+(tall-h)/2;
+  S.push({lines,x:0,y:small?y+12:y+tall/2-lines.length*8.5+12.5-gap/2,s:fs,c:'ink',go:r.c,r:q});
+  r.v.forEach((x,i)=>{const box=[X(i),cy,w-gap,h-gap];
+   if(x!=null||gap)S.push({box,...(gap?{}:{flat:true}),...(banded&&x!=null?{fill:css3(tint(x))}:{heat:x==null?null:Math.max(-1,Math.min(1,x/cap))})});
+   if(gap&&(x==null||dec>=0))S.push({text:x==null?'–':text(x),x:X(i)+(w-gap)/2,y:cy+(h-gap)/2+4,a:'middle',c:x==null?'dim':banded?inkOn(tint(x)):'ink',s:x==null?11:size})});
+  bands.push([cy,cy+h,q]);y+=tall+(small?7:0);
+  if(r.top){S.push({rule:'M0 '+(y+3)+'H'+W});y+=small?10:9}});
+ const seam=was.lastIndexOf(true)+1,two=seam>0&&seam<n;if(two)S.push({dash:small?bands.map(b=>'M'+(X(seam)-gap/2)+' '+(b[0]-2)+'V'+(b[1]+1)).join(''):'M'+(X(seam)-gap/2)+' 34V'+y});
+ return{S,H:heatKey(S,{con,unit,cap,banded},0,W-gap,small,y,two&&'Left of the dotted line: 2012 base'),
+  hit:(px,py)=>{const i=Math.floor((px-L)/w),b=bands.find(b=>py>=b[0]&&py<b[1]);return i<0||i>=n||!b?null:{i,r:b[2],box:[X(i),b[0],w-gap,h-gap]}}}}
 // ---- data: ppi.json holds the published indices. Every figure on the page is worked out from them ----
+// picked: the group chosen in Find a group, one: the item opened in it
 // rows: {n: name, k: A, Q, M or E for a major group of the output PPI, H its headline, I the input PPI, l: level (head, major, group, item, and ihead and input for the input PPI), g: its group, f: full name, x: another spelling, w: weight, v: index per month, null when there is none}
-let D,at,ym,groups=[],items=[],picked,measure=12,grpBy=12,majBy=12,ioBy=0;
+let D,at,ym,groups=[],items=[],picked=null,one=null,measure=12,grpBy=12,majBy=12,ioBy=0;
 const ix=(r,m)=>{const i=at.get(m);return i==null?null:r.v[i]};
 const chg=(r,m,k=12)=>{const a=ix(r,m),b=ix(r,back(m,k));return a==null||!b?null:r2((a/b-1)*100)};
 const have=k=>D.months.filter(m=>at.has(back(m,k)));
@@ -286,9 +316,9 @@ const about={
  trend:()=>'How much each major group added to headline y-o-y inflation in the output PPI. On the left the four groups add up to the headline figure above each bar. On the right are the ten groups with the largest contributions in '+name(ym)+', the month picked at the top. The published indices have one decimal, so sums can differ slightly from the headline. Shares are left out when headline inflation is between −1% and 1%, because they are then very large and mean little.',
  inout:()=>(ioBy===12?'Year-on-year inflation':'Momentum, the change on the previous month, not seasonally adjusted,')+' in what manufacturers receive for their products (output PPI) and pay for what they use (input PPI), by industry. The industries with the largest rise in input prices come first, or in output prices while there are no input figures. The input PPI is a trial series that covers manufacturing only and starts in March 2026, so it has no y-o-y inflation until March 2027. The Excel file has the same measure. Motor vehicles and other transport equipment are one industry here, as in the input PPI. The figures without coke and refined petroleum are worked out from the weights.',
  groups:()=>'Each line has its own scale. The number is '+(grpBy===12?'y-o-y inflation':'m-o-m momentum, not seasonally adjusted,')+' in '+name(grpPer.range()[1])+', the last month of the period. The arrow shows whether it is higher or lower than in the month before. The Excel file has the same measure and months.',
- find:()=>'Search the '+items.length+' products. Each row is a year and each column a month. Red is a rise and green is a fall, and the ends of the scale are set for each item. A dash means that no index was published, as for fruit out of season.'};
+ find:()=>'Type the name of a group, or of an item to find the group it belongs to. The items are the '+items.length+' product categories of the output PPI. The group is on top, with its published index, and its items run from the highest to the lowest in the last month. Select an item to see its months year by year. Red is a rise and green is a fall. The ends of the scale are set for each group and each item. A dash means that no index was published, as for fruit out of season. The input PPI has no items.'};
 for(const s of document.querySelectorAll('[data-i]'))s.append(iBtn(s.previousElementSibling.textContent.toLowerCase(),()=>about[s.dataset.i]()));
-const compPer=picker($('cmper'),'headline and major groups',{n:12},()=>draw()),conPer=picker($('coper'),'contributions',{n:12},()=>draw()),grpPer=picker($('gtper'),'group trends',{n:12},()=>draw()),itemPer=picker($('fper'),'item chart',{all:true},()=>drawItem());
+const compPer=picker($('cmper'),'headline and major groups',{n:12},()=>draw()),conPer=picker($('coper'),'contributions',{n:12},()=>draw()),grpPer=picker($('gtper'),'group trends',{n:12},()=>draw()),itemPer=picker($('fper'),'item chart',{all:true},()=>drawItem()),groupPer=picker($('fcper'),'group items',{n:12},()=>drawItem());
 function tile(r,label,ms,K=12){
  const pv=back(ym,1),a=chg(r,ym,K),b=chg(r,pv,K),t=el('article','tile'),h=el('div','eyebrow'),h2=el('h2','',label),mid=el('div','mid'),v=el('div'),val=el('div','value',pct(a).slice(0,-1)),p=el('div','prev'),l=el('div'),d=b==null?null:r2(a-b);
  h.append(el('i'),h2);val.append(el('span','unit','%'));v.append(val,el('div','period','Present, '+name(ym)+(r.w<100?'. Weight '+r.w.toFixed(1)+'%':'')));mid.append(v);
@@ -345,39 +375,57 @@ function inOut(){
  const rows=[P.all,P.ex,...bigFirst(P.ind,ym,b)].map(x=>({n:x.n,o:moveOf(x.o,ym,b),i:moveOf(x.i,ym,b)})),vals=rows.flatMap(x=>[x.o,x.i]).filter(v=>v!=null),lo=Math.min(0,...vals),hi=Math.max(.01,...vals);
  const row=(x,c)=>{const e=el('div','cr '+(c||'')),bar=el('div','bar two2');for(const[v,k]of[[x.o,'out'],[x.i,'in']]){const i=el('i',k);if(v==null)i.hidden=true;i.style.left=(Math.min(0,v)-lo)/(hi-lo)*100+'%';i.style.width=Math.abs(v)/(hi-lo)*100+'%';bar.append(i)}e.append(el('span','',x.n),bar,el('b','',n1(x.o)),el('b','',n1(x.i)));return e};
  const hd=el('div','cr hd');hd.append(el('span','','Industry'),el('div','bar'),el('b','','Output'),el('b','','Input'));$('io').replaceChildren(hd,...rows.map((x,i)=>row(x,i<2?'sum':'')))}
-// ---- find an item ----
+// ---- find a group: every item of a group of the output PPI. An item opens its own chart ----
 let shown=null,hits=[],on=-1,cellOff=()=>{};
-const place=r=>[...new Set([D.major.find(m=>m.k===r.k)?.n,r.g,r.s])].filter(Boolean).join(', ');
+const itemsOf=x=>items.filter(r=>r.k===x.k&&r.g===x.n),plural=n=>n+(n===1?' item':' items'),above=x=>D.major.find(m=>m.k===x.k)?.n;
+// the levels above an item or a group, each with its label. Electricity is a major group and a group of the same name
+const placed=r=>[r.l==='item'&&['Group',r.g],['Major group',above(r)]].filter(Boolean).map(([l,n])=>l+': '+n).join('. ');
+const wt=w=>'Weight: '+(w<.005?'less than 0.01':w.toFixed(2))+'% of the output PPI.',idx=r=>'Index in '+name(ym)+': '+(ix(r,ym)==null?'not published':ix(r,ym).toFixed(1))+'.';
 function drawItem(){
- const r=picked,K=measure;$('fbars').hidden=!r;$('fn').hidden=!!r;$('fn').textContent=r?'':'Choose one of the '+items.length+' items to see its figures.';if(!r){shown=null;if(document.activeElement!==$('fq'))$('fq').value='';return}
- itemPer.draw(have(K),ym);if(document.activeElement!==$('fq'))$('fq').value=r.n;
- measures('fms',K,k=>{measure=k;drawItem()});
- const list=onward(...itemPer.range()),v=list.map(m=>chg(r,m,K)),i=ix(r,ym);
- $('fbh').textContent=r.n;$('fbw').textContent=place(r)+'. '+(r.w?'Weight '+(r.w<.1?r.w.toFixed(3):r.w.toFixed(2))+'%. ':'')+'Index in '+name(ym)+': '+(i==null?'not published':i.toFixed(1))+'.';
- shown={list,v,was:list.map(()=>false),con:false,unit:'%',cap:capOf(have(K).map(m=>chg(r,m,K))),banded:false,n:r.n+(K===12?', inflation, y-o-y':', momentum, m-o-m')};paint()}
+ const x=picked,K=measure;$('fbars').hidden=!x;$('fn').hidden=!!x;$('fn').textContent=x?'':'Choose one of the '+groups.length+' groups to see all its items. You can also type an item to find its group.';if(!x){shown=null;if(document.activeElement!==$('fq'))$('fq').value='';return}
+ // a group with a single item shows that item's chart at once
+ const I=itemsOf(x),lone=I.length===1,r=one||(lone?I[0]:null),per=r?itemPer:groupPer;$('fper').hidden=!r;$('fcper').hidden=!!r;$('fback').hidden=!r||lone;$('fback').textContent='‹ All '+plural(I.length)+' in this group';
+ per.draw(have(K),ym);if(document.activeElement!==$('fq'))$('fq').value=x.n;
+ measures('fms',K,k=>{measure=k;noNote();drawItem()});
+ const list=onward(...per.range()),z=list[list.length-1],line=(q,o)=>({...o,n:q.n,w:q.w,row:q,v:list.map(m=>chg(q,m,K))}),un=K===12?', inflation, y-o-y':', momentum, m-o-m',look={list,was:list.map(()=>false),con:false,unit:'%',banded:false};
+ if(r){$('fbh').textContent=r.n;$('fbw').textContent=(lone?'The only item in this group. ':'')+placed(r)+'. '+wt(r.w)+' '+idx(r);
+  const v=list.map(m=>chg(r,m,K));shown={...look,rows:[{n:r.n,v}],v,cap:capOf(have(K).map(m=>chg(r,m,K))),n:r.n+un}}
+ else{$('fbh').textContent=x.n;$('fbw').textContent=(x.f?'Full name: '+x.f+'. ':'')+placed(x)+'. '+plural(I.length)+'. '+wt(x.w)+' '+idx(x)+' Select an item to see its months year by year.';
+  shown={...look,all:true,rows:[line(x,{top:true}),...I.map(q=>line(q,{c:q})).sort((a,b)=>(chg(b.row,z,K)??-1e9)-(chg(a.row,z,K)??-1e9))],cap:capOf(I.flatMap(q=>have(K).map(m=>chg(q,m,K)))),n:x.n+un};shown.rows[0].n='Whole group'}
+ paint()}
 function paint(){
  const s=$('fbar'),W=s.clientWidth;if(!shown||!W)return;
- const{list,v,n}=shown,{S,H,L,T,w,h,at}=heatShapes(shown,W),C={dim:'var(--ink-dim)',ink:'var(--ink)'},mark=sv('rect',{rx:4,style:'fill:none;stroke:var(--ink);stroke-width:2',visibility:'hidden'}),tip=$('tip'),say=i=>name(list[i])+': '+(v[i]==null?'no figure':pct(v[i]));
- s.style.height=H+'px';s.setAttribute('viewBox','0 0 '+W+' '+H);s.setAttribute('aria-label',n+'. '+list.map((m,i)=>say(i)).join(', '));
- s.replaceChildren(...S.map(q=>{if(q.box){const[x,y,width,height]=q.box;return sv('rect',{x,y,width,height,rx:q.flat?0:4,style:'fill:'+(q.heat==null?'none;stroke:var(--line)':'color-mix(in oklab,var(--'+(q.heat<0?'hf':'hr')+') '+(Math.abs(q.heat)*100).toFixed(1)+'%,var(--panel-hi))')})}
+ const{list,n,all,rows}=shown,{S,H,hit}=heatShapes(shown,W),C={dim:'var(--ink-dim)',ink:'var(--ink)'},mark=sv('rect',{rx:4,style:'fill:none;stroke:var(--ink);stroke-width:2',visibility:'hidden'}),tip=$('tip'),say=(i,q=0)=>{const x=rows[q].v[i];return name(list[i])+': '+(x==null?'no figure':pct(x))};
+ s.setAttribute('role',all?'group':'img');s.style.height=H+'px';s.setAttribute('viewBox','0 0 '+W+' '+H);s.setAttribute('aria-label',n+'. '+list.map((m,i)=>say(i)).join(', '));
+ s.replaceChildren(...S.map(q=>{
+  if(q.lines){const g=sv('g',q.go?{class:'go',role:'button',tabindex:0,'aria-label':rows[q.r].n+', '+say(list.length-1,q.r)+'. Show its months year by year'}:{});g.append(...q.lines.map((t,i)=>{const x=sv('text',{class:'t',x:q.x,y:q.y+i*17,style:'fill:'+C[q.c]+';font-weight:600;font-size:'+q.s+'px'});x.textContent=t;return x}));
+   if(q.go){g.onclick=()=>openItem(q.go);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openItem(q.go)}}}return g}
+  if(q.rule)return sv('path',{d:q.rule,style:'fill:none;stroke:var(--line)'});
+  if(q.box){const[x,y,width,height]=q.box;return sv('rect',{x,y,width,height,rx:q.flat?0:4,style:'fill:'+(q.heat==null?'none;stroke:var(--line)':'color-mix(in oklab,var(--'+(q.heat<0?'hf':'hr')+') '+(Math.abs(q.heat)*100).toFixed(1)+'%,var(--panel-hi))')})}
   const t=sv('text',{x:q.x,y:q.y,'text-anchor':q.a,style:'fill:'+(C[q.c]||q.c)+';font-size:'+q.s+'px'});t.textContent=q.text;return t}),mark);
  const off=()=>{mark.setAttribute('visibility','hidden');tip.hidden=true};
- s.onpointermove=s.onpointerdown=e=>{const b=s.getBoundingClientRect(),k=Math.floor((e.clientX-b.left-L)/w),c=k<0||k>11||e.clientY-b.top<T?null:at.get(Math.floor((e.clientY-b.top-T)/h)*12+k);if(!c)return off();const[x,y,width,height]=c.box;for(const[q,z]of Object.entries({x,y,width,height}))mark.setAttribute(q,z);mark.setAttribute('visibility','visible');tip.textContent=say(c.i);tip.hidden=false;tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,b.left+x+width/2-tip.offsetWidth/2))+'px';tip.style.top=Math.max(8,b.top+y-tip.offsetHeight-6)+'px'};
+ s.onpointermove=s.onpointerdown=e=>{const b=s.getBoundingClientRect(),c=hit(e.clientX-b.left,e.clientY-b.top);if(!c)return off();const[x,y,width,height]=c.box;for(const[q,z]of Object.entries({x,y,width,height}))mark.setAttribute(q,z);mark.setAttribute('visibility','visible');tip.textContent=(all?rows[c.r].n+'\n':'')+say(c.i,c.r);tip.hidden=false;tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,b.left+x+width/2-tip.offsetWidth/2))+'px';tip.style.top=Math.max(8,b.top+y-tip.offsetHeight-6)+'px'};
  s.onpointerleave=e=>{if(e.pointerType==='mouse')off()};s.onpointercancel=off;cellOff=off}
+// Groups whose name has the words come first, then those with an item that has them
 function matches(q){
- const w=q.toLowerCase().split(/\s+/).filter(Boolean);if(!w.length)return items;
- return items.map((r,k)=>{const n=r.n.toLowerCase(),g=place(r).toLowerCase();return{r,k,s:n.startsWith(w[0])&&w.every(x=>n.includes(x))?0:w.every(x=>(' '+n.replace(/[^a-z0-9]+/g,' ')).includes(' '+x))?1:w.every(x=>n.includes(x))?2:w.every(x=>(n+' '+g).includes(x))?3:9}}).filter(x=>x.s<9).sort((a,b)=>a.s-b.s||a.k-b.k).map(x=>x.r)}
+ const w=q.toLowerCase().split(/\s+/).filter(Boolean);if(!w.length)return groups.map(x=>({x}));
+ const rank=t=>{const n=t.toLowerCase();return n.startsWith(w[0])&&w.every(x=>n.includes(x))?0:w.every(x=>(' '+n.replace(/[^a-z0-9]+/g,' ')).includes(' '+x))?1:w.every(x=>n.includes(x))?2:9};
+ return groups.map((x,k)=>{let s=Math.min(rank(x.n),x.f&&rank(x.f)<9?2:9),by=[];if(s===9){const t=itemsOf(x).map(i=>[i.n,rank(i.n)]).filter(i=>i[1]<9).sort((a,b)=>a[1]-b[1]);if(t.length){s=3+t[0][1];by=t.map(i=>i[0])}else if(w.every(y=>(x.n+' '+above(x)).toLowerCase().includes(y)))s=8}return{x,by,s,k}}).filter(h=>h.s<9).sort((a,b)=>a.s-b.s||a.k-b.k)}
+const hitNote=({x,by})=>by?.length?'Has '+by.slice(0,2).join('; ')+(by.length>2?' and '+(by.length-2)+' more':''):plural(itemsOf(x).length)+', '+above(x);
 function mark(k){on=k;const L=$('fl');[...L.children].forEach((li,j)=>li.classList.toggle('on',j===k));const li=L.children[k];if(k>=0&&li){$('fq').setAttribute('aria-activedescendant',li.id);li.scrollIntoView({block:'nearest'})}else $('fq').removeAttribute('aria-activedescendant')}
 function openList(q){hits=matches(q);const L=$('fl');
- L.replaceChildren(...(hits.length?hits.map((r,k)=>{const li=el('li','',r.n);li.id='fo'+k;li.setAttribute('role','option');li.setAttribute('aria-selected',r===picked);li.append(el('small','',place(r)));li.onpointerdown=e=>e.preventDefault();li.onclick=()=>choose(r);return li}):[el('li','no','No item matches “'+q.trim()+'”.')]));
+ L.replaceChildren(...(hits.length?hits.map((h,k)=>{const r=h.x,li=el('li','',r.n);li.id='fo'+k;li.setAttribute('role','option');li.setAttribute('aria-selected',r===picked);li.append(el('small','',hitNote(h)));li.onpointerdown=e=>e.preventDefault();li.onclick=()=>choose(r);return li}):[el('li','no','No group or item matches “'+q.trim()+'”.')]));
  const b=$('fq').getBoundingClientRect();L.hidden=false;L.classList.toggle('up',innerHeight-b.bottom<330&&b.top-70>innerHeight-b.bottom);$('fq').setAttribute('aria-expanded','true');L.scrollTop=0;if(q)mark(hits.length?0:-1);else on=-1}
 function closeList(){$('fl').hidden=true;$('fq').setAttribute('aria-expanded','false');mark(-1)}
-function choose(r){picked=r;$('fq').value=r.n;closeList();drawItem()}
+const noNote=()=>note($('find').querySelector('.dlm'),'');
+function choose(x){picked=x;one=null;noNote();$('fq').value=x.n;closeList();drawItem()}
+function openItem(r){const was=one;one=r;noNote();$('tip').hidden=true;drawItem();const t=$('fbars').getBoundingClientRect().top;if(t<70)scrollBy(0,t-90);if(r)$('fback').focus({preventScroll:true});else $('fbar').querySelectorAll('.go')[shown.rows.findIndex(x=>x.c===was)-1]?.focus({preventScroll:true})}
+$('fback').onclick=()=>openItem(null);
 $('fq').oninput=e=>openList(e.target.value);$('fq').onfocus=e=>e.target.select();$('fq').onclick=()=>{if($('fl').hidden)openList('')};
 $('fq').onblur=()=>{closeList();$('fq').value=picked?picked.n:''};$('fb').onpointerdown=e=>e.preventDefault();$('fb').onclick=()=>{if($('fl').hidden){$('fq').focus();openList('')}else closeList()};
 $('fq').onkeydown=e=>{const shut=$('fl').hidden,n=hits.length;
  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(shut)openList('');else if(n)mark(e.key==='ArrowDown'?(on+1)%n:(on<=0?n:on)-1)}
- else if(e.key==='Enter'&&!shut){e.preventDefault();if(hits[on])choose(hits[on])}
+ else if(e.key==='Enter'&&!shut){e.preventDefault();if(hits[on])choose(hits[on].x)}
  else if(e.key==='Escape'&&!shut){e.preventDefault();closeList()}};
 document.addEventListener('pointerdown',e=>{if(!$('fbar').contains(e.target))cellOff()});addEventListener('scroll',()=>cellOff(),{passive:true});
 let wide=0;new ResizeObserver(()=>{const w=$('fbars').clientWidth;if(D&&w&&w!==wide){wide=w;paint()}}).observe($('fbars'));
@@ -454,7 +502,11 @@ const BOOKS={
   return['PPI-output-and-input-prices-'+(y?'inflation-yoy':'momentum-mom'),ms,[58,12],[t('Output '+u,'o',mv,'0.00'),...inp?[t('Input '+u,'i',mv,'0.00')]:[],t('Output index 2022-23=100','o',ix,'0.0'),t('Input index 2022-23=100','i',ix,'0.0')],[['Output prices','Output PPI for manufactured products: what producers receive'],['Input prices','Trial input PPI for manufacturing: what producers pay for what they use'+(inp?'':'. It is too new to have y-o-y inflation')],y?YOY:MOM,['Without coke','Worked out from the published indices and weights']],[{kind:'bar',title:'Output and input prices in manufacturing, '+name(ym),sub:y?'(Y-o-y, per cent)':'(M-o-m, per cent)',head:'Industry',labels:C.map(x=>x.n),series:[['Output prices','o','3987E5'],['Input prices','i','D95926']].map(([n,k,color])=>({name:n,color,values:C.map(x=>moveOf(x[k],ym,b))})).filter(x=>x.values.some(v=>v!=null))}]]},
  groups(){const ms=grpPer.months(),y=grpBy===12,z=ms[ms.length-1],G=groups.map(g=>[g.n,chg(g,z,grpBy)]).filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1]),R=D.major.flatMap(M=>groups.filter(g=>g.k===M.k).map(g=>[M,g])),t=(n,f,z)=>[n,['Major group','Group','Weight, %'],R.map(([M,r])=>[[M.n,full(r),r.w],ms.map(m=>f(r,m))]),z];
   return['PPI-'+(y?'inflation-yoy':'momentum-mom')+'-groups',ms,[24,58,10],[t(y?'Inflation y-o-y %':'Momentum m-o-m %',(r,m)=>chg(r,m,grpBy),'0.00'),t('Index 2022-23=100',ix,'0.0')],[y?YOY:MOM],[{kind:'bar',title:(y?'Output PPI inflation':'Output PPI momentum')+' by group, '+name(z),sub:y?'(Y-o-y, per cent)':'(M-o-m, per cent)',head:'Group',labels:G.map(x=>x[0]),series:[{name:tiny(z),color:'3987E5',values:G.map(x=>x[1])}]}]]},
- find(){const ms=onward(...itemPer.range()),r=picked;return['PPI-'+r.n.replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50),ms,[40],[['Data',['Series'],[[[r.n+', '+(measure===12?'inflation, y-o-y, %':'momentum, m-o-m, %')],ms.map(m=>chg(r,m,measure))],[[r.n+', index'],ms.map(m=>ix(r,m))]],'0.00']],[['Item',r.n],['Part of',place(r)],measure===12?YOY:MOM],[overTime(r.n+(measure===12?', output PPI inflation':', output PPI momentum'),ms,measure,[[r,'3987E5']])]]}};
+ find(){const x=picked,r=one||(itemsOf(x).length===1?itemsOf(x)[0]:null),ms=onward(...(r?itemPer:groupPer).range()),y=measure===12,file=n=>'PPI-'+n.replace(/[^A-Za-z0-9]+/g,'-').slice(0,50).replace(/^-|-$/g,'');
+  if(r)return[file(r.n),ms,[40],[['Data',['Series'],[[[r.n+', '+(y?'inflation, y-o-y, %':'momentum, m-o-m, %')],ms.map(m=>chg(r,m,measure))],[[r.n+', index'],ms.map(m=>ix(r,m))]],'0.00']],[['Item',r.n],['Part of',placed(r)],['Weight',r.w+'% of the output PPI'],y?YOY:MOM],[overTime(r.n+(y?', output PPI inflation':', output PPI momentum'),ms,measure,[[r,'3987E5']])]];
+  // the rows and order of the chart, coloured in the same way
+  const z=ms[ms.length-1],R=shown.rows,cap=shown.cap,G=R.map(q=>[q.top?x.n+' (all)':q.n,chg(q.row,z,measure)]).filter(q=>q[1]!=null),t=(n,f,z)=>[n,['Item','Weight, %'],R.map(q=>[[q.top?x.n+' (all items)':q.n,+q.w.toFixed(5)],ms.map(m=>f(q.row,m))]),z];
+  return[file(x.n)+'-items-'+(y?'inflation-yoy':'momentum-mom'),ms,[58,10],[t(y?'Inflation y-o-y %':'Momentum m-o-m %',(q,m)=>chg(q,m,measure),'0.00'),t('Index 2022-23=100',ix,'0.0')],[['Group',full(x)],['Part of',placed(x)],y?YOY:MOM,['Order','The group first, then its items from the highest to the lowest in '+name(z)],['Colours','Red is a rise and green is a fall. The strongest colours stand for '+cap+'% or more'],['Index','As published, for the group and its items']],[{kind:'bar',title:x.n+': '+(y?'output PPI inflation':'output PPI momentum')+' by item, '+name(z),sub:y?'(Y-o-y, per cent)':'(M-o-m, per cent)',head:'Item',labels:G.map(q=>q[0]),series:[{name:tiny(z),color:'3987E5',values:G.map(q=>q[1])}]}],cap]}};
 for(const b of document.querySelectorAll('[data-dl]'))b.onclick=()=>{const[f,ms,w,t,a,c,cap]=BOOKS[b.dataset.dl]();saveBook(f+'-'+ms[0]+'-to-'+ms[ms.length-1]+'.xlsx',ms,w,t,a,b,b.closest('section').querySelector('.dlm'),c,cap)};
 // every index, in the layout that the upload reads
 $('getall').onclick=()=>saveBook('PPI-data-'+D.months[0]+'-to-'+D.months[D.months.length-1]+'.xlsx',D.months,[26,30,46,10],[['PPI data',['Level','Group','Commodity','Weight, %'],D.rows.map(r=>[[levelOf(r),r.l==='item'?r.g:'',full(r),r.w??null],r.v]),'0.0']],[['To add a month','Add a column at the right with a date heading, such as 01-12-2026, and fill in the index of every row. Leave a cell blank only where an item has no price that month'],['To revise a month','Change the figures in its column'],['Input PPI','Starts in March 2026. Earlier months stay blank'],['Do not change','The names and levels, which are how the page finds each row']],$('getall'),$('allm'));
@@ -746,7 +798,7 @@ const FIELDS=[['lead','Headline and major groups, y-o-y',5],['mom','Momentum',5]
 // ---- the data in use. The page draws at once from the last data this browser saw or from ppi.json, then asks the database for anything newer ----
 function use(v){
  const R=v.data.rows;D={months:v.data.months,rows:R,prov:v.data.months.slice(-2),head:R.find(r=>r.l==='head'),major:R.filter(r=>r.l==='major'),ihead:R.find(r=>r.l==='ihead'),inp:R.filter(r=>r.l==='input')};curId=v.id;
- at=new Map(D.months.map((m,i)=>[m,i]));groups=R.filter(r=>r.l==='group');items=R.filter(r=>r.l==='item');picked=items.find(r=>r.n===picked?.n)||null;
+ at=new Map(D.months.map((m,i)=>[m,i]));groups=R.filter(r=>r.l==='group');items=R.filter(r=>r.l==='item');picked=groups.find(g=>g.k===picked?.k&&g.n===picked.n)||null;one=picked&&items.find(r=>r.k===one?.k&&r.g===picked.n&&r.n===one.n)||null;
  const ms=have(12);if(!ms.includes(ym))ym=ms[ms.length-1];
  $('month').replaceChildren(...ms.slice().reverse().map(m=>{const o=el('option','',name(m)+(D.prov.includes(m)?' (provisional)':''));o.value=m;return o}));$('month').value=ym;
  $('prov').lastChild.textContent=D.prov.map(m=>name(m)).join(' and ')+' provisional';$('prov').hidden=$('src').hidden=$('pickm').hidden=$('page').hidden=false;note($('state'),'');history();draw();canReview()}
