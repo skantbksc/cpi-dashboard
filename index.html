@@ -78,7 +78,7 @@ section{margin-top:36px}.sh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items
 #fq{width:100%;height:46px;padding:0 50px 0 42px;font:16px var(--sans);color:var(--ink);background:var(--panel-hi);border:1px solid var(--line);border-radius:10px;text-overflow:ellipsis}#fq::placeholder{color:var(--ink-dim);opacity:1}#fq:hover{border-color:var(--accent)}#fb{position:absolute;right:3px;top:3px;width:40px;padding:0;justify-content:center;border:0;background:transparent;color:var(--ink-dim)}
 #fl{position:absolute;z-index:40;left:0;right:0;top:calc(100% + 6px);max-height:320px;overflow:auto;overscroll-behavior:contain;list-style:none;margin:0;padding:5px;background:var(--tip);border:1px solid var(--tipl);border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.3)}#fl.up{top:auto;bottom:52px}
 #fl li{padding:8px 10px;border-radius:7px;cursor:pointer;font-size:14px;line-height:1.35;overflow-wrap:anywhere}#fl li small{display:block;font-size:12px;color:var(--lab)}#fl li.on{background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}#fl li[aria-selected=true]{font-weight:700}#fl li.no{cursor:default;color:var(--lab)}
-#fbars{display:grid;gap:18px;border-top:1px solid var(--line);padding-top:20px}#fbars h3{font-size:18px;line-height:1.35;margin:0;overflow-wrap:anywhere}#fbm{font-size:14px}#fbw,#fsplit{font-size:13px}#fsplit{max-width:none;overflow-wrap:anywhere}#fbar{display:block;width:100%;touch-action:pan-y}#fbar text{font-family:var(--mono)}#fbt{display:flex;align-items:flex-start;gap:2px}#fbt>div{flex:1;margin-right:12px}#fbt button{flex:none;width:40px;padding:0;justify-content:center;border-color:transparent;background:transparent;color:var(--ink-dim)}#fbt button:hover{color:var(--accent);background:var(--hov)}#fmsg{font-size:13px;overflow-wrap:anywhere}#fmsg:empty{display:none}#fmsg.err{color:var(--down)}
+#fbars{display:grid;gap:18px;border-top:1px solid var(--line);padding-top:20px}#fbars h3{font-size:18px;line-height:1.35;margin:0;overflow-wrap:anywhere}#fbm{font-size:14px}#fbw,#fsplit{font-size:13px}#fsplit{max-width:none;overflow-wrap:anywhere}#fbar{display:block;width:100%;touch-action:pan-y}#fbar text{font-family:var(--mono)}#fbar .go{cursor:pointer}#fbar .go text,#fbar text.t{font-family:var(--sans)}#fbar .go:hover text{fill:var(--accent)!important;text-decoration:underline}#fbar .go:focus-visible{outline:2px solid var(--accent);outline-offset:2px}#fback{justify-self:start;text-align:left}#fwhole{max-width:none;font-size:13px}#fwhole button{display:inline;min-height:0;padding:0;border:0;background:none;font:inherit;color:var(--accent);text-decoration:underline;text-align:left}#fbt{display:flex;align-items:flex-start;gap:2px}#fbt>div{flex:1;margin-right:12px}#fbt button{flex:none;width:40px;padding:0;justify-content:center;border-color:transparent;background:transparent;color:var(--ink-dim)}#fbt button:hover{color:var(--accent);background:var(--hov)}#fmsg{font-size:13px;overflow-wrap:anywhere}#fmsg:empty{display:none}#fmsg.err{color:var(--down)}
 #newsb{gap:7px;position:relative}#newsb svg{flex:none}#newsb i{position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:var(--now)}
 #ndlg{width:min(420px,100%);height:100dvh;max-height:none;margin:0 0 0 auto;padding:0 20px 20px;border-width:0 0 0 1px;border-radius:0;overscroll-behavior:contain}#ndlg[open]{animation:nin .2s ease-out}@keyframes nin{from{transform:translateX(100%)}}
 #nwt{list-style:none;margin:0;padding:0}#nwt li{border-top:1px solid var(--line)}#nwt a{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;padding:14px 0;color:var(--ink);text-decoration:none}#nwt span{grid-row:1;grid-column:1/-1;font-size:15px;line-height:1.4;overflow-wrap:anywhere}#nwt a:hover span{color:var(--accent);text-decoration:underline}#nwt a:focus-visible{outline-offset:-2px}#nwt b{font:600 11px var(--sans);color:var(--tint);background:var(--accent-soft);padding:3px 8px;border-radius:6px}#nwt time{font-size:12px;color:var(--ink-dim)}
@@ -154,8 +154,8 @@ dl{margin:0;width:100%}dl div{display:grid;grid-template-columns:minmax(0,1fr) a
 <section><div class="sh"><h2>Contributions by group</h2><span data-i="cgrp"></span><span class="shm" id="cgrpm"></span><div class="fdl"><button class="dl" id="cgrpx" aria-expanded="false" aria-controls="cgrpx-pop" type="button" title="Download data (Excel)" aria-label="Download contributions by group, Excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button></div><p class="dlm" role="status"></p></div><div class="card"><div id="cgrp" class="cols"></div></div></section>
 <p class="soft note">Figures are rounded, so the last digit of a sum can differ slightly.</p>
 </div></div>
-<section id="find" hidden><div class="sh"><h2 id="fh">Find an item</h2><span data-i="find"></span></div><div class="card"><div class="cb"><label for="fq">Item name</label><div class="cbx"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><input id="fq" type="text" role="combobox" aria-expanded="false" aria-controls="fl" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type a name, such as rice or petrol"><button id="fb" type="button" tabindex="-1" aria-label="Show all items"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div><ul id="fl" role="listbox" aria-label="Items" hidden></ul></div><p id="fn" class="soft" role="status"></p>
-<div id="fbars" hidden><div id="fbt"><div><h3 id="fbh"></h3><p id="fbm"></p><p id="fbw" class="soft"></p></div><button id="fdata" type="button" title="Download data (Excel)" aria-label="Download item data, Excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button><button id="fpng" type="button" title="Download chart (picture)" aria-label="Download chart, picture"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20v-7h4v7zM9.5 20V4h4v16zM19 9v11M16 17l3 3 3-3"/></svg></button></div><div class="dtools"><div class="per" id="fper"></div></div><svg id="fbar" role="img"></svg><p class="soft" id="fsplit" hidden></p><p class="soft" id="fmsg" role="status"></p></div></div></section>
+<section id="find" hidden><div class="sh"><h2 id="fh">Find a class</h2><span data-i="find"></span></div><div class="card"><div class="cb"><label for="fq">Class name</label><div class="cbx"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><input id="fq" type="text" role="combobox" aria-expanded="false" aria-controls="fl" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type a class, such as cereals or fruits"><button id="fb" type="button" tabindex="-1" aria-label="Show all classes"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div><ul id="fl" role="listbox" aria-label="Classes" hidden></ul></div><p id="fn" class="soft" role="status"></p>
+<div id="fbars" hidden><button id="fback" type="button" hidden></button><div id="fbt"><div><h3 id="fbh"></h3><p id="fbm"></p><p id="fbw" class="soft"></p></div><button id="fdata" type="button" title="Download data (Excel)" aria-label="Download data, Excel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4M3 8.5h17M3 14h9M9 8.5V20M18 13v8M15 18l3 3 3-3"/></svg></button><button id="fpng" type="button" title="Download chart (picture)" aria-label="Download chart, picture"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20v-7h4v7zM9.5 20V4h4v16zM19 9v11M16 17l3 3 3-3"/></svg></button></div><div class="dtools"><div class="per" id="fper"></div></div><svg id="fbar" role="img"></svg><p class="soft" id="fsplit" hidden></p><p class="soft" id="fwhole" hidden></p><p class="soft" id="fmsg" role="status"></p></div></div></section>
 <div id="tip" hidden></div>
 <div id="dinfo" role="tooltip" hidden></div>
 <input type="file" id="file" accept=".xlsx,.xls" hidden>
@@ -383,8 +383,9 @@ function mini(ms,vs,title){
  s.append(sv('polyline',{points:vs.map((v,i)=>x(i)+','+y(v)).join(' '),fill:'none',style:'stroke:var(--accent)','stroke-width':1.6,'stroke-linejoin':'round','stroke-linecap':'round'}),c);at(vs.length-1);
  s.onpointermove=e=>{const r=s.getBoundingClientRect(),i=Math.max(0,Math.min(vs.length-1,Math.round((e.clientX-r.left-3)/(r.width-6)*(vs.length-1))));at(i);tip.textContent=name(ms[i])+': '+pct(vs[i]);tip.hidden=false;tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,e.clientX-tip.offsetWidth/2))+'px';tip.style.top=Math.max(8,r.top-tip.offsetHeight-6)+'px'};
  s.onpointerleave=()=>{at(vs.length-1);tip.hidden=true};return s}
-// ---- find one item: a search box with a dropdown, the last section on every tab with figures ----
-let picked=null,findNote='',drawItem=()=>{},hits=[],on=-1;
+// ---- find a class: a search box with a dropdown, the last section on every tab with figures. It shows every item of the class, and an item opens its own chart ----
+// picked: the code of the class. one: the code of the item opened in it, or of a whole from WHOLE
+let picked=null,one=null,findNote='',drawItem=()=>{},hits=[],on=-1;
 // Goods that the 2012 and 2024 series divide differently can only be followed as a whole. Each entry is a key, its name in the list, its items (or a group) and, if its 2012 side is not a list of items, what that was. The keys match .github/old_series.py.
 const WHOLE=[
  ['wheat','Wheat and atta (all)',['01.1.1.1.1.02','01.1.1.1.1.12','01.1.1.2.1.01','01.1.1.2.1.03']],
@@ -415,6 +416,10 @@ function splitText(c,con){
 // the items of the data in use, with each whole just before its first item
 let choicesOf=null,choiceList=[];
 const choices=()=>{if(choicesOf!==cur){choicesOf=cur;choiceList=cur.items.slice();for(const[c,n]of WHOLE){const k=choiceList.findIndex(i=>within(c)(i.c));if(k>=0)choiceList.splice(k,0,{c,n,w:weight(cur,within(c))})}}return choiceList};
+// the classes of the data in use, each with its items
+let classesOf=null,classList=[];
+const classes=()=>{if(classesOf!==cur){classesOf=cur;classList=keys(3).map(c=>({c,n:cur.names[c]||c,w:weight(cur,under(c)),items:cur.items.filter(i=>under(c)(i.c))}))}return classList};
+const plural=n=>n+(n===1?' item':' items');
 const place=i=>{const q=(wholeOf(i.c)?.[2][0]||i.c).split('.');return[cur.names[q[0]+'.'+q[1]],cur.names[q[0]]].filter((x,k,a)=>x&&a.indexOf(x)===k)};
 const p3=v=>{const t=Math.abs(v).toFixed(3);return(v<0&&+t?'−':'')+t};
 // ---- period picker, for the charts and downloads of a section ----
@@ -500,34 +505,46 @@ const divPer=filePicker($('cdivx'),'contributions by division',()=>getBook('cdiv
 let old=null,oldLoad=null;
 const loadOld=()=>oldLoad||=fetch('cpi2012.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(x=>{
  const[y,m]=x.first.split('-').map(Number),n=Object.values(x.items)[0].v.length;x.at=new Map;for(let i=0;i<n;i++)x.at.set(y+Math.floor((m-1+i)/12)+'-'+String((m-1+i)%12+1).padStart(2,'0'),i);old=x;drawItem()})
- .catch(()=>{oldLoad=null;if(chosen&&!chosen.con)$('fmsg').textContent='The figures before '+name(usable(cur,mode==='mom'?1:12)[0])+' could not be loaded. Choose the item again to retry.'});
+ .catch(()=>{oldLoad=null;if(chosen&&!chosen.con)$('fmsg').textContent='The figures before '+name(usable(cur,mode==='mom'?1:12)[0])+' could not be loaded. Choose the class again to retry.'});
 const oldIndex=(c,m)=>old?.items[c]?.v[old.at.get(m)]??null;
 const oldInfl=(c,m,k)=>{const a=oldIndex(c,m),b=oldIndex(c,back(m,k));return a==null||b==null?null:r2((a/b-1)*100)};
 const oldName=c=>[].concat(old.items[c].n);
 function itemNote(c,K){
- const x=old?.items[c],all=wholeOf(c);if(!old)return'';if(!x)return' This item starts in '+name(usable(cur,K)[0])+' because MoSPI’s earlier series (2012 = 100) had no item that matches it closely enough.'+WHOLE.filter(q=>within(q[0])(c)).map(q=>' Choose “'+q[1]+'” for a longer history.').join('');
+ const x=old?.items[c],all=wholeOf(c);if(!old)return'';if(!x)return' This item starts in '+name(usable(cur,K)[0])+' because MoSPI’s earlier series (2012 = 100) had no item that matches it closely enough.'+WHOLE.filter(q=>within(q[0])(c)).map(q=>' “'+q[1]+'”, under the chart, has a longer history.').join('');
  return' Figures before '+name(usable(cur,K)[0])+' come from MoSPI’s earlier series (2012 = 100), '+(all||oldName(c).length>1?'added up by weight from the items named under the chart':'where this item was “'+x.n+'”')+'. The dotted line marks the change. Each figure compares two months of the same series, but the level can shift at the line, because the two series collect prices differently. '+(oldIndex(c,'2020-04')!=null?'MoSPI estimated the indices for April and May 2020, during the lockdown.':'MoSPI published no item indices for March to May 2020, so figures that need them are blank, as are months when a seasonal item was not priced.')}
 // The strongest colour stands for this size: for each item, about four in five of its figures are below it, so that a few large moves do not wash out the rest. It uses the whole series, so the colours stay the same when the period changes.
-const capOf=v=>{const a=v.filter(x=>x!=null).map(Math.abs).sort((x,y)=>x-y),q=Math.max(a[Math.floor(a.length*.8)]||0,.001),e=10**Math.floor(Math.log10(q));return+(e*[1,2,5,10].find(z=>z*e>=q-1e-12)).toPrecision(1)};
+const capOf=(v,part=.8)=>{const a=v.filter(x=>x!=null).map(Math.abs).sort((x,y)=>x-y),q=Math.max(a[Math.floor(a.length*part)]||0,.001),e=10**Math.floor(Math.log10(q));return+(e*[1,2,5,10].find(z=>z*e>=q-1e-12)).toPrecision(1)};
 // The chosen item's heatmap, for the months in its period picker.
 let chosen=null;
 const onward=(a,b)=>{const t=[];for(let m=b;m>=a;m=back(m,1))t.unshift(m);return t};
+const measureOf=con=>({fmt:con?p3:n2,unit:con?'':'%',what:con?'Contribution to headline y-o-y inflation, percentage points':mode==='mom'?'Momentum, m-o-m, %':'Inflation, y-o-y, %',file:mode==='mom'?'momentum-mom':con?'contribution-yoy':'inflation-yoy'});
 function drawChosen(it,ym){
  const con=mode==='con',K=mode==='mom'?1:12,now=usable(cur,K),past=con||!old?[]:[...old.at.keys()].filter(m=>!real(cur,m,K)&&oldInfl(it.c,m,K)!=null),ms=[...past,...now].sort(),only=within(it.c);
  if(!con)loadOld();
  itemPer.draw(ms,ym);const[a,b]=itemPer.range();
  const list=onward(a,b),at=m=>real(cur,m,K)?con?contrib(cur,m,only):infl(cur,m,only,K):con?null:oldInfl(it.c,m,K),v=list.map(at),was=list.map(m=>past.length>0&&!real(cur,m,K));
- about.find=findNote+(con?'':itemNote(it.c,K));
- chosen={it,con,list,v,was,cap:capOf(ms.map(at)),banded:mode==='yoy',fmt:con?p3:n2,unit:con?'':'%',what:con?'Contribution to headline y-o-y inflation, percentage points':mode==='mom'?'Momentum, m-o-m, %':'Inflation, y-o-y, %',file:mode==='mom'?'momentum-mom':con?'contribution-yoy':'inflation-yoy'};
+ about.find=findNote+' Each row is a year and each column a month.'+(con?'':itemNote(it.c,K));
+ chosen={it,con,list,v,was,cap:capOf(ms.map(at)),banded:mode==='yoy',...measureOf(con)};
  $('fbh').textContent=it.n;$('fbm').textContent=chosen.what;$('fbw').textContent=place(it).join(', ')+'. Weight: '+(it.w<.005?'less than 0.01':it.w.toFixed(2))+'% of CPI.';
  $('fsplit').textContent=chosen.split=splitText(it.c,con);$('fsplit').hidden=!chosen.split;$('fmsg').textContent='';$('fbars').hidden=false;paintChosen()}
+// Every item of a class: a row for each item, highest first in the last month, and a column for each month. The class itself is on top. The 2012 series has no matching classes, so only items have figures from it.
+function drawClass(g,ym){
+ const con=mode==='con',K=mode==='mom'?1:12,now=usable(cur,K),past=con||!old?[]:[...old.at.keys()].filter(m=>!real(cur,m,K)&&g.items.some(i=>oldInfl(i.c,m,K)!=null)),ms=[...past,...now].sort();
+ if(!con)loadOld();
+ itemPer.draw(ms,ym);const[a,b]=itemPer.range(),list=onward(a,b),z=list.length-1,at=(m,f,c)=>real(cur,m,K)?con?contrib(cur,m,f):infl(cur,m,f,K):con||!c?null:oldInfl(c,m,K);
+ const items=g.items.map(i=>({c:i.c,n:i.n,w:i.w,v:list.map(m=>at(m,within(i.c),i.c))})).sort((x,y)=>(y.v[z]??-1e9)-(x.v[z]??-1e9)),was=list.map(m=>past.length>0&&!real(cur,m,K));
+ about.find=findNote+' The class is on top, and its items run from the highest to the lowest in '+name(b)+'. Select an item to see its months year by year.'+(con||!old?'':' Figures before '+name(now[0])+' come from MoSPI’s earlier series (2012 = 100). They are blank for items with no close match in it, and for the class, which it did not have in this form. Each figure compares two months of the same series, but the level can shift at the dotted line, because the two series collect prices differently.');
+ chosen={it:g,all:true,rows:[{n:'All items in the class',top:true,w:g.w,v:list.map(m=>at(m,under(g.c)))},...items],con,list,was,cap:capOf(g.items.flatMap(i=>ms.map(m=>at(m,within(i.c),i.c))),con?.95:.8),banded:mode==='yoy',...measureOf(con)};
+ $('fbh').textContent=g.n;$('fbm').textContent=chosen.what;$('fbw').textContent=place({c:g.c}).join(', ')+'. '+plural(g.items.length)+'. Weight: '+(g.w<.005?'less than 0.01':g.w.toFixed(2))+'% of CPI. Select an item to see its months year by year.';
+ $('fsplit').hidden=true;$('fmsg').textContent='';$('fbars').hidden=false;paintChosen()}
 // One smooth scale for the inflation of every item. 1, 3, 5 and 7% have the four colours of the diffusion charts, so 2 and 6% lie halfway between two of them. 4% has a yellow, because a plain mix of light green and orange is muddy.
 const TINTS=[[-4,'#0c4a3b'],[1,BANDS[0][1]],[3,BANDS[1][1]],[4,'#e0c057'],[5,BANDS[2][1]],[7,BANDS[3][1]],[12,'#7d1a1c']],rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),
  tint=v=>{const n=TINTS.length,x=Math.max(TINTS[0][0],Math.min(TINTS[n-1][0],v)),k=Math.max(1,TINTS.findIndex(q=>x<=q[0])),[a,p]=TINTS[k-1],[b,q]=TINTS[k],A=rgb(p),B=rgb(q);return A.map((c,i)=>Math.round(c+(B[i]-c)*(x-a)/(b-a)))},
  // black or white text, whichever is easier to read on the colour
  inkOn=c=>{const[r,g,b]=c.map(x=>(x/=255)<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b>.19?'#10161d':'#fff'},css3=c=>'rgb('+c.join(',')+')';
 // One layout for the page and the downloaded picture, as a list of shapes: a row for each year, newest first, and a column for each month.
-function heatShapes({list,v,was,con,unit,cap,banded},W){
+function heatShapes(b,W){return b.all?classShapes(b,W):yearShapes(b,W)}
+function yearShapes({list,v,was,con,unit,cap,banded},W){
  const small=W<560,L=small?30:46,T=24,h=small?28:34,gap=small?1:3,w=(W-L)/12,Y1=+list[0].slice(0,4),Y2=+list[list.length-1].slice(0,4),bottom=T+(Y2-Y1+1)*h,S=[],at=new Map;
  const put=(x,dec)=>{const t=Math.abs(x).toFixed(dec);return(x<0&&+t?'−':'')+t},got=v.filter(x=>x!=null);
  // the most decimals that fit in a cell, then the largest text
@@ -541,7 +558,9 @@ function heatShapes({list,v,was,con,unit,cap,banded},W){
  // where the 2012-base figures end and the 2024-base ones start
  const seam=was.lastIndexOf(true)+1,two=seam>0&&seam<list.length;
  if(two){const y=+list[seam].slice(0,4),k=+list[seam].slice(5)-1,a=Y(y)-gap/2,b=a+h,x=X(k)-gap/2;S.push({dash:k?`M${L} ${a}H${x}V${b}H${W}`:`M${L} ${b}H${W}`})}
- // the key to the colours, and what the dotted line means
+ return{S,H:heatKey(S,{con,unit,cap,banded},L,W-gap,small,bottom,two&&'Below the dotted line: 2012 base'),hit:(x,y)=>{const k=Math.floor((x-L)/w),c=k<0||k>11||y<T?null:at.get(Math.floor((y-T)/h)*12+k);return c&&{...c,r:0}}}}
+// the key to the colours, and what the dotted line means. Returns the height of the whole chart
+function heatKey(S,{con,unit,cap,banded},L,R,small,bottom,note){
  const e=String(cap)+(con?' pts':unit),ks=small?10.5:12,cw=ks*.6,lt='−'+e+' or less',n=11,sw=small?8:11;let x=L,ky=bottom+22;
  if(banded){const a=TINTS[0][0],b=TINTS[TINTS.length-1][0],p=small?7:14,lo='−'+-a+'% or less';S.push({text:lo,x,y:ky,a:'start',c:'dim',s:ks});x+=lo.length*cw+8;
   for(let q=0;q<(b-a)*p;q++)S.push({box:[x+q,ky-10,q<(b-a)*p-1?1.5:1,12],fill:css3(tint(a+(q+.5)/p)),flat:true});
@@ -549,29 +568,69 @@ function heatShapes({list,v,was,con,unit,cap,banded},W){
   S.push({text:b+'% or more',x:x+(b-a)*p+8,y:ky,a:'start',c:'dim',s:ks});ky+=small?16:15}
  else{S.push({text:lt,x,y:ky,a:'start',c:'dim',s:ks});x+=lt.length*cw+8;for(let q=0;q<n;q++)S.push({box:[x+q*sw,ky-10,sw+.5,12],heat:(q-(n-1)/2)/((n-1)/2),flat:true});x+=n*sw+8;S.push({text:'+'+e+' or more',x,y:ky,a:'start',c:'dim',s:ks})}
  let H=ky+10;
- if(two){const s='Below the dotted line: 2012 base',row=small?ky+20:banded?ky-15:ky;S.push({text:s,x:small?L:W-gap,y:row,a:small?'start':'end',c:'dim',s:ks});H=Math.max(H,row+10)}
- return{S,H,L,T,w,h,at}}
+ if(note){const row=small?ky+20:banded?ky-15:ky;S.push({text:note,x:small?L:R,y:row,a:small?'start':'end',c:'dim',s:ks});H=Math.max(H,row+10)}
+ return H}
+// Text broken into lines of a given width, in the page's font
+const pen=el('canvas').getContext('2d');
+function wrapTo(t,font,width){pen.font=font;const o=[''];for(const w of t.split(' ')){const x=(o[o.length-1]+' '+w).trim();if(o[o.length-1]&&pen.measureText(x).width>width)o.push(w);else o[o.length-1]=x}return o}
+// The layout for a class, again for both the page and the picture. On a phone each name stands above its cells.
+function classShapes({rows,list,was,con,unit,cap,banded},W){
+ const small=W<560,n=list.length,L=small?0:Math.round(Math.min(270,W*.28)),w=(W-L)/n,gap=w<12?0:small?1:3,h=small?27:31,S=[],bands=[],sans=getComputedStyle(document.documentElement).getPropertyValue('--sans');
+ const put=(x,dec)=>{const t=Math.abs(x).toFixed(dec);return(x<0&&+t?'−':'')+t},fits=(t,s)=>t.length*s*.6<=w-gap-(s>9?4:0),got=rows.flatMap(r=>r.v).filter(x=>x!=null);
+ // the most decimals that fit in a cell, then the largest text. If a few long figures do not fit with one decimal, those alone are shown without it
+ let dec=-1,size=0;for(let q=con?small?2:3:small?1:2;q>=(con?2:1)&&dec<0;q--)for(const s of[12.5,12,11,10,9,8.5,8])if(got.every(x=>fits(put(x,q),s))){dec=q;size=s;break}
+ if(dec<0&&!con&&fits('−9.9',9)){dec=1;size=9}
+ const text=x=>{for(let q=dec;q>=0;q--)if(fits(put(x,q),size))return put(x,q);return''};
+ const X=k=>L+k*w,step=[1,2,3,6,12,24,60].find(q=>q*w>=(small?23:30))||120;let named=false,y=38;
+ list.forEach((m,i)=>{const yr=+m.slice(0,4),k=+m.slice(5)-1;if(step>1&&(yr*12+k)%step)return;
+  const x=X(i)+(step>1?0:(w-gap)/2),a=step>1&&i<n-1?'start':step>1?'end':'middle',xx=a==='end'?W:x;S.push({text:MON[k],x:xx,y:13,a,c:'dim',s:small?10.5:12});
+  if(k===0||!named&&!list.slice(i+1,i+1+Math.ceil(34/w)).some(q=>q.endsWith('-01'))){S.push({text:String(yr),x:xx,y:28,a,c:'dim',s:small?10.5:12});named=true}});
+ rows.forEach((r,q)=>{
+  const fs=small?13:13.5,lines=wrapTo(r.n+(r.c?' ›':''),'600 '+fs+'px '+sans,(small?W:L-18)),tall=small?lines.length*17+3+h:Math.max(h,lines.length*17+4),cy=small?y+lines.length*17+3:y+(tall-h)/2;
+  S.push({lines,x:0,y:small?y+12:y+tall/2-lines.length*8.5+12.5-gap/2,s:fs,c:'ink',go:r.c,r:q});
+  r.v.forEach((x,i)=>{const box=[X(i),cy,w-gap,h-gap];
+   if(x!=null||gap)S.push({box,...(gap?{}:{flat:true}),...(banded&&x!=null?{fill:css3(tint(x))}:{heat:x==null?null:Math.max(-1,Math.min(1,x/cap))})});
+   if(gap&&(x==null||dec>=0))S.push({text:x==null?'–':text(x),x:X(i)+(w-gap)/2,y:cy+(h-gap)/2+4,a:'middle',c:x==null?'dim':banded?inkOn(tint(x)):'ink',s:x==null?11:size})});
+  bands.push([cy,cy+h,q]);y+=tall+(small?7:0);
+  if(r.top){S.push({rule:'M0 '+(y+3)+'H'+W});y+=small?10:9}});
+ const seam=was.lastIndexOf(true)+1,two=seam>0&&seam<n;if(two)S.push({dash:small?bands.map(b=>'M'+(X(seam)-gap/2)+' '+(b[0]-2)+'V'+(b[1]+1)).join(''):'M'+(X(seam)-gap/2)+' 34V'+y});
+ return{S,H:heatKey(S,{con,unit,cap,banded},0,W-gap,small,y,two&&'Left of the dotted line: 2012 base'),
+  hit:(px,py)=>{const i=Math.floor((px-L)/w),b=bands.find(b=>py>=b[0]&&py<b[1]);return i<0||i>=n||!b?null:{i,r:b[2],box:[X(i),b[0],w-gap,h-gap]}}}}
 function paintChosen(){
  const s=$('fbar'),W=s.clientWidth;if(!chosen||!W)return;
- const{list,v,was,fmt,con,it,what}=chosen,{S,H,L,T,w,h,at}=heatShapes(chosen,W),C={dim:'var(--ink-dim)',ink:'var(--ink)'},on=sv('rect',{rx:4,style:'fill:none;stroke:var(--ink);stroke-width:2',visibility:'hidden'}),tip=$('tip'),say=i=>name(list[i])+': '+(v[i]==null?'no figure':fmt(v[i])+(con?' pts':'%')+(was[i]?' (2012 base)':''));
+ const{list,was,fmt,con,it,what,all}=chosen,rows=all?chosen.rows:[{n:it.n,v:chosen.v}],{S,H,hit}=heatShapes(chosen,W),C={dim:'var(--ink-dim)',ink:'var(--ink)'},on=sv('rect',{rx:4,style:'fill:none;stroke:var(--ink);stroke-width:2',visibility:'hidden'}),tip=$('tip'),say=(i,r=0)=>{const x=rows[r].v[i];return name(list[i])+': '+(x==null?'no figure':fmt(x)+(con?' pts':'%')+(was[i]?' (2012 base)':''))};s.setAttribute('role',all?'group':'img');
  s.style.height=H+'px';s.setAttribute('viewBox','0 0 '+W+' '+H);s.setAttribute('aria-label',it.n+', '+what+'. '+say(0)+(list.length>1?'. '+say(list.length-1):'')+'. The data download has every figure.');
- s.replaceChildren(...S.map(q=>{if(q.box){const[x,y,width,height]=q.box;return sv('rect',{x,y,width,height,rx:q.flat?0:4,style:'fill:'+(q.fill?q.fill:q.heat==null?'none;stroke:var(--line)':'color-mix(in oklab,var(--'+(q.heat<0?'hf':'hr')+') '+(Math.abs(q.heat)*100).toFixed(1)+'%,var(--panel-hi))')})}
+ s.replaceChildren(...S.map(q=>{
+  if(q.lines){const g=sv('g',q.go?{class:'go',role:'button',tabindex:0,'aria-label':rows[q.r].n+', '+say(list.length-1,q.r)+'. Show its months year by year'}:{});g.append(...q.lines.map((t,i)=>{const x=sv('text',{class:'t',x:q.x,y:q.y+i*17,style:'fill:'+C[q.c]+';font-weight:600;font-size:'+q.s+'px'});x.textContent=t;return x}));
+   if(q.go){g.onclick=()=>openItem(q.go);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openItem(q.go)}}}return g}
+  if(q.rule)return sv('path',{d:q.rule,style:'fill:none;stroke:var(--line)'});
+  if(q.box){const[x,y,width,height]=q.box;return sv('rect',{x,y,width,height,rx:q.flat?0:4,style:'fill:'+(q.fill?q.fill:q.heat==null?'none;stroke:var(--line)':'color-mix(in oklab,var(--'+(q.heat<0?'hf':'hr')+') '+(Math.abs(q.heat)*100).toFixed(1)+'%,var(--panel-hi))')})}
   if(q.dash)return sv('path',{d:q.dash,style:'fill:none;stroke:var(--ink);stroke-width:1.5','stroke-dasharray':'4 3'});const t=sv('text',{x:q.x,y:q.y,'text-anchor':q.a,style:'fill:'+(C[q.c]||q.c)+';font-size:'+q.s+'px'});t.textContent=q.text;return t}),on);
  const off=()=>{on.setAttribute('visibility','hidden');tip.hidden=true};
- s.onpointermove=s.onpointerdown=e=>{const b=s.getBoundingClientRect(),k=Math.floor((e.clientX-b.left-L)/w),c=k<0||k>11||e.clientY-b.top<T?null:at.get(Math.floor((e.clientY-b.top-T)/h)*12+k);if(!c)return off();const[x,y,width,height]=c.box;for(const[q,z]of Object.entries({x,y,width,height}))on.setAttribute(q,z);on.setAttribute('visibility','visible');tip.textContent=say(c.i);tip.hidden=false;tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,b.left+x+width/2-tip.offsetWidth/2))+'px';tip.style.top=Math.max(8,b.top+y-tip.offsetHeight-6)+'px'};
+ s.onpointermove=s.onpointerdown=e=>{const b=s.getBoundingClientRect(),c=hit(e.clientX-b.left,e.clientY-b.top);if(!c)return off();const[x,y,width,height]=c.box;for(const[q,z]of Object.entries({x,y,width,height}))on.setAttribute(q,z);on.setAttribute('visibility','visible');tip.textContent=(all?rows[c.r].n+'\n':'')+say(c.i,c.r);tip.hidden=false;tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,b.left+x+width/2-tip.offsetWidth/2))+'px';tip.style.top=Math.max(8,b.top+y-tip.offsetHeight-6)+'px'};
  // after a tap the figure stays until the next tap or scroll, because a finger hides the cell
  s.onpointerleave=e=>{if(e.pointerType==='mouse')off()};s.onpointercancel=off;chosenOff=off}
 let chosenOff=()=>{};
 document.addEventListener('pointerdown',e=>{if(!$('fbar').contains(e.target))chosenOff()});addEventListener('scroll',()=>chosenOff(),{passive:true});
 let chosenW=0;new ResizeObserver(()=>{const w=$('fbar').clientWidth;if(w!==chosenW){chosenW=w;paintChosen()}}).observe($('fbar'));
 const baseOf=was=>was.includes(true)?was.includes(false)?'2012 = 100, then 2024 = 100':'2012 = 100':'2024 = 100';
-const chosenFile=x=>'CPI-'+chosen.it.n.replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)+'-'+chosen.file+'-'+chosen.list[0]+'-to-'+chosen.list[chosen.list.length-1]+x;
+const chosenFile=x=>'CPI-'+chosen.it.n.replace(/[^A-Za-z0-9]+/g,'-').slice(0,50).replace(/^-|-$/g,'')+(chosen.all?'-items-':'-')+chosen.file+'-'+chosen.list[0]+'-to-'+chosen.list[chosen.list.length-1]+x;
 async function saveChosen(btn,ext,make){
  const file=chosenFile(ext),m=$('fmsg');btn.disabled=true;m.className='soft';m.textContent='';
  try{await saver.save({filename:file,data:await make({...chosen})});m.textContent='Saved '+file+'.'}
  catch(e){m.className='err';m.textContent='The file could not be saved. Try again, or open the page in a browser on a computer.'}
  btn.disabled=false}
-$('fdata').onclick=()=>saveChosen($('fdata'),'.xlsx',async({it,con,list,v,was,what})=>{
+// every item of the class, in the rows, order and months of the chart
+function classBook(){
+ const{it,rows,list,was,con,cap,what,banded}=chosen,d=cur,old12=was.includes(true),lab=r=>[r.c||it.c,r.top?it.n+' (all items)':r.n,r.w],own=r=>r.c?within(r.c):under(it.c);
+ const sheetOf=(title,fn,rs=rows,z)=>({title,z,rows:[['Code','Item','Weight (% of CPI)'],...rs.map(r=>[...lab(r),...list.map((m,i)=>fn(m,r,i))])]});
+ return{ms:list,lead:2,wide:[16,58,17],file:chosenFile('.xlsx'),shade:cap,scale:banded?[[1,'55B487'],[4,'F3E3A8'],[7,'E2736C']]:null,
+  tables:[sheetOf(con?'Percentage points':mode==='mom'?'Momentum m-o-m %':'Inflation y-o-y %',(m,r,i)=>r.v[i],rows,con?'0.000':'0.00'),...(con?[sheetOf('Share of headline %',(m,r,i)=>share(r.v[i],contrib(d,m,()=>true)))]:[]),
+   sheetOf('Index 2024=100',(m,r)=>d.months[m]&&!flat(d,m)?index(d,m,own(r)):null),...(old12?[sheetOf('Index 2012=100',(m,r)=>oldIndex(r.c,m),rows.filter(r=>r.c&&old.items[r.c]))]:[])],
+  about:[['Class',it.n+' ('+it.c+')'],['Part of',place({c:it.c}).join(', ')],['Months',name(list[0])+' to '+name(list[list.length-1])],['Measure',what+(mode==='mom'?', not seasonally adjusted':'')],['Order','The class first, then its items from the highest to the lowest in '+name(list[list.length-1])],
+   ...(old12?[['Two series','Figures before '+name(usable(d,mode==='mom'?1:12)[0])+' come from MoSPI’s 2012 series. Each figure compares two months of the same series. The indices of the two series are not joined and cannot be compared with each other. Items with no close match in the 2012 series, and the class itself, are blank before then.']]:[]),
+   ['Coverage','All India, rural plus urban'],['Source','India CPI inflation dashboard, calculated from item indices ('+baseOf(was)+')']]}}
+$('fdata').onclick=()=>chosen.all?saveBook(classBook(),$('fdata'),$('fmsg')):saveChosen($('fdata'),'.xlsx',async({it,con,list,v,was,what})=>{
  const d=cur,all=wholeOf(it.c),I=all?'Index':'Item index',long=was.includes(true);await sheetjs();
  const num=(x,z)=>x==null?'':{t:'n',v:x,z},wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet([['Month',what,...(con?['Share of headline inflation, %']:[]),I+' (2024 = 100)',...(long?[I+' (2012 = 100)','Series used']:[])],
   ...list.map((m,i)=>[num(Date.UTC(+m.slice(0,4),+m.slice(5)-1,1)/864e5+25569,'mmm-yy'),num(v[i],con?'0.000':'0.00'),...(con?[num(share(v[i],contrib(d,m,()=>true)),'0.00')]:[]),num(d.months[m]&&!flat(d,m)?index(d,m,within(it.c)):null,'0.00'),...(long?[num(oldIndex(it.c,m),'0.0'),v[i]==null?'':was[i]?'2012 = 100':'2024 = 100']:[])])]);
@@ -581,7 +640,7 @@ $('fdata').onclick=()=>saveChosen($('fdata'),'.xlsx',async({it,con,list,v,was,wh
  return new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})])});
 // The picture is always on white, so that it fits a report or slide whatever theme is in use.
 $('fpng').onclick=()=>saveChosen($('fpng'),'.png',async b=>{
- await Promise.all(['700 22px Inter','400 14px Inter','400 12px "IBM Plex Mono"','700 12px "IBM Plex Mono"'].map(f=>document.fonts.load(f))).catch(()=>{});
+ await Promise.all(['700 22px Inter','600 13px Inter','400 14px Inter','400 12px "IBM Plex Mono"','700 12px "IBM Plex Mono"'].map(f=>document.fonts.load(f))).catch(()=>{});
  const W=800,P=28,c=el('canvas'),g=c.getContext('2d'),css=getComputedStyle(document.documentElement),sans=css.getPropertyValue('--sans'),mono=css.getPropertyValue('--mono'),C={line:'#dce1e8',dim:'#56616d',ink:'#141a21'},
   mix=h=>{const a=[238,241,245],b=h<0?[85,181,135]:[226,115,108],k=Math.abs(h);return'rgb('+a.map((x,i)=>Math.round(x+(b[i]-x)*k)).join(',')+')'}; // the white theme's colours
  g.font='700 22px '+sans;const rows=[''];for(const w of b.it.n.split(' ')){const t=(rows[rows.length-1]+' '+w).trim();if(g.measureText(t).width>W-2*P&&rows[rows.length-1])rows.push(w);else rows[rows.length-1]=t}
@@ -592,31 +651,36 @@ $('fpng').onclick=()=>saveChosen($('fpng'),'.png',async b=>{
  put(b.what+(b.list.length>1?', '+name(b.list[0])+' to ':', ')+name(b.list[b.list.length-1]),P,top-20,'400 14px '+sans,C.dim);
  foot.forEach((t,i)=>put(t,P,top+tall+20+i*16,small,C.dim));
  g.save();g.translate(P,top);
- for(const q of S){if(q.box){const[x,y,w,h]=q.box;g.beginPath();if(q.flat)g.rect(x,y,w,h);else g.roundRect(x,y,w,h,4);if(q.fill){g.fillStyle=q.fill;g.fill()}else if(q.heat==null){g.strokeStyle=C.line;g.lineWidth=1;g.stroke()}else{g.fillStyle=mix(q.heat);g.fill()}}else if(q.dash){g.strokeStyle=C.ink;g.lineWidth=1.5;g.setLineDash([4,3]);g.stroke(new Path2D(q.dash))}else put(q.text,q.x,q.y,'400 '+q.s+'px '+mono,C[q.c]||q.c,q.a==='middle'?'center':q.a)}
+ for(const q of S){if(q.lines)q.lines.forEach((t,i)=>put(q.go?t.replace(/ ›$/,''):t,q.x,q.y+i*17,'600 '+q.s+'px '+sans,C.ink));else if(q.rule){g.strokeStyle=C.line;g.lineWidth=1;g.setLineDash([]);g.stroke(new Path2D(q.rule))}else if(q.box){const[x,y,w,h]=q.box;g.beginPath();if(q.flat)g.rect(x,y,w,h);else g.roundRect(x,y,w,h,4);if(q.fill){g.fillStyle=q.fill;g.fill()}else if(q.heat==null){g.strokeStyle=C.line;g.lineWidth=1;g.stroke()}else{g.fillStyle=mix(q.heat);g.fill()}}else if(q.dash){g.strokeStyle=C.ink;g.lineWidth=1.5;g.setLineDash([4,3]);g.stroke(new Path2D(q.dash))}else put(q.text,q.x,q.y,'400 '+q.s+'px '+mono,C[q.c]||q.c,q.a==='middle'?'center':q.a)}
  g.restore();
  return new Promise((ok,no)=>c.toBlob(x=>x?ok(x):no(Error('no picture')),'image/png'))});
+// Classes whose name has the words come first, then classes with an item that has them, because people often know the item and not its class.
 function matches(q){
- const w=q.toLowerCase().split(/\s+/).filter(Boolean);if(!w.length)return choices();
- return choices().map((i,k)=>{const n=i.n.toLowerCase(),g=place(i).join(' ').toLowerCase();
-  return{i,k,r:n.startsWith(w[0])&&w.every(x=>n.includes(x))?0:w.every(x=>(' '+n.replace(/[^a-z0-9]+/g,' ')).includes(' '+x))?1:w.every(x=>n.includes(x))?2:w.every(x=>(n+' '+g).includes(x))?3:9}})
-  .filter(x=>x.r<9).sort((a,b)=>a.r-b.r||a.k-b.k).map(x=>x.i)}
+ const w=q.toLowerCase().split(/\s+/).filter(Boolean);if(!w.length)return classes().map(g=>({g}));
+ const rank=t=>{const n=t.toLowerCase();return n.startsWith(w[0])&&w.every(x=>n.includes(x))?0:w.every(x=>(' '+n.replace(/[^a-z0-9]+/g,' ')).includes(' '+x))?1:w.every(x=>n.includes(x))?2:9};
+ return classes().map((g,k)=>{let r=rank(g.n),by=[];if(r===9){const t=g.items.map(i=>[i.n,rank(i.n)]).filter(x=>x[1]<9).sort((a,b)=>a[1]-b[1]);if(t.length){r=3+t[0][1];by=t.map(x=>x[0])}else if(w.every(x=>(g.n+' '+place({c:g.c}).join(' ')).toLowerCase().includes(x)))r=8}return{g,by,k,r}})
+  .filter(x=>x.r<9).sort((a,b)=>a.r-b.r||a.k-b.k)}
+const hitNote=({g,by})=>by?.length?'Has '+by.slice(0,2).join('; ')+(by.length>2?' and '+(by.length-2)+' more':''):plural(g.items.length)+(cur.names[g.c.split('.')[0]]?', '+cur.names[g.c.split('.')[0]]:'');
 function mark(k){on=k;[...$('fl').children].forEach((li,j)=>li.classList.toggle('on',j===k));const li=$('fl').children[k];if(k>=0&&li){$('fq').setAttribute('aria-activedescendant',li.id);const L=$('fl');if(li.offsetTop<L.scrollTop)L.scrollTop=li.offsetTop-5;else if(li.offsetTop+li.offsetHeight>L.scrollTop+L.clientHeight)L.scrollTop=li.offsetTop+li.offsetHeight-L.clientHeight+5}else $('fq').removeAttribute('aria-activedescendant')}
 function openList(q){
  hits=matches(q);const L=$('fl');
- L.replaceChildren(...(hits.length?hits.map((i,k)=>{const li=el('li','',i.n);li.id='fo'+k;li.setAttribute('role','option');li.setAttribute('aria-selected',i.c===picked);li.append(el('small','',place(i)[0]||''));li.onpointerdown=e=>e.preventDefault();li.onclick=()=>choose(i);return li}):[el('li','no','No item matches “'+q.trim()+'”.')]));
+ L.replaceChildren(...(hits.length?hits.map((x,k)=>{const i=x.g,li=el('li','',i.n);li.id='fo'+k;li.setAttribute('role','option');li.setAttribute('aria-selected',i.c===picked);li.append(el('small','',hitNote(x)));li.onpointerdown=e=>e.preventDefault();li.onclick=()=>choose(i);return li}):[el('li','no','No class or item matches “'+q.trim()+'”.')]));
  const b=$('fq').getBoundingClientRect();L.hidden=false;L.classList.toggle('up',innerHeight-b.bottom<Math.min(330,L.offsetHeight+10)&&b.top-70>innerHeight-b.bottom);$('fq').setAttribute('aria-expanded','true');
- const at=q?0:hits.findIndex(i=>i.c===picked);L.scrollTop=0;mark(hits.length?at:-1)}
+ const at=q?0:hits.findIndex(x=>x.g.c===picked);L.scrollTop=0;mark(hits.length?at:-1)}
 function closeList(){$('fl').hidden=true;$('fq').setAttribute('aria-expanded','false');mark(-1)}
-function choose(i){picked=i.c;$('fq').value=i.n;closeList();drawItem()}
+function choose(i){picked=i.c;one=null;$('fq').value=i.n;closeList();drawItem()}
+// an item of the class, or the whole class again
+function openItem(c){const was=one;one=c;$('tip').hidden=true;drawItem();const t=$('fbars').getBoundingClientRect().top;if(t<70)scrollBy(0,t-90);if(c)$('fback').focus({preventScroll:true});else[...$('fbar').querySelectorAll('.go')][chosen.rows.filter(r=>r.c).findIndex(r=>r.c===was)]?.focus({preventScroll:true})}
+$('fback').onclick=()=>openItem(null);
 $('fq').oninput=e=>openList(e.target.value);
 $('fq').onfocus=e=>e.target.select();
 $('fq').onclick=()=>{if($('fl').hidden)openList('')};
-$('fq').onblur=()=>{closeList();const i=cur&&choices().find(i=>i.c===picked);$('fq').value=i?i.n:''};
+$('fq').onblur=()=>{closeList();const i=cur&&classes().find(i=>i.c===picked);$('fq').value=i?i.n:''};
 $('fb').onpointerdown=e=>e.preventDefault();
 $('fb').onclick=()=>{if($('fl').hidden){$('fq').focus();openList('')}else closeList()};
 $('fq').onkeydown=e=>{const shut=$('fl').hidden,n=hits.length;
  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(shut)openList('');else if(n)mark(e.key==='ArrowDown'?(on+1)%n:(on<=0?n:on)-1)}
- else if(e.key==='Enter'&&!shut){e.preventDefault();if(hits[on])choose(hits[on])}
+ else if(e.key==='Enter'&&!shut){e.preventDefault();if(hits[on])choose(hits[on].g)}
  else if(e.key==='Escape'&&!shut){e.preventDefault();closeList()}};
 // ---- news panel: .github/news.py collects headlines twice a day into the repository's "news" branch ----
 const NEWS_URL='https://raw.githubusercontent.com/skantbksc/cpi-dashboard/news/news.json',NEWS_DAYS=3,
@@ -713,9 +777,15 @@ function tiles(){
  if(mode==='con'){$('h1').textContent='Contributions to inflation';$('lead').textContent='How much each part of the basket adds to headline y-o-y inflation. All India, rural plus urban.';contributions(ym,pv,last)}
  if(docaOn)doca.head();
  drawItem=()=>{
-  const it=choices().find(i=>i.c===picked);if(!it)picked=null;if(document.activeElement!==$('fq')||it)$('fq').value=it?it.n:'';
-  $('fn').hidden=!!it;$('fn').textContent='Choose one of the '+cur.items.length+' items to see its figures.';if(it)drawChosen(it,ym);else{chosen=null;$('fbars').hidden=true}};
- findNote=mode==='con'?'See how much one item adds to headline inflation.':'See the '+(mom?'month-on-month momentum':'year-on-year inflation')+' of one item.';findNote+=' Each row is a year and each column a month. '+(mode==='yoy'?'The colours are those of the diffusion charts, blended into one scale around the 2–6% tolerance band: dark green below 2%, light green between 2% and 4%, orange between 4% and 6%, and red above 6%. They change gradually, so figures just below and just above one of these points look alike. The scale is the same for every item and stops at −4% and 12%. A minus sign marks a fall in prices.':'Red is a rise and green is a fall. The strongest colours stand for the figures at the ends of the scale under the chart, which is set for each item. Larger moves look alike.')+' Choose a time span, or use the calendar to set the start and end month. The two icons above the chart download its data as an Excel file and the chart as a picture.';about.find=findNote;
+  const g=classes().find(i=>i.c===picked);if(!g)picked=one=null;if(document.activeElement!==$('fq')||g)$('fq').value=g?g.n:'';
+  $('fn').hidden=!!g;$('fn').textContent='Choose one of the '+classes().length+' classes to see all its items. You can also type an item to find its class.';if(!g){chosen=null;$('fbars').hidden=true;return}
+  // a class with a single item shows that item's chart at once, because the class and the item are the same
+  const lone=g.items.length===1,it=choices().find(i=>i.c===(one||lone&&g.items[0].c));if(!it)one=null;
+  const back=$('fback');back.hidden=!it||lone&&it.c===g.items[0].c;back.textContent='‹ '+(lone?g.items[0].n:'All '+plural(g.items.length)+' in this class');
+  // the goods that can only be followed as a whole: see WHOLE
+  const also=WHOLE.filter(q=>q[0]!==it?.c&&(it?[it]:g.items).some(i=>within(q[0])(i.c))),f=$('fwhole');f.hidden=!also.length;f.replaceChildren('Taken together'+(mode==='con'?'':', for a longer history')+': ',...also.flatMap(([c,n],i)=>{const b=el('button','',n);b.type='button';b.onclick=()=>openItem(c);return i?[', ',b]:[b]}),'.');
+  if(it){drawChosen(it,ym);if(lone&&!one)$('fbw').textContent='The only item in this class'+(it.n===g.n?'':', '+g.n)+'. '+$('fbw').textContent}else drawClass(g,ym)};
+ findNote=mode==='con'?'See how much each item of a class adds to headline inflation.':'See the '+(mom?'month-on-month momentum':'year-on-year inflation')+' of every item in a class.';findNote+=' Type the name of a class, or of an item to find its class. '+(mode==='yoy'?'The colours are those of the diffusion charts, blended into one scale around the 2–6% tolerance band: dark green below 2%, light green between 2% and 4%, orange between 4% and 6%, and red above 6%. They change gradually, so figures just below and just above one of these points look alike. The scale is the same for every item and stops at −4% and 12%. A minus sign marks a fall in prices.':'Red is a rise and green is a fall. The strongest colours stand for the figures at the ends of the scale under the chart, which is set for each class or item. Larger moves look alike.')+' Choose a time span, or use the calendar to set the start and end month. The two icons above the chart download its data as an Excel file and the chart as a picture.';about.find=findNote;
  (mode==='con'?$('con'):$('dash')).append($('find'));$('find').hidden=false;closeList();drawItem();
  $('dash').hidden=false;
  const fl=Object.keys(cur.months).filter(m=>flat(cur,m)).sort();$('flatn').hidden=!fl.length;$('flatn').textContent=fl.length?'Every item in the saved data is exactly 100 in '+(fl.length>1?fl.length+' months, from '+name(fl[0])+' to '+name(fl[fl.length-1]):name(fl[0]))+'. These are placeholders, not real prices, so no figures that compare with them are shown.':'';
@@ -898,8 +968,9 @@ function addChart(bytes,charts){
 // Colours the figures of the first sheet like the heatmap, with an Excel colour scale, because SheetJS cannot write colours. Excel draws it from the cells, so it follows an edited figure.
 function shade(bytes,t){
  const zip=XLSX.CFB.read(new Uint8Array(bytes),{type:'array'}),p='/xl/worksheets/sheet1.xml',s=new TextDecoder().decode(new Uint8Array(XLSX.CFB.find(zip,p).content)),end='</sheetData>',at=(r,c)=>XLSX.utils.encode_cell({r,c}),x=t.wide.length;
+ const scale=t.scale||[[-t.shade,'55B487'],[0,'FFFFFF'],[t.shade,'E2736C']];
  if(!s.includes(end))throw Error('The colours could not be added.');
- const rule='<conditionalFormatting sqref="'+at(1,x)+':'+at(t.tables[0].rows.length-1,x+t.ms.length-1)+'"><cfRule type="colorScale" priority="1"><colorScale>'+[-t.shade,0,t.shade].map(v=>'<cfvo type="num" val="'+v+'"/>').join('')+['55B487','FFFFFF','E2736C'].map(c=>'<color rgb="FF'+c+'"/>').join('')+'</colorScale></cfRule></conditionalFormatting>';
+ const rule='<conditionalFormatting sqref="'+at(1,x)+':'+at(t.tables[0].rows.length-1,x+t.ms.length-1)+'"><cfRule type="colorScale" priority="1"><colorScale>'+scale.map(([v])=>'<cfvo type="num" val="'+v+'"/>').join('')+scale.map(([,c])=>'<color rgb="FF'+c+'"/>').join('')+'</colorScale></cfRule></conditionalFormatting>';
  XLSX.CFB.utils.cfb_add(zip,p,new TextEncoder().encode(s.replace(end,end+rule)));
  return XLSX.CFB.write(zip,{type:'array',fileType:'zip',compression:true})}
 // ---- the download icons on major components, diffusion, momentum by division and contributions: every month with real figures, or the months in the section's period picker ----
@@ -944,7 +1015,7 @@ async function saveBook(t,b,m){
  try{
   await sheetjs();const wb=XLSX.utils.book_new(),num=(v,z)=>v==null?'':{t:'n',v,z},add=(rows,w,title)=>{const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=w.map(wch=>({wch}));XLSX.utils.book_append_sheet(wb,ws,title)};
   if(t.charts)XLSX.utils.book_append_sheet(wb,chartSheet(t.charts),'Chart');
-  for(const q of t.tables)add(q.rows.map((r,y)=>y?r.map((v,i)=>i<t.lead?v:num(v,i<t.wide.length?'0.0000':'0.00')):[...r,...t.ms.map(x=>num(Date.UTC(+x.slice(0,4),+x.slice(5)-1,1)/864e5+25569,'mmm-yy'))]),[...t.wide,...t.ms.map(()=>8)],q.title);
+  for(const q of t.tables)add(q.rows.map((r,y)=>y?r.map((v,i)=>i<t.lead?v:num(v,i<t.wide.length?'0.0000':q.z||'0.00')):[...r,...t.ms.map(x=>num(Date.UTC(+x.slice(0,4),+x.slice(5)-1,1)/864e5+25569,'mmm-yy'))]),[...t.wide,...t.ms.map(()=>8)],q.title);
   add(t.about,[18,100],'About');
   const out=XLSX.write(wb,{type:'array',bookType:'xlsx'});await saver.save({filename:t.file,data:new Blob([t.charts?addChart(out,t.charts):t.shade?shade(out,t):out])});
   m.textContent='Saved '+t.file+'.'}
