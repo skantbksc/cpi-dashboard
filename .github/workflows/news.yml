@@ -1,11 +1,15 @@
 name: News headlines
 
-# Refreshes the headlines in the dashboard's News panel. GitHub runs this only from the default branch, and often
-# skips or delays scheduled runs, so it is asked for twice an hour to get a few a day.
+# Refreshes the headlines in the dashboard's News panel. GitHub runs this only from the default branch.
+# The papers' feeds are read twice a day: once from 6 AM and once from 5 PM, India time (SLOTS in news.py). GitHub
+# often skips or delays scheduled runs, so several are asked for. The first one reads the feeds, the others stop at once.
 # The file goes to its own branch, "news", which always holds one commit, so main is never touched.
 on:
   schedule:
-    - cron: '13,43 * * * *'
+    - cron: '43 0 * * *'          # 6:13 AM
+    - cron: '13,43 1-6 * * *'     # 6:43 AM to 12:13 PM
+    - cron: '43 11 * * *'         # 5:13 PM
+    - cron: '13,43 12-18 * * *'   # 5:43 PM to 12:13 AM
   workflow_dispatch:
 
 permissions:
@@ -31,6 +35,7 @@ jobs:
           TOKEN: ${{ github.token }}
         run: |
           cd "$RUNNER_TEMP/news"
+          if [ ! -f news.json ]; then exit 0; fi  # the feeds were not read this time
           git init -q -b news
           git add news.json
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Update headlines'
