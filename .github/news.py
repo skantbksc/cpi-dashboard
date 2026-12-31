@@ -60,11 +60,19 @@ SUPPLY = rx(r'\b(import (duty|duties|tax|curbs?|dependence)|(import|export)s? (b
             r'buffer stocks?|stockpiles?|stocks|MSP|support price|sowing|acreage|output|production|harvest|arrivals|procure(s|d|ment)?|auctions?|quotas?|open market sales?|shortage|supply|supplies|crop loss|subsidy)\b')
 WEATHER = rx(r'\bmonsoon|\bel ni[nñ]o|\bla ni[nñ]a|\bheatwave|\bdeficient rain|\bunseasonal rain')
 RUPEE = rx(r'\brupee\b.*(record low|all-time low|weakens?|depreciat|slumps?|plunges?|slides?)|imported inflation')
-# Share tips, trading advice, daily rate listings, and the political party called CPI.
+# Share tips, trading advice, futures, daily rate listings, and the political party called CPI.
 SKIP = rx(r'share price|(?<!buffer )(?<!coal )(?<!food )(?<!foodgrain )(?<!grain )(?<!wheat )(?<!rice )(?<!sugar )(?<!pulses )(?<!crude )(?<!FCI )(?<!central pool )\bstocks?\b(?! limit| of (food|foodgrains?|grain|wheat|rice|pulses|sugar|edible|palm|crude|fertili[sz]ers?|coal)\b)|\bshares?\b(?! of)|target price|price target|'
           r'\bIPO\b|\bNifty\b|\bSensex\b|\bETFs?\b|mutual fund|check (latest )?(rates|prices)|(rates?|prices?) today|live updates|\baccumulate\b|oversold|overbought|'
           r'should you (buy|sell|invest)|(buy|sell) or (buy|sell|hold)|trading (strategy|guide)|\bbitcoin|\bcrypto|\bGI tag|home prices?|house prices?|'
-          r'CPI ?\(M|CPI-M|CPIM|CPI (leader|MP|MLA|worker|general)')
+          r'CPI ?\(M|CPI-M|CPIM|CPI (leader|MP|MLA|worker|general)|\bfutures\b|\bMCX\b|\bNCDEX\b|\bCOMEX\b|\bCBOT\b|\bF&O\b')
+# Forecasts of prices, such as "Gold may rise" or "Oil in 2027: ...". Forecasts of inflation and of the monsoon are kept.
+FORECAST = rx(r'\bforecasts?\b|\bpredict(s|ed|ions?)?\b|\boutlook\b|\bprojections?\b|\bprojected\b|\btest (support|resistance)|\bheaded (in|for|to)\b|\bfaces? 20\d\d|'
+              r'^(crude|oil|brent|gold|silver|copper)( prices?)? in 20\d\d\b|\bsees? (\w+ ){0,3}(at|above|below|hitting|averaging|rising|falling|rebounding)\b|'
+              r'\b(may|might|could|(likely|expected|set|poised|seen) to|expects? (\w+ ){0,3}to) (\w+ )?(rise|fall|gain|drop|dip|decline|climb|slip|slide|surge|soar|rally|rebound|recover|'
+              r'grow|harden|soften|firm|hit|touch|reach|cross|top|test|average|stay|remain|see|ease(?! (\w+ )?(curbs?|norms|rules|limits?|restrictions?|import|export|stock|duty|duties)))\b')
+# Daily gold and silver rates by city, and advice on buying them.
+RATES = rx(r"today['’]?s (gold|silver)|\b(gold|silver|bullion)\b.*\b(rates?|prices?)\b.*\b(today|cities|carat|karat|Delhi|Mumbai|Kolkata|Chennai|Bengaluru|Bangalore|Hyderabad|Pune|"
+           r'Ahmedabad|Coimbatore|Nagpur|Visakhapatnam|Surat|Jaipur|Lucknow|Chandigarh|Patna|Kochi|Kerala)\b|\bexperts?\b|\binvestment strategy|\bto buy\b|\d+ ?(carat|karat|K)\b.*\bgold')
 # Other countries' inflation and home prices are left out. US and UK count only in capitals, so the word "us" does not.
 ABROAD = re.compile(r"\b(US|U\.S|UK|Fed|BoE|ECB|BoJ|(?i:America|American|Powell|Britain|British|euro ?zone|Germany|Japan|China|Chinese|"
                     r'Pakistan|Sri Lanka|Bangladesh|Turkey|Argentina|Russia|Australia|Canada|Iran|Nigeria))\b')
@@ -76,9 +84,13 @@ def subject(t):
     """Says what a headline is about: inflation, crude, edible, metal or other. None means it is not wanted."""
     if SKIP.search(t):
         return None
+    if METAL.search(t) and (RATES.search(t) or FORECAST.search(t)):
+        return None
     local = HOME.search(t) or not ABROAD.search(t)
     if TOPIC.search(t) and local:
         return 'inflation'
+    if FORECAST.search(t) and not WEATHER.search(t):
+        return None
     price, move, supply = PRICE.search(t), MOVE.search(t), SUPPLY.search(t)
     if EDIBLE.search(t):
         return 'edible' if price or move or supply else None
