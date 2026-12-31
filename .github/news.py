@@ -4,7 +4,7 @@ from the papers' own RSS feeds.
 Usage: python3 news.py OUT.json [PREVIOUS.json]
 Only the headline, link, paper, time and subject are kept. No article text or picture is copied.
 """
-import json, re, sys, urllib.request
+import json, os, re, sys, urllib.request
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html import unescape
@@ -35,6 +35,7 @@ PAPERS = [
 DAYS = 3         # older headlines are dropped, as in NEWS_DAYS in index.html
 KEEP = 500       # only a guard against a faulty feed; far more than three days ever hold
 IST = timezone(timedelta(hours=5, minutes=30))
+SLOTS = (6, 17)  # the feeds are read once after each of these hours, India time
 
 
 def rx(s):
@@ -185,15 +186,27 @@ def collect(previous, now):
     return out[:KEEP], answered
 
 
+def due(last, now):
+    """Whether the feeds are still to be read for the present slot, given when they were last read."""
+    day = now.astimezone(IST).replace(minute=0, second=0, microsecond=0)
+    start = max(s for s in (day.replace(hour=h) - timedelta(days=d) for h in SLOTS for d in (0, 1)) if s <= now)
+    return last is None or last < start
+
+
 if __name__ == '__main__':
-    before = []
+    before, last = [], None
     if len(sys.argv) > 2:
         try:
             with open(sys.argv[2], encoding='utf-8') as f:
-                before = json.load(f)['items']
+                saved = json.load(f)
+            before, last = saved['items'], when(saved.get('updated'))
         except (OSError, ValueError, KeyError):
             print('No earlier headlines to add to.')
     now = datetime.now(timezone.utc)
+    # A run started by hand always reads the feeds.
+    if os.environ.get('GITHUB_EVENT_NAME') == 'schedule' and not due(last, now):
+        print(f'The feeds were already read at {stamp(last)}, so this run does nothing.')
+        sys.exit()
     items, answered = collect(before, now)
     if not answered:
         sys.exit('No feed answered, so the saved headlines are left as they are.')
