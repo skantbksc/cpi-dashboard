@@ -421,6 +421,8 @@ let classesOf=null,classList=[];
 const classes=()=>{if(classesOf!==cur){classesOf=cur;classList=keys(3).map(c=>({c,n:cur.names[c]||c,w:weight(cur,under(c)),items:cur.items.filter(i=>under(c)(i.c))}))}return classList};
 const plural=n=>n+(n===1?' item':' items');
 const place=i=>{const q=(wholeOf(i.c)?.[2][0]||i.c).split('.');return[cur.names[q[0]+'.'+q[1]],cur.names[q[0]]].filter((x,k,a)=>x&&a.indexOf(x)===k)};
+// the same with labels: without them the owner read a group's name as something the class was counted in
+const placed=i=>{const p=place(i);return p.map((x,k)=>(k===p.length-1?'Division: ':'Group: ')+x).join('. ')};
 const p3=v=>{const t=Math.abs(v).toFixed(3);return(v<0&&+t?'−':'')+t};
 // ---- period picker, for the charts and downloads of a section ----
 // A quick choice ends in the month picked at the top; "All" and the calendar do not depend on it. Choices above one year are left out until the data is longer than them.
@@ -525,7 +527,7 @@ function drawChosen(it,ym){
  const list=onward(a,b),at=m=>real(cur,m,K)?con?contrib(cur,m,only):infl(cur,m,only,K):con?null:oldInfl(it.c,m,K),v=list.map(at),was=list.map(m=>past.length>0&&!real(cur,m,K));
  about.find=findNote+' Each row is a year and each column a month.'+(con?'':itemNote(it.c,K));
  chosen={it,con,list,v,was,cap:capOf(ms.map(at)),banded:mode==='yoy',...measureOf(con)};
- $('fbh').textContent=it.n;$('fbm').textContent=chosen.what;$('fbw').textContent=place(it).join(', ')+'. Weight: '+(it.w<.005?'less than 0.01':it.w.toFixed(2))+'% of CPI.';
+ $('fbh').textContent=it.n;$('fbm').textContent=chosen.what;$('fbw').textContent=placed(it)+'. Weight: '+(it.w<.005?'less than 0.01':it.w.toFixed(2))+'% of CPI.';
  $('fsplit').textContent=chosen.split=splitText(it.c,con);$('fsplit').hidden=!chosen.split;$('fmsg').textContent='';$('fbars').hidden=false;paintChosen()}
 // Every item of a class: a row for each item, highest first in the last month, and a column for each month. The class itself is on top. The 2012 series has no matching classes, so only items have figures from it.
 function drawClass(g,ym){
@@ -535,7 +537,7 @@ function drawClass(g,ym){
  const items=g.items.map(i=>({c:i.c,n:i.n,w:i.w,v:list.map(m=>at(m,within(i.c),i.c))})).sort((x,y)=>(y.v[z]??-1e9)-(x.v[z]??-1e9)),was=list.map(m=>past.length>0&&!real(cur,m,K));
  about.find=findNote+' The class is on top, and its items run from the highest to the lowest in '+name(b)+'. Select an item to see its months year by year.'+(con||!old?'':' Figures before '+name(now[0])+' come from MoSPI’s earlier series (2012 = 100). They are blank for items with no close match in it, and for the class, which it did not have in this form. Each figure compares two months of the same series, but the level can shift at the dotted line, because the two series collect prices differently.');
  chosen={it:g,all:true,rows:[{n:'All items in the class',top:true,w:g.w,v:list.map(m=>at(m,under(g.c)))},...items],con,list,was,cap:capOf(g.items.flatMap(i=>ms.map(m=>at(m,within(i.c),i.c))),con?.95:.8),banded:mode==='yoy',...measureOf(con)};
- $('fbh').textContent=g.n;$('fbm').textContent=chosen.what;$('fbw').textContent=place({c:g.c}).join(', ')+'. '+plural(g.items.length)+'. Weight: '+(g.w<.005?'less than 0.01':g.w.toFixed(2))+'% of CPI. Select an item to see its months year by year.';
+ $('fbh').textContent=g.n;$('fbm').textContent=chosen.what;$('fbw').textContent=placed({c:g.c})+'. '+plural(g.items.length)+'. Weight: '+(g.w<.005?'less than 0.01':g.w.toFixed(2))+'% of CPI. Select an item to see its months year by year.';
  $('fsplit').hidden=true;$('fmsg').textContent='';$('fbars').hidden=false;paintChosen()}
 // One smooth scale for the inflation of every item. 1, 3, 5 and 7% have the four colours of the diffusion charts, so 2 and 6% lie halfway between two of them. 4% has a yellow, because a plain mix of light green and orange is muddy.
 const TINTS=[[-4,'#0c4a3b'],[1,BANDS[0][1]],[3,BANDS[1][1]],[4,'#e0c057'],[5,BANDS[2][1]],[7,BANDS[3][1]],[12,'#7d1a1c']],rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),
@@ -627,7 +629,7 @@ function classBook(){
  return{ms:list,lead:2,wide:[16,58,17],file:chosenFile('.xlsx'),shade:cap,scale:banded?[[1,'55B487'],[4,'F3E3A8'],[7,'E2736C']]:null,
   tables:[sheetOf(con?'Percentage points':mode==='mom'?'Momentum m-o-m %':'Inflation y-o-y %',(m,r,i)=>r.v[i],rows,con?'0.000':'0.00'),...(con?[sheetOf('Share of headline %',(m,r,i)=>share(r.v[i],contrib(d,m,()=>true)))]:[]),
    sheetOf('Index 2024=100',(m,r)=>d.months[m]&&!flat(d,m)?index(d,m,own(r)):null),...(old12?[sheetOf('Index 2012=100',(m,r)=>oldIndex(r.c,m),rows.filter(r=>r.c&&old.items[r.c]))]:[])],
-  about:[['Class',it.n+' ('+it.c+')'],['Part of',place({c:it.c}).join(', ')],['Months',name(list[0])+' to '+name(list[list.length-1])],['Measure',what+(mode==='mom'?', not seasonally adjusted':'')],['Order','The class first, then its items from the highest to the lowest in '+name(list[list.length-1])],
+  about:[['Class',it.n+' ('+it.c+')'],['Part of',placed({c:it.c})],['Months',name(list[0])+' to '+name(list[list.length-1])],['Measure',what+(mode==='mom'?', not seasonally adjusted':'')],['Order','The class first, then its items from the highest to the lowest in '+name(list[list.length-1])],
    ...(old12?[['Two series','Figures before '+name(usable(d,mode==='mom'?1:12)[0])+' come from MoSPI’s 2012 series. Each figure compares two months of the same series. The indices of the two series are not joined and cannot be compared with each other. Items with no close match in the 2012 series, and the class itself, are blank before then.']]:[]),
    ['Coverage','All India, rural plus urban'],['Source','India CPI inflation dashboard, calculated from item indices ('+baseOf(was)+')']]}}
 $('fdata').onclick=()=>chosen.all?saveBook(classBook(),$('fdata'),$('fmsg')):saveChosen($('fdata'),'.xlsx',async({it,con,list,v,was,what})=>{
@@ -635,7 +637,7 @@ $('fdata').onclick=()=>chosen.all?saveBook(classBook(),$('fdata'),$('fmsg')):sav
  const num=(x,z)=>x==null?'':{t:'n',v:x,z},wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet([['Month',what,...(con?['Share of headline inflation, %']:[]),I+' (2024 = 100)',...(long?[I+' (2012 = 100)','Series used']:[])],
   ...list.map((m,i)=>[num(Date.UTC(+m.slice(0,4),+m.slice(5)-1,1)/864e5+25569,'mmm-yy'),num(v[i],con?'0.000':'0.00'),...(con?[num(share(v[i],contrib(d,m,()=>true)),'0.00')]:[]),num(d.months[m]&&!flat(d,m)?index(d,m,within(it.c)):null,'0.00'),...(long?[num(oldIndex(it.c,m),'0.0'),v[i]==null?'':was[i]?'2012 = 100':'2024 = 100']:[])])]);
  ws['!cols']=[{wch:10},{wch:con?56:22},...(con?[{wch:30}]:[]),{wch:24},...(long?[{wch:24},{wch:12}]:[])];XLSX.utils.book_append_sheet(wb,ws,'Data');
- const about=XLSX.utils.aoa_to_sheet([['Item',it.n],...(all?[['Items added up',d.items.filter(i=>within(it.c)(i.c)).map(i=>i.n+' ('+i.c+')').join('; ')]]:[['Item code',it.c]]),['Part of',place(it).join(', ')],['Weight, % of CPI',num(it.w,'0.0000')],['Measure',what],['Coverage','All India, rural plus urban'],...(long?[[all?'In the 2012 series':'Item in the 2012 series',all?.[3]||oldName(it.c).join('; ')],['Two series','Each figure compares two months of the same series. The indices of the two series are not joined and cannot be compared with each other.']]:[]),['Source','India CPI inflation dashboard, calculated from item indices ('+baseOf(was)+')']]);
+ const about=XLSX.utils.aoa_to_sheet([['Item',it.n],...(all?[['Items added up',d.items.filter(i=>within(it.c)(i.c)).map(i=>i.n+' ('+i.c+')').join('; ')]]:[['Item code',it.c]]),['Part of',placed(it)],['Weight, % of CPI',num(it.w,'0.0000')],['Measure',what],['Coverage','All India, rural plus urban'],...(long?[[all?'In the 2012 series':'Item in the 2012 series',all?.[3]||oldName(it.c).join('; ')],['Two series','Each figure compares two months of the same series. The indices of the two series are not joined and cannot be compared with each other.']]:[]),['Source','India CPI inflation dashboard, calculated from item indices ('+baseOf(was)+')']]);
  about['!cols']=[{wch:22},{wch:70}];XLSX.utils.book_append_sheet(wb,about,'About');
  return new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})])});
 // The picture is always on white, so that it fits a report or slide whatever theme is in use.
