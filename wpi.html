@@ -350,6 +350,11 @@ function draw(){
 // ---- find a sub-group: every item of a sub-group or sub-sub-group. An item opens its own chart ----
 let shown=null,hits=[],on=-1,cellOff=()=>{};
 const place=r=>[...new Set([D.major.find(m=>m.k===r.k)?.n,r.g,r.s&&subName(r.s)])].filter(Boolean).join(', ');
+// the levels above an item, a sub-group or a sub-sub-group, each with its label, from the nearest up
+const labelled=t=>t.filter((x,k)=>x[1]&&!t.slice(k+1).some(y=>y[1]===x[1])).map(([l,n])=>l+': '+n).join('. ');
+const majorOf=r=>['Major group',D.major.find(m=>m.k===r.k)?.n];
+const placed=r=>{const s=r.s&&subName(r.s),up=PAIRS.find(p=>r.g==='Food articles'&&p[1].includes(s));return labelled([[up?'Sub-sub-group':'Sub-group',s],['Sub-group',up?.[0]],['Group',r.g],majorOf(r)])};
+const over=x=>labelled([['Sub-group',x.up],['Group',x.g===x.n?'':x.g],majorOf(x)]);
 // the published names in sentence case, without "Manufacture of"
 const subName=t=>{const x=t.replace(/^[.\s]+/,'').replace(/^manufacture of /i,'').replace(/&/g,'and').replace(/,(?=\S)/g,', ').toLowerCase();return x[0].toUpperCase()+x.slice(1)};
 const NOSUB=['Mineral oils','Crude petroleum and natural gas']; // groups that are not divided any further
@@ -371,9 +376,9 @@ function drawItem(){
  per.draw(have(K),ym);if(document.activeElement!==$('fq'))$('fq').value=x.n;
  measures('fms',K,k=>{measure=k;drawItem()});
  const list=onward(...per.range()),z=list[list.length-1],line=(q,o)=>({...o,n:q.n,w:q.w,row:q,v:list.map(m=>chg(q,m,K))}),un=K===12?', inflation, y-o-y':', momentum, m-o-m',look={list,was:list.map(()=>false),con:false,unit:'%',banded:false};
- if(r){$('fbh').textContent=r.n;$('fbw').textContent=(lone?'The only item in this '+x.kind+(subName(r.n)===x.n?'':', '+x.n)+'. ':'')+place(r)+'. '+wt(r.w)+' '+idx(r);
+ if(r){$('fbh').textContent=r.n;$('fbw').textContent=(lone?'The only item in this '+x.kind+(subName(r.n)===x.n?'':', '+x.n)+'. ':'')+placed(r)+'. '+wt(r.w)+' '+idx(r);
   const v=list.map(m=>chg(r,m,K));shown={...look,rows:[{n:r.n,v}],v,cap:capOf(have(K).map(m=>chg(r,m,K))),n:r.n+un}}
- else{$('fbh').textContent=x.n;$('fbw').textContent=above(x)+(above(x)?'. ':'')+plural(x.items.length)+'. '+wt(x.w)+' '+idx(x)+' Select an item to see its months year by year.';
+ else{$('fbh').textContent=x.n;$('fbw').textContent=over(x)+'. '+plural(x.items.length)+'. '+wt(x.w)+' '+idx(x)+' Select an item to see its months year by year.';
   shown={...look,all:true,rows:[line(x,{n:x.n,top:true}),...x.items.map(q=>line(q,{c:q})).sort((a,b)=>(chg(b.row,z,K)??-1e9)-(chg(a.row,z,K)??-1e9))],cap:capOf(x.items.flatMap(q=>have(K).map(m=>chg(q,m,K)))),n:x.n+un};shown.rows[0].n='Whole '+x.kind}
  paint()}
 function paint(){
@@ -484,10 +489,10 @@ const BOOKS={
  groups(){const ms=grpPer.months(),y=grpBy===12,z=ms[ms.length-1],G=groups.map(g=>[g.n,chg(g,z,grpBy)]).filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1]),R=D.major.flatMap(M=>groups.filter(g=>g.k===M.k).map(g=>[M,g])),t=(n,f,z)=>[n,['Major group','Group','Weight, %'],R.map(([M,r])=>[[M.n,full(r),r.w],ms.map(m=>f(r,m))]),z];
   return['WPI-'+(y?'inflation-yoy':'momentum-mom')+'-groups',ms,[24,58,10],[t(y?'Inflation y-o-y %':'Momentum m-o-m %',(r,m)=>chg(r,m,grpBy),'0.00'),t('Index 2022-23=100',ix,'0.0')],[y?YOY:MOM],[{kind:'bar',title:(y?'WPI inflation':'WPI momentum')+' by group, '+name(z),sub:y?'(Y-o-y, per cent)':'(M-o-m, per cent)',head:'Group',labels:G.map(x=>x[0]),series:[{name:tiny(z),color:'3987E5',values:G.map(x=>x[1])}]}]]},
  find(){const x=picked,r=one||(x.items.length===1?x.items[0]:null),ms=onward(...(r?itemPer:subPer).range()),y=measure===12,file=n=>'WPI-'+n.replace(/[^A-Za-z0-9]+/g,'-').slice(0,50).replace(/^-|-$/g,'');
-  if(r)return[file(r.n),ms,[40],[['Data',['Series'],[[[r.n+', '+(y?'inflation, y-o-y, %':'momentum, m-o-m, %')],ms.map(m=>chg(r,m,measure))],[[r.n+', index'],ms.map(m=>ix(r,m))]],'0.00']],[['Item',r.n],['Part of',place(r)],['Weight',r.w+'% of WPI'],y?YOY:MOM],[overTime(r.n+(y?', WPI inflation':', WPI momentum'),ms,measure,[[r,'3987E5']])]];
+  if(r)return[file(r.n),ms,[40],[['Data',['Series'],[[[r.n+', '+(y?'inflation, y-o-y, %':'momentum, m-o-m, %')],ms.map(m=>chg(r,m,measure))],[[r.n+', index'],ms.map(m=>ix(r,m))]],'0.00']],[['Item',r.n],['Part of',placed(r)],['Weight',r.w+'% of WPI'],y?YOY:MOM],[overTime(r.n+(y?', WPI inflation':', WPI momentum'),ms,measure,[[r,'3987E5']])]];
   // the rows and order of the chart, coloured in the same way
   const z=ms[ms.length-1],R=shown.rows,cap=shown.cap,G=R.map(q=>[q.top?x.n+' (all)':q.n,chg(q.row,z,measure)]).filter(q=>q[1]!=null),t=(n,f,z)=>[n,['Item','Weight, %'],R.map(q=>[[q.top?x.n+' (all items)':q.n,+q.w.toFixed(5)],ms.map(m=>f(q.row,m))]),z];
-  return[file(x.n)+'-items-'+(y?'inflation-yoy':'momentum-mom'),ms,[58,10],[t(y?'Inflation y-o-y %':'Momentum m-o-m %',(q,m)=>chg(q,m,measure),'0.00'),t('Index 2022-23=100',ix,'0.0')],[[x.kind[0].toUpperCase()+x.kind.slice(1),x.n],['Part of',above(x)],y?YOY:MOM,['Order','The '+x.kind+' first, then its items from the highest to the lowest in '+name(z)],['Colours','Red is a rise and green is a fall. The strongest colours stand for '+cap+'% or more'],['Index','For the '+x.kind+', worked out from its items and their weights']],[{kind:'bar',title:x.n+': '+(y?'WPI inflation':'WPI momentum')+' by item, '+name(z),sub:y?'(Y-o-y, per cent)':'(M-o-m, per cent)',head:'Item',labels:G.map(q=>q[0]),series:[{name:tiny(z),color:'3987E5',values:G.map(q=>q[1])}]}],cap]}};
+  return[file(x.n)+'-items-'+(y?'inflation-yoy':'momentum-mom'),ms,[58,10],[t(y?'Inflation y-o-y %':'Momentum m-o-m %',(q,m)=>chg(q,m,measure),'0.00'),t('Index 2022-23=100',ix,'0.0')],[[x.kind[0].toUpperCase()+x.kind.slice(1),x.n],['Part of',over(x)],y?YOY:MOM,['Order','The '+x.kind+' first, then its items from the highest to the lowest in '+name(z)],['Colours','Red is a rise and green is a fall. The strongest colours stand for '+cap+'% or more'],['Index','For the '+x.kind+', worked out from its items and their weights']],[{kind:'bar',title:x.n+': '+(y?'WPI inflation':'WPI momentum')+' by item, '+name(z),sub:y?'(Y-o-y, per cent)':'(M-o-m, per cent)',head:'Item',labels:G.map(q=>q[0]),series:[{name:tiny(z),color:'3987E5',values:G.map(q=>q[1])}]}],cap]}};
 for(const b of document.querySelectorAll('[data-dl]'))b.onclick=()=>{const[f,ms,w,t,a,c,cap]=BOOKS[b.dataset.dl]();saveBook(f+'-'+ms[0]+'-to-'+ms[ms.length-1]+'.xlsx',ms,w,t,a,b,b.closest('section').querySelector('.dlm'),c,cap)};
 // every index, in the layout that the upload reads
 $('getall').onclick=()=>saveBook('WPI-data-'+D.months[0]+'-to-'+D.months[D.months.length-1]+'.xlsx',D.months,[13,24,30,46,10],[['WPI data',['Level','Group','Subgroup','Commodity','Weight, %'],D.rows.map(r=>[[levelOf(r),r.l==='item'?r.g:'',r.s||'',full(r),r.w??null],r.v]),'0.0']],[['To add a month','Add a column at the right with a date heading, such as 01-12-2026, and fill in the index of every row. Leave a cell blank only where an item has no price that month'],['To revise a month','Change the figures in its column'],['Do not change','The names and levels, which are how the page finds each row']],$('getall'),$('allm'));
