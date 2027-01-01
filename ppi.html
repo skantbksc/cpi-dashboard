@@ -248,6 +248,8 @@ function picker(host,what,start,use,{spans=SPANS,all=true,join=' to '}={}){
  host.addEventListener('focusout',e=>{if(e.relatedTarget&&!pop.contains(e.relatedTarget)&&e.relatedTarget!==cal)open(false)});
  host.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){open(false);cal.focus()}});
  return{draw,range:()=>[a,b],months:()=>ms.filter(m=>m>=a&&m<=b)}}
+// The scale for y-o-y inflation, the same as on the CPI page. 1, 3, 5 and 7% have the colours of the four brackets there, so 2 and 6% lie halfway between two of them.
+const TINTS=[[-4,'#45907c'],[1,'#93ccb5'],[3,'#d3e6b5'],[4,'#efdc9c'],[5,'#f0bd7e'],[7,'#e39086'],[12,'#b04b4b']];
 // The scale for momentum: the brackets of y-o-y inflation divided by 12, so 2, 4 and 6% a year become 0.17, 0.33 and 0.50% a month. Above that the red darkens up to 5%. Falls start with a darker green than small rises, which is why 0 is there twice.
 // MOMK has the points marked on the key, which stand at equal distances because the steps between them are so unequal.
 const MOMS=[[-5,'#2f7564'],[-1,'#45907c'],[0,'#62a892'],[0,'#93ccb5'],[1/12,'#93ccb5'],[3/12,'#d3e6b5'],[4/12,'#efdc9c'],[5/12,'#f0bd7e'],[7/12,'#e39086'],[1,'#d67870'],[2,'#c55f5b'],[5,'#a9454a']],MOMK=[-5,-1,0,2/12,4/12,6/12,1,2,5];
@@ -255,10 +257,10 @@ const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),
  tint=(v,T)=>{const n=T.length,x=Math.max(T[0][0],Math.min(T[n-1][0],v)),j=T.findIndex(q=>x<q[0]),k=j<0?n-1:Math.max(1,j),[a,p]=T[k-1],[b,q]=T[k],A=rgb(p),B=rgb(q);return A.map((c,i)=>Math.round(c+(B[i]-c)*(x-a)/(b-a)))},
  // black or white text, whichever is easier to read on the colour
  inkOn=c=>{const[r,g,b]=c.map(x=>(x/=255)<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b>.19?'#10161d':'#fff'},css3=c=>'rgb('+c.join(',')+')';
+const YOYSAY='The colours are the same as on the CPI page: green below 2%, light green between 2% and 4%, orange between 4% and 6%, and red above 6%. They change gradually, so figures just below and just above one of these points look alike. The scale is the same for every item and stops at −4% and 12%. The 2–6% band is India’s target for consumer prices, so here it is only a common yardstick.';
 const MOMSAY='The colours follow the brackets of year-on-year inflation divided by 12, so 2, 4 and 6% a year become 0.17, 0.33 and 0.50% a month: green below 0.17%, light green up to 0.33%, orange up to 0.50% and red above it. The red darkens as the rise gets larger, up to 5%. A fall in prices is a darker green, down to −5%. The 2–6% band is India’s target for consumer prices, so here it is only a common yardstick.';
-const capOf=v=>{const a=v.filter(x=>x!=null).map(Math.abs).sort((x,y)=>x-y),q=Math.max(a[Math.floor(a.length*.8)]||0,.001),e=10**Math.floor(Math.log10(q));return+(e*[1,2,5,10].find(z=>z*e>=q-1e-12)).toPrecision(1)};
 function heatShapes(b,W){return b.all?classShapes(b,W):yearShapes(b,W)}
-function yearShapes({list,v,was,con,unit,cap,tints},W){
+function yearShapes({list,v,was,con,tints},W){
  const small=W<560,L=small?30:46,T=24,h=small?28:34,gap=small?1:3,w=(W-L)/12,Y1=+list[0].slice(0,4),Y2=+list[list.length-1].slice(0,4),bottom=T+(Y2-Y1+1)*h,S=[],at=new Map;
  const put=(x,dec)=>{const t=Math.abs(x).toFixed(dec);return(x<0&&+t?'−':'')+t},got=v.filter(x=>x!=null);
  // the most decimals that fit in a cell, then the largest text
@@ -267,12 +269,12 @@ function yearShapes({list,v,was,con,unit,cap,tints},W){
  MON.forEach((m,k)=>S.push({text:m,x:X(k)+(w-gap)/2,y:14,a:'middle',c:'dim',s:small?10.5:12}));
  for(let y=Y2;y>=Y1;y--)S.push({text:String(y),x:L-(small?5:10),y:Y(y)+(h-gap)/2+4,a:'end',c:'dim',s:small?10.5:12});
  list.forEach((m,i)=>{const y=+m.slice(0,4),k=+m.slice(5)-1,x=v[i],box=[X(k),Y(y),w-gap,h-gap];at.set((Y2-y)*12+k,{i,box});
-  S.push({box,...(tints&&x!=null?{fill:css3(tint(x,tints))}:{heat:x==null?null:Math.max(-1,Math.min(1,x/cap))})});
+  S.push({box,...(tints&&x!=null?{fill:css3(tint(x,tints))}:{})});
   if(x==null||dec>=0)S.push({text:x==null?'–':put(x,dec),x:X(k)+(w-gap)/2,y:Y(y)+(h-gap)/2+4,a:'middle',c:x==null?'dim':tints?inkOn(tint(x,tints)):'ink',s:x==null?11:size})});
  // where the 2012-base figures end and the 2024-base ones start
  const seam=was.lastIndexOf(true)+1,two=seam>0&&seam<list.length;
  if(two){const y=+list[seam].slice(0,4),k=+list[seam].slice(5)-1,a=Y(y)-gap/2,b=a+h,x=X(k)-gap/2;S.push({dash:k?`M${L} ${a}H${x}V${b}H${W}`:`M${L} ${b}H${W}`})}
- return{S,H:heatKey(S,{con,unit,cap,tints},L,W-gap,small,bottom,two&&'Below the dotted line: 2012 base'),hit:(x,y)=>{const k=Math.floor((x-L)/w),c=k<0||k>11||y<T?null:at.get(Math.floor((y-T)/h)*12+k);return c&&{...c,r:0}}}}
+ return{S,H:heatKey(S,{con,tints},L,W-gap,small,bottom,two&&'Below the dotted line: 2012 base'),hit:(x,y)=>{const k=Math.floor((x-L)/w),c=k<0||k>11||y<T?null:at.get(Math.floor((y-T)/h)*12+k);return c&&{...c,r:0}}}}
 // the key to the momentum colours, from x to x2. On a phone the ends are named under the bar too
 function momKey(S,x,x2,ky,small){
  const n=MOMK.length-1,ks=small?10.5:12,lo='−5% or less',hi='5% or more',a=small?x:x+lo.length*ks*.6+8,b=small?x2:Math.min(a+n*40,x2-hi.length*ks*.6-8),w=(b-a)/n,dim=(text,x,y,a,s=ks)=>S.push({text,x,y,a,c:'dim',s});
@@ -280,18 +282,21 @@ function momKey(S,x,x2,ky,small){
  for(let q=0;q<b-a;q++){const k=Math.min(n-1,Math.floor(q/w));S.push({box:[a+q,ky-10,Math.min(1.5,b-a-q),12],fill:css3(tint(MOMK[k]+(MOMK[k+1]-MOMK[k])*Math.min(.999,(q+.5)/w-k),MOMS)),flat:true})}
  MOMK.forEach((m,k)=>{const end=k===0||k===n;if(!end)S.push({box:[a+k*w-.5,ky-10,1,12],fill:m>0&&m<1?'#10161d':'#fff',flat:true});if(!end||small)dim(end?k?'≥5%':'≤−5%':(m<0?'−':'')+Math.abs(m).toFixed(m%1?2:0)+(small?'':'%'),a+k*w,ky+15,end?k?'end':'start':'middle',small?9:11)})}
 // the key to the colours, and what the dotted line means. Returns the height of the whole chart
-function heatKey(S,{con,unit,cap,tints},L,R,small,bottom,note){
- const e=String(cap)+(con?' pts':unit),ks=small?10.5:12,cw=ks*.6,lt='−'+e+' or less',n=11,sw=small?8:11;let x=L,ky=bottom+22;
- if(tints){momKey(S,small?0:L,R,ky,small);ky+=small?16:15}
- else{S.push({text:lt,x,y:ky,a:'start',c:'dim',s:ks});x+=lt.length*cw+8;for(let q=0;q<n;q++)S.push({box:[x+q*sw,ky-10,sw+.5,12],heat:(q-(n-1)/2)/((n-1)/2),flat:true});x+=n*sw+8;S.push({text:'+'+e+' or more',x,y:ky,a:'start',c:'dim',s:ks})}
+function heatKey(S,{con,tints},L,R,small,bottom,note){
+ const ks=small?10.5:12,cw=ks*.6;let x=L,ky=bottom+22;
+ if(tints===MOMS){momKey(S,small?0:L,R,ky,small);ky+=small?16:15}
+ else{const a=TINTS[0][0],b=TINTS[TINTS.length-1][0],p=small?7:14,lo='−'+-a+'% or less';S.push({text:lo,x,y:ky,a:'start',c:'dim',s:ks});x+=lo.length*cw+8;
+  for(let q=0;q<(b-a)*p;q++)S.push({box:[x+q,ky-10,q<(b-a)*p-1?1.5:1,12],fill:css3(tint(a+(q+.5)/p,TINTS)),flat:true});
+  for(const m of[2,4,6])S.push({box:[x+(m-a)*p-.5,ky-10,1,12],fill:'#10161d',flat:true},{text:m+'%',x:x+(m-a)*p,y:ky+15,a:'middle',c:'dim',s:small?9:11});
+  S.push({text:b+'% or more',x:x+(b-a)*p+8,y:ky,a:'start',c:'dim',s:ks});ky+=small?16:15}
  let H=ky+10;
- if(note){const row=small?ky+20:tints?ky-15:ky;S.push({text:note,x:small?L:R,y:row,a:small?'start':'end',c:'dim',s:ks});H=Math.max(H,row+10)}
+ if(note){const row=small?ky+20:ky-15;S.push({text:note,x:small?L:R,y:row,a:small?'start':'end',c:'dim',s:ks});H=Math.max(H,row+10)}
  return H}
 // Text broken into lines of a given width, in the page's font
 const pen=el('canvas').getContext('2d');
 function wrapTo(t,font,width){pen.font=font;const o=[''];for(const w of t.split(' ')){const x=(o[o.length-1]+' '+w).trim();if(o[o.length-1]&&pen.measureText(x).width>width)o.push(w);else o[o.length-1]=x}return o}
 // The layout for a class, again for both the page and the picture. On a phone each name stands above its cells.
-function classShapes({rows,list,was,con,unit,cap,tints},W){
+function classShapes({rows,list,was,con,tints},W){
  const small=W<560,n=list.length,L=small?0:Math.round(Math.min(270,W*.28)),w=(W-L)/n,gap=w<12?0:small?1:3,h=small?27:31,S=[],bands=[],sans=getComputedStyle(document.documentElement).getPropertyValue('--sans');
  const put=(x,dec)=>{const t=Math.abs(x).toFixed(dec);return(x<0&&+t?'−':'')+t},fits=(t,s)=>t.length*s*.6<=w-gap-(s>9?4:0),got=rows.flatMap(r=>r.v).filter(x=>x!=null);
  // the most decimals that fit in a cell, then the largest text. If a few long figures do not fit with one decimal, those alone are shown without it
@@ -306,12 +311,12 @@ function classShapes({rows,list,was,con,unit,cap,tints},W){
   const fs=small?13:13.5,lines=wrapTo(r.n+(r.c?' ›':''),'600 '+fs+'px '+sans,(small?W:L-18)),tall=small?lines.length*17+3+h:Math.max(h,lines.length*17+4),cy=small?y+lines.length*17+3:y+(tall-h)/2;
   S.push({lines,x:0,y:small?y+12:y+tall/2-lines.length*8.5+12.5-gap/2,s:fs,c:'ink',go:r.c,r:q});
   r.v.forEach((x,i)=>{const box=[X(i),cy,w-gap,h-gap];
-   if(x!=null||gap)S.push({box,...(gap?{}:{flat:true}),...(tints&&x!=null?{fill:css3(tint(x,tints))}:{heat:x==null?null:Math.max(-1,Math.min(1,x/cap))})});
+   if(x!=null||gap)S.push({box,...(gap?{}:{flat:true}),...(tints&&x!=null?{fill:css3(tint(x,tints))}:{})});
    if(gap&&(x==null||dec>=0))S.push({text:x==null?'–':text(x),x:X(i)+(w-gap)/2,y:cy+(h-gap)/2+4,a:'middle',c:x==null?'dim':tints?inkOn(tint(x,tints)):'ink',s:x==null?11:size})});
   bands.push([cy,cy+h,q]);y+=tall+(small?7:0);
   if(r.top){S.push({rule:'M0 '+(y+3)+'H'+W});y+=small?10:9}});
  const seam=was.lastIndexOf(true)+1,two=seam>0&&seam<n;if(two)S.push({dash:small?bands.map(b=>'M'+(X(seam)-gap/2)+' '+(b[0]-2)+'V'+(b[1]+1)).join(''):'M'+(X(seam)-gap/2)+' 34V'+y});
- return{S,H:heatKey(S,{con,unit,cap,tints},0,W-gap,small,y,two&&'Left of the dotted line: 2012 base'),
+ return{S,H:heatKey(S,{con,tints},0,W-gap,small,y,two&&'Left of the dotted line: 2012 base'),
   hit:(px,py)=>{const i=Math.floor((px-L)/w),b=bands.find(b=>py>=b[0]&&py<b[1]);return i<0||i>=n||!b?null:{i,r:b[2],box:[X(i),b[0],w-gap,h-gap]}}}}
 // ---- data: ppi.json holds the published indices. Every figure on the page is worked out from them ----
 // picked: the group chosen in Find a group, one: the item opened in it
@@ -327,7 +332,7 @@ const about={
  trend:()=>'How much each major group added to headline y-o-y inflation in the output PPI. On the left the four groups add up to the headline figure above each bar. On the right are the ten groups with the largest contributions in '+name(ym)+', the month picked at the top. The published indices have one decimal, so sums can differ slightly from the headline. Shares are left out when headline inflation is between −1% and 1%, because they are then very large and mean little.',
  inout:()=>(ioBy===12?'Year-on-year inflation':'Momentum, the change on the previous month, not seasonally adjusted,')+' in what manufacturers receive for their products (output PPI) and pay for what they use (input PPI), by industry. The industries with the largest rise in input prices come first, or in output prices while there are no input figures. The input PPI is a trial series that covers manufacturing only and starts in March 2026, so it has no y-o-y inflation until March 2027. The Excel file has the same measure. Motor vehicles and other transport equipment are one industry here, as in the input PPI. The figures without coke and refined petroleum are worked out from the weights.',
  groups:()=>'Each line has its own scale. The number is '+(grpBy===12?'y-o-y inflation':'m-o-m momentum, not seasonally adjusted,')+' in '+name(grpPer.range()[1])+', the last month of the period. The arrow shows whether it is higher or lower than in the month before. The Excel file has the same measure and months.',
- find:()=>'Type the name of a group, or of an item to find the group it belongs to. The items are the '+items.length+' product categories of the output PPI. The group is on top, with its published index, and its items run from the highest to the lowest in the last month. Select an item to see its months year by year. '+(measure===1?MOMSAY:'Red is a rise and green is a fall. The ends of the scale are set for each group and each item.')+' A dash means that no index was published, as for fruit out of season. The input PPI has no items.'};
+ find:()=>'Type the name of a group, or of an item to find the group it belongs to. The items are the '+items.length+' product categories of the output PPI. The group is on top, with its published index, and its items run from the highest to the lowest in the last month. Select an item to see its months year by year. '+(measure===1?MOMSAY:YOYSAY)+' A dash means that no index was published, as for fruit out of season. The input PPI has no items.'};
 for(const s of document.querySelectorAll('[data-i]'))s.append(iBtn(s.previousElementSibling.textContent.toLowerCase(),()=>about[s.dataset.i]()));
 const compPer=picker($('cmper'),'headline and major groups',{n:12},()=>draw()),conPer=picker($('coper'),'contributions',{n:12},()=>draw()),grpPer=picker($('gtper'),'group trends',{n:12},()=>draw()),itemPer=picker($('fper'),'item chart',{all:true},()=>drawItem()),groupPer=picker($('fcper'),'group items',{n:12},()=>drawItem());
 function tile(r,label,ms,K=12){
@@ -398,11 +403,11 @@ function drawItem(){
  const I=itemsOf(x),lone=I.length===1,r=one||(lone?I[0]:null),per=r?itemPer:groupPer;$('fper').hidden=!r;$('fcper').hidden=!!r;$('fback').hidden=!r||lone;$('fback').textContent='‹ All '+plural(I.length)+' in this group';
  per.draw(have(K),ym);if(document.activeElement!==$('fq'))$('fq').value=x.n;
  measures('fms',K,k=>{measure=k;noNote();drawItem()});
- const list=onward(...per.range()),z=list[list.length-1],line=(q,o)=>({...o,n:q.n,w:q.w,row:q,v:list.map(m=>chg(q,m,K))}),un=K===12?', inflation, y-o-y':', momentum, m-o-m',look={list,was:list.map(()=>false),con:false,unit:'%',tints:K===1?MOMS:null};
+ const list=onward(...per.range()),z=list[list.length-1],line=(q,o)=>({...o,n:q.n,w:q.w,row:q,v:list.map(m=>chg(q,m,K))}),un=K===12?', inflation, y-o-y':', momentum, m-o-m',look={list,was:list.map(()=>false),con:false,tints:K===1?MOMS:TINTS};
  if(r){$('fbh').textContent=r.n;$('fbw').textContent=(lone?'The only item in this group. ':'')+placed(r)+'. '+wt(r.w)+' '+idx(r);
-  const v=list.map(m=>chg(r,m,K));shown={...look,rows:[{n:r.n,v}],v,cap:capOf(have(K).map(m=>chg(r,m,K))),n:r.n+un}}
+  const v=list.map(m=>chg(r,m,K));shown={...look,rows:[{n:r.n,v}],v,n:r.n+un}}
  else{$('fbh').textContent=x.n;$('fbw').textContent=(x.f?'Full name: '+x.f+'. ':'')+placed(x)+'. '+plural(I.length)+'. '+wt(x.w)+' '+idx(x)+' Select an item to see its months year by year.';
-  shown={...look,all:true,rows:[line(x,{top:true}),...I.map(q=>line(q,{c:q})).sort((a,b)=>(chg(b.row,z,K)??-1e9)-(chg(a.row,z,K)??-1e9))],cap:capOf(I.flatMap(q=>have(K).map(m=>chg(q,m,K)))),n:x.n+un};shown.rows[0].n='Whole group'}
+  shown={...look,all:true,rows:[line(x,{top:true}),...I.map(q=>line(q,{c:q})).sort((a,b)=>(chg(b.row,z,K)??-1e9)-(chg(a.row,z,K)??-1e9))],n:x.n+un};shown.rows[0].n='Whole group'}
  paint()}
 function paint(){
  const s=$('fbar'),W=s.clientWidth;if(!shown||!W)return;
@@ -412,7 +417,7 @@ function paint(){
   if(q.lines){const g=sv('g',q.go?{class:'go',role:'button',tabindex:0,'aria-label':rows[q.r].n+', '+say(list.length-1,q.r)+'. Show its months year by year'}:{});g.append(...q.lines.map((t,i)=>{const x=sv('text',{class:'t',x:q.x,y:q.y+i*17,style:'fill:'+C[q.c]+';font-weight:600;font-size:'+q.s+'px'});x.textContent=t;return x}));
    if(q.go){g.onclick=()=>openItem(q.go);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openItem(q.go)}}}return g}
   if(q.rule)return sv('path',{d:q.rule,style:'fill:none;stroke:var(--line)'});
-  if(q.box){const[x,y,width,height]=q.box;return sv('rect',{x,y,width,height,rx:q.flat?0:4,style:'fill:'+(q.fill?q.fill:q.heat==null?'none;stroke:var(--line)':'color-mix(in oklab,var(--'+(q.heat<0?'hf':'hr')+') '+(Math.abs(q.heat)*100).toFixed(1)+'%,var(--panel-hi))')})}
+  if(q.box){const[x,y,width,height]=q.box;return sv('rect',{x,y,width,height,rx:q.flat?0:4,style:'fill:'+(q.fill||'none;stroke:var(--line)')})}
   const t=sv('text',{x:q.x,y:q.y,'text-anchor':q.a,style:'fill:'+(C[q.c]||q.c)+';font-size:'+q.s+'px'});t.textContent=q.text;return t}),mark);
  const off=()=>{mark.setAttribute('visibility','hidden');tip.hidden=true};
  s.onpointermove=s.onpointerdown=e=>{const b=s.getBoundingClientRect(),c=hit(e.clientX-b.left,e.clientY-b.top);if(!c)return off();const[x,y,width,height]=c.box;for(const[q,z]of Object.entries({x,y,width,height}))mark.setAttribute(q,z);mark.setAttribute('visibility','visible');tip.textContent=(all?rows[c.r].n+'\n':'')+say(c.i,c.r);tip.hidden=false;tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,b.left+x+width/2-tip.offsetWidth/2))+'px';tip.style.top=Math.max(8,b.top+y-tip.offsetHeight-6)+'px'};
@@ -488,34 +493,34 @@ function addCharts(bytes,charts){
  swap(SH,'<ignoredErrors>','<pageMargins left="0.5" right="0.5" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToHeight="1"/><ignoredErrors>');swap(SH,'<dimension','<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension');swap(SH,'</worksheet>','<drawing xmlns:r="'+OFF+'" r:id="rId1"/></worksheet>');
  swap('[Content_Types].xml','</Types>','<Override PartName="/xl/drawings/drawing1.xml" ContentType="'+PART+'+xml"/>'+charts.map((c,i)=>'<Override PartName="/xl/charts/chart'+(i+1)+'.xml" ContentType="'+PART+'ml.chart+xml"/>').join('')+'</Types>');
  return C.write(zip,{type:'array',fileType:'zip',compression:true})}
-// Excel colours for momentum: narrow steps of the scale on the page, because an Excel colour scale can hold only three colours. Excel draws them from the cells, so they follow an edited figure. The styles go into the file's list of formats
-const MOMX=[-5,-3,-2,-1,-.5,0,1/12,2/12,3/12,4/12,5/12,6/12,.75,1,1.5,2,3,5];
-function momRules(zip,ref){
- const C=XLSX.CFB,p='/xl/styles.xml',s=new TextDecoder().decode(new Uint8Array(C.find(zip,p).content)),none='<dxfs count="0"/>',hex=c=>'FF'+c.map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase(),n=MOMX.length;
+// Excel colours for both measures: narrow steps of the scale on the page, because an Excel colour scale can hold only three colours. Excel draws them from the cells, so they follow an edited figure. The styles go into the file's list of formats
+const YOYX=[-4,-3,-2,-1,0,1,2,3,4,5,6,7,8,9,10,11,12],MOMX=[-5,-3,-2,-1,-.5,0,1/12,2/12,3/12,4/12,5/12,6/12,.75,1,1.5,2,3,5];
+function bandRules(zip,ref,T){
+ const X=T===MOMS?MOMX:YOYX,C=XLSX.CFB,p='/xl/styles.xml',s=new TextDecoder().decode(new Uint8Array(C.find(zip,p).content)),none='<dxfs count="0"/>',hex=c=>'FF'+c.map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase(),n=X.length;
  if(!s.includes(none))throw Error('The colours could not be added.');
- const cols=[...MOMX,0].map((e,i)=>tint(i===0?-5:i===n?5:(MOMX[i-1]+e)/2,MOMS));
+ const cols=[...X,0].map((e,i)=>tint(i===0?X[0]:i===n?X[n-1]:(X[i-1]+e)/2,T));
  C.utils.cfb_add(zip,p,new TextEncoder().encode(s.replace(none,'<dxfs count="'+(n+1)+'">'+cols.map(c=>'<dxf><font><color rgb="'+(inkOn(c)==='#fff'?'FFFFFFFF':'FF10161D')+'"/></font><fill><patternFill patternType="solid"><fgColor rgb="'+hex(c)+'"/><bgColor rgb="'+hex(c)+'"/></patternFill></fill></dxf>').join('')+'</dxfs>')));
  const first=ref.split(':')[0];
- return'<conditionalFormatting sqref="'+ref+'"><cfRule type="containsBlanks" priority="1" stopIfTrue="1"><formula>LEN(TRIM('+first+'))=0</formula></cfRule>'+cols.map((c,i)=>'<cfRule type="cellIs" dxfId="'+i+'" priority="'+(i+2)+'" stopIfTrue="1" operator="'+(i<n?'lessThan':'greaterThanOrEqual')+'"><formula>'+MOMX[Math.min(i,n-1)]+'</formula></cfRule>').join('')+'</conditionalFormatting>'}
-// Colours the figures of the second sheet like a heatmap, red for a rise and green for a fall, with an Excel colour scale, because SheetJS cannot write colours. Excel draws it from the cells, so it follows an edited figure
-function shade(bytes,rows,left,cols,cap){
+ return'<conditionalFormatting sqref="'+ref+'"><cfRule type="containsBlanks" priority="1" stopIfTrue="1"><formula>LEN(TRIM('+first+'))=0</formula></cfRule>'+cols.map((c,i)=>'<cfRule type="cellIs" dxfId="'+i+'" priority="'+(i+2)+'" stopIfTrue="1" operator="'+(i<n?'lessThan':'greaterThanOrEqual')+'"><formula>'+X[Math.min(i,n-1)]+'</formula></cfRule>').join('')+'</conditionalFormatting>'}
+// Colours the figures of the second sheet like the heatmaps on the page, because SheetJS cannot write colours. Excel draws them from the cells, so they follow an edited figure
+function shade(bytes,rows,left,cols,T){
  const C=XLSX.CFB,zip=C.read(new Uint8Array(bytes),{type:'array'}),p='/xl/worksheets/sheet2.xml',s=new TextDecoder().decode(new Uint8Array(C.find(zip,p).content)),end='</sheetData>',at=(r,c)=>XLSX.utils.encode_cell({r,c});
  if(!s.includes(end))throw Error('The colours could not be added.');
- const ref=at(1,left)+':'+at(rows,left+cols-1),rule=cap===MOMS?momRules(zip,ref):'<conditionalFormatting sqref="'+ref+'"><cfRule type="colorScale" priority="1"><colorScale>'+[-cap,0,cap].map(v=>'<cfvo type="num" val="'+v+'"/>').join('')+['55B487','FFFFFF','E2736C'].map(c=>'<color rgb="FF'+c+'"/>').join('')+'</colorScale></cfRule></conditionalFormatting>';
+ const ref=at(1,left)+':'+at(rows,left+cols-1),rule=bandRules(zip,ref,T);
  C.utils.cfb_add(zip,p,new TextEncoder().encode(s.replace(end,()=>end+rule)));return C.write(zip,{type:'array',fileType:'zip',compression:true})}
-async function saveBook(file,ms,wide,tables,about,b,m,charts,cap){
+async function saveBook(file,ms,wide,tables,about,b,m,charts,T){
  b.disabled=true;note(m,'');
  try{await sheetjs();const wb=XLSX.utils.book_new(),add=(rows,w,t)=>{const s=XLSX.utils.aoa_to_sheet(rows);s['!cols']=w.map(wch=>({wch}));XLSX.utils.book_append_sheet(wb,s,t)};
   if(charts)XLSX.utils.book_append_sheet(wb,chartCells(charts),'Chart');
   for(const[t,heads,rows,z]of tables)add([[...heads,...ms.map(dateCell)],...rows.map(([l,v])=>[...l,...v.map(x=>cellOf(x,z))])],[...wide,...ms.map(()=>8)],t);
   add([...about,['Coverage','All India'],['Provisional',D.prov.map(name).join(' and ')],['Source','Office of the Economic Adviser, DPIIT. Changes are worked out from the published indices (2022-23 = 100)']],[18,100],'About');
-  let out=XLSX.write(wb,{type:'array',bookType:'xlsx'});if(charts)out=addCharts(out,charts);if(cap)out=shade(out,tables[0][2].length,wide.length,ms.length,cap);await saver.save({filename:file,data:new Blob([out])});note(m,'Saved '+file+'.')}
+  let out=XLSX.write(wb,{type:'array',bookType:'xlsx'});if(charts)out=addCharts(out,charts);if(T)out=shade(out,tables[0][2].length,wide.length,ms.length,T);await saver.save({filename:file,data:new Blob([out])});note(m,'Saved '+file+'.')}
  catch(e){note(m,e?.code==='declined'?'':'The file could not be saved. Try again, or open the page in a browser on a computer.',e?.code!=='declined')}
  b.disabled=false}
 const YOY=['Measure','Inflation: year-on-year change in the index, %'],MOM=['Measure','Momentum: month-on-month change in the index, %, not seasonally adjusted'];
 const BOOKS={
- comps(){const ms=compPer.months(),y=majBy===12,w=y?'Output PPI inflation':'Output PPI momentum',cap=y?0:MOMS,R=[D.head,...D.major],t=(n,f,z)=>[n,['Series','Weight, %'],R.map(r=>[[r.n,r.w],ms.map(m=>f(r,m))]),z];
-  return['PPI-'+(y?'inflation-yoy':'momentum-mom')+'-major-groups',ms,[26,10],[t(y?'Inflation y-o-y %':'Momentum heatmap m-o-m %',(r,m)=>chg(r,m,majBy),'0.00'),t('Index 2022-23=100',ix,'0.0')],y?[YOY]:[MOM,['Colours',MOMSAY]],[twoMonths(w+' across major groups',ms[ms.length-1],majBy),overTime(w+' by major group',ms,majBy,HUES())],cap]},
+ comps(){const ms=compPer.months(),y=majBy===12,w=y?'Output PPI inflation':'Output PPI momentum',T=y?TINTS:MOMS,R=[D.head,...D.major],t=(n,f,z)=>[n,['Series','Weight, %'],R.map(r=>[[r.n,r.w],ms.map(m=>f(r,m))]),z];
+  return['PPI-'+(y?'inflation-yoy':'momentum-mom')+'-major-groups',ms,[26,10],[t(y?'Inflation y-o-y %':'Momentum heatmap m-o-m %',(r,m)=>chg(r,m,majBy),'0.00'),t('Index 2022-23=100',ix,'0.0')],[y?YOY:MOM,['Colours',y?YOYSAY:MOMSAY]],[twoMonths(w+' across major groups',ms[ms.length-1],majBy),overTime(w+' by major group',ms,majBy,HUES())],T]},
  trend(){const ms=conPer.months(),{top,left}=largest(ym),R=[D.head,...D.major,...groups],t=(n,f)=>[n,['Level','Series','Weight, %'],R.map(r=>[[levelOf(r),full(r),r.w],ms.map(m=>r===D.head&&n[0]==='P'?chg(r,m):f(r,m))]),'0.00'];
   return['PPI-contributions-yoy',ms,[13,58,10],[t('Percentage points',contrib),t('Share of headline %',(r,m)=>{const h=chg(D.head,m);return h==null||Math.abs(h)<1?null:share(r===D.head?h:contrib(r,m),h)})],[['Percentage points','How much each part adds to headline y-o-y inflation. The indices have one decimal, so sums can differ slightly from headline'],['Share','Blank when headline inflation is between -1% and 1%']],[{kind:'stack',title:'Drivers of output PPI inflation',sub:'(Contribution in percentage points)',head:'Month',labels:ms.map(tiny),series:[...PARTS.map(([n,k,c])=>({name:n,color:c.slice(1),values:ms.map(m=>contrib(D.major.find(r=>r.k===k),m))})),{name:'Headline (per cent)',color:INK,line:true,values:ms.map(m=>chg(D.head,m))}]},{kind:'bar',title:'Largest contributions by group, '+name(ym),sub:'(Percentage points)',head:'Group',labels:[...top.map(x=>x.n),'Others'],series:[{name:tiny(ym),color:'3987E5',values:[...top.map(x=>x.v),left]}]}]]},
  inout(){const y=ioBy===12,P=pairs(),ms=D.months.filter(m=>ix(D.ihead,m)!=null||m===ym),b=back(ym,ioBy),R=[P.all,P.ex,...P.ind],C=[P.all,P.ex,...bigFirst(P.ind,ym,b)],mv=(r,m)=>moveOf(r,m,back(m,ioBy)),u=y?'inflation y-o-y %':'momentum m-o-m %',t=(n,s,f,z)=>[n,['Industry','Weight in the series, %'],R.map(x=>[[x.f,+x[s].w.toFixed(5)],ms.map(m=>f(x[s],m))]),z],inp=ms.some(m=>mv(P.all.i,m)!=null);
@@ -525,9 +530,9 @@ const BOOKS={
  find(){const x=picked,r=one||(itemsOf(x).length===1?itemsOf(x)[0]:null),ms=onward(...(r?itemPer:groupPer).range()),y=measure===12,file=n=>'PPI-'+n.replace(/[^A-Za-z0-9]+/g,'-').slice(0,50).replace(/^-|-$/g,'');
   if(r)return[file(r.n),ms,[40],[['Data',['Series'],[[[r.n+', '+(y?'inflation, y-o-y, %':'momentum, m-o-m, %')],ms.map(m=>chg(r,m,measure))],[[r.n+', index'],ms.map(m=>ix(r,m))]],'0.00']],[['Item',r.n],['Part of',placed(r)],['Weight',r.w+'% of the output PPI'],y?YOY:MOM],[overTime(r.n+(y?', output PPI inflation':', output PPI momentum'),ms,measure,[[r,'3987E5']])]];
   // the rows and order of the chart, coloured in the same way
-  const z=ms[ms.length-1],R=shown.rows,cap=shown.tints||shown.cap,G=R.map(q=>[q.top?x.n+' (all)':q.n,chg(q.row,z,measure)]).filter(q=>q[1]!=null),t=(n,f,z)=>[n,['Item','Weight, %'],R.map(q=>[[q.top?x.n+' (all items)':q.n,+q.w.toFixed(5)],ms.map(m=>f(q.row,m))]),z];
-  return[file(x.n)+'-items-'+(y?'inflation-yoy':'momentum-mom'),ms,[58,10],[t(y?'Inflation y-o-y %':'Momentum m-o-m %',(q,m)=>chg(q,m,measure),'0.00'),t('Index 2022-23=100',ix,'0.0')],[['Group',full(x)],['Part of',placed(x)],y?YOY:MOM,['Order','The group first, then its items from the highest to the lowest in '+name(z)],['Colours',y?'Red is a rise and green is a fall. The strongest colours stand for '+cap+'% or more':MOMSAY],['Index','As published, for the group and its items']],[{kind:'bar',title:x.n+': '+(y?'output PPI inflation':'output PPI momentum')+' by item, '+name(z),sub:y?'(Y-o-y, per cent)':'(M-o-m, per cent)',head:'Item',labels:G.map(q=>q[0]),series:[{name:tiny(z),color:'3987E5',values:G.map(q=>q[1])}]}],cap]}};
-for(const b of document.querySelectorAll('[data-dl]'))b.onclick=()=>{const[f,ms,w,t,a,c,cap]=BOOKS[b.dataset.dl]();saveBook(f+'-'+ms[0]+'-to-'+ms[ms.length-1]+'.xlsx',ms,w,t,a,b,b.closest('section').querySelector('.dlm'),c,cap)};
+  const z=ms[ms.length-1],R=shown.rows,T=shown.tints,G=R.map(q=>[q.top?x.n+' (all)':q.n,chg(q.row,z,measure)]).filter(q=>q[1]!=null),t=(n,f,z)=>[n,['Item','Weight, %'],R.map(q=>[[q.top?x.n+' (all items)':q.n,+q.w.toFixed(5)],ms.map(m=>f(q.row,m))]),z];
+  return[file(x.n)+'-items-'+(y?'inflation-yoy':'momentum-mom'),ms,[58,10],[t(y?'Inflation y-o-y %':'Momentum m-o-m %',(q,m)=>chg(q,m,measure),'0.00'),t('Index 2022-23=100',ix,'0.0')],[['Group',full(x)],['Part of',placed(x)],y?YOY:MOM,['Order','The group first, then its items from the highest to the lowest in '+name(z)],['Colours',y?YOYSAY:MOMSAY],['Index','As published, for the group and its items']],[{kind:'bar',title:x.n+': '+(y?'output PPI inflation':'output PPI momentum')+' by item, '+name(z),sub:y?'(Y-o-y, per cent)':'(M-o-m, per cent)',head:'Item',labels:G.map(q=>q[0]),series:[{name:tiny(z),color:'3987E5',values:G.map(q=>q[1])}]}],T]}};
+for(const b of document.querySelectorAll('[data-dl]'))b.onclick=()=>{const[f,ms,w,t,a,c,T]=BOOKS[b.dataset.dl]();saveBook(f+'-'+ms[0]+'-to-'+ms[ms.length-1]+'.xlsx',ms,w,t,a,b,b.closest('section').querySelector('.dlm'),c,T)};
 // every index, in the layout that the upload reads
 $('getall').onclick=()=>saveBook('PPI-data-'+D.months[0]+'-to-'+D.months[D.months.length-1]+'.xlsx',D.months,[26,30,46,10],[['PPI data',['Level','Group','Commodity','Weight, %'],D.rows.map(r=>[[levelOf(r),r.l==='item'?r.g:'',full(r),r.w??null],r.v]),'0.0']],[['To add a month','Add a column at the right with a date heading, such as 01-12-2026, and fill in the index of every row. Leave a cell blank only where an item has no price that month'],['To revise a month','Change the figures in its column'],['Input PPI','Starts in March 2026. Earlier months stay blank'],['Do not change','The names and levels, which are how the page finds each row']],$('getall'),$('allm'));
 // ---- reading an upload ----
