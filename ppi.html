@@ -184,16 +184,17 @@ function iBtn(label,text){const b=el('button','inf','i');b.type='button';b.setAt
 document.addEventListener('click',()=>noInfo());addEventListener('scroll',()=>noInfo(),{passive:true});
 let gn=0;const NS='http://www.w3.org/2000/svg',sv=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
 const ZERO={style:'stroke:var(--ink-dim)','stroke-width':1.3,'stroke-dasharray':'3 3','stroke-linecap':'butt'};
-function spark(ms,vs,title,mom,fmt=pct){
- const box=el('div','spark'+(mom?' mz':'')),s=sv('svg',{viewBox:'0 0 100 64',preserveAspectRatio:'none',role:'img','aria-label':title+', '+name(ms[0])+' to '+name(ms[ms.length-1])+': '+fmt(vs[0])+' to '+fmt(vs[vs.length-1])}),lo=Math.min(0,...vs),hi=Math.max(0,...vs,lo+.1);
+// tall: the height of the line in pixels, if not the usual 64
+function spark(ms,vs,title,fmt=pct,tall=64){
+ const box=el('div','spark mz'),s=sv('svg',{viewBox:'0 0 100 64',preserveAspectRatio:'none',role:'img','aria-label':title+', '+name(ms[0])+' to '+name(ms[ms.length-1])+': '+fmt(vs[0])+' to '+fmt(vs[vs.length-1])}),lo=Math.min(0,...vs),hi=Math.max(0,...vs,lo+.1);
  const x=i=>i/(vs.length-1)*100,y=v=>60-(v-lo)/(hi-lo)*54,pts=vs.map((v,i)=>x(i)+','+y(v)).join(' '),ne={'vector-effect':'non-scaling-stroke','stroke-linecap':'round','stroke-linejoin':'round',fill:'none'};
  const dot=i=>{const d='M'+x(i)+' '+y(vs[i])+'h0';mk.setAttribute('d',d);ring.setAttribute('d',d)};
  const ring=sv('path',{...ne,style:'stroke:var(--panel)','stroke-width':12}),mk=sv('path',{...ne,style:'stroke:var(--accent)','stroke-width':8}),gid='g'+(++gn),df=sv('defs',{}),lg=sv('linearGradient',{id:gid,x1:0,y1:0,x2:0,y2:1});
  lg.append(sv('stop',{offset:0,'stop-color':'#5b8def','stop-opacity':.32}),sv('stop',{offset:1,'stop-color':'#5b8def','stop-opacity':0}));df.append(lg);
- s.append(df,sv('polygon',{points:'0,'+y(0)+' '+pts+' 100,'+y(0),fill:'url(#'+gid+')'}),sv('line',{...ne,x1:0,x2:100,y1:y(0),y2:y(0),...(mom?ZERO:{style:'stroke:var(--line)','stroke-width':1})}),sv('polyline',{...ne,points:pts,style:'stroke:var(--accent)','stroke-width':2.2}),ring,mk);
+ s.append(df,sv('polygon',{points:'0,'+y(0)+' '+pts+' 100,'+y(0),fill:'url(#'+gid+')'}),sv('line',{...ne,x1:0,x2:100,y1:y(0),y2:y(0),...ZERO}),sv('polyline',{...ne,points:pts,style:'stroke:var(--accent)','stroke-width':2.2}),ring,mk);
  const c=el('div','cap'),c1=el('span'),c2=el('span'),rest=()=>{dot(vs.length-1);c1.textContent=name(ms[0])+': '+fmt(vs[0]);c2.textContent=name(ms[ms.length-1])};
  s.onpointermove=e=>{const r=s.getBoundingClientRect(),i=Math.max(0,Math.min(vs.length-1,Math.round((e.clientX-r.left)/r.width*(vs.length-1))));dot(i);c1.textContent=name(ms[i])+': '+fmt(vs[i]);c2.textContent=''};
- s.onpointerleave=rest;c.append(c1,c2);rest();box.append(s,c);if(mom){const z=el('b','z0','0');z.setAttribute('aria-hidden','true');z.style.top=y(0)+'px';box.append(z)}return box}
+ s.onpointerleave=rest;c.append(c1,c2);rest();box.append(s,c);const z=el('b','z0','0');z.setAttribute('aria-hidden','true');z.style.top=y(0)*tall/64+'px';s.style.height=tall+'px';box.append(z);return box}
 function mini(ms,vs,title,mom){
  const W=78,H=26,s=sv('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':title+' trend'}),lo=Math.min(...vs),hi=Math.max(...vs),x=i=>vs.length>1?3+i/(vs.length-1)*(W-6):W-3,y=v=>hi>lo?H-4-(v-lo)/(hi-lo)*(H-8):H/2,c=sv('circle',{r:2.6,style:'fill:var(--accent)'}),at=i=>{c.setAttribute('cx',x(i));c.setAttribute('cy',y(vs[i]))},tip=$('tip');
  s.append(sv('rect',{width:W,height:H,fill:'transparent'}));if(lo<0&&hi>0)s.append(sv('line',{x1:3,x2:W-3,y1:y(0),y2:y(0),...(mom?ZERO:{style:'stroke:#4a5765','stroke-width':1,'stroke-dasharray':'2 2'})}));
@@ -336,7 +337,7 @@ const have=k=>D.months.filter(m=>at.has(back(m,k)));
 // weight x change in index / headline index a year earlier
 const contrib=(r,m)=>{const a=ix(r,m),b=ix(r,back(m,12)),t=ix(D.head,back(m,12));return a==null||b==null||!t?null:r.w/100*(a-b)/t*100};
 const about={
- comps:()=>(majBy===12?'Year-on-year inflation':'Momentum, the change in prices on the previous month, not seasonally adjusted,')+' in the headline output PPI and in the four major groups that make it up. The output PPI measures the prices that producers receive, without taxes, trade margins and transport. Weights are shares of the output PPI. The calendar sets the months of the lines. The Excel file has the same measure and months.',
+ comps:()=>(majBy===12?'Year-on-year inflation':'Momentum, the change in prices on the previous month, not seasonally adjusted,')+' in the headline output PPI and in the four major groups that make it up. The output PPI measures the prices that producers receive, without taxes, trade margins and transport. Weights are shares of the output PPI. The calendar sets the months of the lines, and the dotted line marks zero. The Excel file has the same measure and months.',
  trend:()=>'How much each major group added to headline y-o-y inflation in the output PPI. On the left the four groups add up to the headline figure above each bar. On the right are the ten groups with the largest contributions in '+name(ym)+', the month picked at the top. The published indices have one decimal, so sums can differ slightly from the headline. Shares are left out when headline inflation is between −1% and 1%, because they are then very large and mean little.',
  inout:()=>(ioBy===12?'Year-on-year inflation':'Momentum, the change on the previous month, not seasonally adjusted,')+' in what manufacturers receive for their products (output PPI) and pay for what they use (input PPI), by industry. The industries with the largest rise in input prices come first, or in output prices while there are no input figures. The input PPI is a trial series that covers manufacturing only and starts in March 2026, so it has no y-o-y inflation until March 2027. The Excel file has the same measure. Motor vehicles and other transport equipment are one industry here, as in the input PPI. The figures without coke and refined petroleum are worked out from the weights.',
  groups:()=>'Each line has its own scale. The number is '+(grpBy===12?'y-o-y inflation':'m-o-m momentum, not seasonally adjusted,')+' in '+name(grpPer.range()[1])+', the last month of the period. The arrow shows whether it is higher or lower than in the month before. The Excel file has the same measure and months.',
@@ -346,7 +347,7 @@ const compPer=picker($('cmper'),'headline and major groups',{n:12},()=>draw()),c
 function tile(r,label,ms,K=12){
  const pv=back(ym,1),a=chg(r,ym,K),b=chg(r,pv,K),t=el('article','tile'),h=el('div','eyebrow'),h2=el('h2','',label),mid=el('div','mid'),v=el('div'),val=el('div','value',pct(a).slice(0,-1)),p=el('div','prev'),l=el('div'),d=b==null?null:r2(a-b);
  h.append(el('i'),h2);val.append(el('span','unit','%'));v.append(val,el('div','period','Present, '+name(ym)+(r.w<100?'. Weight '+r.w.toFixed(1)+'%':'')));mid.append(v);
- if(ms.length>1)mid.append(spark(ms,ms.map(m=>chg(r,m,K)),label,K===1));
+ if(ms.length>1)mid.append(spark(ms,ms.map(m=>chg(r,m,K)),label,pct,r===D.head?140:64));
  l.append(el('span','','Previous, '+name(pv)),el('b','',b==null?'Not available':pct(b)));p.append(l);
  if(d!=null)p.append(el('div','pill'+(d>0?' up':d<0?' down':''),d===0?'No change':(d>0?'+':'−')+Math.abs(d).toFixed(2)+' pts'));
  t.append(h,mid,p);return t}

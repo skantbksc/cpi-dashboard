@@ -754,7 +754,7 @@ function tiles(){
  const tile=({n,v:vs,a,b})=>{
   const t=el('article','tile'),h=el('div','eyebrow'),mid=el('div','mid'),v=el('div'),val=el('div','value',pct(a).slice(0,-1)),p=el('div','prev'),l=el('div'),d=b==null||csum?null:r2(a-b);
   h.append(el('i'),el('h2','',n));val.append(el('span','unit','%'));v.append(val,el('div','period',csum?'Cumulative, '+(c0===cz?'':name(c0)+' to ')+name(cz):'Present, '+name(ym)));if(csum)v.lastChild.replaceChildren('Cumulative, ',el('br'),(c0===cz?'':name(c0)+' to ')+name(cz));mid.append(v);
-  if(cms.length>1)mid.append(spark(cms,vs,n,pct,!mom&&n===comps[0].n?140:64));
+  if(cms.length>1)mid.append(spark(cms,vs,n,pct,n===comps[0].n?140:64));
   l.append(el('span','',csum?'In '+name(cz)+' alone':'Previous, '+name(pv)),el('b','',b==null?'Not available':pct(b)));p.append(l);
   if(d!=null)p.append(el('div','pill'+(d>0?' up':d<0?' down':''),d===0?'No change':(d>0?'+':'−')+Math.abs(d).toFixed(2)+' pts'));
   t.append(h,mid,p);return t};

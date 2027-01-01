@@ -36,7 +36,7 @@ A **News** button in the top bar, beside the theme button, opens a panel of head
 
 Tabs, in order:
 
-1. **Inflation, y-o-y:** the headline figure, then four sections. The headline line is taller here (140 pixels, `tall` in `spark`) than the others, because the owner found it too straight at 64. They chose it without a figure for each month (1 January 2027).
+1. **Inflation, y-o-y:** the headline figure, then four sections. The headline line is taller (140 pixels, `tall` in `spark`) than the others, because the owner found it too straight at 64. They chose it without a figure for each month, and then the same height and zero line (`ZERO`) for inflation and momentum on the CPI, WPI and PPI pages (1 January 2027). `spark` is the same in the three files, so change them together.
    - Major components: tiles for food and beverages, fuel, core, and core ex precious metals, each with present and previous inflation.
    - Diffusion: two charts, headline and core, at first for up to 12 months. Past 14 months the figures on the bars are left out. They show the weight of items whose y-o-y inflation is below 2%, 2–4%, 4–6% and above 6%, with the share above 4% over each bar. They were on the contributions tab until the owner moved them here (26 December 2026), because they show how widespread inflation is, not what adds up to it.
    - Divisions: a dumbbell chart for the latest two months, sorted from highest to lowest in the later month. The later is orange, the earlier grey. On this tab its calendar chooses any two months to compare, and "Previous month" goes back to the default.
