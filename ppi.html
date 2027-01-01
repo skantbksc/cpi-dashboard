@@ -258,11 +258,13 @@ const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),
  tint=(v,T)=>{const n=T.length,x=Math.max(T[0][0],Math.min(T[n-1][0],v)),j=T.findIndex(q=>x<q[0]),k=j<0?n-1:Math.max(1,j),[a,p]=T[k-1],[b,q]=T[k],A=rgb(p),B=rgb(q);return A.map((c,i)=>Math.round(c+(B[i]-c)*(x-a)/(b-a)))},
  // black or white text, whichever is easier to read on the colour
  inkOn=c=>{const[r,g,b]=c.map(x=>(x/=255)<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b>.19?'#10161d':'#fff'},css3=c=>'rgb('+c.join(',')+')';
-const CUMSAY='The colours are those of the year-on-year inflation heatmaps: green below 2%, light green between 2% and 4%, orange between 4% and 6%, and red above 6%. They stand for the whole build-up, so over 12 months they can be read like inflation. They stop at −4% and 12%.';
+// Cumulative cells are coloured by their rate for a full year, so that a period of any length can be read against 2, 4 and 6%. n is the number of months a figure covers
+const yearly=(v,n)=>((1+v/100)**(12/n)-1)*100,spanOf=(a,b)=>(b.slice(0,4)-a.slice(0,4))*12+ +b.slice(5)-a.slice(5),hue=(x,n,T)=>tint(n?yearly(x,n):x,T),aYear=(x,n)=>n&&n!==12?' ('+(Math.abs(yearly(x,n))<1000?pct(yearly(x,n)):'over 1,000%')+' a year)':'';
+const CUMSAY='The colours show the pace: what each figure comes to over a full year at the same rate. So 1.5% in 3 months is coloured like 6.1% a year. They are those of the inflation heatmaps: green below 2% a year, light green between 2% and 4%, orange between 4% and 6%, and red above 6%, and they stop at −4% and 12%. In the first months of a period one large change can give a strong colour, above all for food, because the figures are not seasonally adjusted.';
 const YOYSAY='The colours are the same as on the CPI page: green below 2%, light green between 2% and 4%, orange between 4% and 6%, and red above 6%. They change gradually, so figures just below and just above one of these points look alike. The scale is the same for every item and stops at −4% and 12%. The 2–6% band is India’s target for consumer prices, so here it is only a common yardstick.';
 const MOMSAY='The colours follow the brackets of year-on-year inflation divided by 12, so 2, 4 and 6% a year become 0.17, 0.33 and 0.50% a month: green below 0.17%, light green up to 0.33%, orange up to 0.50% and red above it. The red darkens as the rise gets larger, up to 5%. A fall in prices is a darker green, down to −5%. The 2–6% band is India’s target for consumer prices, so here it is only a common yardstick.';
 function heatShapes(b,W){return b.all?classShapes(b,W):yearShapes(b,W)}
-function yearShapes({list,v,was,con,tints},W){
+function yearShapes({list,v,was,con,tints,age,cum},W){
  const small=W<560,L=small?30:46,T=24,h=small?28:34,gap=small?1:3,w=(W-L)/12,Y1=+list[0].slice(0,4),Y2=+list[list.length-1].slice(0,4),bottom=T+(Y2-Y1+1)*h,S=[],at=new Map;
  const put=(x,dec)=>{const t=Math.abs(x).toFixed(dec);return(x<0&&+t?'−':'')+t},got=v.filter(x=>x!=null);
  // the most decimals that fit in a cell, then the largest text
@@ -271,12 +273,12 @@ function yearShapes({list,v,was,con,tints},W){
  MON.forEach((m,k)=>S.push({text:m,x:X(k)+(w-gap)/2,y:14,a:'middle',c:'dim',s:small?10.5:12}));
  for(let y=Y2;y>=Y1;y--)S.push({text:String(y),x:L-(small?5:10),y:Y(y)+(h-gap)/2+4,a:'end',c:'dim',s:small?10.5:12});
  list.forEach((m,i)=>{const y=+m.slice(0,4),k=+m.slice(5)-1,x=v[i],box=[X(k),Y(y),w-gap,h-gap];at.set((Y2-y)*12+k,{i,box});
-  S.push({box,...(tints&&x!=null?{fill:css3(tint(x,tints))}:{})});
-  if(x==null||dec>=0)S.push({text:x==null?'–':put(x,dec),x:X(k)+(w-gap)/2,y:Y(y)+(h-gap)/2+4,a:'middle',c:x==null?'dim':tints?inkOn(tint(x,tints)):'ink',s:x==null?11:size})});
+  S.push({box,...(tints&&x!=null?{fill:css3(hue(x,age?.[i],tints))}:{})});
+  if(x==null||dec>=0)S.push({text:x==null?'–':put(x,dec),x:X(k)+(w-gap)/2,y:Y(y)+(h-gap)/2+4,a:'middle',c:x==null?'dim':tints?inkOn(hue(x,age?.[i],tints)):'ink',s:x==null?11:size})});
  // where the 2012-base figures end and the 2024-base ones start
  const seam=was.lastIndexOf(true)+1,two=seam>0&&seam<list.length;
  if(two){const y=+list[seam].slice(0,4),k=+list[seam].slice(5)-1,a=Y(y)-gap/2,b=a+h,x=X(k)-gap/2;S.push({dash:k?`M${L} ${a}H${x}V${b}H${W}`:`M${L} ${b}H${W}`})}
- return{S,H:heatKey(S,{con,tints},L,W-gap,small,bottom,two&&'Below the dotted line: 2012 base'),hit:(x,y)=>{const k=Math.floor((x-L)/w),c=k<0||k>11||y<T?null:at.get(Math.floor((y-T)/h)*12+k);return c&&{...c,r:0}}}}
+ return{S,H:heatKey(S,{con,tints,cum},L,W-gap,small,bottom,two&&'Below the dotted line: 2012 base'),hit:(x,y)=>{const k=Math.floor((x-L)/w),c=k<0||k>11||y<T?null:at.get(Math.floor((y-T)/h)*12+k);return c&&{...c,r:0}}}}
 // the key to the momentum colours, from x to x2. On a phone the ends are named under the bar too
 function momKey(S,x,x2,ky,small){
  const n=MOMK.length-1,ks=small?10.5:12,lo='−5% or less',hi='5% or more',a=small?x:x+lo.length*ks*.6+8,b=small?x2:Math.min(a+n*40,x2-hi.length*ks*.6-8),w=(b-a)/n,dim=(text,x,y,a,s=ks)=>S.push({text,x,y,a,c:'dim',s});
@@ -284,13 +286,13 @@ function momKey(S,x,x2,ky,small){
  for(let q=0;q<b-a;q++){const k=Math.min(n-1,Math.floor(q/w));S.push({box:[a+q,ky-10,Math.min(1.5,b-a-q),12],fill:css3(tint(MOMK[k]+(MOMK[k+1]-MOMK[k])*Math.min(.999,(q+.5)/w-k),MOMS)),flat:true})}
  MOMK.forEach((m,k)=>{const end=k===0||k===n;if(!end)S.push({box:[a+k*w-.5,ky-10,1,12],fill:m>0&&m<1?'#10161d':'#fff',flat:true});if(!end||small)dim(end?k?'≥5%':'≤−5%':(m<0?'−':'')+Math.abs(m).toFixed(m%1?2:0)+(small?'':'%'),a+k*w,ky+15,end?k?'end':'start':'middle',small?9:11)})}
 // the key to the colours, and what the dotted line means. Returns the height of the whole chart
-function heatKey(S,{con,tints},L,R,small,bottom,note){
+function heatKey(S,{con,tints,cum},L,R,small,bottom,note){
  const ks=small?10.5:12,cw=ks*.6;let x=L,ky=bottom+22;
  if(tints===MOMS){momKey(S,small?0:L,R,ky,small);ky+=small?16:15}
  else{const a=TINTS[0][0],b=TINTS[TINTS.length-1][0],p=small?7:14,lo='−'+-a+'% or less';S.push({text:lo,x,y:ky,a:'start',c:'dim',s:ks});x+=lo.length*cw+8;
   for(let q=0;q<(b-a)*p;q++)S.push({box:[x+q,ky-10,q<(b-a)*p-1?1.5:1,12],fill:css3(tint(a+(q+.5)/p,TINTS)),flat:true});
   for(const m of[2,4,6])S.push({box:[x+(m-a)*p-.5,ky-10,1,12],fill:'#10161d',flat:true},{text:m+'%',x:x+(m-a)*p,y:ky+15,a:'middle',c:'dim',s:small?9:11});
-  S.push({text:b+'% or more',x:x+(b-a)*p+8,y:ky,a:'start',c:'dim',s:ks});ky+=small?16:15}
+  S.push({text:b+(cum?small?'%+ a year':'% a year or more':'% or more'),x:x+(b-a)*p+8,y:ky,a:'start',c:'dim',s:ks});ky+=small?16:15}
  let H=ky+10;
  if(note){const row=small?ky+20:ky-15;S.push({text:note,x:small?L:R,y:row,a:small?'start':'end',c:'dim',s:ks});H=Math.max(H,row+10)}
  return H}
@@ -298,7 +300,7 @@ function heatKey(S,{con,tints},L,R,small,bottom,note){
 const pen=el('canvas').getContext('2d');
 function wrapTo(t,font,width){pen.font=font;const o=[''];for(const w of t.split(' ')){const x=(o[o.length-1]+' '+w).trim();if(o[o.length-1]&&pen.measureText(x).width>width)o.push(w);else o[o.length-1]=x}return o}
 // The layout for a class, again for both the page and the picture. On a phone each name stands above its cells.
-function classShapes({rows,list,was,con,tints},W){
+function classShapes({rows,list,was,con,tints,cum},W){
  const small=W<560,n=list.length,L=small?0:Math.round(Math.min(270,W*.28)),w=(W-L)/n,gap=w<12?0:small?1:3,h=small?27:31,S=[],bands=[],sans=getComputedStyle(document.documentElement).getPropertyValue('--sans');
  const put=(x,dec)=>{const t=Math.abs(x).toFixed(dec);return(x<0&&+t?'−':'')+t},fits=(t,s)=>t.length*s*.6<=w-gap-(s>9?4:0),got=rows.flatMap(r=>r.v).filter(x=>x!=null);
  // the most decimals that fit in a cell, then the largest text. If a few long figures do not fit with one decimal, those alone are shown without it
@@ -313,12 +315,12 @@ function classShapes({rows,list,was,con,tints},W){
   const fs=small?13:13.5,lines=wrapTo(r.n+(r.c?' ›':''),'600 '+fs+'px '+sans,(small?W:L-18)),tall=small?lines.length*17+3+h:Math.max(h,lines.length*17+4),cy=small?y+lines.length*17+3:y+(tall-h)/2;
   S.push({lines,x:0,y:small?y+12:y+tall/2-lines.length*8.5+12.5-gap/2,s:fs,c:'ink',go:r.c,r:q});
   r.v.forEach((x,i)=>{const box=[X(i),cy,w-gap,h-gap];
-   if(x!=null||gap)S.push({box,...(gap?{}:{flat:true}),...(tints&&x!=null?{fill:css3(tint(x,tints))}:{})});
-   if(gap&&(x==null||dec>=0))S.push({text:x==null?'–':text(x),x:X(i)+(w-gap)/2,y:cy+(h-gap)/2+4,a:'middle',c:x==null?'dim':tints?inkOn(tint(x,tints)):'ink',s:x==null?11:size})});
+   if(x!=null||gap)S.push({box,...(gap?{}:{flat:true}),...(tints&&x!=null?{fill:css3(hue(x,r.age?.[i],tints))}:{})});
+   if(gap&&(x==null||dec>=0))S.push({text:x==null?'–':text(x),x:X(i)+(w-gap)/2,y:cy+(h-gap)/2+4,a:'middle',c:x==null?'dim':tints?inkOn(hue(x,r.age?.[i],tints)):'ink',s:x==null?11:size})});
   bands.push([cy,cy+h,q]);y+=tall+(small?7:0);
   if(r.top){S.push({rule:'M0 '+(y+3)+'H'+W});y+=small?10:9}});
  const seam=was.lastIndexOf(true)+1,two=seam>0&&seam<n;if(two)S.push({dash:small?bands.map(b=>'M'+(X(seam)-gap/2)+' '+(b[0]-2)+'V'+(b[1]+1)).join(''):'M'+(X(seam)-gap/2)+' 34V'+y});
- return{S,H:heatKey(S,{con,tints},0,W-gap,small,y,two&&'Left of the dotted line: 2012 base'),
+ return{S,H:heatKey(S,{con,tints,cum},0,W-gap,small,y,two&&'Left of the dotted line: 2012 base'),
   hit:(px,py)=>{const i=Math.floor((px-L)/w),b=bands.find(b=>py>=b[0]&&py<b[1]);return i<0||i>=n||!b?null:{i,r:b[2],box:[X(i),b[0],w-gap,h-gap]}}}}
 // ---- data: ppi.json holds the published indices. Every figure on the page is worked out from them ----
 // picked: the group chosen in Find a group, one: the item opened in it
@@ -327,7 +329,9 @@ let D,at,ym,groups=[],items=[],picked=null,one=null,measure=12,grpBy=12,majBy=12
 const ix=(r,m)=>{const i=at.get(m);return i==null?null:r.v[i]};
 const chg=(r,m,k=12)=>{const a=ix(r,m),b=ix(r,back(m,k));return a==null||!b?null:r2((a/b-1)*100)};
 // Cumulative momentum: the change since the month before the first month chosen, or since the first month with an index if that one has none
-const soFar=(r,m,from)=>{const e=at.get(m);let i=at.get(back(from,1));while(i<e&&!r.v[i])i++;return i<e&&r.v[e]!=null?r2((r.v[e]/r.v[i]-1)*100):null};
+const startOf=(r,m,from)=>{const e=at.get(m);let i=at.get(back(from,1));while(i<e&&!r.v[i])i++;return i<e?i:null};
+const soFar=(r,m,from)=>{const i=startOf(r,m,from),x=ix(r,m);return i==null||x==null?null:r2((x/r.v[i]-1)*100)};
+const ageOf=(r,m,from)=>{const i=startOf(r,m,from);return i==null||ix(r,m)==null?null:spanOf(D.months[i],m)};
 const have=k=>D.months.filter(m=>at.has(back(m,k)));
 // weight x change in index / headline index a year earlier
 const contrib=(r,m)=>{const a=ix(r,m),b=ix(r,back(m,12)),t=ix(D.head,back(m,12));return a==null||b==null||!t?null:r.w/100*(a-b)/t*100};
@@ -412,15 +416,15 @@ function drawItem(){
  const I=itemsOf(x),lone=I.length===1,r=one||(lone?I[0]:null),per=r?itemPer:groupPer;$('fper').hidden=!r;$('fcper').hidden=!!r;$('fback').hidden=!r||lone;$('fback').textContent='‹ All '+plural(I.length)+' in this group';
  per.draw(have(K),ym);if(document.activeElement!==$('fq'))$('fq').value=x.n;
  measures('fms',K,k=>{measure=k;noNote();drawItem()});
- cumItem.hidden=K===12;const list=onward(...per.range()),cum=cumItem.isOn(),mv=(q,m)=>cum?soFar(q,m,list[0]):chg(q,m,K),line=(q,o)=>({...o,n:q.n,w:q.w,row:q,v:list.map(m=>mv(q,m))}),un=K===12?', inflation, y-o-y':cum?', cumulative momentum since '+name(back(list[0],1)):', momentum, m-o-m',look={mv,cum,list,was:list.map(()=>false),con:false,tints:K===1&&!cum?MOMS:TINTS};
+ cumItem.hidden=K===12;const list=onward(...per.range()),cum=cumItem.isOn(),mv=(q,m)=>cum?soFar(q,m,list[0]):chg(q,m,K),line=(q,o)=>({...o,n:q.n,w:q.w,row:q,v:list.map(m=>mv(q,m)),age:cum&&list.map(m=>ageOf(q,m,list[0]))}),un=K===12?', inflation, y-o-y':cum?', cumulative momentum since '+name(back(list[0],1)):', momentum, m-o-m',look={mv,cum,list,was:list.map(()=>false),con:false,tints:K===1&&!cum?MOMS:TINTS};
  if(r){$('fbh').textContent=r.n;$('fbw').textContent=(lone?'The only item in this group. ':'')+placed(r)+'. '+wt(r.w)+' '+idx(r);
-  const v=list.map(m=>mv(r,m));shown={...look,rows:[{n:r.n,v}],v,n:r.n+un}}
+  const v=list.map(m=>mv(r,m));const age=cum&&list.map(m=>ageOf(r,m,list[0]));shown={...look,rows:[{n:r.n,v,age}],v,age,n:r.n+un}}
  else{$('fbh').textContent=x.n;$('fbw').textContent=(x.f?'Full name: '+x.f+'. ':'')+placed(x)+'. '+plural(I.length)+'. '+wt(x.w)+' '+idx(x)+' Select an item to see its months year by year.';
   shown={...look,all:true,rows:[line(x,{top:true}),...I.map(q=>line(q,{c:q})).sort((a,b)=>b.w-a.w)],n:x.n+un};shown.rows[0].n='Whole group'}
  paint()}
 function paint(){
  const s=$('fbar'),W=s.clientWidth;if(!shown||!W)return;
- const{list,n,all,rows}=shown,{S,H,hit}=heatShapes(shown,W),C={dim:'var(--ink-dim)',ink:'var(--ink)'},mark=sv('rect',{rx:4,style:'fill:none;stroke:var(--ink);stroke-width:2',visibility:'hidden'}),tip=$('tip'),say=(i,q=0)=>{const x=rows[q].v[i];return name(list[i])+': '+(x==null?'no figure':pct(x))};
+ const{list,n,all,rows}=shown,{S,H,hit}=heatShapes(shown,W),C={dim:'var(--ink-dim)',ink:'var(--ink)'},mark=sv('rect',{rx:4,style:'fill:none;stroke:var(--ink);stroke-width:2',visibility:'hidden'}),tip=$('tip'),say=(i,q=0)=>{const x=rows[q].v[i];return name(list[i])+': '+(x==null?'no figure':pct(x)+aYear(x,rows[q].age?.[i]))};
  s.setAttribute('role',all?'group':'img');s.style.height=H+'px';s.setAttribute('viewBox','0 0 '+W+' '+H);s.setAttribute('aria-label',n+'. '+list.map((m,i)=>say(i)).join(', '));
  s.replaceChildren(...S.map(q=>{
   if(q.lines){const g=sv('g',q.go?{class:'go',role:'button',tabindex:0,'aria-label':rows[q.r].n+', '+say(list.length-1,q.r)+'. Show its months year by year'}:{});g.append(...q.lines.map((t,i)=>{const x=sv('text',{class:'t',x:q.x,y:q.y+i*17,style:'fill:'+C[q.c]+';font-weight:600;font-size:'+q.s+'px'});x.textContent=t;return x}));
@@ -504,26 +508,31 @@ function addCharts(bytes,charts){
  return C.write(zip,{type:'array',fileType:'zip',compression:true})}
 // Excel colours for both measures: narrow steps of the scale on the page, because an Excel colour scale can hold only three colours. Excel draws them from the cells, so they follow an edited figure. The styles go into the file's list of formats
 const YOYX=[-4,-3,-2,-1,0,1,2,3,4,5,6,7,8,9,10,11,12],MOMX=[-5,-3,-2,-1,-.5,0,1/12,2/12,3/12,4/12,5/12,6/12,.75,1,1.5,2,3,5];
-function bandRules(zip,ref,T){
+// With ages, the number of months behind each cell, every length of time has steps of its own, which are the yearly ones for that many months
+function bandRules(zip,ref,T,ages){
  const X=T===MOMS?MOMX:YOYX,C=XLSX.CFB,p='/xl/styles.xml',s=new TextDecoder().decode(new Uint8Array(C.find(zip,p).content)),none='<dxfs count="0"/>',hex=c=>'FF'+c.map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase(),n=X.length;
  if(!s.includes(none))throw Error('The colours could not be added.');
  const cols=[...X,0].map((e,i)=>tint(i===0?X[0]:i===n?X[n-1]:(X[i-1]+e)/2,T));
  C.utils.cfb_add(zip,p,new TextEncoder().encode(s.replace(none,'<dxfs count="'+(n+1)+'">'+cols.map(c=>'<dxf><font><color rgb="'+(inkOn(c)==='#fff'?'FFFFFFFF':'FF10161D')+'"/></font><fill><patternFill patternType="solid"><fgColor rgb="'+hex(c)+'"/><bgColor rgb="'+hex(c)+'"/></patternFill></fill></dxf>').join('')+'</dxfs>')));
  const first=ref.split(':')[0];
- return'<conditionalFormatting sqref="'+ref+'"><cfRule type="containsBlanks" priority="1" stopIfTrue="1"><formula>LEN(TRIM('+first+'))=0</formula></cfRule>'+cols.map((c,i)=>'<cfRule type="cellIs" dxfId="'+i+'" priority="'+(i+2)+'" stopIfTrue="1" operator="'+(i<n?'lessThan':'greaterThanOrEqual')+'"><formula>'+X[Math.min(i,n-1)]+'</formula></cfRule>').join('')+'</conditionalFormatting>'}
+ let order=0;const block=(ref,first,X)=>'<conditionalFormatting sqref="'+ref+'"><cfRule type="containsBlanks" priority="'+(++order)+'" stopIfTrue="1"><formula>LEN(TRIM('+first+'))=0</formula></cfRule>'+cols.map((c,i)=>'<cfRule type="cellIs" dxfId="'+i+'" priority="'+(++order)+'" stopIfTrue="1" operator="'+(i<n?'lessThan':'greaterThanOrEqual')+'"><formula>'+X[Math.min(i,n-1)]+'</formula></cfRule>').join('')+'</conditionalFormatting>';
+ if(!ages)return block(ref,first,X);
+ const o=XLSX.utils.decode_cell(first),by=new Map,cell=(r,c)=>XLSX.utils.encode_cell({r:o.r+r,c:o.c+c});
+ for(let c=0;c<ages[0].length;c++)for(let r=0;r<ages.length;r++){const g=ages[r][c];if(!g)continue;let e=r;while(ages[e+1]?.[c]===g)e++;(by.get(g)||by.set(g,[]).get(g)).push([cell(r,c),cell(e,c)]);r=e}
+ return[...by].map(([g,t])=>block(t.map(([a,b])=>a===b?a:a+':'+b).join(' '),t[0][0],X.map(x=>g===12?x:((1+x/100)**(g/12)-1)*100))).join('')}
 // Colours the figures of the second sheet like the heatmaps on the page, because SheetJS cannot write colours. Excel draws them from the cells, so they follow an edited figure
-function shade(bytes,rows,left,cols,T){
+function shade(bytes,rows,left,cols,T,ages){
  const C=XLSX.CFB,zip=C.read(new Uint8Array(bytes),{type:'array'}),p='/xl/worksheets/sheet2.xml',s=new TextDecoder().decode(new Uint8Array(C.find(zip,p).content)),end='</sheetData>',at=(r,c)=>XLSX.utils.encode_cell({r,c});
  if(!s.includes(end))throw Error('The colours could not be added.');
- const ref=at(1,left)+':'+at(rows,left+cols-1),rule=bandRules(zip,ref,T);
+ const ref=at(1,left)+':'+at(rows,left+cols-1),rule=bandRules(zip,ref,T,ages);
  C.utils.cfb_add(zip,p,new TextEncoder().encode(s.replace(end,()=>end+rule)));return C.write(zip,{type:'array',fileType:'zip',compression:true})}
-async function saveBook(file,ms,wide,tables,about,b,m,charts,T){
+async function saveBook(file,ms,wide,tables,about,b,m,charts,T,ages){
  b.disabled=true;note(m,'');
  try{await sheetjs();const wb=XLSX.utils.book_new(),add=(rows,w,t)=>{const s=XLSX.utils.aoa_to_sheet(rows);s['!cols']=w.map(wch=>({wch}));XLSX.utils.book_append_sheet(wb,s,t)};
   if(charts)XLSX.utils.book_append_sheet(wb,chartCells(charts),'Chart');
   for(const[t,heads,rows,z]of tables)add([[...heads,...ms.map(dateCell)],...rows.map(([l,v])=>[...l,...v.map(x=>cellOf(x,z))])],[...wide,...ms.map(()=>8)],t);
   add([...about,['Coverage','All India'],['Provisional',D.prov.map(name).join(' and ')],['Source','Office of the Economic Adviser, DPIIT. Changes are worked out from the published indices (2022-23 = 100)']],[18,100],'About');
-  let out=XLSX.write(wb,{type:'array',bookType:'xlsx'});if(charts)out=addCharts(out,charts);if(T)out=shade(out,tables[0][2].length,wide.length,ms.length,T);await saver.save({filename:file,data:new Blob([out])});note(m,'Saved '+file+'.')}
+  let out=XLSX.write(wb,{type:'array',bookType:'xlsx'});if(charts)out=addCharts(out,charts);if(T)out=shade(out,tables[0][2].length,wide.length,ms.length,T,ages);await saver.save({filename:file,data:new Blob([out])});note(m,'Saved '+file+'.')}
  catch(e){note(m,e?.code==='declined'?'':'The file could not be saved. Try again, or open the page in a browser on a computer.',e?.code!=='declined')}
  b.disabled=false}
 const YOY=['Measure','Inflation: year-on-year change in the index, %'],MOM=['Measure','Momentum: month-on-month change in the index, %, not seasonally adjusted'];
@@ -540,8 +549,8 @@ const BOOKS={
   if(r)return[file(r.n)+(cum?'-momentum-cumulative':''),ms,[40],[['Data',['Series'],[[[r.n+', '+(y?'inflation, y-o-y, %':cum?'cumulative momentum, %':'momentum, m-o-m, %')],ms.map(m=>mv(r,m))],[[r.n+', index'],ms.map(m=>ix(r,m))]],'0.00']],[['Item',r.n],['Part of',placed(r)],['Weight',r.w+'% of the output PPI'],y?YOY:cum?sumText(ms):MOM],[overTime(r.n+(y?', output PPI inflation':cum?', cumulative output PPI momentum':', output PPI momentum'),ms,measure,[[r,'3987E5']],cum&&mv)]];
   // the rows and order of the chart, coloured in the same way
   const z=ms[ms.length-1],R=shown.rows,T=shown.tints,G=R.map(q=>[q.top?x.n+' (all)':q.n,mv(q.row,z)]).filter(q=>q[1]!=null),t=(n,f,z)=>[n,['Item','Weight, %'],R.map(q=>[[q.top?x.n+' (all items)':q.n,+q.w.toFixed(5)],ms.map(m=>f(q.row,m))]),z];
-  return[file(x.n)+'-items-'+(y?'inflation-yoy':cum?'momentum-cumulative':'momentum-mom'),ms,[58,10],[t(y?'Inflation y-o-y %':cum?'Cumulative momentum %':'Momentum m-o-m %',(q,m)=>mv(q,m),'0.00'),t('Index 2022-23=100',ix,'0.0')],[['Group',full(x)],['Part of',placed(x)],y?YOY:cum?sumText(ms):MOM,['Order','The group first, then its items from the largest weight to the smallest'],['Colours',y?YOYSAY:cum?CUMSAY:MOMSAY],['Index','As published, for the group and its items']],[{kind:'bar',title:x.n+': '+(y?'output PPI inflation':cum?'cumulative output PPI momentum':'output PPI momentum')+' by item, '+name(z),sub:y?'(Y-o-y, per cent)':cum?'(Change since '+name(back(ms[0],1))+', per cent)':'(M-o-m, per cent)',head:'Item',labels:G.map(q=>q[0]),series:[{name:tiny(z),color:'3987E5',values:G.map(q=>q[1])}]}],T]}};
-for(const b of document.querySelectorAll('[data-dl]'))b.onclick=()=>{const[f,ms,w,t,a,c,T]=BOOKS[b.dataset.dl]();saveBook(f+'-'+ms[0]+'-to-'+ms[ms.length-1]+'.xlsx',ms,w,t,a,b,b.closest('section').querySelector('.dlm'),c,T)};
+  return[file(x.n)+'-items-'+(y?'inflation-yoy':cum?'momentum-cumulative':'momentum-mom'),ms,[58,10],[t(y?'Inflation y-o-y %':cum?'Cumulative momentum %':'Momentum m-o-m %',(q,m)=>mv(q,m),'0.00'),t('Index 2022-23=100',ix,'0.0')],[['Group',full(x)],['Part of',placed(x)],y?YOY:cum?sumText(ms):MOM,['Order','The group first, then its items from the largest weight to the smallest'],['Colours',y?YOYSAY:cum?CUMSAY:MOMSAY],['Index','As published, for the group and its items']],[{kind:'bar',title:x.n+': '+(y?'output PPI inflation':cum?'cumulative output PPI momentum':'output PPI momentum')+' by item, '+name(z),sub:y?'(Y-o-y, per cent)':cum?'(Change since '+name(back(ms[0],1))+', per cent)':'(M-o-m, per cent)',head:'Item',labels:G.map(q=>q[0]),series:[{name:tiny(z),color:'3987E5',values:G.map(q=>q[1])}]}],T,cum&&R.map(q=>q.age)]}};
+for(const b of document.querySelectorAll('[data-dl]'))b.onclick=()=>{const[f,ms,w,t,a,c,T,ages]=BOOKS[b.dataset.dl]();saveBook(f+'-'+ms[0]+'-to-'+ms[ms.length-1]+'.xlsx',ms,w,t,a,b,b.closest('section').querySelector('.dlm'),c,T,ages)};
 // every index, in the layout that the upload reads
 $('getall').onclick=()=>saveBook('PPI-data-'+D.months[0]+'-to-'+D.months[D.months.length-1]+'.xlsx',D.months,[26,30,46,10],[['PPI data',['Level','Group','Commodity','Weight, %'],D.rows.map(r=>[[levelOf(r),r.l==='item'?r.g:'',full(r),r.w??null],r.v]),'0.0']],[['To add a month','Add a column at the right with a date heading, such as 01-12-2026, and fill in the index of every row. Leave a cell blank only where an item has no price that month'],['To revise a month','Change the figures in its column'],['Input PPI','Starts in March 2026. Earlier months stay blank'],['Do not change','The names and levels, which are how the page finds each row']],$('getall'),$('allm'));
 // ---- reading an upload ----
