@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>India retail food prices dashboard</title>
+<meta name="description" content="A dashboard of India's daily retail food prices from the Department of Consumer Affairs: history, momentum and changes for 41 items.">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=Inter:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0f14;--panel:#12181f;--panel-hi:#182028;--line:#232b34;--ink:#eef2f6;--ink-dim:#8a97a5;--accent:#5b8def;--accent-soft:rgba(91,141,239,.14);--up:#3ecf8e;--down:#f0665f;--g1:rgba(91,141,239,.10);--g2:rgba(62,207,142,.06);--bar:rgba(11,15,20,.86);--tint:#7ba4f5;--now:#f7a325;--was:#8a97a5;--mut:#56626e;--hov:rgba(255,255,255,.05);--tip:#232d38;--tipl:#3a4754;--lab:#b4bfca;--downs:rgba(240,102,95,.12);--ups:rgba(62,207,142,.12);--h1:rgba(91,141,239,.20);--h2:rgba(124,92,255,.07);--radius:14px;--mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;--sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+:root[data-look=light]{color-scheme:light;--bg:#fbfcfd;--panel:#fff;--panel-hi:#edf0f4;--line:#dce1e8;--ink:#141a21;--ink-dim:#56616d;--accent:#2f63cf;--accent-soft:rgba(47,99,207,.09);--up:#0a7044;--down:#bd2c25;--g1:rgba(91,141,239,.10);--g2:rgba(62,207,142,.05);--bar:rgba(255,255,255,.9);--tint:#2456bd;--now:#d97706;--was:#8792a0;--mut:#a3adb8;--hov:rgba(20,26,33,.05);--tip:#fff;--tipl:#c3cbd5;--lab:#3b4651;--downs:rgba(189,44,37,.09);--ups:rgba(10,112,68,.10);--h1:rgba(47,99,207,.13);--h2:rgba(124,92,255,.05)}
+[data-look=light] .card{box-shadow:0 1px 3px rgba(20,26,33,.06)}
+#look{gap:7px}#look svg{flex:none}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;background:radial-gradient(1100px 620px at 82% -8%,var(--g1),transparent 60%),radial-gradient(900px 500px at -10% 10%,var(--g2),transparent 55%),var(--bg)}
+[hidden]{display:none!important}
+.topbar{position:sticky;top:0;z-index:50;background:var(--bar);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar>div{max-width:1180px;margin:auto;padding:14px 24px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;line-height:1.15}
+.mark{flex:none;width:38px;height:34px;border-radius:9px;background:linear-gradient(135deg,#4a7be0,#7c5cff);display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;box-shadow:0 4px 14px rgba(91,141,239,.35)}
+.brand b{display:block;font-size:15px}.brand span{font-size:12px;color:var(--ink-dim)}
+.dot{width:6px;height:6px;border-radius:50%;flex:none;background:var(--up);box-shadow:0 0 8px var(--up)}
+button,select{font:600 13px/1.2 var(--sans);min-height:40px;padding:8px 14px;background:var(--panel-hi);border:1px solid var(--line);color:var(--ink);border-radius:10px;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;white-space:nowrap}
+select{display:block;font-size:16px;margin-top:4px}
+button:hover,select:hover{border-color:var(--accent);color:var(--accent)}
+button.main{background:#3d6cd0;border-color:#3d6cd0;color:#fff}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+dialog{width:min(700px,calc(100% - 32px));max-height:86vh;overflow:auto;padding:0 24px 20px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 24px 70px rgba(0,0,0,.4)}dialog::backdrop{background:rgba(5,8,12,.62)}
+.dh{position:sticky;top:0;z-index:1;background:var(--panel);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0 12px}.dh h2{font-size:20px;font-weight:800;margin:0}
+dialog .card{padding:16px 0;margin:0;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none!important}.pwr{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.pwr label{display:block;margin-bottom:6px}.pwr input{font:inherit;color:var(--ink);background:var(--panel-hi);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:42px;width:100%}
+#again{display:grid;gap:12px;justify-items:start}
+main{max-width:1180px;margin:auto;padding:0 24px 64px}
+.hero{padding:36px 0 24px;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:end}.hero>div:first-child{flex:1 1 420px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 8px;font-weight:800}
+p{margin:0;max-width:680px}.hero p,.soft{color:var(--ink-dim)}.err{color:var(--down);font-weight:600}
+.stamp{margin-top:16px;display:inline-flex;gap:8px;align-items:center;font:12px var(--mono);color:var(--tint);background:var(--accent-soft);border:1px solid rgba(91,141,239,.3);padding:6px 12px;border-radius:999px}
+button.stamp{min-height:0;border-color:var(--line);background:transparent;color:var(--ink-dim);text-align:left;white-space:normal}button.stamp:hover{color:var(--accent)}button.stamp u{text-underline-offset:3px}
+label{font-size:13px;font-weight:600;color:var(--ink-dim)}
+.tabs{display:flex;gap:4px;background:var(--panel-hi);padding:4px;border-radius:10px;width:fit-content;max-width:100%;overflow-x:auto;margin-bottom:20px}
+.tabs button{flex:none;border:0;background:transparent;color:var(--ink-dim);border-radius:8px;padding:8px 16px}.tabs button[aria-selected=true]{background:#3d6cd0;color:#fff}.tabs button:focus-visible{outline-offset:-2px}
+#state{margin-bottom:16px;color:var(--ink-dim)}#state.err{color:var(--down)}
+section{margin-top:36px}.sh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:14px}.sh h2{font-size:20px;font-weight:800;margin:0}.sh p{font-size:14px;color:var(--ink-dim)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+.key{display:flex;gap:16px;margin-left:auto;font-size:13px}.key span{display:flex;align-items:center;gap:7px}.key b{font-weight:600}.key i{width:12px;height:12px;border-radius:50%;background:var(--now)}.key .was i{background:var(--was)}
+#groups,.cols{columns:3;column-gap:36px;width:100%}
+.sh:has(.dl){align-items:center}.sh>.dl{margin-left:auto}.key+.dl{margin-left:0}.dl{width:40px;padding:0;justify-content:center;border-color:transparent;background:transparent;color:var(--ink-dim)}.dl:hover,.dl[aria-expanded=true]{color:var(--accent);background:var(--hov)}
+@media(max-width:560px){.key:has(+.dl){order:1;margin-left:0}.key+.dl{margin-left:auto}.sh:has(.dl){column-gap:8px}.sh .dl{width:32px}}
+/* period picker: a calendar button that opens a start and an end month, then quick choices */
+.per{position:relative;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cal{gap:8px;padding:8px 12px}.cal svg{flex:none}.cal[aria-expanded=true]{border-color:var(--accent);color:var(--accent)}
+.calp{position:absolute;z-index:45;left:0;top:calc(100% + 6px);width:300px;max-width:calc(100vw - 64px);padding:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;background:var(--tip);border:1px solid var(--tipl);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.35)}.calp{scroll-margin:80px 0 12px}.mg{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}.mg button{justify-content:center;padding:0;min-height:36px;border-radius:8px}.mgy,.mgm{grid-column:1/-1;display:grid;gap:4px}.mgy{grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:12px;border-bottom:1px solid var(--tipl)}.mgm{grid-template-columns:repeat(4,minmax(0,1fr))}.mgy button,.mgm button{border-color:transparent;background:transparent;font-size:14px}.mg button:not([aria-pressed=true]):hover:enabled{background:var(--hov)}.mgm .in{background:var(--accent-soft)}.mgy button[aria-pressed=true],.mgm button[aria-pressed=true]{background:#3d6cd0;color:#fff}.mgm :disabled{opacity:.35;cursor:default}.calp .main{grid-column:1/-1;justify-content:center}.calp .main:hover{color:#fff}
+/* momentum by division: a heatmap. --hr and --hf are the ends of the colour scale, chosen so that the text stays readable on them */
+:root{--hr:#b3332d;--hf:#17734a}:root[data-look=light]{--hr:#e2736c;--hf:#55b487}
+.hm{display:grid;grid-template-columns:minmax(0,25%) minmax(0,1fr);gap:4px 16px;align-items:center;width:100%;padding:3px 0;font-size:14px;line-height:1.3;font-weight:600}.hm .c{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;touch-action:pan-y}.hm.many .c{gap:0}
+.hm .c>i{height:34px;display:flex;align-items:center;justify-content:center;font:400 12.5px var(--mono);border-radius:4px;color:var(--ink);white-space:nowrap}.hm.many .c>i{border-radius:0}.hm .c>i.on{box-shadow:0 0 0 2px var(--ink);z-index:1}.hm.s .c>i{font-size:10px}.hm.xs .c>i{font-size:9.5px}
+.hm.top{padding-bottom:10px;margin-bottom:6px;border-bottom:1px solid var(--line)}.hm.hd{align-items:end;color:var(--ink-dim)}.hm.hd .c>i{position:relative;height:32px;align-items:flex-start;font:400 12px/16px var(--sans);color:var(--ink-dim);text-align:center}.hm.hd.s .c>i{font-size:11px}.hm.hd .c>i:last-child{color:var(--ink);font-weight:700}
+@media(max-width:560px){.hm{grid-template-columns:minmax(0,1fr);padding:5px 0}.hm.hd>span{display:none}.hm .c{gap:1px}.hm .c>i{height:28px;border-radius:3px}}
+.sh .key+.dl{margin-left:auto}
+@media(max-width:560px){.sh>.per{flex-basis:100%;order:1}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.two .card{margin:0}.card>h3{font-size:15px;line-height:1.4;margin:0}
+.st{position:relative;height:250px;width:calc(100% - 40px);margin:18px 0 26px 40px}.st .y{position:absolute;left:0;right:0;height:1px;background:var(--line)}.st .y.o{background:var(--mut)}.st .y em{position:absolute;right:100%;top:-9px;padding-right:8px;font:normal 12px/18px var(--mono);color:var(--ink-dim);white-space:nowrap}
+.st .c{position:absolute;top:0;bottom:0}.st .c:hover{background:var(--hov)}.st .c i{position:absolute;left:14%;right:14%;border-top:1px solid var(--panel);border-bottom:1px solid var(--panel);background-clip:padding-box}.st .c em{position:absolute;left:50%;top:100%;transform:translateX(-50%);font:normal 12px/1.3 var(--sans);color:var(--ink-dim);padding-top:5px;text-align:center}.st .t{position:absolute;left:50%;transform:translate(-50%,-3px);font:700 12px/16px var(--mono);white-space:nowrap}
+.bar{position:relative;height:14px}.bar i{position:absolute;top:0;bottom:0;background:var(--accent);border-radius:0 4px 4px 0;min-width:2px}.bar i.n{border-radius:4px 0 0 4px}
+.note{font-size:13px;margin-top:14px}
+#tip{position:fixed;z-index:60;pointer-events:none;background:var(--tip);border:1px solid var(--tipl);border-radius:8px;padding:5px 9px;font:12px/1.55 var(--mono);white-space:pre}
+#find .card{margin:0;justify-items:stretch}
+#newsb{gap:7px;position:relative}#newsb svg{flex:none}#newsb i{position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:var(--now)}
+#ndlg{width:min(420px,100%);height:100dvh;max-height:none;margin:0 0 0 auto;padding:0 20px 20px;border-width:0 0 0 1px;border-radius:0;overscroll-behavior:contain}#ndlg[open]{animation:nin .2s ease-out}@keyframes nin{from{transform:translateX(100%)}}
+#nwt{list-style:none;margin:0;padding:0}#nwt li{border-top:1px solid var(--line)}#nwt a{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;padding:14px 0;color:var(--ink);text-decoration:none}#nwt span{grid-row:1;grid-column:1/-1;font-size:15px;line-height:1.4;overflow-wrap:anywhere}#nwt a:hover span{color:var(--accent);text-decoration:underline}#nwt a:focus-visible{outline-offset:-2px}#nwt b{font:600 11px var(--sans);color:var(--tint);background:var(--accent-soft);padding:3px 8px;border-radius:6px}#nwt time{font-size:12px;color:var(--ink-dim)}
+@media(max-width:560px){#newsb span{display:none}#newsb{padding:8px 11px}#ndlg{width:100%;max-width:none;height:auto;max-height:80dvh;margin:auto 0 0;padding-inline:16px;border-width:1px 0 0;border-radius:18px 18px 0 0}@keyframes nin{from{transform:translateY(100%)}}}
+@media(max-width:460px){.topbar .brand b{display:none}.topbar button{flex:none}}
+@media(prefers-reduced-motion:reduce){#ndlg[open]{animation:none}}
+.value{font-size:clamp(42px,4.3vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.value .unit{font-size:.45em;color:var(--ink-dim);font-weight:600;margin-left:4px;letter-spacing:0}
+.period{font-size:13px;color:var(--ink-dim);margin-top:4px}
+.cap{font:12px var(--mono);color:var(--ink-dim);display:flex;justify-content:space-between;gap:8px;margin-top:6px}
+.card{margin-top:14px;display:grid;gap:14px;justify-items:start}.panel:not(#p-dash)>.card:first-child{margin-top:0}.card>h2{font-size:18px;font-weight:800;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+dl{margin:0;width:100%}dl div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:12px 0;border-bottom:1px solid var(--line)}dt{font-weight:700}dd{margin:0;font-family:var(--mono);font-size:13px}dd.d{grid-column:1/-1;color:var(--ink-dim);font:14px/1.5 var(--sans)}
+@media(max-width:1000px){.value{font-size:52px}#groups,.cols{columns:2}}
+@media(max-width:760px){#groups,.cols{columns:1}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.topbar>div{padding:12px 16px}main{padding-inline:16px}.brand span,#look span{display:none}#look{padding:8px 11px}.topbar .brand b{font-size:14px}.topbar>div{gap:8px}.st .t{display:none}.st .c:last-child .t{display:block}.key{margin-left:0;width:100%}.tabs button{padding:8px 11px}.card{padding:18px 16px}}
+/* retail prices tab */
+.dctl{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:end;position:relative}.dset label,.dl{display:block;font-size:13px;font-weight:600;color:var(--ink-dim);margin-bottom:4px}.dset select{margin:0;height:42px;max-width:100%}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--panel-hi);border:1px solid var(--line);border-radius:10px;padding:3px}.seg button{border:0;background:transparent;color:var(--ink-dim);min-height:34px;padding:6px 12px;border-radius:7px}.seg button[aria-pressed=true],.dg button[aria-pressed=true]{background:#3d6cd0;color:#fff}
+.rise{color:var(--down)}
+.dtools{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end}#hchips[hidden]{display:none}#hchips>span,#hchips button{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:5px 11px;font-size:14px;font-weight:600}#hchips>span{border:1px solid transparent}#hchips i{width:10px;height:10px;border-radius:50%;flex:none}#hline text.e{font:600 12px var(--sans);fill:var(--ink)}
+.dscroll{overflow-x:auto}.dscroll table{border-collapse:separate;border-spacing:2px;width:100%;min-width:680px;font-size:13px}.dscroll th{font-weight:600;color:var(--ink-dim);font-size:12px;padding:4px 6px;text-align:center}.dscroll th:first-child{position:sticky;left:0;background:var(--panel);text-align:left;width:150px;z-index:1}.dscroll tbody th{color:var(--ink);font-size:13px;font-weight:400}.dscroll td{font:13px var(--mono);text-align:center;padding:6px 4px;border-radius:4px;background:var(--panel-hi)}
+.dy{display:grid;grid-template-columns:44px minmax(0,1fr) 78px;gap:14px;align-items:center;min-height:23px;font-size:13px}.dset .dl{width:auto}.dy b{font:700 13px var(--mono);text-align:right}
+#dbody .card>*,.dset{max-width:100%}.inf{min-height:0;width:22px;height:22px;padding:0;border-radius:50%;justify-content:center;font:italic 700 13px/1 Georgia,serif;color:var(--tint);background:var(--accent-soft);border:1px solid var(--line);flex:none;position:relative}.inf::after{content:"";position:absolute;inset:-9px}.inf[aria-expanded=true]{background:#3d6cd0;border-color:#3d6cd0;color:#fff}.sh>[data-i]{align-self:center;display:inline-flex}.dctl>[data-i]{position:absolute;top:14px;right:14px}.dctl{padding-right:52px}.dstat div>span{display:flex;align-items:center;gap:7px}
+#dinfo{position:fixed;z-index:70;width:min(360px,calc(100vw - 24px));padding:12px 14px;background:var(--tip);border:1px solid var(--tipl);border-radius:10px;font-size:14px;line-height:1.5;white-space:pre-line;box-shadow:0 12px 34px rgba(0,0,0,.35)}
+.ipick{position:relative;max-width:100%}.ipop{position:absolute;z-index:45;left:0;top:calc(100% + 6px);width:min(420px,calc(100vw - 66px));background:var(--tip);border:1px solid var(--tipl);border-radius:12px;padding:12px;box-shadow:0 14px 40px rgba(0,0,0,.4)}.ipop input[type=search]{width:100%;height:42px;padding:0 12px;font:16px var(--sans);color:var(--ink);background:var(--panel-hi);border:1px solid var(--line);border-radius:9px}.ipop .row{margin:10px 0;gap:6px}.ipop .row button{min-height:34px;padding:5px 11px}.ilist{max-height:300px;overflow:auto;overscroll-behavior:contain}.ilist label{display:flex;gap:10px;align-items:center;min-height:36px;padding:2px 6px;border-radius:6px;font-size:14px;font-weight:400;color:var(--ink);cursor:pointer;margin:0}.ilist label:hover{background:var(--hov)}.ilist label.t{font-weight:700;color:var(--tint);margin-top:6px}.ilist input{width:17px;height:17px;accent-color:#3d6cd0;flex:none;margin:0}.ilist small{color:var(--ink-dim)}
+.dprev{background:var(--panel-hi);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:12px;width:100%}.dprev ul{margin:0;padding-left:20px}.dprev .warn{border-left:0;padding:10px 12px;border-radius:8px;background:var(--downs)}#dvers{list-style:none;margin:0;padding:0;width:100%}#dvers li{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#dload{margin-bottom:16px}
+.card .dset select{max-width:100%}
+#hline{width:100%;height:300px;display:block;touch-action:pan-y}#hline text{font:12px var(--mono);fill:var(--ink-dim)}.dstat{display:flex;flex-wrap:wrap;gap:10px 36px}.dstat div{font-size:13px;color:var(--ink-dim)}.dstat b{display:block;font-size:19px;color:var(--ink);font-variant-numeric:tabular-nums}
+#hcalt,#htab{width:100%}#htab table{width:max-content;min-width:100%}#htab td{min-width:68px;white-space:nowrap}#htab th{white-space:nowrap}.dscroll th:first-child{white-space:normal!important}.dscroll tr.g th,.dscroll tr.g td{font-weight:700}.dscroll th small{color:var(--ink-dim);font-weight:400;margin-left:5px}#hcalt th:first-child{width:52px;min-width:52px}.dscroll td.w{background:none;color:var(--ink-dim)}.dtools .soft{font-size:13px}#hline text.v{font-weight:700;fill:var(--ink)}#hcalt th.pick{color:var(--ink)}#hcalt td.pick{outline:2px solid var(--accent);outline-offset:-1px}#hstat:empty{display:none}
+@media(max-width:560px){.dctl select{font-size:15px;padding-inline:8px}.dset select{max-width:100%}.dscroll th:first-child{width:108px;min-width:108px}#hcalt th:first-child{width:44px;min-width:44px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#wkform,#wktext{display:grid;grid-template-columns:minmax(0,1fr);justify-items:stretch;gap:14px}#wkform details{min-width:0}#wkform p{margin:0}#wktext label{display:block;margin-bottom:6px}#wktext textarea{width:100%;padding:10px 12px;font:15px/1.5 var(--sans);color:var(--ink);background:var(--panel-hi);border:1px solid var(--line);border-radius:10px;resize:vertical}#wkday{height:42px;padding:0 10px;font:600 16px var(--sans);color:var(--ink);background:var(--panel-hi);border:1px solid var(--line);border-radius:10px}#wkform summary{cursor:pointer;font-weight:600;min-height:32px}.wkscroll{overflow-x:auto}#wktab{width:100%;border-collapse:collapse;font-size:13px}#wktab th,#wktab td{padding:6px 8px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}#wktab th:first-child{text-align:left}#wktab td{font-family:var(--mono)}
+/* the switch between the price indices has the top row to itself, and that row stays in view. The styles are the same in index.html, wpi.html, ppi.html and doca.html */
+.swrow{position:sticky;top:0;z-index:50;background:var(--bar);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;justify-content:center;padding:9px 16px}
+.sw{display:flex;padding:4px;border-radius:99px;background:var(--panel-hi);border:1px solid var(--line)}
+.sw a{display:grid;place-items:center;min-width:110px;height:38px;border-radius:99px;font-size:17px;font-weight:800;letter-spacing:.03em;color:var(--ink-dim);text-decoration:none}.sw a:hover{color:var(--ink)}@media(max-width:520px){.sw a{min-width:78px}}@media(max-width:360px){.sw a{min-width:68px;font-size:15px}}.sw a[aria-current]{background:#3d6cd0;color:#fff}
+.topbar{position:static;background:none;backdrop-filter:none;border:0}.topbar>div{padding-bottom:0}.brand b,.topbar button{white-space:nowrap}
+.up svg{display:none}
+/* on a small screen the buttons are icons, so that the name fits beside them */
+@media(max-width:640px){.topbar>div{padding-bottom:0}.brand span,.topbar button span{display:none}.up svg{display:block}.topbar .up,#newsb,#look{padding:8px 11px}.topbar .brand b{display:block;font-size:15px}}
+.tot,.dscroll th:first-child{box-shadow:0 0 0 2px var(--panel)}#htab th:first-child{min-width:150px}#htab .tot{position:sticky;left:152px;z-index:1;min-width:76px}#htab th.tot{background:var(--panel);white-space:normal;color:var(--ink)}#htab td.tot{font-weight:700}
+#htab th button{border:0;background:none;min-height:30px;padding:0;font:inherit;color:var(--tint);text-align:left;white-space:normal;justify-content:flex-start}#htab th button:hover{text-decoration:underline}#htab table.yr{width:100%}
+.mgd{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.mgd span{text-align:center;font-size:12px;color:var(--lab);padding:2px 0 4px}.mgd button{border-color:transparent;background:transparent;font-size:14px;min-height:34px}.mgd .in{background:var(--accent-soft)}.mgd .out{color:var(--ink-dim)}.mgd button[aria-pressed=true]{background:#3d6cd0;color:#fff}.mgd :disabled{opacity:.35;cursor:default}
+.calh{grid-column:1/-1;display:grid;grid-template-columns:36px minmax(0,1fr) 36px;gap:6px}.mg .calh button{border-color:transparent;background:transparent;font-size:15px}.calh :disabled{opacity:.35}.calh+.mgd{border-top:1px solid var(--tipl);padding-top:10px}.dset .cal{min-height:42px;font-size:15px}
+:root{--cpi:#3987e5;--doca:#e76624}[data-look=light]{--cpi:#257de0;--doca:#d0561a}.vkey{display:flex;gap:18px;font-size:14px;font-weight:600;align-self:end;padding-bottom:10px}.vkey span{display:flex;align-items:center;gap:7px}.vkey i{width:18px;height:3px;border-radius:2px}
+#vline{width:100%;height:300px;display:block;touch-action:pan-y}#vline text{font:12px var(--mono);fill:var(--ink-dim)}#vline text.e{font:600 12px var(--sans);fill:var(--ink)}
+#vtab,#vtab table{width:100%}#vtab table.vyr{width:auto;min-width:0}#vtab .vyr td{min-width:66px}#vtab .vyr small{display:block;font-weight:400}#vtab .vyr .y0{border-left:6px solid transparent;background-clip:padding-box}#vkey{width:min(440px,100%)}.vbar{height:12px;border-radius:3px}.vlab{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-dim);margin-top:3px}@media(max-width:560px){#vtab .yr tr>:nth-child(2){display:none}#vtab th:first-child{width:110px;min-width:110px}}#vtab th:first-child{min-width:150px}#vtab th button{border:0;background:none;min-height:30px;padding:0;font:inherit;color:var(--tint);white-space:normal;justify-content:center;text-align:center}#vtab th:first-child button{text-align:left;justify-content:flex-start}#vtab thead button{color:inherit}#vtab th button:hover{text-decoration:underline}#vtab thead th{vertical-align:bottom}#vtab tr.g td,#vtab tr.g th{font-weight:700}#vtab tr.on th:first-child{box-shadow:inset 3px 0 var(--accent),0 0 0 2px var(--panel);padding-left:10px}
+#vtab .vyr thead tr+tr th:first-child{position:static;width:auto;min-width:0;text-align:center}
+#dinfo{width:min(460px,calc(100vw - 24px));pointer-events:none}
+.mark.long{font-size:10.5px}
+@media(max-width:560px){#htab th:first-child{width:96px;min-width:96px}#htab .tot{left:98px;min-width:54px;font-size:12px}}
+</style><script>try{const v=localStorage.getItem('cpi-look');if(v==='light'||v==='dark')document.documentElement.dataset.look=v}catch(e){}</script></head><body>
+<div class="swrow"><nav class="sw" aria-label="Price data"><a href="index.html">CPI</a><a href="wpi.html">WPI</a><a href="ppi.html">PPI</a><a href="doca.html" aria-current="page">DOCA</a></nav></div>
+<header class="topbar"><div><div class="brand"><div class="mark long">DOCA</div><div><b>Retail Prices</b><span>Department of Consumer Affairs, India</span></div></div>
+<button class="up" id="dup" aria-label="Upload prices file…" title="Upload prices file…"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg><span>Upload prices file…</span></button><button id="newsb" type="button" aria-haspopup="dialog" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13v16H6a2 2 0 0 1-2-2zM17 9h3v9a2 2 0 0 1-2 2h-1M8 8h5M8 12h5M8 16h5"/></svg><span>News</span><i hidden></i></button><button id="look"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span></span></button></div></header>
+<main><div class="hero"><div><h1 id="h1">Retail food prices</h1><p id="lead"></p></div>
+<div id="wkm" hidden><button id="getwk" type="button" aria-haspopup="dialog">Weekly review</button></div></div>
+<p class="soft" id="dload" role="status">Loading prices…</p>
+<div class="card" id="dempty" hidden><h2>No prices yet</h2><p>Upload the Retail Food Items workbook to fill this page.</p><button class="main" id="dfirst" type="button">Upload prices file…</button></div>
+<input type="file" id="dfile" accept=".xlsx,.xls" hidden>
+<dialog id="ddlg" aria-labelledby="ddlgh"><div class="dh"><h2 id="ddlgh">Update retail prices</h2><button id="ddlgx" type="button">Close</button></div>
+<div class="card"><p>Choose the <b>Retail Food Items</b> workbook. The page reads its <b>GM - AVG</b> sheet and works out every week, month, change and group average itself.</p><button class="main" id="dpick" type="button">Choose Excel file…</button><p class="soft">Days in the file are added or replaced, and other saved days are kept. For 2015 to March 2016, also choose the DCA Commodities workbook: only those earlier days are taken from it.</p></div>
+<form class="card" id="dpwc"><div class="pwr"><div><label for="dem">Email</label><input type="email" id="dem" autocomplete="username"></div><div><label for="dpw">Password</label><input type="password" id="dpw" autocomplete="current-password"></div></div><p class="soft">Needed only to save or restore for everyone.</p></form>
+<div class="card" id="dupc" hidden><p id="dmsg" role="status"></p><div id="dprev" class="dprev" hidden></div></div>
+<div class="card"><h2>Saved versions</h2><p class="soft">Every update is kept, and any one can be restored. Restoring changes this page for everyone and deletes nothing.</p><ul id="dvers"></ul></div></dialog>
+<div id="dbody" hidden>
+<div class="tabs" role="tablist" aria-label="View"><button role="tab" id="tab-h" type="button" aria-controls="dhist" aria-selected="true">History</button><button role="tab" id="tab-v" type="button" aria-controls="dcpi" aria-selected="false" tabindex="-1">CPI comparison</button></div>
+<div id="dhist" role="tabpanel" aria-labelledby="tab-h">
+<div class="card dctl"><span data-i="hctl"></span>
+<div class="dset"><span class="dl" id="hfl">Data for each</span><div class="seg" role="group" aria-labelledby="hfl" id="hf"></div></div>
+<div class="dset" id="hmow"><label for="hmo">Months shown</label><select id="hmo"></select></div>
+<div class="dset"><label for="hs">Start</label><span id="hsb"></span></div><div class="dset"><label for="he">End</label><span id="heb"></span></div>
+<div class="dset"><span class="dl" id="hql">Quick choice</span><div class="seg" role="group" aria-labelledby="hql" id="hq"></div></div>
+<div class="dset"><span class="dl" id="hml">Show</span><div class="seg" role="group" aria-labelledby="hml" id="hm"></div></div>
+<div class="dset" id="hbw"><span class="dl" id="hbl">Days averaged</span><div class="seg" role="group" aria-labelledby="hbl" id="hb"></div></div>
+</div>
+<section><div class="sh"><h2 id="hh"></h2><span data-i="hline"></span><p id="hsub"></p></div><div class="card"><div class="dtools"><div class="dset"><label for="hi">Item or group</label><select id="hi"></select></div><div class="dset"><label for="hadd">Compare with</label><select id="hadd"></select></div><div class="dset" id="hvw"><span class="dl" id="hvl">Show as</span><div class="seg" role="group" aria-labelledby="hvl" id="hv"></div></div></div><div class="row" id="hchips" hidden></div><svg id="hline" role="img" aria-labelledby="hh"></svg><div class="dscroll" id="hcalt" tabindex="0" role="region" aria-labelledby="hh" hidden></div><div class="dstat" id="hstat"></div></div></section>
+<section><div class="sh"><h2>All items and groups</h2><span data-i="htab"></span><p id="htsub"></p></div><div class="tabs dg" id="hrows" role="group" aria-label="Rows shown"></div><div class="card"><div class="dtools"><div class="dset"><span class="dl" id="hcl">Columns</span><div class="seg" role="group" aria-labelledby="hcl" id="hcols"></div></div><div class="dset"><span class="dl" id="hol">Order</span><div class="seg" role="group" aria-labelledby="hol" id="hord"></div></div></div><div class="dtools"><div class="ipick" id="hpick"></div><button id="hold" type="button">← Earlier</button><button id="hnew" type="button">Later →</button><button id="hyears" type="button" hidden></button><button id="hcopy" type="button">Copy table</button><span class="soft" id="hmsg" role="status"></span></div><div class="dscroll" id="htab" tabindex="0" role="region" aria-label="All items and groups"></div></div></section>
+<p class="soft note">Source: Department of Consumer Affairs (DOCA) retail prices, averaged across centres. Prices are per kg unless shown. Weeks average Monday to Friday. The unfinished month is compared with the same days of other months. Group and overall figures use CPI weights and leave out garlic, ginger and broken rice, except in the rows that say they include them.</p>
+</div>
+<div id="dcpi" role="tabpanel" aria-labelledby="tab-v" hidden>
+<p class="soft" id="vload" role="status" hidden></p>
+<div id="vbody" hidden>
+<div class="card dctl"><span data-i="vctl"></span>
+<div class="dset"><span class="dl" id="vml">Show</span><div class="seg" role="group" aria-labelledby="vml" id="vm"></div></div>
+<div class="dset" id="vow"><label for="vo">Months shown</label><select id="vo"></select></div>
+<div class="dset"><label for="vs">Start</label><span id="vsb"></span></div><div class="dset"><label for="ve">End</label><span id="veb"></span></div>
+<div class="dset"><span class="dl" id="vql">Quick choice</span><div class="seg" role="group" aria-labelledby="vql" id="vq"></div></div>
+</div>
+<section><div class="sh"><h2 id="vh"></h2><span data-i="vline"></span><p id="vsub"></p></div><div class="card"><div class="dtools"><div class="dset"><label for="vi">Item or group</label><select id="vi"></select></div><div class="vkey"><span><i style="background:var(--cpi)"></i>CPI</span><span><i style="background:var(--doca)"></i>DOCA</span></div></div><svg id="vline" role="img" aria-labelledby="vh"></svg><div class="dstat" id="vstat"></div></div></section>
+<section><div class="sh"><h2>CPI and DOCA by item</h2><span data-i="vtab"></span><p id="vtsub"></p></div><div class="tabs dg" id="vrows" role="group" aria-label="Rows shown"></div><div class="card"><div class="dtools"><div class="dset" id="vmw"><label for="vmo">Month</label><span id="vmb"></span></div><div class="ipick" id="vpick"></div><button id="vcopy" type="button">Copy table</button><span class="soft" id="vmsg" role="status"></span></div><div id="vkey"></div><div class="dscroll" id="vtab" tabindex="0" role="region" aria-label="CPI and DOCA by item"></div></div></section>
+<p class="soft note">Sources: the CPI item indices used on the CPI page (2024 = 100, and 2012 = 100 for older months), and Department of Consumer Affairs (DOCA) retail prices, averaged over every day of the month.</p>
+</div></div>
+</div>
+</main>
+<dialog id="ndlg" aria-labelledby="ndh"><div class="dh"><h2 id="ndh">News</h2><button id="ndx" type="button">Close</button></div><ul id="nwt"></ul></dialog>
+<dialog id="wkdlg" aria-labelledby="wkh"><div class="dh"><h2 id="wkh">Weekly review</h2><button id="wkx" type="button">Close</button></div>
+<form class="card" id="wkform"><p>Makes an editable Word file in the weekly review format: the blue box, Table 1, the text and the four Annex charts.</p>
+<div class="dset"><label for="wkday">As on</label><span id="wkdayb"></span></div>
+<p class="soft" id="wknote" hidden></p>
+<details><summary>Check the figures in Table 1</summary><div class="wkscroll"><table id="wktab"></table></div></details>
+<p class="soft">The text below comes from the change over last month: <span id="wklim"></span> It cannot know reasons, such as dairies raising milk prices. Add those here before you download.</p>
+<div id="wktext"></div>
+<div class="row"><button class="main" id="wkgo">Download Word file</button><button type="button" id="wkreset" hidden>Undo my edits</button></div><p id="wkmsg" role="status" hidden></p></form></dialog>
+<div id="tip" hidden></div><div id="dinfo" role="tooltip" hidden></div>
+<script>
+{
+// ---- the shared database. These two values are meant to be public. The database rules decide who can save. ----
+const FIREBASE_PROJECT="cpi-dashboard-9e65f",FIREBASE_KEY="AIzaSyB79eyg8bQjTRcTwU6Y_6Pt5gPFPUqRREY";
+const $=i=>document.getElementById(i), el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+// ---- theme: dark unless this person chose white; the choice is remembered in their browser ----
+const look=v=>{document.documentElement.dataset.look=v;const t=v==='light'?'Dark theme':'White theme';$('look').querySelector('span').textContent=t;$('look').setAttribute('aria-label','Switch to '+t.toLowerCase());$('look').title='Switch to '+t.toLowerCase()};
+look(document.documentElement.dataset.look==='light'?'light':'dark');
+$('look').onclick=()=>{const v=document.documentElement.dataset.look==='light'?'dark':'light';look(v);try{localStorage.setItem('cpi-look',v)}catch(e){}};
+// the i buttons: hover or focus shows the note, a click keeps it open
+let pinned=null,shownBy=null;
+function info(b,text){const p=$('dinfo');p.textContent=text;p.hidden=false;const r=b.getBoundingClientRect(),h=p.offsetHeight,w=p.offsetWidth;p.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2))+'px';p.style.top=(r.bottom+8+h<innerHeight||r.top<h+16?r.bottom+8:Math.max(12,Math.min(r.top-h-8,innerHeight-h-12)))+'px';const over=p.getBoundingClientRect().bottom-innerHeight+12;if(over>0)p.style.top=Math.max(12,p.getBoundingClientRect().top-over)+'px';shownBy=b}
+function noInfo(){$('dinfo').hidden=true;if(pinned)pinned.setAttribute('aria-expanded','false');pinned=shownBy=null}
+function iBtn(label,text){const b=el('button','inf','i');b.type='button';b.setAttribute('aria-label','What this shows: '+label);b.setAttribute('aria-expanded','false');b.setAttribute('aria-describedby','dinfo');
+ b.onpointerenter=e=>{if(e.pointerType==='mouse'&&!pinned)info(b,text())};b.onpointerleave=e=>{if(e.pointerType==='mouse'&&pinned!==b&&!pinned)noInfo()};
+ b.onfocus=()=>{if(!pinned&&b.matches(':focus-visible'))info(b,text())};b.onblur=()=>{if(shownBy===b)noInfo()};
+ b.onclick=e=>{e.stopPropagation();const was=pinned===b;noInfo();if(!was){info(b,text());pinned=b;b.setAttribute('aria-expanded','true')}};return b}
+document.addEventListener('click',()=>noInfo());addEventListener('scroll',()=>noInfo(),{passive:true});
+// ---- news panel: .github/news.py collects headlines twice a day into the repository's "news" branch ----
+const NEWS_URL='https://raw.githubusercontent.com/skantbksc/cpi-dashboard/news/news.json',NEWS_DAYS=3,
+ NEWS_SITES={'Economic Times':'economictimes.indiatimes.com','Business Standard':'business-standard.com','Mint':'livemint.com','BusinessLine':'thehindubusinessline.com','Financial Express':'financialexpress.com'};
+let news=[],newsAt=0;
+// The date of publication in India, whatever the reader's own time zone.
+const newsDay=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'});
+// Every headline of the last NEWS_DAYS days, newest first. Only links to the listed papers are used.
+function pickNews(items){const out=[];
+ for(const x of Array.isArray(items)?items:[]){let u;try{u=new URL(x.u)}catch(e){continue}
+  const site=Object.hasOwn(NEWS_SITES,x.s)&&NEWS_SITES[x.s];
+  if(!site||u.protocol!=='https:'||!(u.hostname===site||u.hostname.endsWith('.'+site))||typeof x.t!=='string'||!x.t||!(Date.now()-Date.parse(x.d)<NEWS_DAYS*864e5))continue;
+  out.push({t:x.t.slice(0,220),u:u.href,s:x.s,d:x.d})}
+ return out.sort((a,b)=>Date.parse(b.d)-Date.parse(a.d))}
+// The headlines sit in a panel behind the News button. The button has a dot while some of them have not been opened to view in this browser.
+let newsSeen=[];try{newsSeen=[].concat(JSON.parse(localStorage.getItem('cpi-news-seen'))||[])}catch(e){}
+function newsDot(){const n=news.some(x=>!newsSeen.includes(x.u));$('newsb').lastElementChild.hidden=!n;$('newsb').setAttribute('aria-label',n?'News, new headlines':'News')}
+function sawNews(){newsSeen=news.map(x=>x.u);try{localStorage.setItem('cpi-news-seen',JSON.stringify(newsSeen))}catch(e){}newsDot()}
+function drawNews(){
+ $('newsb').hidden=!news.length;
+ $('nwt').replaceChildren(...news.map(x=>{const li=el('li'),a=el('a'),t=el('time','',newsDay(x.d));a.href=x.u;a.target='_blank';a.rel='noopener noreferrer';t.dateTime=x.d;a.append(el('span','',x.t),el('b','',x.s),t);li.append(a);return li}));
+ if($('ndlg').open)sawNews();else newsDot()}
+$('newsb').onclick=()=>{$('ndlg').showModal();$('ndlg').scrollTop=0;sawNews()};
+$('ndx').onclick=()=>$('ndlg').close();
+$('ndlg').onclick=e=>{if(e.target===$('ndlg')){const b=$('ndlg').getBoundingClientRect();if(e.clientX<b.left||e.clientY<b.top)$('ndlg').close()}};
+drawNews();
+async function getNews(){
+ // Headlines that have grown too old go, even if newer ones cannot be fetched.
+ const left=pickNews(news);if(left.length<news.length){news=left;drawNews()}
+ if(Date.now()-newsAt<18e5)return;newsAt=Date.now();
+ try{const r=await fetch(NEWS_URL,{cache:'no-cache',signal:AbortSignal.timeout(15000)});if(!r.ok)throw 0;
+  const got=pickNews((await r.json()).items);if(JSON.stringify(got)===JSON.stringify(news))return;
+  news=got;drawNews();try{localStorage.setItem('cpi-news',JSON.stringify(got))}catch(e){}}
+ catch(e){newsAt=Date.now()-15e5}}
+// ---- storage: each version is complete and never overwritten; state/current names the one in use ----
+const STORE='https://firestore.googleapis.com/v1/',LOGIN='https://identitytoolkit.googleapis.com/v1/';
+const DOCS='projects/'+FIREBASE_PROJECT+'/databases/(default)/documents';
+async function api(url,body,token){
+ const r=await fetch(url,{method:body?'POST':'GET',headers:{...(body&&{'Content-Type':'application/json'}),...(token&&{Authorization:'Bearer '+token})},body:body&&JSON.stringify(body),signal:AbortSignal.timeout(body?60000:12000)});
+ if(r.ok)return r.json();
+ const e=(await r.json().catch(()=>null))?.error;throw Object.assign(Error('HTTP '+r.status),{status:r.status,why:e?.status||'',text:e?.message||''})}
+const get=p=>api(STORE+DOCS+'/'+p+(p.includes('?')?'&':'?')+'key='+encodeURIComponent(FIREBASE_KEY));
+const fields=d=>Object.fromEntries(Object.entries(d.fields||{}).map(([k,v])=>[k,v.stringValue??v.timestampValue]));
+const meta=d=>({id:d.name.split('/').pop(),...fields(d)});
+async function signIn(em,pw){
+ try{return(await api(LOGIN+'accounts:signInWithPassword?key='+encodeURIComponent(FIREBASE_KEY),{email:em.value.trim(),password:pw.value,returnSecureToken:true})).idToken}
+ catch(e){if(!e.text)throw e;const t=e.text;throw Object.assign(Error(),{login:true,own:
+  /^(INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD|EMAIL_NOT_FOUND|INVALID_EMAIL)/.test(t)?'That email or password is not right. Nothing was changed.':
+  /^TOO_MANY_ATTEMPTS/.test(t)?'Too many wrong attempts. Wait a few minutes, then try again. Nothing was changed.':
+  /^USER_DISABLED/.test(t)?'This account has been turned off. Nothing was changed.':'Sign-in did not work ('+t.slice(0,80)+'). Nothing was changed.'})}}
+const text=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,{stringValue:v}]));
+async function commit(writes,token){
+ try{return await api(STORE+DOCS+':commit',{writes},token)}
+ catch(e){if(e.why==='PERMISSION_DENIED')e.own='This account is not on the list of people who can update the dashboard. Nothing was changed.';
+  else if(['FAILED_PRECONDITION','ALREADY_EXISTS','NOT_FOUND','ABORTED'].includes(e.why)){e.conflict=true;e.own='The saved data has changed since you chose this file, so nothing was saved just now. Choose the file again to see what is still new.'}
+  else if(e.why==='RESOURCE_EXHAUSTED')e.own='The free daily limit of the database has been reached. Nothing was changed. Try again tomorrow.';
+  else if(e.why==='INVALID_ARGUMENT')e.own='The database did not accept this file. The earlier data is unchanged.';throw e}}
+let lib;const sheetjs=()=>lib??=new Promise((ok,no)=>{const s=el('script');s.src='xlsx.js';s.onload=ok;s.onerror=()=>{lib=null;no(Error('The Excel reader could not load. Check your connection and try again.'))};document.head.append(s)});
+const saver={save:async r=>{const u=URL.createObjectURL(r.data),l=el('a');l.href=u;l.download=r.filename;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}};
+// ---- retail prices from the Department of Consumer Affairs, with their own uploads and saved versions ----
+// The database holds one price a day for each item. Weeks, months, changes and group averages are all worked out here.
+const doca=(()=>{
+// workbook heading, name, unit (kg if blank), group, CPI weight (CPI_Combined, base 2024 = 100; 0 means not used in averages)
+const RETAIL=[
+ ["Rice", "Rice", "", "Cereals", 2.013186],
+ ["Broken Rice", "Broken rice", "", "Cereals", 0],
+ ["Wheat", "Wheat", "", "Cereals", 0.767549],
+ ["Atta (Wheat)", "Atta (wheat)", "", "Cereals", 0.766565],
+ ["Maida (wheat)", "Maida (wheat)", "", "Cereals", 0.043462],
+ ["Bajra (whole)", "Bajra", "", "Cereals", 0.045496],
+ ["Jowar (whole)", "Jowar", "", "Cereals", 0.062233],
+ ["Ragi (whole)", "Ragi", "", "Cereals", 0.029888],
+ ["Suji (whole)", "Suji", "", "Cereals", 0.089678],
+ ["Gram Dal", "Gram dal", "", "Pulses", 0.11506],
+ ["Tur / Arhar Dal", "Tur (arhar) dal", "", "Pulses", 0.533341],
+ ["Urad Dal", "Urad dal", "", "Pulses", 0.18431],
+ ["Moong Dal", "Moong dal", "", "Pulses", 0.238841],
+ ["Masoor Dal", "Masoor dal", "", "Pulses", 0.203066],
+ ["Besan", "Besan", "", "Pulses", 0.123862],
+ ["Potato", "Potato", "", "Vegetables", 0.754941],
+ ["Onion", "Onion", "", "Vegetables", 0.700563],
+ ["Tomato", "Tomato", "", "Vegetables", 0.496061],
+ ["Brinjal", "Brinjal", "", "Vegetables", 0.291204],
+ ["Garlic", "Garlic", "250 g", "Vegetables", 0],
+ ["Groundnut Oil", "Groundnut oil", "pack", "Oils and fats", 0.083783],
+ ["Mustard Oil", "Mustard oil", "pack", "Oils and fats", 0.960536],
+ ["Vanaspati", "Vanaspati", "pack", "Oils and fats", 0.008185],
+ ["Soya Oil", "Soya oil", "pack", "Oils and fats", 0],
+ ["Sunflower Oil", "Sunflower oil", "pack", "Oils and fats", 0],
+ ["Palm Oil", "Palm oil", "pack", "Oils and fats", 0],
+ ["Desi Ghee", "Desi ghee", "", "Oils and fats", 0.518015],
+ ["Butter (Pasteurised)", "Butter", "100 g", "Oils and fats", 0.031989],
+ ["Milk", "Milk", "litre", "Milk, eggs and fruit", 5.255174],
+ ["Eggs", "Eggs", "dozen", "Milk, eggs and fruit", 0.493826],
+ ["Banana", "Banana", "", "Milk, eggs and fruit", 0.465418],
+ ["Black Pepper (whole)", "Black pepper", "100 g", "Spices", 0.115027],
+ ["Coriander (whole)", "Coriander", "250 g", "Spices", 0.298512],
+ ["Cummin Seed (whole)", "Cumin seed", "100 g", "Spices", 0.365508],
+ ["Red Chillies (whole)", "Red chillies", "100 g", "Spices", 0.404976],
+ ["Turmeric (powder)", "Turmeric", "50 g", "Spices", 0.261506],
+ ["Ginger", "Ginger", "250 g", "Spices", 0],
+ ["Sugar", "Sugar", "", "Sugar, tea and salt", 0.496606],
+ ["Gur", "Gur", "", "Sugar, tea and salt", 0.080959],
+ ["Tea Loose", "Tea (loose)", "", "Sugar, tea and salt", 0.674164],
+ ["Salt", "Salt", "pack", "Sugar, tea and salt", 0.082299]].map(([id,n,u,g,w])=>({id,n,u,g,w})),WEIGHTS={refined:1.046987,garlic:0.373812,ginger:0.255603};
+const NS='http://www.w3.org/2000/svg',sv=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],COL=['#d95926','#199e70','#3987e5','#c98500'],WORD={d:'day',w:'week',m:'month'};
+const FREQ=[['d','Day'],['w','Week'],['m','Month']],BASIS=[['a','All days'],['f','Monday to Friday']];
+let daily=new Map,last='',S=[],items,basis='a';
+let hmo=0; // 0 is every month, 12 is Decembers only
+let hf='m',hs,he,hm='c',hi=0,more=[null,null,null],hv='g',page=0,base=''; // up to three more items, chart or year table, first date shown
+let from='',to='',rows='main',cols='p',order='list',allYears=false;          // the table: first and last date shown, rows, columns (periods or earlier years) and order
+
+// ---- averages. A period key is 2026-12-21 for a day, the Friday for a week, 2026-12 for a month ----
+const memo=new Map,utc=k=>Date.UTC(+k.slice(0,4),+k.slice(5,7)-1,+(k.slice(8)||1)),iso=t=>new Date(t).toISOString().slice(0,10);
+function table(f,like){
+ const id=f+(f==='m'?basis+(like?'p':''):'');if(memo.has(id))return memo.get(id);
+ if(f==='d'){memo.set(id,daily);return daily}
+ const acc=new Map,cut=+last.slice(8),n=items.length;
+ for(const[k,r]of daily){
+  const t=utc(k),wd=new Date(t).getUTCDay(),we=wd===0||wd===6;let key;
+  if(f==='w'){if(we)continue;key=iso(t+(5-wd)*864e5);if(key>last)continue}
+  else{if(basis==='f'&&we||like&&+k.slice(8)>cut)continue;key=k.slice(0,7)}
+  let a=acc.get(key);if(!a)acc.set(key,a=[new Float64Array(n),new Uint16Array(n)]);
+  for(let i=0;i<n;i++)if(r[i]!=null){a[0][i]+=r[i];a[1][i]++}}
+ const out=new Map([...acc].map(([k,[s,c]])=>[k,Array.from(s,(v,i)=>c[i]?v/c[i]:null)]));memo.set(id,out);return out}
+const ordered=new Map,keys=f=>{const t=table(f);if(!ordered.has(t))ordered.set(t,[...t.keys()]);return ordered.get(t)};
+const places=new Map,at=(f,k)=>{const a=keys(f);if(!places.has(a))places.set(a,new Map(a.map((x,i)=>[x,i])));return places.get(a).get(k)??-1};
+const running=(f,k)=>f==='m'&&k===last.slice(0,7);
+const value=(s,f,k,like)=>{const r=table(f,like).get(k);return r?s.at(r):null};
+const chg=(a,b)=>a==null||b==null||!a?null:(b/a-1)*100;
+// the last period on or before a date; days skip weekends, as the workbook does
+function before(f,k){const a=keys(f);let lo=0,hi=a.length;while(lo<hi){const m=lo+hi>>1;if(a[m]<=k)lo=m+1;else hi=m}let i=lo-1;if(f==='d')while(i>0&&[0,6].includes(new Date(utc(a[i])).getUTCDay()))i--;return i<0?null:a[i]}
+function past(f,k,n){
+ const y=+k.slice(0,4)-n;if(f==='m'){const p=y+k.slice(4);return at(f,p)<0?null:p}
+ const t=Date.UTC(y,+k.slice(5,7)-1,+k.slice(8)),b=before(f,iso(t+(f==='w'?3:0)*864e5));return b&&Math.abs(utc(b)-t)<=5*864e5?b:null}
+function change(s,f,k,mode){const p=mode==='y'?past(f,k,1):keys(f)[at(f,k)-1],l=running(f,k);return p?chg(value(s,f,p,l),value(s,f,k,l)):null}
+const cell=(s,f,k,mode)=>mode==='p'?value(s,f,k):mode==='s'?chg(value(s,f,base,running(f,k)),value(s,f,k,running(f,k))):change(s,f,k,mode);
+
+// ---- words and numbers ----
+const lab=(f,k,short)=>f==='m'?MON[+k.slice(5)-1]+' '+k.slice(0,4):+k.slice(8)+' '+MON[+k.slice(5,7)-1]+(short?'':' '+k.slice(0,4));
+const sgn=(v,d=1)=>v==null?'n/a':(+Math.abs(v).toFixed(d)?(v<0?'−':'+'):'')+Math.abs(v).toFixed(d)+'%',rs=v=>v==null?'n/a':'₹'+v.toFixed(2);
+const show=(v,mode,d)=>v==null?'':mode==='p'?v.toFixed(2):sgn(v,d);
+const paint=(td,v,mode)=>{if(mode!=='p'&&v!=null&&+v.toFixed(1))td.style.background='color-mix(in srgb,var('+(v>0?'--down':'--up')+') '+Math.round(8+Math.min(1,Math.abs(v)/10)*47)+'%,var(--panel-hi))'};
+function tip(e,t){const p=$('tip');p.textContent=t;p.hidden=false;p.style.left=Math.max(8,Math.min(innerWidth-p.offsetWidth-8,e.clientX-p.offsetWidth/2))+'px';p.style.top=Math.max(8,e.clientY-p.offsetHeight-14)+'px'}
+const untip=()=>{$('tip').hidden=true};
+const seg=(box,opts,v,fn)=>$(box).replaceChildren(...opts.map(([k,n,off])=>{const b=el('button','',n);b.setAttribute('aria-pressed',k===v);b.disabled=!!off;b.onclick=()=>fn(k);return b}));
+// ---- calendars, in the same style as those on the CPI page: years and months as grids, and days by week ----
+let shutCal=null; // closes the calendar that is open
+document.addEventListener('pointerdown',e=>{if(shutCal&&!shutCal.host.contains(e.target))shutCal()});
+// host: where it goes; id: of its button; what: its name; f: d, w or m; ks: the dates that can be chosen; v: the one chosen; to: the other end of the period, for shading
+function datePick(host,id,what,f,ks,v,fn,to=v){
+ const had=document.activeElement?.id===id,ok=new Set(ks),ms=new Set(ks.map(k=>k.slice(0,7))),ys=[...new Set(ks.map(k=>k.slice(0,4)))],text=lab(f,v)+(f!=='d'&&running(f,v)?' (so far)':''),[a,b]=[v,to].sort();
+ const btn=(t,c,go)=>{const x=el('button',c||'',t);x.type='button';x.onclick=go;return x},cal=btn('','cal',()=>pop.hidden?open():shut()),pop=el('div','calp');
+ let m=v.slice(0,7),pick=f==='m'; // the month in view, and whether years and months are shown
+ const ic=sv('svg',{width:18,height:18,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':1.8,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'});ic.append(sv('path',{d:'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3 10h18M8 2.5V7M16 2.5V7'}));
+ cal.id=id;cal.append(ic,el('span','',text));cal.setAttribute('aria-label',what+', '+text+'. Choose a '+WORD[f]);cal.setAttribute('aria-expanded','false');cal.setAttribute('aria-controls',id+'-pop');
+ pop.id=id+'-pop';pop.hidden=true;pop.setAttribute('role','group');pop.setAttribute('aria-label',what+', calendar');
+ const focus=x=>x?.focus({preventScroll:true}),shut=()=>{pop.hidden=true;cal.setAttribute('aria-expanded','false');shutCal=null};shut.host=host;
+ const take=k=>{shut();focus(cal);if(k!==v)fn(k)};
+ function open(){shutCal?.();m=v.slice(0,7);pick=f==='m';paint();pop.hidden=false;cal.setAttribute('aria-expanded','true');shutCal=shut;
+  pop.style.left='0';const r=pop.getBoundingClientRect(),over=r.right-document.documentElement.clientWidth+12;if(over>0)pop.style.left=-over+'px';pop.scrollIntoView({block:'nearest'})}
+ const hit=(x,on)=>{x.setAttribute('aria-pressed',on);return x},near=d=>{const L=[...ms].sort();return L[L.indexOf(m)+d]};
+ function paint(){
+  const box=el('div','mg'),y=m.slice(0,4);
+  if(pick){const yrs=el('div','mgy'),mon=el('div','mgm');yrs.setAttribute('role','group');yrs.setAttribute('aria-label','Year');mon.setAttribute('role','group');mon.setAttribute('aria-label','Month in '+y);
+   yrs.append(...ys.map(q=>hit(btn(q,'',()=>{const L=[...ms].filter(k=>k.slice(0,4)===q),s=q+m.slice(4);m=L.includes(s)?s:L[L.length-1];paint();focus(pop.querySelector('.mgy [aria-pressed=true]'))}),q===y)));
+   mon.append(...MON.map((t,i)=>{const k=y+'-'+String(i+1).padStart(2,'0'),x=hit(btn(t,f==='m'&&k>=a&&k<=b?'in':'',()=>{if(f==='m')return take(k);m=k;pick=false;paint();focus(pop.querySelector('.calt'))}),f==='m'?k===v:k===m);x.disabled=!ms.has(k);x.setAttribute('aria-label',LONG[i]+' '+y);return x}));box.append(yrs,mon)}
+  else{const h=el('div','calh'),t=btn(LONG[+m.slice(5)-1]+' '+y+' ▾','calt',()=>{pick=true;paint();focus(pop.querySelector('.mgy [aria-pressed=true]'))}),step=(d,s,n)=>{const x=btn(s,'',()=>{m=near(d);paint();const z=pop.querySelector('.calh').children[d<0?0:2];focus(z.disabled?pop.querySelector('.calt'):z)});x.disabled=!near(d);x.setAttribute('aria-label',n);return x};
+   t.setAttribute('aria-label',LONG[+m.slice(5)-1]+' '+y+'. Choose another month or year');h.append(step(-1,'‹','Previous month'),t,step(1,'›','Next month'));
+   const g=el('div','mgd'),t0=utc(m+'-01'),w0=(new Date(t0).getUTCDay()+6)%7;g.setAttribute('role','group');g.setAttribute('aria-label','Day in '+LONG[+m.slice(5)-1]+' '+y);g.append(...['Mo','Tu','We','Th','Fr','Sa','Su'].map(s=>{const x=el('span','',s);x.setAttribute('aria-hidden','true');return x}));
+   // whole weeks are drawn, so a week that runs into the next month stays complete
+   for(let i=0;i<42;i++){const c=iso(t0+(i-w0)*864e5),out=c.slice(0,7)!==m;if(i%7===0&&i&&c.slice(0,7)>m)break;
+    const k=f!=='w'?c:i%7<5?iso(utc(c)+(4-i%7)*864e5):'',x=hit(btn(+c.slice(8),(k&&k>=a&&k<=b?'in':'')+(out?' out':''),()=>take(k)),k===v);if(out&&f==='d')x.style.visibility='hidden';x.disabled=!ok.has(k)||out&&f==='d';x.setAttribute('aria-label',(f==='w'?'Week ending ':'')+(k?D8(k):D8(c)));g.append(x)}
+   box.append(h,g)}
+  pop.replaceChildren(box)}
+ // the arrow keys move within the grid
+ pop.addEventListener('keydown',e=>{const g=e.target.parentNode,n=g.className==='mgd'?7:g.className==='mgy'?5:g.className==='mgm'?4:0,s={ArrowLeft:-1,ArrowRight:1,ArrowUp:-n,ArrowDown:n}[e.key];if(!n||!s)return;e.preventDefault();const L=[...g.children];let i=L.indexOf(e.target)+s;while(L[i]&&(L[i].disabled||L[i].tagName!=='BUTTON'))i+=s;focus(L[i])});
+ host.onkeydown=e=>{if(e.key==='Escape'&&!pop.hidden){e.preventDefault();e.stopPropagation();shut();focus(cal)}};
+ host.onfocusout=e=>{if(e.relatedTarget&&!host.contains(e.relatedTarget)&&!pop.hidden)shut()};
+ if(shutCal?.host===host)shutCal=null;host.className='per';host.replaceChildren(cal,pop);if(had)focus(cal)}
+const picker=(box,id,f,ks,v,fn,to)=>datePick($(box),id,id==='hs'?'Start':'End',f,ks,v,fn,to);
+const choices=(id,v)=>{const g=new Map;S.forEach((s,i)=>{const n=s.group?'Groups and overall':s.g;if(!g.has(n)){const o=el('optgroup');o.label=n;g.set(n,o)}const o=el('option','',s.n+(s.u?', '+s.u:''));o.value=i;g.get(n).append(o)});$(id).replaceChildren(...[...g.keys()].sort((a,b)=>(a==='Groups and overall')-(b==='Groups and overall')).map(k=>g.get(k)));$(id).value=v};
+
+// ---- the series: 41 items, then groups worked out as in the workbook ----
+function makeSeries(meta){
+ items=RETAIL;const by=n=>items.findIndex(x=>x.n===n),one=(n,f=1)=>{const i=by(n);return[r=>r[i]==null?null:r[i]*f,items[i].w]};
+ const mix=ps=>r=>{let s=0,w=0;for(const[f,wt]of ps){const v=f(r);if(v==null)return null;s+=v*wt;w+=wt}return s/w},wt=ps=>ps.reduce((s,p)=>s+p[1],0);
+ const soy=by('Soya oil'),sun=by('Sunflower oil'),gar=by('Garlic'),gin=by('Ginger');
+ const P={Cereals:['Rice','Wheat','Atta (wheat)','Maida (wheat)','Bajra','Jowar','Ragi','Suji'].map(n=>one(n)),
+  Pulses:['Gram dal','Tur (arhar) dal','Urad dal','Moong dal','Masoor dal','Besan'].map(n=>one(n)),
+  Vegetables:['Potato','Onion','Tomato','Brinjal'].map(n=>one(n)),
+  'Edible oils':[...['Groundnut oil','Mustard oil','Vanaspati'].map(n=>one(n)),[r=>r[soy]==null||r[sun]==null?null:(r[soy]+r[sun])/2,meta.refined]],
+  Fats:[one('Desi ghee'),one('Butter',10)],Spices:[one('Black pepper'),one('Coriander',.4),one('Cumin seed'),one('Red chillies'),one('Turmeric',2)]};
+ const single=['Eggs','Milk','Banana','Sugar','Gur','Tea (loose)','Salt'].map(n=>one(n)),
+  V2=[...P.Vegetables,[r=>r[gar]==null?null:r[gar]*4,meta.garlic]],S2=[...P.Spices,[r=>r[gin]==null?null:r[gin]/2.5,meta.ginger]],
+  grp=(n,ps,u='')=>({n,u,group:true,w:wt(ps),at:mix(ps)}),whole=q=>[...Object.entries(q).map(([,ps])=>[mix(ps),wt(ps)]),...single];
+ const G=Object.fromEntries(Object.entries(P).map(([n,ps])=>[n,grp(n,ps,n==='Spices'?'100 g':'')])),it=g=>items.map((x,i)=>({...x,i,at:r=>r[i]})).filter(x=>x.g===g),oils=it('Oils and fats'),fat=x=>/ghee|Butter/.test(x.n);
+ S=[grp('All items, weighted price',whole(P)),G.Cereals,...it('Cereals'),G.Pulses,...it('Pulses'),G.Vegetables,...it('Vegetables'),G['Edible oils'],...oils.filter(x=>!fat(x)),{n:'Refined oil (soya and sunflower)',u:'pack',g:'Oils and fats',group:true,w:meta.refined,at:P['Edible oils'][3][0]},G.Fats,...oils.filter(fat),...it('Milk, eggs and fruit'),G.Spices,...it('Spices'),...it('Sugar, tea and salt'),
+  grp('Vegetables including garlic',V2),grp('Spices including ginger',S2,'100 g'),grp('Weighted price including both',whole({...P,Vegetables:V2,Spices:S2}))]}
+const idx=n=>S.findIndex(x=>x.n===n);
+
+// ---- notes for the i buttons on this tab ----
+const freqWord=()=>({d:'day',w:'week (Monday to Friday average)',m:'month ('+(basis==='a'?'average of every day':'Monday to Friday average')+')'});
+const PART=()=>'The unfinished month ('+MON[+last.slice(5,7)-1]+' 1 to '+ +last.slice(8)+') is compared with the same days of the other month.';
+const mean=()=>hm==='p'?'the average price in rupees for each '+WORD[hf]:hm==='y'?'how much the price changed from the same '+WORD[hf]+' a year earlier':hm==='s'?'how much the price has changed in total since '+lab(hf,base):'how much the price changed from the '+WORD[hf]+' before';
+const NOTE={
+ hctl:()=>'Choices for everything on this page.\n\nData for each: one figure per day, week or month.\nMonths shown: keep every month, or only one, such as every December.\nStart and End: the first and last dates shown.\nShow: momentum (change from the period before), change on a year earlier, the price itself, or the total change since your start date.\nDays averaged: whether monthly prices use every day or only Monday to Friday.',
+ hline:()=>(asTable()?S[hi].n+': '+mean()+', for every month in the data, whatever dates you chose above. There is one row per year and one column per month. Read down a column to compare the same month across years.'+'':(more.some(i=>i!=null)?'Up to four items or groups: ':S[hi].n+': ')+mean()+'. Each '+(barsOn()?'bar':'point')+' is one '+freqWord()[hf]+'.'+'\n\nUse “Compare with” to add up to three more items.'+(hf==='m'&&hm!=='s'?' With one item, “Show as” can switch the chart to a table with a row for each year.':'')+' Point at the chart to read exact figures.')+(hf==='m'?' '+PART():''),
+ htab:()=>{const n=hKeys().length,C=[];if(n>1&&(cols==='y'||hm!=='s'))C.push('Start to end: the change in price from '+lab(hf,from)+' to '+lab(hf,to)+', in %');
+  if(cols==='y')C.push(lab(hf,from)+' and '+lab(hf,to)+': the price on each date, in rupees','2025, 2024 and so on: the change over the same dates in earlier years'+(hf==='w'?', using the nearest weeks':hf==='d'?', using the last working day on or before each date':'')+(from.slice(0,4)!==to.slice(0,4)?'. Each is named by the year its period ends':''));
+  else C.push('CPI weight: the item’s share of the CPI basket, in %','Each '+WORD[hf]+': '+mean());
+  return C.join('\n')+'\n\nSelect a name to draw its chart above. Bold rows are weighted averages, using CPI weights. A blank cell means a price is missing.\n\nLargest changes shows the five highest and five lowest items from start to end. Copy table copies the rows for all your dates.'},
+ rose:()=>'In how many of the '+WORD[hf]+'s shown the price was higher than '+(hm==='y'?'a year earlier':'in the '+WORD[hf]+' before')+'.',high:()=>'The largest figure in the dates shown, and when it happened.',low:()=>'The smallest figure in the dates shown, and when it happened.',
+ total:()=>'How much the price changed from the first '+WORD[hf]+' shown to the last. '+(hf==='m'?PART():'')};
+const LABEL={hctl:'choices',hline:'history of the chosen items',htab:'all items and groups'};
+
+// ---- which rows the table shows ----
+let own=new Set,openPick=''; // rows picked by hand
+const MAIN=['All items, weighted price','Rice','Wheat','Tur (arhar) dal','Potato','Onion','Tomato','Mustard oil','Milk','Sugar'];
+const everyRow=()=>S.map((_,i)=>i),change2=i=>pair(S[i]).c;
+const ranked=ids=>ids.map(i=>[i,change2(i)]).sort((x,y)=>(y[1]??-1e9)-(x[1]??-1e9)).map(x=>x[0]);
+function rowIds(){
+ const all=everyRow();if(rows==='top'){const L=ranked(all.filter(i=>!S[i].group&&change2(i)!=null));return L.length>10?[...L.slice(0,5),...L.slice(-5)]:L}
+ const ids=rows==='main'?MAIN.map(idx):rows==='own'?all.filter(i=>own.has(i)):rows==='all'?all:rows==='groups'?all.filter(i=>S[i].group):all.filter(i=>!S[i].group&&S[i].g===rows);
+ return order==='change'?ranked(ids):ids}
+const pickLabel=()=>{const b=$('hpick').firstChild;if(b)b.textContent='Choose rows: '+rowIds().length+' of '+S.length+' ▾'};
+function closePick(){if(!openPick)return;const h=$(openPick);openPick='';h.querySelector('.ipop')?.remove();h.firstChild.setAttribute('aria-expanded','false')}
+// id: where the button goes; all: every row, with its name and group; now: the rows shown; use: takes the new set
+function buildPick(id,all,now,use){
+ closePick();const host=$(id),b=el('button','');b.type='button';b.setAttribute('aria-expanded','false');host.replaceChildren(b);
+ b.onclick=()=>{if(openPick===id){closePick();return}closePick();let own=new Set(now());openPick=id;b.setAttribute('aria-expanded','true');
+  const S=all(),pop=el('div','ipop'),q=el('input'),r=el('div','row'),L=el('div','ilist');pop.setAttribute('role','group');pop.setAttribute('aria-label','Choose commodities');q.type='search';q.placeholder='Search commodities';q.setAttribute('aria-label','Search commodities');
+  const apply=()=>use(new Set(own));
+  const list=()=>{const top=L.scrollTop,w=q.value.trim().toLowerCase(),g=new Map;S.forEach((s,i)=>{const n=s.group?'Groups and overall':s.g;if(w&&!(s.n+' '+n).toLowerCase().includes(w))return;if(!g.has(n))g.set(n,[]);g.get(n).push(i)});
+   L.replaceChildren(...[...g].flatMap(([n,ids])=>{const all=ids.every(i=>own.has(i)),mk=(cl,t,on,fn,u)=>{const l=el('label',cl),c=el('input');c.type='checkbox';c.checked=on;c.onchange=()=>fn(c.checked);l.append(c,t);if(u)l.append(el('small','',u));return[l,c]};
+    const boxes=[],[hd,hc]=mk('t',n,all,on=>{ids.forEach((i,k)=>{on?own.add(i):own.delete(i);boxes[k].checked=on});sync();apply()}),sync=()=>{const k=ids.filter(i=>own.has(i)).length;hc.checked=k===ids.length;hc.indeterminate=k>0&&k<ids.length};
+    const rs=ids.map(i=>{const[l,c]=mk('',S[i].n,own.has(i),on=>{on?own.add(i):own.delete(i);sync();apply()},S[i].u);boxes.push(c);return l});sync();return[hd,...rs]}));
+   if(!g.size)L.append(el('p','soft','No commodity matches.'));L.scrollTop=top};
+  r.append(...[['Select all',()=>S.map((_,i)=>i)],['Clear',()=>[]]].map(([n,f])=>{const x=el('button','',n);x.type='button';x.onclick=()=>{own=new Set(f());list();apply()};return x}));
+  q.oninput=list;list();pop.append(q,r,L);host.append(pop);if(matchMedia('(hover:hover)').matches)q.focus()}}
+document.addEventListener('pointerdown',e=>{if(openPick&&!$(openPick).contains(e.target))closePick()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('dinfo').hidden)noInfo();else if(openPick){const h=$(openPick);closePick();h.firstChild.focus()}});
+
+// ---- the page: one set of choices, a chart and a table ----
+const lastMarch=()=>{const y=+he.slice(0,4)-(+he.slice(5,7)<4?1:0);return hf==='m'?keys('m')[at('m',y+'-03')]:before('d',y+'-03-31')};
+function hRange(f){const a=keys(f);he=a[a.length-1];hs=f==='m'?(hmo?a[0]:back(a,he,3)):f==='w'?back(a,he,1):a[Math.max(0,a.length-61)];hf=f;page=0}
+const back=(a,k,y)=>{const t=(+k.slice(0,4)-y)+k.slice(4);return a.find(x=>x>=t)||a[0]};
+const LONG=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const hKeys=()=>keys(hf).slice(at(hf,hs),at(hf,he)+1).filter(k=>hf!=='m'||!hmo||+k.slice(5)===hmo);
+const others=()=>more.some(i=>i!=null),asTable=()=>hv==='t'&&hf==='m'&&hm!=='s'&&!others(),barsOn=()=>(hm==='c'||hm==='y')&&!others();
+const what=()=>hm==='p'?'price':hm==='s'?'change since '+lab(hf,base):hm==='y'?'change on a year earlier':WORD[hf]+'-on-'+WORD[hf]+' change';
+function history(){
+ untip();const a=keys(hf),only=hf==='m'&&hmo,ks=hKeys(),s=S[hi];base=from=ks[0]||hs;to=ks[ks.length-1]||he;
+ $('hmow').hidden=hf!=='m';$('hmo').replaceChildren(...['All months',...LONG.map(m=>m+' only')].map((n,i)=>{const o=el('option','',n);o.value=i;return o}));$('hmo').value=hmo;
+ seg('hf',FREQ,hf,f=>{hRange(f);history()});seg('hm',[['c',hf==='m'?'Momentum, m-o-m':hf==='w'?'Momentum, w-o-w':'Change on previous day'],['y','Change on a year earlier'],['p','Price, ₹'],['s','Change since start']],hm,m=>{hm=m;history()});
+ seg('hb',BASIS,basis,b=>{basis=b;history()});$('hbw').hidden=hf!=='m';
+ picker('hsb','hs',hf,a,hs,k=>{hs=k;if(hs>he)he=a[a.length-1];page=0;history()},he);picker('heb','he',hf,a,he,k=>{he=k;if(he<hs)hs=a[0];page=0;history()},hs);
+ const e=at(hf,he),near=only?[]:hf==='m'?[['3 months',a[e-3]],['Since March',lastMarch()]]:hf==='w'?[['4 weeks',a[e-4]],['13 weeks',a[e-13]]]:[['7 days',a[e-7]],['Since 31 March',lastMarch()]];
+ const Q=[...near,...[1,3,5].map(y=>[y+(y>1?' years':' year'),hf==='d'?past('d',he,y)||a[0]:back(a,he,y)]),['All',a[0]]].filter(([,k])=>k&&k<he),now=Q.find(([,k])=>k===hs);seg('hq',Q.map(([n])=>[n,n]),now&&now[0],n=>{hs=Q.find(q=>q[0]===n)[1];page=0;history()});
+ const W=what(),T=asTable(),D=[{i:hi,q:0},...more.map((i,q)=>({i,q:q+1}))].filter(x=>x.i!=null);
+ $('hh').textContent=(D.length>1?W[0].toUpperCase()+W.slice(1):s.n+': '+W)+(T?', year by year':only?', every '+LONG[hmo-1]:'');
+ $('hsub').textContent=T?'Every month in the data, whatever dates you chose above.':(hf==='w'?'Weeks ending ':'')+(ks.length?lab(hf,ks[0])+' to '+lab(hf,ks[ks.length-1]):lab(hf,hs)+' to '+lab(hf,he))+(running(hf,ks[ks.length-1]||'')?' (1 to '+ +last.slice(8)+' '+MON[+he.slice(5)-1]+')':'')+'.';
+ choices('hi',hi);choices('hadd',-1);{const o=el('option','',D.length>3?'Four items is the most':'Add an item…');o.value='';$('hadd').prepend(o);$('hadd').value='';$('hadd').disabled=D.length>3;for(const x of $('hadd').options)if(x.value!==''&&D.some(d=>d.i===+x.value))x.disabled=true}
+ $('hchips').hidden=D.length<2;$('hchips').replaceChildren(...D.map(({i,q})=>{const b=el(q?'button':'span'),k=el('i');k.style.background=COL[q];b.append(k,S[i].n+(S[i].u?', '+S[i].u:''));if(q){b.type='button';b.append(el('span','','×'));b.setAttribute('aria-label','Remove '+S[i].n);b.onclick=()=>{more[q-1]=null;history()}}return b}));
+ $('hvw').hidden=hf!=='m'||hm==='s'||D.length>1;seg('hv',[['g','Chart'],['t','Year-by-month table']],hv,v=>{hv=v;history()});
+ $('hline').style.display=T?'none':'';$('hcalt').hidden=!T;if(T){$('hstat').replaceChildren();calendar(s)}else chart(D,ks);grid(ks)}
+const nice=(lo,hi,n=5)=>{const st=[.05,.1,.2,.5,1,2,5,10,20,50,100,200,500].find(q=>(hi-lo)/q<=n)||1000;lo=Math.floor(lo/st+1e-9)*st;hi=Math.ceil(hi/st-1e-9)*st;if(hi<=lo)hi=lo+st;const t=[];for(let v=lo;v<=hi+st/1e3;v+=st)t.push(Math.abs(v)<st/1e3?0:v);return{lo,hi,st,t}};
+const dec=st=>st<.1?2:st<1?1:0,axis=(v,st,p)=>p?'₹'+v.toFixed(dec(st)):(v<0?'−':'')+Math.abs(v).toFixed(dec(st))+'%';
+function ticksX(s,f,ks,X,H,phone){const n=Math.min(ks.length,ks.length<=14&&!phone?Math.floor(X(ks.length-1)/72):phone?3:7);for(let q=0;q<n;q++){const i=n>1?Math.round(q*(ks.length-1)/(n-1)):0;s.append(sv('text',{x:X(i),y:H-8,'text-anchor':n===1||X(0)>=88?'middle':q===0?'start':q===n-1?'end':'middle'},lab(f,ks[i],f!=='m'&&phone&&ks.length<54)))}}
+// one item's changes are bars; prices, running totals and several items are lines
+function chart(D,ks){
+ const g=$('hline'),W=g.clientWidth;if(!W)return;const s=S[D[0].i],many=D.length>1,bar=barsOn(),phone=W<520,H=300,L=56,R=many&&!phone?136:10,T=12,B=30;g.replaceChildren();g.onpointermove=g.onpointerleave=null;$('hstat').replaceChildren();
+ const Q=D.map(({i,q})=>({n:S[i].n,s:S[i],col:many?COL[q]:'var(--accent)',v:ks.map(k=>cell(S[i],hf,k,hm))})),ok=Q.flatMap(x=>x.v).filter(v=>v!=null),vs=Q[0].v;
+ if(!ok.length){g.append(sv('text',{x:8,y:60},hm==='s'?'No price on the start date. Choose a later start.':'No figures for these dates.'));return}
+ const p=hm==='p',r=nice(p?Math.min(...ok):Math.min(0,...ok),p?Math.max(...ok):Math.max(0,...ok)),bw=(W-L-R)/ks.length,X=i=>L+(i+.5)*bw,Y=v=>T+(r.hi-v)/(r.hi-r.lo)*(H-T-B);
+ for(const v of r.t)g.append(sv('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),style:'stroke:var('+(!p&&v===0?'--mut':'--line')+')'}),sv('text',{x:L-8,y:Y(v)+4,'text-anchor':'end'},axis(v,r.st,p)));
+ if(bar){const w=Math.max(.8,Math.min(26,bw>4?bw-2:bw)),d={up:'',dn:''};vs.forEach((v,i)=>{if(v==null)return;const y=Y(Math.max(0,v)),h=Math.max(.8,Math.abs(Y(v)-Y(0)));d[v>=0?'up':'dn']+='M'+(X(i)-w/2).toFixed(1)+' '+y.toFixed(1)+'h'+w.toFixed(1)+'v'+h.toFixed(1)+'h-'+w.toFixed(1)+'z'});g.append(sv('path',{d:d.up,style:'fill:var(--down)'}),sv('path',{d:d.dn,style:'fill:var(--up)'}))}
+ else{const ends=[],few=ks.length<=14;for(const x of Q){let d='',pen=false;x.v.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);pen=true});g.append(sv('path',{d,fill:'none',style:'stroke:'+x.col,'stroke-width':2,'stroke-linejoin':'round'}));
+   const z=x.v.findLastIndex(v=>v!=null);x.v.forEach((v,i)=>{if(v!=null&&(few||many&&i===z))g.append(sv('circle',{cx:X(i),cy:Y(v),r:4,style:'fill:'+x.col+';stroke:var(--panel)','stroke-width':2}))});if(z>=0)ends.push({y:Y(x.v[z]),n:x.n.length>17?x.n.slice(0,16)+'…':x.n})}
+  if(many&&!phone){ends.sort((a,b)=>a.y-b.y);ends.forEach((x,i)=>{if(i&&x.y<ends[i-1].y+15)x.y=ends[i-1].y+15});const over=ends.length?Math.max(0,ends[ends.length-1].y-(H-B)):0;ends.forEach(x=>g.append(sv('text',{class:'e',x:W-R+10,y:x.y-over+4},x.n)))}}
+ if(!many&&ks.length<=14&&bw>(p?52:46))vs.forEach((v,i)=>{if(v!=null)g.append(sv('text',{class:'v',x:X(i),y:!bar?Math.max(11,Y(v)-9):v>=0?Math.max(11,Y(v)-5):Math.min(H-B-2,Y(v)+15),'text-anchor':'middle'},p?v.toFixed(2):sgn(v)))});
+ ticksX(g,hf,ks,X,H,phone);
+ const hair=sv('line',{y1:T,y2:H-B,style:'stroke:var(--mut)',visibility:'hidden'});g.append(hair);const f=hf,m=hm,since=lab(f,base);
+ g.onpointermove=e=>{const i=Math.max(0,Math.min(ks.length-1,Math.floor((e.clientX-g.getBoundingClientRect().left-L)/bw)));hair.setAttribute('x1',X(i));hair.setAttribute('x2',X(i));hair.setAttribute('visibility','visible');const head=(f==='w'?'Week ending ':'')+lab(f,ks[i])+(running(f,ks[i])?' (so far)':'');
+  tip(e,[head,...(many?Q.map(x=>(p?rs(x.v[i]):sgn(x.v[i])).padStart(8)+'  '+x.n):[...(m==='p'?[]:[sgn(vs[i],2)+(m==='y'?' on a year earlier':m==='s'?' since '+since:' on the previous '+WORD[f])]),rs(value(s,f,ks[i]))])].join('\n'))};
+ g.onpointerleave=()=>{hair.setAttribute('visibility','hidden');untip()};
+ if(many)return;
+ const hiV=Math.max(...ok),loV=Math.min(...ok),q=(t,v,k,n)=>{const d=el('div'),h=el('span','',t);h.append(iBtn(t.toLowerCase(),NOTE[n]));d.append(h);d.append(el('b','',v),k||'');return d},fm=v=>p?rs(v):sgn(v,2);
+ const l=running(f,ks[ks.length-1]),c0=value(s,f,ks[0],l),c1=value(s,f,ks[ks.length-1],l);
+ if(m!=='s')$('hstat').append(q('Price change, start to end',sgn(chg(c0,c1)),rs(c0)+' to '+rs(c1)+(l?', same days':''),'total'));
+ $('hstat').append(q('Highest',fm(hiV),lab(f,ks[vs.indexOf(hiV)]),'high'),q('Lowest',fm(loV),lab(f,ks[vs.indexOf(loV)]),'low'));
+ if(bar)$('hstat').append(q('How often it rose',ok.filter(v=>v>0).length+' of '+ok.length,WORD[f]+'s shown','rose'))}
+function calendar(s){
+ const t=el('table'),hd=el('thead'),h=el('tr'),bd=el('tbody');h.append(el('th','','Year'),...MON.map(m=>el('th','',m)));hd.append(h);
+ for(let y=+last.slice(0,4);y>=2015;y--){const r=el('tr'),c=el('th','',y),v=MON.map((_,m)=>{const k=y+'-'+String(m+1).padStart(2,'0');return at('m',k)<0?null:cell(s,'m',k,hm)});if(v.every(x=>x==null))continue;c.scope='row';r.append(c,...v.map(x=>{const d=el('td','',show(x,hm));paint(d,x,hm);return d}));if(hmo)r.children[hmo].classList.add('pick');bd.append(r)}
+ if(hmo)h.children[hmo].classList.add('pick');t.append(hd,bd);$('hcalt').replaceChildren(t)}
+// prices on the first and last date shown, and the change between them
+const pair=s=>{const l=running(hf,to),a=value(s,hf,from,l),b=value(s,hf,to,l);return{a,b,c:from<to?chg(a,b):null}};
+// the same dates in earlier years
+function spans(){const R=[];if(from<to)for(let n=1;+to.slice(0,4)-n>=2015;n++){const a=past(hf,from,n),b=past(hf,to,n);if(a&&b&&a<b)R.push({y:+to.slice(0,4)-n,a,b})}return R}
+const then=(s,x)=>{const l=running(hf,to);return chg(value(s,hf,x.a,l),value(s,hf,x.b,l))};
+function draw(i){hi=i;more=more.map(x=>x===i?null:x);history();$('hh').scrollIntoView({block:'center'})}
+const PER=37;
+function grid(ks){
+ const n=ks.length,years=cols==='y',ids=n?rowIds():[],L=ids.map(i=>({i,s:S[i],...pair(S[i])})),when=from<to?lab(hf,from)+' to '+lab(hf,to):lab(hf,to);
+ const D=years?spans().filter(x=>L.some(({s})=>then(s,x)!=null)):[],shown=allYears?D:D.slice(0,5),end=n-page*PER,part=years?[]:ks.slice(Math.max(0,end-PER),end);
+ // with “Change since start” the last column already is the change from start to end
+ const total=n>1&&(years||hm!=='s');
+ seg('hcols',[['p','Each '+WORD[hf]],['y','Same dates in earlier years',n<2]],cols,c=>{cols=c;page=0;grid(ks)});
+ $('hrows').replaceChildren(...[['main','Main items'],['top','Largest changes'],['all','All'],['groups','Groups'],...[...new Set(items.map(x=>x.g))].map(g=>[g,g])].map(([k,t])=>{const b=el('button','',t);b.type='button';b.setAttribute('aria-pressed',k===rows);b.onclick=()=>{rows=k;closePick();grid(ks)};return b}));
+ seg('hord',[['list','By group'],['change','Largest change first']],rows==='top'?'change':order,o=>{order=o;if(rows==='top')rows='all';grid(ks)});
+ $('hold').hidden=$('hnew').hidden=years||n<=PER;$('hold').disabled=end-PER<=0;$('hnew').disabled=page<=0;$('hold').onclick=()=>{page++;grid(ks)};$('hnew').onclick=()=>{page--;grid(ks)};
+ $('hyears').hidden=D.length<6;$('hyears').textContent=allYears?'Show 5 earlier years':'Show all '+D.length+' earlier years';$('hyears').onclick=()=>{allYears=!allYears;grid(ks)};
+ $('hmsg').textContent='';$('hcopy').hidden=!L.length;pickLabel();
+ $('htsub').textContent=!n?'':(rows==='top'?'The five highest and five lowest changes from start to end. ':'')+(years?'Change from '+when+', and over the same dates in earlier years.':what()[0].toUpperCase()+what().slice(1)+(hm==='p'?' in ₹':'')+', '+(hf==='w'?'weeks ending ':'')+lab(hf,part[0])+' to '+lab(hf,part[part.length-1])+(hf==='m'&&hmo?', '+LONG[hmo-1]+' only':'')+(n>PER?' of your chosen dates.':'.')+(hm==='s'?' Rows are blank if there is no price on the start date.':''));
+ if(!L.length){$('htab').replaceChildren(el('p','soft',!n?'No figures for these dates.':'No commodity is selected. Choose some under “Choose rows”.'));return}
+ const t=el('table'),hd=el('thead'),h=el('tr'),bd=el('tbody'),same=part.length&&part[0].slice(0,4)===part[part.length-1].slice(0,4);t.className=years?'yr':'';
+ h.append(el('th','','Item'));if(total)h.append(el('th','tot','Start to end'));if(years)h.append(el('th','',lab(hf,from)+', ₹'),el('th','',lab(hf,to)+', ₹'),...shown.map(x=>el('th','',x.y)));else h.append(el('th','','CPI weight'),...part.map(k=>el('th','',lab(hf,k,same))));hd.append(h);
+ const colour=(v,mode,c)=>{const q=el('td',c||'',show(v,mode));paint(q,v,mode);return q};
+ for(const{i,s,a,b,c}of L){const r=el('tr',s.group?'g':''),th=el('th'),o=el('button','',s.n);th.scope='row';o.type='button';o.title='Draw the chart of '+s.n;o.onclick=()=>draw(i);th.append(o);if(s.u)th.append(el('small','',s.u));r.append(th);if(total)r.append(colour(c,'c','tot'));
+  if(years)r.append(el('td','w',a==null?'':a.toFixed(2)),el('td','w',b==null?'':b.toFixed(2)),...shown.map(x=>colour(then(s,x),'c')));else r.append(el('td','w',s.w?s.w.toFixed(2):''),...part.map(k=>colour(cell(s,hf,k,hm),hm)));bd.append(r)}
+ t.append(hd,bd);$('htab').replaceChildren(t);$('htab').scrollLeft=years?0:1e6;
+ $('hcopy').onclick=async()=>{const f=v=>v==null?'':v.toFixed(2),span=total?['Start to end, %']:[],out=[['Item','Unit','CPI weight',...span,...(years?[lab(hf,from)+', ₹',lab(hf,to)+', ₹',...D.map(x=>x.y+', %')]:ks.map(k=>lab(hf,k)))],...L.map(({s,a,b,c})=>[s.n,s.u||'kg',s.w?s.w.toFixed(2):'',...(total?[f(c)]:[]),...(years?[f(a),f(b),...D.map(x=>f(then(s,x)))]:ks.map(k=>f(cell(s,hf,k,hm))))])].map(r=>r.join('\t')).join('\n');
+  try{await navigator.clipboard.writeText(out);$('hmsg').textContent='Copied '+L.length+(L.length===1?' row':' rows')+(years?' with every earlier year':' for all '+n+' '+WORD[hf]+(n===1?'':'s'))+'. Paste into Excel.'}catch(e){$('hmsg').textContent='This browser did not allow copying.'}}}
+
+// ---- the second view: these prices beside CPI ----
+// CPI figures come from the dashboard's own CPI data, so a new CPI upload shows here by itself. Older ones come from cpi2012.json, as in Find a class on the CPI page. Everything else is worked out from the daily prices.
+// The two CPI series (2012 = 100 and 2024 = 100) are never joined: every CPI change compares two months of the same series.
+const versus=(()=>{
+// name on this page, CPI item code. Garlic and ginger have prices only from January 2026, so they stay out of the totals. Palm oil and broken rice have no CPI item
+const PAIRS=[['Rice','01.1.1.1.1.01'],['Wheat','01.1.1.1.1.02'],['Atta (wheat)','01.1.1.2.1.01'],['Maida (wheat)','01.1.1.2.1.02'],['Suji','01.1.1.9.1.01'],['Bajra','01.1.1.1.1.05'],['Jowar','01.1.1.1.1.03'],['Ragi','01.1.1.1.1.04'],['Gram dal','01.1.7.6.1.05'],['Tur (arhar) dal','01.1.7.6.1.01'],['Urad dal','01.1.7.6.1.03'],['Moong dal','01.1.7.6.1.02'],['Masoor dal','01.1.7.6.1.04'],['Besan','01.1.7.9.1.01'],['Potato','01.1.7.5.1.01'],['Onion','01.1.7.4.1.01'],['Tomato','01.1.7.2.1.01'],['Brinjal','01.1.7.2.1.03'],['Garlic','01.1.7.4.1.02'],['Groundnut oil','01.1.5.1.1.03'],['Mustard oil','01.1.5.1.1.02'],['Vanaspati','01.1.5.3.1.01'],['Soya and sunflower oil','01.1.5.1.1.01',['Soya oil','Sunflower oil']],['Desi ghee','01.1.5.2.1.01'],['Butter','01.1.5.2.1.02'],['Milk','01.1.4.1.1.01'],['Eggs','01.1.4.8.1.01'],['Banana','01.1.6.1.1.01'],['Black pepper','01.1.9.4.1.07'],['Coriander','01.1.9.4.1.03'],['Cumin seed','01.1.9.4.1.02'],['Red chillies','01.1.9.4.1.01'],['Turmeric','01.1.9.4.1.05'],['Ginger','01.1.9.4.1.04'],['Sugar','01.1.8.1.1.01'],['Gur','01.1.8.1.1.02'],['Tea (loose)','01.2.3.0.1.01'],['Salt','01.1.9.3.1.01']];
+const OUT=['Garlic','Ginger'],FATS=['Desi ghee','Butter'],SHORT=['Rice','Wheat','Tur (arhar) dal','Potato','Onion','Tomato','Mustard oil','Milk','Sugar'];
+// the colours of the heatmaps on the CPI page, for momentum (MOMS) and inflation (TINTS). Change them there and here together
+const TINTS=[[-4,'#45907c'],[1,'#93ccb5'],[3,'#d3e6b5'],[4,'#efdc9c'],[5,'#f0bd7e'],[7,'#e39086'],[12,'#b04b4b']],rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),
+ tint=(v,T)=>{const n=T.length,x=Math.max(T[0][0],Math.min(T[n-1][0],v)),j=T.findIndex(q=>x<q[0]),k=j<0?n-1:Math.max(1,j),[a,p]=T[k-1],[b,q]=T[k],A=rgb(p),B=rgb(q);return A.map((c,i)=>Math.round(c+(B[i]-c)*(x-a)/(b-a)))},
+ // black or white text, whichever is easier to read on the colour
+ inkOn=c=>{const[r,g,b]=c.map(x=>(x/=255)<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b>.19?'#10161d':'#fff'},css3=c=>'rgb('+c.join(',')+')';
+const MOMS=[[-5,'#2f7564'],[-1,'#45907c'],[0,'#62a892'],[0,'#93ccb5'],[1/12,'#93ccb5'],[3/12,'#d3e6b5'],[4/12,'#efdc9c'],[5/12,'#f0bd7e'],[7/12,'#e39086'],[1,'#d67870'],[2,'#c55f5b'],[5,'#a9454a']],MOMK=[-5,-1,0,2/12,4/12,6/12,1,2,5];
+const MS=[['m','Momentum, m-o-m'],['y','Inflation, y-o-y'],['p','Price']],GAP={m:1,y:12},SPAN={'6M':6,'1Y':12,'3Y':36,'5Y':60},CPIC='var(--cpi)',DOCC='var(--doca)';
+let cpi=null,cpiId='',asked=0,asking=false,R=[],M=[],N=0,L=0;                            // R: rows, the combined index first. M: months. N and L: the last month with CPI, and with prices
+let old,Z=0,vo=0;   // old: the 2012 series, null if it could not be loaded. Z: the first month of the 2024 series. vo: the one month shown, 0 for all
+let cur=0,ms='m',S0=0,E=0,quick='3Y',mi=0,sort='',dir=-1,view='main',picked=new Set;
+const say=(t,err)=>{$('vload').textContent=t||'';$('vload').hidden=!t;$('vload').className=err?'err':'soft'};
+const pc=(x,i,j)=>j<0||x[i]==null||x[j]==null?null:(x[i]/x[j]-1)*100;
+function work(){
+ const at=new Map(cpi.items.map((x,i)=>[x.c,i])),real=Object.keys(cpi.months).sort().filter(m=>!cpi.months[m].every(v=>v===100)); // 2024 holds placeholders, all 100
+ const first=old?[old.first,[...daily.keys()].sort()[0].slice(0,7)].sort()[1]:real[0],before=(c,m)=>{const v=old?.items[c]?.v;return v?v[(+m.slice(0,4)-old.first.slice(0,4))*12+ +m.slice(5)-old.first.slice(5)]??null:null};
+ const sum=new Map;for(const[k,r]of daily){const m=k.slice(0,7);if(m<first)continue;if(!sum.has(m))sum.set(m,items.map(()=>[0,0]));const t=sum.get(m);r.forEach((v,i)=>{if(v!=null){t[i][0]+=v;t[i][1]++}})}
+ M=[...new Set([...real,...sum.keys()])].sort();const ends=M.length-1;N=M.indexOf(real[real.length-1]);Z=M.indexOf(real[0]);L=M.indexOf([...sum.keys()].sort().pop());
+ const I=[];for(const[n,c,parts=[n]]of PAIRS){const q=at.get(c);if(q==null)continue;const x=parts.map(p=>items.findIndex(z=>z.n===p)),P=x.map(i=>M.map(m=>{const t=sum.get(m)?.[i];return t&&t[1]?t[0]/t[1]:null})),C=M.map(m=>m<real[0]?null:cpi.months[m]?.[q]??null);
+  // prices on the scale of the CPI index: they start at its level in the first month that has both, and then follow the average of the monthly changes
+  const f=M.findIndex((_,i)=>C[i]!=null&&P.every(p=>p[i]!=null)),D=M.map(()=>null),step=i=>P.some(p=>p[i]==null||p[i-1]==null)?null:1+P.reduce((s,p)=>s+p[i]/p[i-1]-1,0)/P.length;
+  if(f>=0){D[f]=C[f];if(P.length===1)M.forEach((_,i)=>{if(i!==f&&P[0][i]!=null)D[i]=C[f]*P[0][i]/P[0][f]});else{for(let i=f+1;i<=ends;i++)D[i]=D[i-1]==null||step(i)==null?null:D[i-1]*step(i);for(let i=f;i>0;i--)D[i-1]=D[i]==null||step(i)==null?null:D[i]/step(i)}}
+  I.push({n,c:cpi.items[q].n.trim(),w:cpi.items[q].w,g:items[x[0]].g,u:items[x[0]].u||'kg',I:C,O:M.map(m=>before(c,m)),has:!!old?.items[c],D,P:M.map((_,i)=>P.some(p=>p[i]==null)?null:P.reduce((s,p)=>s+p[i],0)/P.length),core:!OUT.includes(n)})}
+ const total=(n,z,more)=>{const w=z.reduce((s,r)=>s+r.w,0),f=k=>M.map((_,i)=>z.some(r=>r[k][i]==null)?null:z.reduce((s,r)=>s+r.w*r[k][i],0)/w);return{n,w,c:z.length+' items',I:f('I'),D:f('D'),core:true,...more}};
+ const k=I.filter(r=>r.core),sub=r=>r.g!=='Oils and fats'?r.g:FATS.includes(r.n)?'Fats':'Edible oils';
+ R=[total('Combined index',k,{all:true}),...[...new Set(k.map(sub))].map(s=>{const z=k.filter(r=>sub(r)===s);return total(s,z,{group:true,g:z[0].g})}),...I];
+ // a change within the 2024 series, or else within the 2012 series
+ for(const r of I)for(const q in GAP){const g=GAP[q];r[q]={C:M.map((_,i)=>i-g>=Z?pc(r.I,i,i-g):pc(r.O,i,i-g)),D:M.map((_,i)=>pc(r.D,i,i-g))}}
+ // Totals before that: the average change, by today's CPI weights, of the items that have both figures for that month. They need two thirds of the weight
+ for(const[r,z]of[[R[0],k],...R.filter(x=>x.group).map(x=>[x,k.filter(y=>sub(y)===x.n)])]){r.all12={};for(const q in GAP){const g=GAP[q],n=[],C=[],D=[];M.forEach((_,i)=>{if(i-g>=Z){C[i]=pc(r.I,i,i-g);D[i]=pc(r.D,i,i-g);n[i]=z.length;return}const y=z.filter(x=>x[q].C[i]!=null&&x[q].D[i]!=null),w=y.reduce((s,x)=>s+x.w,0),ok=w>=r.w*2/3,f=k=>ok?y.reduce((s,x)=>s+x.w*x[q][k][i],0)/w:null;C[i]=f('C');D[i]=f('D');n[i]=ok?y.length:0});r[q]={C,D};r.all12[q]=n}r.size=z.length}}
+const start=()=>ms==='p'?Z:GAP[ms],a=()=>Math.max(S0,start()),one=()=>ms==='p'?0:vo,turn=()=>ms==='p'?-1:Z+GAP[ms]; // turn: the first month whose change is within the 2024 series
+const ix=()=>{const t=[];for(let i=a();i<=E;i++)if(!one()||+M[i].slice(5)===one())t.push(i);return t},G=()=>[...new Set(R.slice(1).map(r=>r.g))],mon=i=>lab('m',M[i]),upTo=i=>running('m',M[i])&&i>N?' (to '+ +last.slice(8)+' '+MON[+last.slice(5,7)-1]+')':'';
+// both series in the chosen measure. For prices, the first month shown that has both is 100
+function two(r){if(ms!=='p')return r[ms];const b=r.D.findIndex((v,i)=>i>=a()&&v!=null&&r.I[i]!=null),f=q=>q.map((v,i)=>b<0||i<b||v==null?null:v/q[b]*100);return{C:f(r.I),D:f(r.D),b}}
+function match(r){const q=two(r),p=[];for(const i of ix())if(q.C[i]!=null&&q.D[i]!=null)p.push([q.C[i],q.D[i]]);const n=p.length;if(!n)return{n};
+ const sum=f=>p.reduce((s,x)=>s+f(x),0),c=sum(x=>x[0])/n,d=sum(x=>x[1])/n,v=Math.sqrt(sum(x=>(x[0]-c)**2)*sum(x=>(x[1]-d)**2)),all=i=>(p.reduce((s,x)=>s*(1+x[i]/100),1)-1)*100;
+ return{n,gap:sum(x=>Math.abs(x[0]-x[1]))/n,same:sum(x=>x[0]*x[1]>0),r:n<6||!v?null:sum(x=>(x[0]-c)*(x[1]-d))/v,cc:all(0),cd:all(1),c,d}}
+const num=(v,d=2)=>v==null?'':(v<0?'−':'')+Math.abs(v).toFixed(d),val=(r,k)=>{const q=two(r),v=q[k][mi];return v==null||ms==='p'&&mi<=q.b?null:ms==='p'?v-100:v},gap=r=>{const c=val(r,'C'),d=val(r,'D');return c==null||d==null?null:d-c};
+const setQuick=n=>{quick=n;S0=n==='All'?0:Math.max(0,E-SPAN[n]+(ms==='p'?0:1))};
+function draw(){
+ untip();noInfo();const f=start();if(ms==='p'&&S0<Z&&quick!=='All'&&!SPAN[quick])quick='All';seg('vm',MS,ms,k=>{if(one())mi=Math.min(E,N);ms=k;if(E<start())E=L;if(quick)setQuick(quick);draw()});
+ if(E<f){for(const i of['vline','vstat','vtab'])$(i).replaceChildren();say('Inflation needs 13 months of CPI figures.');return}
+ const ks=M.slice(f,L+1),q=Object.keys(SPAN).filter(n=>SPAN[n]<=E-f&&(!one()||SPAN[n]>12));if(quick&&!q.includes(quick))quick='All';if(quick)setQuick(quick);
+ $('vow').hidden=ms==='p';$('vo').value=vo;
+ datePick($('vsb'),'vs','Start','m',ks,M[a()],k=>{S0=M.indexOf(k);quick='';if(S0>E)E=L;draw()},M[E]);datePick($('veb'),'ve','End','m',ks,M[E],k=>{E=M.indexOf(k);if(quick)setQuick(quick);else if(S0>E)S0=f;draw()},M[a()]);
+ seg('vq',[...q,'All'].map(n=>[n,n==='All'?n:SPAN[n]<12?SPAN[n]+' months':SPAN[n]/12+(SPAN[n]>12?' years':' year')]),quick,n=>{setQuick(n);draw()});
+ if(one()){const t=ix(),both=t.filter(i=>i<=N);mi=(both.length?both:t).pop()??E}else if(mi<a()||mi>E||mi>N&&E<L)mi=Math.max(a(),Math.min(E,N));
+ key();top();table()}
+// the colour scale above the table: equal steps, as on the CPI page
+function key(){const T=ms==='m'?MOMS:TINTS,K=ms==='m'?MOMK:[-4,0,2,4,6,8,12],n=K.length-1,g=el('div','vbar'),l=el('div','vlab');$('vkey').hidden=ms==='p';if(ms==='p')return;
+ g.style.background='linear-gradient(90deg,'+K.slice(1).flatMap((b,k)=>[0,.25,.5,.75,.999].map(t=>css3(tint(K[k]+(b-K[k])*t,T))+' '+((k+t)/n*100).toFixed(1)+'%')).join(',')+')';
+ l.append(...K.map((v,k)=>el('span','',(k===0?'≤':k===n?'≥':'')+(v<0?'−':'')+Math.abs(v).toFixed(v%1?2:0)+(k===0||k===n?'%':''))));$('vkey').replaceChildren(g,l)}
+function top(){
+ const r=R[cur],q=two(r),s=match(r),e=Math.min(E,N),g=new Map;
+ R.forEach((x,i)=>{const n=x.all||x.group?'Combined and groups':x.g;if(!g.has(n)){const o=el('optgroup');o.label=n;g.set(n,o)}const o=el('option','',x.n);o.value=i;g.get(n).append(o)});$('vi').replaceChildren(...g.values());$('vi').value=cur;
+ $('vh').textContent=(r.all?'Combined index':r.n)+': CPI and DOCA '+{m:'month-on-month change',y:'change on a year earlier',p:'prices'}[ms]+(one()?', every '+LONG[one()-1]:'');
+ const T=turn(),early=ms!=='p'&&a()<T,few=early&&r.all12?r.all12[ms].slice(a(),Math.min(T,E+1)).filter(n=>n):[],lo=Math.min(...few),hi=Math.max(...few),d0=r.D.findIndex(v=>v!=null);
+ $('vsub').textContent=(r.P?'CPI item: '+r.c+'. ':r.c+', CPI weight '+r.w.toFixed(2)+'%. ')+mon(a())+' to '+mon(E)+upTo(E)+(ms==='p'&&q.b>=0?', '+mon(q.b)+' = 100.':'.')+(r.P&&d0>a()?' DOCA prices start in '+mon(d0)+'.':'')+(!early?'':r.P?r.has?'':old?' The 2012 CPI series has no separate figure for it, so CPI starts in '+mon(T)+'.':'':few.length?' Before '+mon(T)+(lo===hi?' it covers '+lo:', it covers '+lo+' to '+hi)+' of the '+r.size+' items.':' Before '+mon(T)+', too few of its items are in both sources.');
+ const stat=(t,b,x)=>{const d=el('div');d.append(el('span','',t),el('b','',b),el('small','',x||''));return d},last2=k=>q[k][e]==null||ms==='p'&&e<=q.b?null:q[k][e]-(ms==='p'?100:0),span=ms==='p'?q.b<0?'':mon(q.b)+' to '+mon(e):mon(e);
+ const cor=stat('Correlation',s.r==null?'n/a':num(s.r),s.r==null?'needs 6 '+(one()?'years':'months')+' of both':'1 is a perfect match'),av=stat('Average gap',s.n?s.gap.toFixed(2):'n/a','percentage points');
+ $('vstat').replaceChildren(...ms==='m'?[stat('Same direction',s.n?s.same+' of '+s.n:'n/a',(one()?'years':'months')+' both rose or both fell'),cor,av,...(one()||early?[stat('Average, CPI',s.n?sgn(s.c,2):'n/a',one()?LONG[one()-1]+', '+s.n+(s.n===1?' year':' years'):'a month'),stat('Average, DOCA',s.n?sgn(s.d,2):'n/a',one()?LONG[one()-1]+', '+s.n+(s.n===1?' year':' years'):'a month')]:[stat('Total change, CPI',s.n?sgn(s.cc):'n/a'),stat('Total change, DOCA',s.n?sgn(s.cd):'n/a')])]:
+  ms==='y'&&one()?[stat('Average, CPI',s.n?sgn(s.c,2):'n/a',LONG[one()-1]+', '+s.n+(s.n===1?' year':' years')),stat('Average, DOCA',s.n?sgn(s.d,2):'n/a',LONG[one()-1]+', '+s.n+(s.n===1?' year':' years')),av,cor]:[stat('CPI',sgn(last2('C'),ms==='p'?1:2),span),stat('DOCA',sgn(last2('D'),ms==='p'?1:2),span),...(ms==='y'?[av,cor]:r.P?[stat('DOCA price',rs(r.P[E]),'per '+r.u+', '+mon(E))]:[])]);chart()}
+function chart(){
+ const g=$('vline'),W=g.clientWidth;if(!W||!R.length)return;const r=R[cur],q=two(r),J=ix(),ks=J.map(i=>M[i]),bars=one()>0,phone=W<520,H=300,Lx=56,Rx=phone||bars?10:64,T=12,B=30,Q=[['CPI',CPIC,q.C],['DOCA',DOCC,q.D]].map(([n,c,v])=>({n,c,v:J.map(i=>v[i])})),ok=Q.flatMap(x=>x.v).filter(v=>v!=null),p=ms==='p';
+ g.replaceChildren();g.onpointermove=g.onpointerleave=null;if(!ok.length){g.append(sv('text',{x:8,y:60},'No figures for these months.'));return}
+ const z=p?100:0,t=nice(Math.min(z,...ok),Math.max(z,...ok)),bw=(W-Lx-Rx)/ks.length,X=i=>Lx+(i+.5)*bw,Y=v=>T+(t.hi-v)/(t.hi-t.lo)*(H-T-B);
+ for(const v of t.t)g.append(sv('line',{x1:Lx,x2:W-Rx,y1:Y(v),y2:Y(v),style:'stroke:var('+(Math.abs(v-z)<1e-9?'--mut':'--line')+')'}),sv('text',{x:Lx-8,y:Y(v)+4,'text-anchor':'end'},p?num(v,dec(t.st)):axis(v,t.st)));
+ // where the CPI figures pass from the 2012 to the 2024 series
+ const z2=J.findIndex(i=>i>=turn());if(z2>0&&r.has!==false&&Q[0].v.slice(0,z2).some(v=>v!=null)){const x=Lx+z2*bw;g.append(sv('line',{x1:x,x2:x,y1:T,y2:H-B,style:'stroke:var(--ink-dim)','stroke-dasharray':'2 4'}));if(x-Lx>84)g.append(sv('text',{x:x-7,y:T+9,'text-anchor':'end'},'2012 series'));if(W-Rx-x>84)g.append(sv('text',{x:x+7,y:T+9},'2024 series'))}
+ const ends=[];if(bars){const w=Math.max(2,Math.min(22,bw*.36));Q.forEach((x,k)=>x.v.forEach((v,i)=>{if(v==null)return;const y=Y(Math.max(0,v)),h=Math.max(1,Math.abs(Y(v)-Y(0)));g.append(sv('rect',{x:X(i)+(k?1:-w-1),y,width:w,height:h,rx:1.5,style:'fill:'+x.c}))}));J.forEach((i,k)=>g.append(sv('text',{x:X(k),y:H-8,'text-anchor':'middle'},phone&&J.length>7?M[i].slice(2,4):M[i].slice(0,4))))}
+ else for(const x of Q){let d='',pen=false;x.v.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);pen=true});g.append(sv('path',{d,fill:'none',style:'stroke:'+x.c,'stroke-width':2,'stroke-linejoin':'round'}));const k=x.v.findLastIndex(v=>v!=null);if(k>=0){g.append(sv('circle',{cx:X(k),cy:Y(x.v[k]),r:4,style:'fill:'+x.c+';stroke:var(--panel)','stroke-width':2}));ends.push({n:x.n,x:X(k),y:Y(x.v[k])})}}
+ if(!phone&&!bars){ends.sort((x,y)=>x.y-y.y);if(ends[1]&&ends[1].y<ends[0].y+15){const m=(ends[0].y+ends[1].y)/2;ends[0].y=m-8;ends[1].y=m+8}for(const x of ends)g.append(sv('text',{class:'e',x:W-Rx+10,y:x.y+4},x.n))}
+ if(!bars)ticksX(g,'m',ks,X,H,phone);const hair=sv('line',{y1:T,y2:H-B,style:'stroke:var(--mut)',visibility:'hidden'});g.append(hair);
+ g.onpointermove=e=>{const i=Math.max(0,Math.min(ks.length-1,Math.floor((e.clientX-g.getBoundingClientRect().left-Lx)/bw))),j=J[i];hair.setAttribute('x1',X(i));hair.setAttribute('x2',X(i));hair.setAttribute('visibility','visible');
+  const f=v=>v==null?'n/a':p?num(v,1):sgn(v,2);tip(e,mon(j)+upTo(j)+'\nCPI   '+(Q[0].v[i]==null&&j>N?'not out yet':f(Q[0].v[i]))+'\nDOCA  '+f(Q[1].v[i])+(p&&r.P?.[j]!=null?', '+rs(r.P[j])+' per '+r.u:'')+(p||j>=turn()?'':'\nCPI from the 2012 series'+(r.all12&&r.all12[ms][j]?', '+r.all12[ms][j]+' of '+r.size+' items':'')))};
+ g.onpointerleave=()=>{untip();hair.setAttribute('visibility','hidden')}}
+// columns: key, heading, figure, text, and whether the cell is coloured
+const cols=()=>[['w','CPI weight',r=>r.w,v=>v.toFixed(2)],...(ms==='p'?[['i','CPI index, 2024 = 100',r=>r.I[mi],v=>num(v,1)],['u','DOCA price, ₹',r=>r.P?r.P[mi]:null,v=>v.toFixed(2)]]:[]),['c',ms==='p'?'CPI change':'CPI',r=>val(r,'C'),v=>sgn(v,2),true],['d',ms==='p'?'DOCA change':'DOCA',r=>val(r,'D'),v=>sgn(v,2),true],['x','DOCA minus CPI, points',gap,v=>(v>0?'+':'')+num(v)],
+ ...(ms==='p'?[]:[ms==='m'?['s','Same direction',r=>r.q.n?r.q.same/r.q.n:null,(v,r)=>r.q.same+' of '+r.q.n]:['g','Average gap, points',r=>r.q.n?r.q.gap:null,v=>num(v)],['r','Correlation',r=>r.q.r,v=>num(v)]])];
+function ids(){const z=R.map((_,i)=>i).slice(1);return view==='own'?R.map((_,i)=>i).filter(i=>picked.has(i)):[0,...view==='main'?z.filter(i=>SHORT.includes(R[i].n)&&!R[i].group):view==='groups'?z.filter(i=>R[i].group):view==='top'?z.filter(i=>!R[i].group&&gap(R[i])!=null).sort((x,y)=>Math.abs(gap(R[y]))-Math.abs(gap(R[x]))).slice(0,10):view==='all'?G().flatMap(g=>z.filter(i=>R[i].g===g)):z.filter(i=>R[i].g===view)]}
+function table(){
+ $('vmw').hidden=one()>0;if(!one())datePick($('vmb'),'vmo','Month','m',M.slice(a(),E+1),M[mi],k=>{mi=M.indexOf(k);table()});
+ $('vrows').replaceChildren(...[['main','Main items'],['top','Largest gaps'],['all','All'],['groups','Groups'],...G().map(g=>[g,g])].map(([k,t])=>{const b=el('button','',t);b.type='button';b.setAttribute('aria-pressed',k===view);b.onclick=()=>{view=k;sort='';closePick();table();$('vrows').querySelector('[aria-pressed=true]').focus({preventScroll:true})};return b}));
+ for(const r of R)r.q=match(r);const C=cols();if(!C.some(c=>c[0]===sort))sort='';let it=ids();$('vpick').firstChild.textContent='Choose rows: '+it.length+' of '+R.length+' ▾';$('vmsg').textContent='';
+ const f=C.find(c=>c[0]===sort)?.[2];if(f){const z=it[0]===0&&view!=='own'?[0]:[];it=[...z,...it.slice(z.length).sort((x,y)=>{const u=f(R[x]),v=f(R[y]);return u==null?(v==null?0:1):v==null?-1:dir*(u-v)})]}
+ $('vtsub').textContent=(view==='top'?it.length>1?'The ten items that differ most in '+mon(mi)+'. ':'There is no gap to show for '+mon(mi)+'. ':'')+(ms==='p'?'Changes from '+mon(a())+' to '+mon(mi)+upTo(mi)+'.':{m:'Month-on-month',y:'Year-on-year'}[ms]+' change in '+mon(mi)+upTo(mi)+'. The last two columns cover '+mon(a())+' to '+mon(E)+'.')+(mi<turn()?' CPI is from the 2012 series.':'')+(mi>N?' CPI for this month is not out yet.':'');
+ if(one())$('vtsub').textContent=(view==='top'&&it.length>1?'The ten items that differ most in '+mon(mi)+'. ':'')+{m:'Month-on-month',y:'Year-on-year'}[ms]+' change in '+LONG[one()-1]+' of each year, latest first.';
+ $('vcopy').hidden=!it.length;if(!it.length){$('vtab').replaceChildren(el('p','soft','No row is selected. Choose some under “Choose rows”.'));return}
+ if(one())return eachYear(it);
+ const t=el('table','yr'),hd=el('thead'),h=el('tr'),bd=el('tbody');h.append(el('th','','Item'));
+ for(const[k,n]of C){const x=el('th'),b=el('button','',n+(sort===k?dir<0?' ↓':' ↑':''));b.type='button';b.title='Sort by this column';x.scope='col';if(sort===k)x.setAttribute('aria-sort',dir<0?'descending':'ascending');b.onclick=()=>{if(sort===k&&dir>0)sort='';else if(sort===k)dir=1;else{sort=k;dir=-1}table();$('vtab').querySelectorAll('thead button')[C.findIndex(c=>c[0]===k)].focus({preventScroll:true})};x.append(b);h.append(x)}hd.append(h);
+ for(const i of it){const r=R[i],q=el('tr',(r.all||r.group?'g':'')+(i===cur?' on':'')),x=el('th'),b=el('button','',r.n);x.scope='row';b.type='button';b.title='Draw the chart of '+r.n;b.onclick=()=>{cur=i;top();table();$('vh').scrollIntoView({block:'center'})};x.append(b);if(r.P&&r.u!=='kg')x.append(el('small','',r.u));q.append(x);
+  for(const[,,g,w,col]of C){const v=g(r),d=el('td',col?'':'w',v==null?'':w(v,r));if(col)shade(d,v);q.append(d)}bd.append(q)}
+ t.append(hd,bd);$('vtab').replaceChildren(t);
+ $('vcopy').onclick=()=>copy([['Item','CPI item','Unit',...C.map(c=>c[1])],...it.map(i=>{const r=R[i];return[r.n,r.c,r.P?r.u:'',...C.map(c=>{const v=c[2](r);return v==null?'':c[0]==='s'?c[3](v,r):v.toFixed(2)})]})],it.length)}
+// CPI page colours for changes over a month or a year. Price changes since the start month keep the red and green of the History view
+const shade=(d,v)=>{if(v==null)return;if(ms==='p')return paint(d,v,'c');const c=tint(v,ms==='m'?MOMS:TINTS);d.style.background=css3(c);d.style.color=inkOn(c)};
+// one month over the years: a pair of columns for each year
+function eachYear(it){
+ const J=ix().reverse().filter(i=>it.some(k=>R[k][ms].C[i]!=null||R[k][ms].D[i]!=null)),t=el('table','vyr'),hd=el('thead'),h=el('tr'),h2=el('tr'),bd=el('tbody'),x0=el('th','','Item');x0.rowSpan=2;h.append(x0);
+ for(const i of J){const x=el('th','y0',M[i].slice(0,4)+upTo(i));x.colSpan=2;x.scope='colgroup';if(i<turn())x.append(el('small','','2012 series'));h.append(x);h2.append(el('th','y0','CPI'),el('th','','DOCA'))}hd.append(h,h2);
+ for(const k of it){const r=R[k],q=el('tr',(r.all||r.group?'g':'')+(k===cur?' on':'')),x=el('th'),b=el('button','',r.n);x.scope='row';b.type='button';b.title='Draw the chart of '+r.n;b.onclick=()=>{cur=k;top();table();$('vh').scrollIntoView({block:'center'})};x.append(b);q.append(x);
+  for(const i of J)for(const c of['C','D']){const v=r[ms][c][i],d=el('td',c==='C'?'y0':'',v==null?'':sgn(v,2));shade(d,v);q.append(d)}bd.append(q)}
+ t.append(hd,bd);$('vtab').replaceChildren(t);$('vtab').scrollLeft=0;
+ $('vcopy').onclick=()=>copy([['Item','CPI item',...J.flatMap(i=>[mon(i)+', CPI'+(i<turn()?' (2012 series)':''),mon(i)+', DOCA'])],...it.map(k=>[R[k].n,R[k].c,...J.flatMap(i=>['C','D'].map(c=>{const v=R[k][ms][c][i];return v==null?'':v.toFixed(2)}))])],it.length)}
+async function copy(T,n){try{await navigator.clipboard.writeText(T.map(x=>x.join('\t')).join('\n'));$('vmsg').textContent='Copied '+n+(n===1?' row':' rows')+'. Paste into Excel.'}catch(e){$('vmsg').textContent='This browser did not allow copying.'}}
+function use(v){cpi=v.data;cpiId=v.id;rebuild(true)}
+// prices or CPI figures have changed. The choices are kept unless the months are new
+function rebuild(fresh){if(!cpi||!daily.size||!on)return;if(old===undefined){getOld();return}const was=M.join();try{work()}catch(e){R=[]}if(!R.length||N<1||L<0){$('vbody').hidden=true;say('These prices cannot be compared with the CPI data. They may cover different months.',true);return}
+ if(fresh||was!==M.join()){E=L;mi=N;setQuick('3Y')}cur=Math.min(cur,R.length-1);$('vbody').hidden=false;buildPick('vpick',()=>R.map(r=>({n:r.n,group:r.all||r.group,g:r.g,u:r.P&&r.u!=='kg'?r.u:''})),ids,s=>{picked=s;view='own';table()});draw();if(!asking)told()}
+let down='';const told=()=>{if(old!==undefined)say(down||(old?'':NOOLD),!!down||!old)};
+const NOOLD='The CPI figures before 2025 could not be loaded, so older years are missing. Reload the page to try again.';
+let on=false,oldJob=null;
+const getOld=()=>oldJob||=fetch('cpi2012.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(x=>{old=x},()=>{old=null}).then(()=>rebuild(true));
+async function load(){if(asking)return;asking=true;asked=Date.now();if(!cpi)say('Loading CPI figures…');
+ try{const id=fields(await get('cpi/current')).version;if(id!==cpiId){const v={...meta(await get('cpiVersions/'+id)),data:JSON.parse(fields(await get('cpiData/'+id)).json)};try{localStorage.setItem('cpi-data',JSON.stringify(v))}catch(e){}asking=false;use(v)}asking=false;down='';told()}
+ catch(e){asking=false;asked=0;if(cpi){down='The database is not answering, so newer CPI figures may be missing. These run to '+lab('m',Object.keys(cpi.months).sort().pop())+'.';told()}else say('The CPI figures could not be loaded. Check your connection and open this view again.',true)}}
+// opens the view. The last CPI figures this browser saw are drawn first, as on the CPI page
+function open(){on=true;if(!cpi)try{const v=JSON.parse(localStorage.getItem('cpi-data'));if(v?.data?.items&&v.data.months)use(v)}catch(e){}else rebuild();if(!cpi||Date.now()-asked>60000)load()}
+$('vo').append(...['All months',...LONG.map(m=>m+' only')].map((t,i)=>{const o=el('option','',t);o.value=i;return o}));$('vo').onchange=e=>{vo=+e.target.value;mi=Math.min(E,N);if(vo)setQuick('All');else if(quick==='All')setQuick('3Y');draw()};
+$('vi').onchange=e=>{cur=+e.target.value;top();table()};
+return{open,close:()=>{on=false},rebuild,chart,use,
+ notes:{vctl:()=>'Choices for everything in this view.\n\nMomentum: change from the month before. Inflation: change from the same month a year earlier. Price: how far prices have moved since the start month.\n\nMonths shown keeps every month, or only one, such as every November, so that you can compare it over the years.\n\nPrice starts with the 2024 CPI series, because the older CPI series has a different base.',
+  vline:()=>'The same item in two sources: the official CPI index and DOCA retail prices.\n\nA DOCA month is the average of all its daily prices. '+(L>N?'DOCA is ahead of CPI, so its last month has no CPI figure yet. ':'')+(running('m',M[L])?'The unfinished month is compared with the whole month before, so it can differ a little from the History view, which compares the same days.':'')+'\n\nOlder CPI figures come from MoSPI’s earlier series (2012 = 100), as on the CPI page. The dotted line marks the change. Each figure compares two months of the same series, and the two series are never joined, but the level can shift at the line. MoSPI published no item indices for March to May 2020, so figures that need them are blank.\n\nCPI has no rupee prices, only an index. So Price sets both to 100 in the start month.\n\nSame direction counts the '+(one()?'years':'months')+' in which CPI and DOCA both rose or both fell. Correlation shows how closely the two move together: 1 is a perfect match and 0 is no link. Average gap is the usual difference between them, ignoring direction.',
+  vtab:()=>{const C=[];if(one())C.push('Each year: '+(ms==='m'?'the change in '+LONG[one()-1]+' from the month before':'the change in '+LONG[one()-1]+' from a year earlier')+', in %','CPI: in the official CPI index','DOCA: in DOCA retail prices','2012 series: the CPI figure comes from the older CPI series');
+   else{C.push('CPI weight: the item’s share of the CPI basket, in %');if(ms==='p')C.push('CPI index: its level in '+mon(mi)+', where the 2024 average is 100','DOCA price: the average price in '+mon(mi)+', in rupees','CPI change and DOCA change: how much each has changed from '+mon(a())+' to '+mon(mi));
+    else C.push('CPI: the change in the official CPI index in '+mon(mi)+(ms==='m'?' from the month before':' from a year earlier'),'DOCA: the same change in DOCA retail prices');
+    C.push('DOCA minus CPI: the gap between the two. A minus sign means that DOCA rose less, or fell more');
+    if(ms==='m')C.push('Same direction: the months, out of those with both figures, in which CPI and DOCA both rose or both fell');if(ms==='y')C.push('Average gap: the usual difference between the two, ignoring which is higher');if(ms!=='p')C.push('Correlation: how closely the two move together. 1 is a perfect match and 0 is no link')}
+   return C.join('\n')+'\n\nSelect a name to draw its chart'+(one()?'.':', or a column heading to sort.')+' A blank cell means a figure is missing.\n\nBold rows are totals, with the same CPI weights on both sides. Garlic and ginger are left out of them, because their DOCA prices start only in January 2026. '+(ms==='p'?'':'For months in the 2012 series, a total covers only the items with both figures, and is blank if they have less than two thirds of the weight. ')+'\n\nSoya and sunflower oil are averaged to match CPI’s refined oil. Palm oil and broken rice have no CPI item.'}}}})();
+Object.assign(NOTE,versus.notes);Object.assign(LABEL,{vctl:'choices',vline:'CPI and DOCA chart',vtab:'CPI and DOCA by item'});
+for(const s of document.querySelectorAll('#dbody [data-i]'))s.append(iBtn(LABEL[s.dataset.i],NOTE[s.dataset.i]));
+let shown='h'; // h: history, v: beside CPI
+function setShown(v){if(v===shown)return;shown=v;closePick();noInfo();shutCal?.();untip();$('dhist').hidden=v!=='h';$('dcpi').hidden=v!=='v';for(const[i,k]of[['tab-h','h'],['tab-v','v']]){$(i).setAttribute('aria-selected',v===k);$(i).tabIndex=v===k?0:-1}v==='v'?versus.open():(versus.close(),history())}
+for(const[i,k,o]of[['tab-h','h','tab-v'],['tab-v','v','tab-h']]){$(i).onclick=()=>setShown(k);$(i).onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){$(o).focus();$(o).click()}}}
+// ---- updating from the Retail Food Items workbook ----
+const norm=x=>String(x??'').toLowerCase().replace(/[^a-z0-9]/g,''),D8=k=>lab('d',k);
+// Prices known to be wrong in the workbook, left out here: four days that hold one centre's prices, and April 2016 for five items
+const ODD=(k,id)=>['2015-09-25','2015-10-22','2017-04-30','2019-01-23'].includes(k)||k.startsWith('2016-04')&&['Atta (Wheat)','Gram Dal','Tur / Arhar Dal','Urad Dal','Masoor Dal'].includes(id);
+const MAIN_START='2016-04-01';
+function readPrices(buf){
+ let names;try{names=XLSX.read(buf,{type:'array',bookSheets:true}).SheetNames}catch(e){throw Error('This file could not be opened as an Excel workbook.')}
+ // The DCA Commodities workbook has weekday prices only, so it is used just for the days before the main workbook starts.
+ const main=names.find(n=>norm(n)==='gmavg'),nm=main||names.find(n=>norm(n)==='gmavg5days'),only=!main;
+ if(!nm)throw Error('There is no “GM - AVG” sheet in this file. Use the Retail Food Items workbook.');
+ const wb=XLSX.read(buf,{type:'array',sheets:[nm]}),d1904=!!wb.Workbook?.WBProps?.date1904,rows=XLSX.utils.sheet_to_json(wb.Sheets[nm],{header:1,raw:true,defval:null,blankrows:true}),hr=rows.slice(0,10).findIndex(r=>r.some(c=>norm(c)==='dates'));
+ if(hr<0)throw Error('The “'+nm+'” sheet has no “Dates” heading in its first 10 rows.');
+ const H=rows[hr],dc=H.findIndex(c=>norm(c)==='dates'),col=items.map(x=>H.findIndex((c,i)=>i>dc&&norm(c)===norm(x.id))),miss=items.filter((x,i)=>col[i]<0);
+ if(miss.length)throw Error('The “'+nm+'” sheet has no column for '+miss.slice(0,4).map(x=>x.id).join(', ')+(miss.length>4?' and '+(miss.length-4)+' more':'')+'. Keep the same column headings.');
+ const extra=[];for(let i=dc+1;i<H.length&&H[i]!=null&&H[i]!=='';i++)if(!col.includes(i))extra.push(String(H[i]).trim());
+ const out=new Map,bad=[],zero=[];
+ rows.slice(hr+1).forEach((r,q)=>{const s=r[dc],row=q+hr+2;if(typeof s!=='number')return;if(s<36526||s>73050)return;
+  const k=iso(Date.UTC(1899,11,30)+(Math.floor(s)+(d1904?1462:0))*864e5);if(only&&k>=MAIN_START)return;
+  const v=col.map((c,i)=>{const x=r[c];if(x==null||x==='')return null;const n=typeof x==='number'?x:Number(String(x).replace(/,/g,''));if(ODD(k,items[i].id))return null;const o=stored.get(k);if(!Number.isFinite(n)){if(o&&o[i]==null)return null;bad.push(items[i].n+' on '+D8(k)+' (row '+row+')');return null}if(n<=0){if(!o||o[i]!=null)zero.push(items[i].n+' on '+D8(k));return null}return Math.round(n*1000)/1000});
+  if(v.every(x=>x==null))return;if(out.has(k)){bad.push(D8(k)+' appears twice (row '+row+')');return}out.set(k,v)});
+ if(bad.length)throw Error((bad.length===1?'1 problem':bad.length+' problems')+' in the “'+nm+'” sheet: '+bad.slice(0,4).join('; ')+(bad.length>4?'; and more':'')+'. Correct the file and choose it again.');
+ if(!out.size)throw Error('The “'+nm+'” sheet has no '+(only?'prices before April 2016':'dated prices')+'.');
+ return{out,extra,zero,only}}
+// The result builds on what is on screen, which may include an earlier file shown on this device only. Changes are counted against the saved prices.
+function mergePrices({out,extra,zero,only}){
+ const res={added:[],revised:[],kept:0,extra,zero,only,jumps:[]},all=new Map(daily),near=(a,b)=>a==null||b==null?a===b:Math.abs(a-b)<.0015;
+ for(const[k,v]of out)all.set(k,v);
+ for(const[k,v]of all){const o=stored.get(k);if(!o)res.added.push(k);else v.forEach((x,i)=>{if(!near(x,o[i]))res.revised.push([k,i,o[i],x])})}
+ for(const k of stored.keys())if(!out.has(k))res.kept++;
+ res.data=new Map([...all].sort((a,b)=>a[0]<b[0]?-1:1));res.added.sort();res.last=[...res.data.keys()].pop();res.fileLast=[...out.keys()].sort().pop();
+ // a new or revised price far from the ten prices before it is worth a second look
+ const ks=[...res.data.keys()],pos=new Map(ks.map((k,i)=>[k,i])),look=(k,i,x)=>{if(x==null)return;const p=[];for(let q=pos.get(k)-1;q>=0&&p.length<10&&pos.get(k)-q<30;q--){const y=res.data.get(ks[q])[i];if(y!=null)p.push(y)}if(p.length<5)return;p.sort((a,b)=>a-b);const m=p[p.length>>1];if(x/m>1.35||x/m<.65)res.jumps.push(items[i].n+' on '+D8(k)+': '+rs(x)+', usually about '+rs(m))};
+ const recent=iso(utc(res.last)-60*864e5);for(const k of res.added)if(k>=recent)res.data.get(k).forEach((x,i)=>look(k,i,x));for(const[k,i,,x]of res.revised)look(k,i,x);
+ return res}
+// ---- storage: doca/current names the version in use. A version lists one document of prices for each year. ----
+// A year that did not change is not saved again: the new version points to the document it already has.
+let stored=new Map,inUse=null,parts=new Map,stampD=null,versD=[],waiting=null,saving=false,checking=false,online=null,localFile='',checked=0;
+const byYear=data=>{const y=new Map;for(const[k,v]of data){const n=k.slice(0,4);if(!y.has(n))y.set(n,[]);y.get(n).push([k,...v])}return new Map([...y].map(([n,days])=>[n,JSON.stringify({items:items.map(x=>x.id),days})]))};
+const partList=t=>new Map(String(t||'').split(',').filter(Boolean).map(x=>x.split('=')));
+function fromParts(texts){const all=[];for(const t of texts){const j=JSON.parse(t),at=items.map(x=>j.items.indexOf(x.id));for(const r of j.days)all.push([r[0],at.map(i=>i<0?null:r[i+1]??null)])}return new Map(all.sort((a,b)=>a[0]<b[0]?-1:1))}
+let cache=null;try{cache=JSON.parse(localStorage.getItem('doca-data'))}catch(e){}
+const keepCopy=(m,texts)=>{cache={version:m,texts};try{localStorage.setItem('doca-data',JSON.stringify(cache))}catch(e){}};
+async function fetchVersion(m){const ids=[...partList(m.parts).values()],have=cache?.texts||{},got=await Promise.all(ids.map(async id=>have[id]||fields(await get('docaData/'+id)).json));return Object.fromEntries(ids.map((id,i)=>[id,got[i]]))}
+function useVersion(m,texts){inUse=m;parts=partList(m.parts);stored=fromParts(Object.values(texts));localFile='';display(stored)}
+function display(data){
+ daily=data;memo.clear();const any=daily.size>0;last=any?[...daily.keys()].pop():'';$('dempty').hidden=any;$('dbody').hidden=!any;weekly.ready();head();if(!any)return;
+ closePick();noInfo();hmo=0;hRange('m');history();versus.rebuild()}
+function head(){$('h1').textContent='Retail food prices';$('lead').textContent='Average retail prices of '+items.length+' food items from the Department of Consumer Affairs'+(last?', to '+D8(last):'')+'.'}
+const note=(t,err)=>{$('dload').textContent=t||'';$('dload').hidden=!t;$('dload').className=err?'err':'soft'};
+const LOCAL=()=>'Showing '+localFile+' on this device only. It is not saved, and it goes when you reload the page.';
+const CLOSED='Saving is not set up yet: the retail prices rules have not been published in Firebase. You can still show a file on this device.',DOWN='The database can’t be reached right now, so nothing can be saved. You can still show a file on this device.';
+async function check(list){
+ if(checking||saving||waiting)return;checking=true;checked=Date.now();if(online==null&&!daily.size)note('Loading prices…');
+ try{
+  const now=await get('doca/current').catch(e=>{if(e.status===404&&/Document .* not found/.test(e.text))return null;throw e}),id=now?fields(now).version:null;
+  if(now&&(list||id!==inUse?.id||!versD.length))versD=((await get('docaVersions?pageSize=50&orderBy='+encodeURIComponent('savedAt desc,__name__ desc'))).documents||[]).map(meta);
+  let m=null,texts;if(id&&id!==inUse?.id){m=versD.find(v=>v.id===id)||meta(await get('docaVersions/'+id));texts=await fetchVersion(m)}
+  if(!saving&&!waiting){stampD=now?.updateTime||null;if(m){keepCopy(m,texts);useVersion(m,texts)}else if(!daily.size)display(daily);online='yes'}
+  note(localFile?LOCAL():'')
+ }catch(e){online=e.status===403?'closed':'no';if(!daily.size)display(daily);
+  note(localFile?LOCAL():online==='closed'?CLOSED:'The database is not answering, so newer prices may be missing.'+(last?' These are the last prices available here, to '+D8(last)+'.':''),!localFile&&online==='no')}
+ checking=false;if($('ddlg').open){upHist();upShow()}}
+function open(){
+ head();if(cache)try{useVersion(cache.version,cache.texts)}catch(e){cache=null;inUse=null}
+ check()}
+
+const upSay=(t,err)=>{$('dmsg').textContent=t||'';$('dmsg').hidden=!t;$('dmsg').className=err?'err':'';$('dupc').hidden=!t&&!waiting};
+const few=(a,n=4)=>a.slice(0,n).join('; ')+(a.length>n?'; and '+(a.length-n)+' more':'');
+function upHist(){
+ $('dvers').replaceChildren(...(versD.length?versD.map(v=>{const li=el('li'),d=el('div');d.append(el('b','',v.file),el('div','soft','Saved '+new Date(v.savedAt).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})+'. Prices to '+D8(v.last)+'.'));li.append(d);
+  if(v.id===inUse?.id)li.append(el('b','','In use'));else{const b=el('button','','Restore');b.type='button';b.disabled=saving||online!=='yes';b.onclick=()=>restorePrices(v);li.append(b)}return li}):[el('li','soft','Nothing has been saved yet.')]))}
+function upShow(){
+ const p=$('dprev');p.hidden=!waiting;p.replaceChildren();$('dupc').hidden=!waiting&&$('dmsg').hidden;if(!waiting)return;
+ const{res,file}=waiting,ul=el('ul'),add=t=>ul.append(el('li','',t)),A=res.added;
+ if(res.only)add('Only days before April 2016 are taken from this workbook');
+ add(A.length?A.length.toLocaleString('en-IN')+(A.length===1?' new day: ':' new days: ')+D8(A[0])+(A.length>1?' to '+D8(A[A.length-1]):''):'No new days');
+ if(res.revised.length)add(res.revised.length.toLocaleString('en-IN')+(res.revised.length===1?' saved price will be revised: ':' saved prices will be revised: ')+few(res.revised.map(([k,i,a,b])=>items[i].n+' on '+D8(k)+', '+(a==null?'blank':rs(a))+' to '+(b==null?'blank':rs(b))),3));
+ if(res.kept)add(res.kept.toLocaleString('en-IN')+(res.kept===1?' saved day that is not in this file will be kept':' saved days that are not in this file will be kept'));
+ if(res.extra.length)add('New columns that this page does not show yet: '+res.extra.join(', '));
+ const now=res.data.get(res.last);add('Latest prices, '+D8(res.last)+': '+['Rice','Tur (arhar) dal','Onion','Tomato'].map(n=>n+' '+rs(now[items.findIndex(x=>x.n===n)])).join(', '));
+ p.append(el('b','','Check before saving: '+file),ul);
+ const W=[],end=[...stored.keys()].pop();if(end&&!res.only&&res.fileLast<end)W.push('This file ends on '+D8(res.fileLast)+', earlier than the saved prices ('+D8(end)+'). Is it an old copy?');if(res.zero.length)W.push('Prices of zero or below will be left blank: '+few(res.zero)+'.');if(res.jumps.length)W.push('Unusual prices to check: '+few(res.jumps)+'.');
+ for(const t of W)p.append(el('div','warn',t));if(online!=='yes')p.append(el('p','soft',online==='closed'?CLOSED:DOWN));
+ const r=el('div','row'),s=el('button','main','Save for everyone'),l=el('button','','Show on this device only'),c=el('button','','Cancel');for(const b of[s,l,c]){b.type='button';b.disabled=saving}if(online!=='yes')s.disabled=true;
+ s.onclick=savePrices;c.onclick=()=>{waiting=null;upShow();upSay('')};
+ l.onclick=()=>{const w=waiting;waiting=null;localFile=localFile&&localFile!==w.file?localFile+' and '+w.file:w.file;display(w.res.data);note(LOCAL());upShow();upSay('This device now shows '+w.file+'. Nothing was saved.')};
+ r.append(s,l,c);p.append(r)}
+function noLogin(){const x=!$('dem').value.trim()?$('dem'):!$('dpw').value?$('dpw'):null;if(!x)return false;upSay('Enter your email and password first.',true);x.focus();return true}
+const nowIs=(version,cond)=>({update:{name:DOCS+'/doca/current',fields:text({version})},currentDocument:cond});
+async function savePrices(){
+ if(saving||!waiting||noLogin())return;saving=true;upShow();upHist();upSay('Saving…');let ok=false;
+ try{
+  const{res,file,stamp}=waiting,token=await signIn($('dem'),$('dpw')),id='p'+Date.now()+Math.random().toString(36).slice(2,6),old=byYear(stored),list=new Map,texts={},writes=[];
+  for(const[y,t]of byYear(res.data)){const same=parts.has(y)&&old.get(y)===t,pid=same?parts.get(y):id+'-'+y;list.set(y,pid);texts[pid]=t;if(!same)writes.push({update:{name:DOCS+'/docaData/'+pid,fields:text({json:t})},currentDocument:{exists:false}})}
+  const m={file,first:res.data.keys().next().value,last:res.last,parts:[...list].map(x=>x.join('=')).join(',')};
+  writes.push({update:{name:DOCS+'/docaVersions/'+id,fields:text(m)},updateTransforms:[{fieldPath:'savedAt',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:false}},nowIs(id,stamp?{updateTime:stamp}:{exists:false}));
+  await commit(writes,token);ok=true;waiting=null;const v={id,...m,savedAt:new Date().toISOString()};versD=[v,...versD];keepCopy(v,texts);useVersion(v,texts);note('');upSay('Saved. Everyone who opens this page now sees '+file+'.')
+ }catch(e){if(e.conflict)waiting=null;upSay(e.own||'The save could not be confirmed. Check your connection, reopen the page and see whether the update is there before trying again.',true);if(e.conflict)ok=true;if(e.login)$('dpw').select()}
+ saving=false;upShow();upHist();if(ok)check(true)}
+async function restorePrices(v){
+ if(saving||noLogin())return;saving=true;waiting=null;upShow();upHist();upSay('Restoring…');let ok=false;
+ try{const texts=await fetchVersion(v);await commit([nowIs(v.id,{updateTime:stampD})],await signIn($('dem'),$('dpw')));ok=true;keepCopy(v,texts);useVersion(v,texts);note('');upSay('Restored. Everyone who opens this page now sees the version you chose.')}
+ catch(e){ok=!!e.conflict;upSay(e.conflict?'The saved prices changed a moment ago, so nothing was restored. Check the list and try again.':e.own||'The restore could not be confirmed. Check your connection and reopen the page.',true);if(e.login)$('dpw').select()}
+ saving=false;upHist();if(ok)check(true)}
+$('dpwc').onsubmit=e=>e.preventDefault();
+$('dup').onclick=$('dfirst').onclick=()=>{noInfo();closePick();waiting=null;upShow();upSay('');upHist();$('ddlg').showModal();check(true)};
+$('dpick').onclick=()=>$('dfile').click();$('ddlgx').onclick=()=>$('ddlg').close();$('ddlg').onclick=e=>{if(e.target===$('ddlg'))$('ddlg').close()};$('ddlg').onclose=()=>{if(!saving){waiting=null;upShow();upSay('')}};
+$('dfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||saving)return;waiting=null;upShow();upSay('Reading '+f.name+'…');
+ try{await sheetjs();const buf=await f.arrayBuffer();await new Promise(r=>setTimeout(r,30));const res=mergePrices(readPrices(buf));
+  if(!res.added.length&&!res.revised.length){upSay('This file matches the saved prices, which run to '+D8([...stored.keys()].pop())+'. There is nothing to update.');return}
+  waiting={res,file:f.name.slice(0,120),stamp:stampD};upSay('');upShow()}
+ catch(x){upSay(x.message||'The file could not be read.',true)}};
+// one month is most useful across every year, so picking it opens the full range
+$('hmo').onchange=e=>{const was=hmo;hmo=+e.target.value;page=0;if(hmo)hv='g';if(hmo&&!was)hs=keys('m')[0];if(!hmo)hs=back(keys('m'),he,3);history()};$('hi').onchange=e=>{hi=+e.target.value;more=more.map(i=>i===hi?null:i);history()};
+$('hadd').onchange=e=>{const q=more.indexOf(null);if(e.target.value===''||q<0)return;more[q]=+e.target.value;history()};
+let wide=0;const chartRO=new ResizeObserver(()=>{const w=$('dbody').clientWidth;if(!daily.size||!w||w===wide)return;wide=w;shown==='h'?history():versus.chart()});chartRO.observe($('dbody'));
+makeSeries(WEIGHTS);hi=idx('Rice');buildPick('hpick',()=>S,rowIds,s=>{own=s;rows='own';grid(hKeys())});
+// ---- the weekly review: an editable Word file in the team's format, made from the daily prices ----
+// The year-ago price is the one on the same calendar date, even at a weekend, as Shubham chose (28 December 2026). The Annex charts use the last weekday, as in the DCA Commodities workbook.
+const weekly=(()=>{
+ const LIMIT=.5; // a monthly change above this is "firmed up", below minus this is "corrected", and anything between is "rangebound"
+ // group, its CPI weight, start of its sentence, and its items: name in the prices, name in the table, weight shown, name in a sentence, name under the chart
+ const GROUPS=[
+  ['Cereals','5.9','Among cereals',[['Rice','Rice','2.0','rice','Rice'],['Wheat','Wheat','0.8','wheat','Wheat']],'C1E4F5',1],
+  ['Sugar','1.4','',[['Sugar','Sugar','0.5','sugar','Sugar']],'C0E6F5'],
+  ['Milk','6.8','',[['Milk','Milk','5.3','milk','Milk']]],
+  ['Pulses','1.6','Within pulses',[['Gram dal','Gram dal','0.1','gram dal','Gram Dal'],['Tur (arhar) dal','Tur/Arhar dal','0.5','tur dal','Tur/Arhar Dal'],['Urad dal','Urad dal','0.2','urad dal','Urad Dal'],['Moong dal','Moong dal','0.2','moong dal','Moong Dal']],'CAEDFB'],
+  ['Edible Oils','2.7','Among edible oils',[['Groundnut oil','Groundnut oil','0.1','groundnut oil','Groundnut Oil','C1E4F5'],['Mustard oil','Mustard oil','1.0','mustard oil','Mustard Oil','C1E4F5'],['Soya oil','Soyabean oil*','','soyabean oil','Soya Oil'],['Sunflower oil','Sunflower oil*','','sunflower oil','Sunflower Oil']]],
+  ['Vegetables','5.2','Among vegetables',[['Potato','Potato','0.8','potato','Potato'],['Onion','Onion','0.7','onion','Onion'],['Tomato','Tomato','0.5','tomato','Tomato']]]];
+ const CHARTS=[['a. Cereals, Sugar & Milk',['Cereals','Sugar','Milk']],['b. Pulses',['Pulses']],['c. Edible Oils',['Edible Oils']],['d. Vegetables',['Vegetables']]];
+ const one=v=>{const t=v.toFixed(1);return t==='-0.0'?'0.0':t},num=v=>v==null?'n/a':one(v),two=n=>String(n).padStart(2,'0');
+ const dots=k=>k.split('-').reverse().join('.'),day=k=>LONG[+k.slice(5,7)-1]+' '+ +k.slice(8)+', '+k.slice(0,4),list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1],cap=t=>t[0].toUpperCase()+t.slice(1);
+ const less=(k,n)=>iso(utc(k)-n*864e5),shift=(k,y,m)=>{const Y=+k.slice(0,4)-y,M=+k.slice(5,7)-1-m,end=new Date(Date.UTC(Y,M+1,0)).getUTCDate();return iso(Date.UTC(Y,M,Math.min(end,+k.slice(8))))};
+ const near=k=>{const b=before('d',k);return b&&utc(k)-utc(b)<=5*864e5?b:null};
+
+ // ---- figures ----
+ function facts(k){
+  const mAgo=shift(k,0,1),wAgo=less(k,7),yAgo=shift(k,1,0),fy=+k.slice(0,4)-(+k.slice(5,7)<4),off=+k.slice(0,4)-fy;
+  const price=(s,d)=>{const r=daily.get(d);return r?s.at(r):null};
+  const groups=GROUPS.map(([g,w,lead,its,fill,plain])=>({g,w,lead,fill,plain,items:its.map(([id,label,iw,say,short,own])=>{const s=S[idx(id)],p=price(s,k);
+   return{id,label:label+(iw?' ('+iw+')':''),say,short,fill:own||fill,s,p,m:price(s,mAgo),dw:chg(price(s,wAgo),p),dm:chg(price(s,mAgo),p),dy:chg(price(s,yAgo),p)}}).sort((a,b)=>(b.dm??-1e9)-(a.dm??-1e9))}));
+  const all=groups.flatMap(g=>g.items);
+  // change since 31 March, for this year, last year, and the two comparison years in the format
+  const years=[...new Set([2015,2023,fy-1,fy])].sort(),ends=years.map(y=>[near(y+'-03-31'),near(shift(k,fy-y,0))]);
+  const rise=x=>ends.map(([a,b])=>a&&b?chg(price(x.s,a),price(x.s,b)):null);
+  const build=new Map(all.map(x=>[x.id,rise(x)])),order=g=>GROUPS.find(x=>x[0]===g)[3].map(i=>all.find(x=>x.id===i[0]));
+  const charts=CHARTS.map(([title,gs])=>{const its=gs.flatMap(order);return{title,labels:its.map(x=>x.short),series:years.map((y,i)=>({name:String(y),i,values:its.map(x=>build.get(x.id)[i])})).filter(s=>s.values.some(v=>v!=null))}});
+  const lost=[['the review date',k],['a week earlier',wAgo],['a month earlier',mAgo],['a year earlier',yAgo]].filter(([,d])=>all.some(x=>price(x.s,d)==null)).map(([n,d])=>n+' ('+D8(d)+')');
+  return{k,mAgo,yAgo,fy,off,groups,all,charts,years,now:years.length-1,build,lost,gone:years.filter((y,i)=>all.every(x=>build.get(x.id)[i]==null)),span:fy+'-'+two((fy+1)%100)}}
+
+ // ---- standard text, from the figures as printed in the table ----
+ const kind=x=>x.dm==null?'none':+one(x.dm)>LIMIT?'up':+one(x.dm)<-LIMIT?'down':'flat',VERB={up:'firmed up',down:'corrected',flat:'remained rangebound'};
+ function sentence(g,figs){
+  const parts=['up','down','flat'].map(q=>[q,g.items.filter(x=>kind(x)===q).sort((a,b)=>Math.abs(b.dm)-Math.abs(a.dm))]).filter(p=>p[1].length);if(!parts.length)return'';
+  const fig=x=>figs?' ('+one(x.dm)+'%)':'',bits=parts.map(([q,xs],i)=>{const solo=xs.length===1,end=' prices '+VERB[q]+(i?'':' over last month');return solo?xs[0].say+end+fig(xs[0]):list(xs.map(x=>x.say+fig(x)))+end});
+  const t=bits.length<2?bits[0]:bits.length===2?bits[0]+', while '+bits[1]:bits[0]+', '+bits[1]+', and '+bits[2];
+  return(figs&&g.lead?g.lead+', '+t:cap(t))+'.'}
+ function words(F){
+  const G=n=>F.groups.find(x=>x.g===n),of=q=>F.all.filter(x=>kind(x)===q).map(x=>x.say),up=of('up'),down=of('down'),n=F.all.length;
+  const mood=up.length>n/2?'Food price pressures are broad-based':down.length>n/2?'Food price pressures are easing across most items':!up.length&&!down.length?'Food prices are steady':'Food price momentum is mixed across items';
+  const what=[up.length?'firmed up for '+list(up):'',down.length?'corrected for '+list(down):''].filter(Boolean).join(', and ');
+  const b=F.all.map(x=>F.build.get(x.id)[F.now]).filter(v=>v!=null),rose=b.filter(v=>+one(v)>0).length,sofar=F.span+' so far',range='(April 01 to '+day(F.k)+'). Details are provided in Annex Chart A1.';
+  return{head:mood+(what?'. Over last month, prices '+what:'')+'.',
+   key:['Milk','Sugar','Cereals','Vegetables'].map(g=>sentence(G(g))).filter(Boolean),
+   title:rose>=b.length*.75?'Food price pressures remain significant across a wide range of items in '+sofar+'.':rose>b.length/2?'Food prices have risen for most items in '+sofar+'.':'Food price movements are mixed in '+sofar+'.',
+   first:['Prices of '+(rose===b.length?'all '+rose:rose+' of the '+b.length)+' select food items increased during '+sofar+' '+range,sentence(G('Milk'),1).replace(/\)\.$/,', Table 1).')].filter(Boolean),
+   rest:['Sugar','Cereals','Pulses','Vegetables','Edible Oils'].map(g=>sentence(G(g),1)).filter(Boolean)}}
+
+ // ---- the Word file. A .docx is a zip of XML files, and the Excel library's zip writer makes it. ----
+ const esc=s=>String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'),HEAD='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+ const OFF='http://schemas.openxmlformats.org/officeDocument/2006/relationships',REL='http://schemas.openxmlformats.org/package/2006/relationships',WNS='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="'+OFF+'"',DML='http://schemas.openxmlformats.org/drawingml/2006/';
+ // size is in half points; o: b bold, sup superscript
+ const run=(t,o={})=>'<w:r><w:rPr>'+(o.b?'<w:b/><w:bCs/>':'')+(o.size?'<w:sz w:val="'+o.size+'"/><w:szCs w:val="'+o.size+'"/>':'')+(o.sup?'<w:vertAlign w:val="superscript"/>':'')+'</w:rPr>'+String(t).split('\n').map((x,i)=>(i?'<w:br/>':'')+'<w:t xml:space="preserve">'+esc(x)+'</w:t>').join('')+'</w:r>';
+ const para=(runs,{jc='both',before=0,after=0,line=276,left,hang,num,top='',next}={})=>'<w:p><w:pPr>'+(next?'<w:keepNext/>':'')+(num==null?'':'<w:keepLines/>')+top+(num==null?'':'<w:numPr><w:ilvl w:val="'+num+'"/><w:numId w:val="1"/></w:numPr>')+'<w:spacing w:before="'+before+'" w:after="'+after+'" w:line="'+line+'" w:lineRule="auto"/>'+(left==null?'':'<w:ind w:left="'+left+'"'+(hang?' w:hanging="'+hang+'"':'')+'/>')+'<w:jc w:val="'+jc+'"/></w:pPr>'+runs+'</w:p>';
+ const W=[1514,1883,1318,1449,1120,1120,1122],sum=a=>a.reduce((s,x)=>s+x,0);
+ function cellX(body,i,{span=1,fill,merge}={}){return'<w:tc><w:tcPr><w:tcW w:w="'+sum(W.slice(i,i+span))+'" w:type="dxa"/>'+(span>1?'<w:gridSpan w:val="'+span+'"/>':'')+(merge?'<w:vMerge'+(merge===1?' w:val="restart"':'')+'/>':'')+(fill?'<w:shd w:val="clear" w:color="auto" w:fill="'+fill+'"/>':'')+'<w:vAlign w:val="center"/></w:tcPr>'+body+'</w:tc>'}
+ const line=(t,jc,b,extra='')=>para((t===''?'':run(t,{size:22,b}))+extra,{jc,line:240}),rowX=(cells,h=304,head)=>'<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val="'+h+'"/>'+(head?'<w:tblHeader/>':'')+'</w:trPr>'+cells+'</w:tr>';
+ const EDGE=['top','left','bottom','right','insideH','insideV'].map(e=>'<w:'+e+' w:val="single" w:sz="4" w:space="0" w:color="auto"/>').join('');
+ const tableX=(widths,rows,pad='')=>'<w:tbl><w:tblPr><w:tblW w:w="'+sum(widths)+'" w:type="dxa"/><w:tblBorders>'+EDGE+'</w:tblBorders><w:tblLayout w:type="fixed"/>'+pad+'</w:tblPr><w:tblGrid>'+widths.map(w=>'<w:gridCol w:w="'+w+'"/>').join('')+'</w:tblGrid>'+rows+'</w:tbl>';
+ function priceTable(F){
+  const h=(t,i,x)=>cellX(line(t,'center',1,x),i);
+  return tableX(W,rowX(cellX(line('Commodities','center',1)+line('(weights in CPI 2024=100, per cent)','center'),0,{span:2,merge:1})+h('Prices as on\n'+dots(F.k),2)+h('1 Month ago\n'+dots(F.mAgo),3)+h('Change over Last\nWeek',4)+h('Change over Last Month',5,run('#',{size:22,b:1,sup:1}))+h('Change over\nYear\nago',6),883,1)
+   +rowX(cellX(line('','center'),0,{span:2,merge:2})+cellX(line('₹ per Kg','center',1),2,{span:2})+cellX(line('Per cent','center',1),4,{span:3}),304,1)
+   +rowX(W.map((_,i)=>cellX(line(String(i+1),'right',1),i)).join(''),304,1)
+   +F.groups.flatMap(g=>g.items.map((x,i)=>rowX(cellX(line(i?'':g.g+' ('+g.w+')','left',1),0,{merge:g.items.length>1?i?2:1:0,fill:g.plain?'':g.fill})+cellX(line(x.label,'left'),1,{fill:x.fill})+[x.p,x.m,x.dw,x.dm,x.dy].map((v,c)=>cellX(line(num(v),'right'),c+2,{fill:x.fill})).join('')))).join(''))}
+ const picture=(i,title,cx,cy)=>'<w:r><w:drawing><wp:inline xmlns:wp="'+DML+'wordprocessingDrawing" distT="0" distB="0" distL="0" distR="0"><wp:extent cx="'+cx+'" cy="'+cy+'"/><wp:docPr id="'+i+'" name="Chart '+i+'" descr="'+esc(title)+', change since 31 March"/><wp:cNvGraphicFramePr/><a:graphic xmlns:a="'+DML+'main"><a:graphicData uri="'+DML+'chart"><c:chart xmlns:c="'+DML+'chart" r:id="rIdC'+i+'"/></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>';
+ const th=n=>n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th';
+ function documentX(F,T){
+  const end=LONG[+F.k.slice(5,7)-1],d=+F.k.slice(8),small={size:18},bullets=(a,left=284)=>a.map(t=>para(run(t),{num:0,left,hang:284})).join('');
+  const box=tableX([9526],'<w:tr><w:tc><w:tcPr><w:tcW w:w="9526" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="C1E4F5"/></w:tcPr>'+para(run(T.head,{b:1}),{num:0,left:284,hang:284,line:278})+T.key.map(t=>para(run(t),{num:1,left:1080,hang:360,line:278})).join('')+'</w:tc></w:tr>','<w:tblCellMar><w:top w:w="72" w:type="dxa"/><w:left w:w="144" w:type="dxa"/><w:bottom w:w="72" w:type="dxa"/><w:right w:w="144" w:type="dxa"/></w:tblCellMar>');
+  const pics=F.charts.map((c,i)=>'<w:tc><w:tcPr><w:tcW w:w="'+[4617,4557][i%2]+'" w:type="dxa"/></w:tcPr>'+para(picture(i+1,c.title,2783840,2860000),{line:240})+'</w:tc>');
+  return HEAD+'<w:document '+WNS+'><w:body>'
+   +para(run('Update on Monsoon, Mandi Arrivals and Rabi Sowing',{b:1,size:28}),{jc:'center'})
+   +para(run('(As on '+day(F.k)+')'),{jc:'center',top:'<w:pBdr><w:bottom w:val="single" w:sz="12" w:space="1" w:color="auto"/></w:pBdr>'})
+   +para('',{line:120})+box
+   +para(run(T.title,{b:1,size:23}),{before:240,line:360})+bullets(T.first)
+   +para(run('Table 1. Retail Price Changes for Select Commodities',{b:1}),{before:240,left:360,next:1})+priceTable(F)
+   +para(run('Note: ',{b:1,size:20})+run('* Soybean and Sunflower oils are part of refined oil, which has a weight of 1.0 per cent in the CPI (2024=100).',{size:20}),{left:360,line:240})
+   +para(run('#',{size:20,sup:1})+run('Table is sorted by column 6 (change over last month) within each subcomponent.',{size:20}),{left:360,line:240})
+   +para(run('Source:',{b:1,size:20})+run(' Department of Consumer Affairs.',{size:20}),{left:360,before:60,after:200,line:240})
+   +bullets(T.rest)
+   +para('<w:r><w:br w:type="page"/></w:r>'+run('Annex',{b:1}),{jc:'center',after:160})
+   +tableX([4617,4557],'<w:tr><w:tc><w:tcPr><w:tcW w:w="9174" w:type="dxa"/><w:gridSpan w:val="2"/></w:tcPr>'+para(run('Chart A1: Price Build-up across Food Commodities in FY'+two(F.fy%100)+'-'+two((F.fy+1)%100)+' (Apr 01–'+MON[+F.k.slice(5,7)-1]+' '+two(d)+')',{b:1,size:23}),{line:360,jc:'left'})+'</w:tc></w:tr><w:tr>'+pics.slice(0,2).join('')+'</w:tr><w:tr>'+pics.slice(2).join('')+'</w:tr>')
+   +para(run('Note: ',{...small,b:1})+run('Cumulative momentum is worked out as the percentage change in prices as on '+end+' '+d,small)+run(th(d),{...small,sup:1})+run(' over March 31',small)+run('st',{...small,sup:1})+run(' for respective years'+(F.off?', with '+end+' in the following calendar year':'')+'.',small),{after:160})
+   +para(run('Source:',{...small,b:1})+run(' Department of Consumer Affairs.',small))
+   +'<w:sectPr><w:footerReference w:type="default" r:id="rIdF"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="990" w:right="1361" w:bottom="993" w:left="1361" w:header="709" w:footer="709" w:gutter="0"/><w:titlePg/></w:sectPr></w:body></w:document>'}
+ const INK=['65B38C','A02B93','7F7F7F','C00000'];
+ function chartX(c){
+  const n=c.labels.length,fill=k=>'<a:solidFill><a:srgbClr val="'+k+'"/></a:solidFill>',none='<a:ln><a:noFill/></a:ln>',face='<a:latin typeface="Arial"/><a:cs typeface="Arial"/>';
+  const text=(size,k)=>'<c:txPr><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr sz="'+size+'" b="0">'+fill(k)+face+'</a:defRPr></a:pPr><a:endParaRPr lang="en-IN"/></a:p></c:txPr>';
+  const strs=(ref,v)=>'<c:strRef><c:f>'+ref+'</c:f><c:strCache><c:ptCount val="'+v.length+'"/>'+v.map((x,i)=>'<c:pt idx="'+i+'"><c:v>'+esc(x)+'</c:v></c:pt>').join('')+'</c:strCache></c:strRef>',tp=(t,o)=>'<a:p><a:pPr algn="ctr"/><a:r><a:rPr lang="en-IN" sz="1200" '+o+'>'+fill('000000')+face+'</a:rPr><a:t>'+esc(t)+'</a:t></a:r></a:p>';
+  const ser=(s,q)=>{const col='BCDE'[q],k=INK[s.i];return'<c:ser><c:idx val="'+q+'"/><c:order val="'+q+'"/><c:tx>'+strs('Chart!$'+col+'$1',[s.name])+'</c:tx><c:spPr>'+fill(k)+none+'</c:spPr><c:invertIfNegative val="0"/><c:dLbls><c:numFmt formatCode="0.0" sourceLinked="0"/><c:spPr><a:noFill/>'+none+'</c:spPr>'+text(800,k)+'<c:dLblPos val="outEnd"/><c:showLegendKey val="0"/><c:showVal val="1"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="0"/><c:showBubbleSize val="0"/></c:dLbls><c:cat>'+strs('Chart!$A$2:$A$'+(n+1),c.labels)+'</c:cat><c:val><c:numRef><c:f>Chart!$'+col+'$2:$'+col+'$'+(n+1)+'</c:f><c:numCache><c:formatCode>0.0</c:formatCode><c:ptCount val="'+n+'"/>'+s.values.map((v,i)=>v==null?'':'<c:pt idx="'+i+'"><c:v>'+v+'</c:v></c:pt>').join('')+'</c:numCache></c:numRef></c:val></c:ser>'};
+  const axis='<c:spPr><a:noFill/><a:ln w="9525">'+fill('000000')+'</a:ln></c:spPr>';
+  return HEAD+'<c:chartSpace xmlns:c="'+DML+'chart" xmlns:a="'+DML+'main" xmlns:r="'+OFF+'"><c:roundedCorners val="0"/><c:chart><c:title><c:tx><c:rich><a:bodyPr/><a:lstStyle/>'+tp(c.title,'b="1"')+tp('(Cumulative, per cent)','b="0" i="1"')+'</c:rich></c:tx><c:overlay val="0"/></c:title><c:autoTitleDeleted val="0"/><c:plotArea><c:layout/><c:barChart><c:barDir val="col"/><c:grouping val="clustered"/><c:varyColors val="0"/>'+c.series.map(ser).join('')+'<c:gapWidth val="219"/><c:overlap val="-27"/><c:axId val="111"/><c:axId val="222"/></c:barChart>'
+   +'<c:catAx><c:axId val="111"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="0"/><c:axPos val="b"/><c:numFmt formatCode="General" sourceLinked="0"/><c:majorTickMark val="out"/><c:minorTickMark val="none"/><c:tickLblPos val="low"/>'+axis+text(900,'000000')+'<c:crossAx val="222"/><c:crosses val="autoZero"/><c:auto val="1"/><c:lblAlgn val="ctr"/><c:lblOffset val="100"/><c:noMultiLvlLbl val="0"/></c:catAx>'
+   +'<c:valAx><c:axId val="222"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="0"/><c:axPos val="l"/><c:numFmt formatCode="0" sourceLinked="0"/><c:majorTickMark val="out"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/>'+axis+text(900,'000000')+'<c:crossAx val="111"/><c:crosses val="autoZero"/><c:crossBetween val="between"/></c:valAx><c:spPr><a:noFill/></c:spPr></c:plotArea><c:legend><c:legendPos val="b"/><c:overlay val="0"/>'+text(900,'000000')+'</c:legend><c:plotVisOnly val="1"/><c:dispBlanksAs val="gap"/></c:chart><c:spPr>'+fill('FFFFFF')+'<a:ln w="9525">'+fill('D9D9D9')+'</a:ln></c:spPr><c:externalData r:id="rId1"><c:autoUpdate val="0"/></c:externalData></c:chartSpace>'}
+ const STYLES=HEAD+'<w:styles '+WNS+'><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="en-IN"/></w:rPr></w:rPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style><w:style w:type="table" w:default="1" w:styleId="TableNormal"><w:name w:val="Normal Table"/><w:tblPr><w:tblInd w:w="0" w:type="dxa"/><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="108" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="108" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style></w:styles>';
+ const level=(i,t,font,left)=>'<w:lvl w:ilvl="'+i+'"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="'+t+'"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="'+left+'" w:hanging="360"/></w:pPr><w:rPr><w:rFonts w:ascii="'+font+'" w:hAnsi="'+font+'" w:cs="'+font+'" w:hint="default"/><w:b w:val="0"/></w:rPr></w:lvl>';
+ const NUMBERS=HEAD+'<w:numbering '+WNS+'><w:abstractNum w:abstractNumId="0"><w:multiLevelType w:val="hybridMultilevel"/>'+level(0,'\uf0b7','Symbol',360)+level(1,'o','Courier New',1080)+'</w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>';
+ const FOOT=HEAD+'<w:ftr '+WNS+'><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>2</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p></w:ftr>';
+ async function file(F,T){
+  await sheetjs();const C=XLSX.CFB,zip=C.utils.cfb_new(),enc=new TextEncoder,put=(p,s)=>C.utils.cfb_add(zip,'/'+p,typeof s==='string'?enc.encode(s):s),rels=a=>HEAD+'<Relationships xmlns="'+REL+'">'+a.map(([id,t,to])=>'<Relationship Id="'+id+'" Type="'+OFF+'/'+t+'" Target="'+to+'"/>').join('')+'</Relationships>',WM='application/vnd.openxmlformats-officedocument.wordprocessingml.';
+  put('[Content_Types].xml',HEAD+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="xlsx" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"/>'+[['document','document.main'],['styles','styles'],['numbering','numbering'],['footer1','footer']].map(([p,t])=>'<Override PartName="/word/'+p+'.xml" ContentType="'+WM+t+'+xml"/>').join('')+F.charts.map((_,i)=>'<Override PartName="/word/charts/chart'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.drawingml.chart+xml"/>').join('')+'</Types>');
+  put('_rels/.rels',rels([['rId1','officeDocument','word/document.xml']]));
+  put('word/document.xml',documentX(F,T));put('word/styles.xml',STYLES);put('word/numbering.xml',NUMBERS);put('word/footer1.xml',FOOT);
+  put('word/_rels/document.xml.rels',rels([['rIdS','styles','styles.xml'],['rIdN','numbering','numbering.xml'],['rIdF','footer','footer1.xml'],...F.charts.map((_,i)=>['rIdC'+(i+1),'chart','charts/chart'+(i+1)+'.xml'])]));
+  // each chart carries its own small workbook, so "Edit Data" works in Word
+  F.charts.forEach((c,i)=>{const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet([['Change since 31 March, %',...c.series.map(s=>s.name)],...c.labels.map((l,r)=>[l,...c.series.map(s=>s.values[r]==null?null:{t:'n',v:s.values[r],z:'0.0'})])]);ws['!cols']=[{wch:26}];XLSX.utils.book_append_sheet(wb,ws,'Chart');
+   put('word/charts/chart'+(i+1)+'.xml',chartX(c));put('word/charts/_rels/chart'+(i+1)+'.xml.rels',rels([['rId1','package','../embeddings/chart'+(i+1)+'.xlsx']]));put('word/embeddings/chart'+(i+1)+'.xlsx',new Uint8Array(XLSX.write(wb,{type:'array',bookType:'xlsx'})))});
+  return new Blob([C.write(zip,{type:'array',fileType:'zip',compression:true})],{type:WM+'document'})}
+
+ // ---- the window. Edited text is kept for each date until the page is closed or its figures change. ----
+ const FIELDS=[['head','Main message, in bold in the blue box',3],['key','Points in the blue box, one on each line',5],['title','Heading above Table 1',2],['first','Points above Table 1, one on each line',4],['rest','Points below Table 1, one on each line',7]],LISTED=['key','first','rest'];
+ let F=null,std=null;const kept=new Map,wsay=(t,err)=>{const m=$('wkmsg');m.textContent=t;m.hidden=!t;m.className=err?'err':'soft'};
+ const typed=()=>Object.fromEntries(FIELDS.map(([k])=>[k,$('wk-'+k).value])),sig=()=>JSON.stringify(F.all.map(x=>[x.id,x.p,x.dw,x.dm,x.dy]));
+ const plain=T=>Object.fromEntries(FIELDS.map(([k])=>[k,LISTED.includes(k)?T[k].join('\n'):T[k]]));
+ function fillText(T){for(const[k]of FIELDS)$('wk-'+k).value=T[k];edited()}
+ let days=[];const asOn=k=>datePick($('wkdayb'),'wkday','As on','d',days,k,load); // any day with prices can be chosen
+ function edited(){const T=typed(),same=FIELDS.every(([k])=>T[k]===std[k]);$('wkreset').hidden=same;same?kept.delete(F.k):kept.set(F.k,{sig:sig(),T})}
+ function load(k){
+  F=facts(k);asOn(k);std=plain(words(F));const old=kept.get(k);
+  $('wknote').textContent=[F.lost.length?'Some prices are missing for '+list(F.lost)+', so those cells show n/a.':'',F.gone.length?'The saved prices do not include '+list(F.gone.map(String))+', so the charts leave '+(F.gone.length>1?'them':'it')+' out.'+(F.gone.includes(2015)?' Uploading the DCA Commodities workbook adds 2015.':''):''].filter(Boolean).join(' ');$('wknote').hidden=!$('wknote').textContent;
+  const t=$('wktab'),tr=(cells,tag)=>{const r=el('tr');cells.forEach((c,i)=>{const x=el(i?tag:'th','',c);if(!i||tag==='th')x.scope=tag==='th'?'col':'row';r.append(x)});return r};
+  const h=el('thead'),b=el('tbody');h.append(tr(['Item',D8(F.k),D8(F.mAgo),'Week, %','Month, %','Year, %'],'th'));b.append(...F.all.map(x=>tr([x.label,...[x.p,x.m,x.dw,x.dm,x.dy].map(num)],'td')));t.replaceChildren(h,b);
+  fillText(old&&old.sig===sig()?old.T:std);wsay(old&&old.sig!==sig()?'The prices for this date have changed, so the text was written again.':'')}
+ $('wktext').replaceChildren(...FIELDS.map(([k,l,rows])=>{const d=el('div'),h=el('label','',l),a=el('textarea');h.htmlFor=a.id='wk-'+k;a.rows=rows;a.oninput=edited;d.append(h,a);return d}));
+ $('wklim').textContent='“firmed up” is above +'+LIMIT+'%, “corrected” is below −'+LIMIT+'%, and anything between is “rangebound”.';
+ $('getwk').onclick=()=>{if(!daily.size)return;closePick();noInfo();
+  const a=keys('d'),end=a[a.length-1];let k=end;for(let i=a.length-1;i>=0&&i>a.length-8;i--)if(new Date(utc(a[i])).getUTCDay()===1){k=a[i];break}
+  days=[...daily.keys()].sort();load(F&&daily.has(F.k)?F.k:k);$('wkdlg').showModal()};
+ $('wkreset').onclick=()=>{fillText(std);wsay('')};$('wkx').onclick=()=>$('wkdlg').close();$('wkdlg').onclick=e=>{if(e.target===$('wkdlg'))$('wkdlg').close()};
+ $('wkform').onsubmit=async e=>{e.preventDefault();if($('wkgo').disabled)return;const T=typed();for(const k in T)T[k]=LISTED.includes(k)?T[k].split('\n').map(x=>x.trim()).filter(Boolean):T[k].trim();
+  $('wkgo').disabled=true;wsay('Making the Word file…');
+  try{const name='Weekly review - '+day(F.k)+'.docx';await saver.save({filename:name,data:await file(F,T)});wsay('Saved '+name+'.')}
+  catch(x){wsay(x?.code==='declined'?'':'The Word file could not be made. Check your connection and try again.',x?.code!=='declined')}
+  $('wkgo').disabled=false};
+ return{ready:()=>{$('wkm').hidden=!daily.size},facts,words,file}})();
+return{open,again:()=>{if(online!=='yes'||Date.now()-checked>60000)check();if(shown==='v')versus.open()}}})();
+// The page draws at once from the last prices this browser saw, then asks the database for anything newer.
+doca.open();getNews();
+const again=()=>{if(document.hidden)return;getNews();doca.again()};
+document.addEventListener('visibilitychange',again);addEventListener('online',again);setInterval(again,300000);
+}
+</script></body></html>
