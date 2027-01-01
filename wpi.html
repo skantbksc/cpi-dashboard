@@ -249,7 +249,7 @@ function picker(host,what,start,use,{spans=SPANS,all=true,join=' to '}={}){
  return{draw,range:()=>[a,b],months:()=>ms.filter(m=>m>=a&&m<=b)}}
 // The scale for momentum: the brackets of y-o-y inflation divided by 12, so 2, 4 and 6% a year become 0.17, 0.33 and 0.50% a month. Above that the red darkens up to 5%. Falls start with a darker green than small rises, which is why 0 is there twice.
 // MOMK has the points marked on the key, which stand at equal distances because the steps between them are so unequal.
-const MOMS=[[-5,'#06352a'],[-1,'#0b4637'],[0,'#0f5745'],[0,'#187a62'],[1/12,'#187a62'],[3/12,'#b9d58c'],[4/12,'#e0c057'],[5/12,'#e39122'],[7/12,'#c0392f'],[1,'#9c2a27'],[2,'#7d1a1c'],[5,'#5a0f14']],MOMK=[-5,-1,0,2/12,4/12,6/12,1,2,5];
+const MOMS=[[-5,'#2f7564'],[-1,'#45907c'],[0,'#62a892'],[0,'#93ccb5'],[1/12,'#93ccb5'],[3/12,'#d3e6b5'],[4/12,'#efdc9c'],[5/12,'#f0bd7e'],[7/12,'#e39086'],[1,'#d67870'],[2,'#c55f5b'],[5,'#a9454a']],MOMK=[-5,-1,0,2/12,4/12,6/12,1,2,5];
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),
  tint=(v,T)=>{const n=T.length,x=Math.max(T[0][0],Math.min(T[n-1][0],v)),j=T.findIndex(q=>x<q[0]),k=j<0?n-1:Math.max(1,j),[a,p]=T[k-1],[b,q]=T[k],A=rgb(p),B=rgb(q);return A.map((c,i)=>Math.round(c+(B[i]-c)*(x-a)/(b-a)))},
  // black or white text, whichever is easier to read on the colour
